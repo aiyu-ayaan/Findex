@@ -1,3 +1,11 @@
+## v0.0.1-alpha.7 (2026-12-07)
+
+- !alpha release(Explorer) : Ship the long-press selection and update dialog fixes
+- fix(Update) : Offer a put-off release again on a manual check
+- fix(Update) : Remember Not now instead of asking on every start
+- ui(Explorer) : Confirm copy and cut with a snackbar
+- fix(Explorer) : Make long-press selection work on every hold
+
 ## v0.0.1-alpha.6 (2026-11-19)
 
 - !alpha release(Link) : Ship Findex Link pairing by QR code
