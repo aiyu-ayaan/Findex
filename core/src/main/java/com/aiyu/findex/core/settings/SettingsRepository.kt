@@ -79,7 +79,10 @@ class SettingsRepository @Inject constructor(
     suspend fun setAutoUpdate(enabled: Boolean) = edit { it[Keys.autoUpdate] = enabled }
     suspend fun setUpdateChannel(channel: UpdateChannel) = edit { it[Keys.updateChannel] = channel.name }
     suspend fun setLastNotifiedUpdateVersion(version: String) = edit { it[Keys.lastNotifiedUpdateVersion] = version }
-    suspend fun setDismissedUpdateVersion(version: String) = edit { it[Keys.dismissedUpdateVersion] = version }
+    /** Null forgets the dismissal, e.g. when the user checks for updates by hand. */
+    suspend fun setDismissedUpdateVersion(version: String?) = edit {
+        if (version == null) it.remove(Keys.dismissedUpdateVersion) else it[Keys.dismissedUpdateVersion] = version
+    }
     suspend fun setStorageHistory(enabled: Boolean) = edit { it[Keys.storageHistory] = enabled }
     suspend fun setTextWrap(enabled: Boolean) = edit { it[Keys.textWrap] = enabled }
     suspend fun setBuiltInViewers(enabled: Boolean) = edit { it[Keys.builtInViewers] = enabled }

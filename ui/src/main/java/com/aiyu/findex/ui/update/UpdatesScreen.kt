@@ -61,7 +61,11 @@ class UpdatesViewModel @Inject constructor(private val repo: SettingsRepository,
     val installedVersion = updates.installedName
     fun setAutoUpdate(on: Boolean) = viewModelScope.launch { repo.setAutoUpdate(on) }
     fun setChannel(channel: UpdateChannel) = viewModelScope.launch { repo.setUpdateChannel(channel) }
-    fun checkNow(channel: UpdateChannel) = viewModelScope.launch { updates.check(channel, manual = true) }
+    fun checkNow(channel: UpdateChannel) = viewModelScope.launch {
+        // Install runs through the global dialog, so a hand check must offer even a release put off with "Not now".
+        repo.setDismissedUpdateVersion(null)
+        updates.check(channel, manual = true)
+    }
 }
 
 /** Own screen so Settings stays short; a found release opens the global [UpdateDialog]. */
