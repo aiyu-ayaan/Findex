@@ -348,11 +348,13 @@ class ExplorerViewModel @Inject constructor(
     fun copySelection(paths: Collection<String> = _uiState.value.selection) {
         clipboard.copy(paths.toList())
         clearSelection()
+        _messages.trySend(R.string.clipboard_copied_hint)
     }
 
     fun cutSelection(paths: Collection<String> = _uiState.value.selection) {
         clipboard.cut(paths.toList())
         clearSelection()
+        _messages.trySend(R.string.clipboard_cut_hint)
     }
 
     fun paste() {
