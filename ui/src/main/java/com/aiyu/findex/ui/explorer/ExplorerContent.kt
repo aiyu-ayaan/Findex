@@ -98,13 +98,17 @@ private fun Modifier.dragToSelect(
     val state = remember { DragSelectState() }
     val currentItems by rememberUpdatedState(items)
     val currentSelection by rememberUpdatedState(selection)
+    // pointerInput(Unit) outlives recompositions; read the latest callbacks, not the first ones.
+    val currentKeyAt by rememberUpdatedState(keyAt)
+    val currentOnChange by rememberUpdatedState(onSelectionChange)
+    val currentScrollBy by rememberUpdatedState(scrollBy)
     val edge = with(LocalDensity.current) { 72.dp.toPx() }
     val maxSpeed = with(LocalDensity.current) { 18.dp.toPx() }
     // Back-swipe starts at the screen edge and is a slow press; don't read it as a long-press.
     val gestureEdge = with(LocalDensity.current) { 32.dp.toPx() }
 
     fun indexAt(offset: Offset): Int {
-        val key = keyAt(offset) as? String ?: return -1
+        val key = currentKeyAt(offset) as? String ?: return -1
         return currentItems.indexOfFirst { it.path == key }
     }
 
@@ -113,12 +117,12 @@ private fun Modifier.dragToSelect(
         val current = indexAt(pointer)
         if (state.anchor < 0 || current < 0) return
         val range = minOf(state.anchor, current)..maxOf(state.anchor, current)
-        onSelectionChange(state.base + range.map { currentItems[it].path })
+        currentOnChange(state.base + range.map { currentItems[it].path })
     }
 
     LaunchedEffect(state.speed) {
         while (state.speed != 0f) {
-            scrollBy(state.speed)
+            currentScrollBy(state.speed)
             applyRange()
             delay(16)
         }
@@ -131,10 +135,11 @@ private fun Modifier.dragToSelect(
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
             // Non-null when the finger lifts or moves past touch slop before the long-press timeout.
             if (down.position.x < gestureEdge || down.position.x > size.width - gestureEdge) return@awaitEachGesture
-            val endedEarly = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis + 250) {
+            // The system long-press timeout: rows swallow a hold that long, so waiting any longer leaves a dead zone.
+            val endedEarly = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
                 do {
                     val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id }
-                } while (change != null && !change.changedToUp() &&
+                } while (change != null && change.pressed &&
                     (change.position - down.position).getDistance() <= viewConfiguration.touchSlop)
             }
             if (endedEarly != null) return@awaitEachGesture // a tap or a scroll: leave it to the rows / list
@@ -146,12 +151,14 @@ private fun Modifier.dragToSelect(
             state.anchor = index
             state.base = currentSelection
             state.pointer = down.position
-            onSelectionChange(currentSelection + currentItems[index].path)
+            currentOnChange(currentSelection + currentItems[index].path)
 
             while (true) {
                 val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
+                // Check the lift before consuming: changedToUp() is false for a consumed change, which kept this
+                // loop alive past the release and swallowed the next long-press.
+                if (!change.pressed) { change.consume(); break }
                 change.consume()
-                if (change.changedToUp()) break
                 state.pointer = change.position
                 val y = change.position.y
                 state.speed = when {
@@ -216,7 +223,7 @@ fun FileList(
                 inSelection = inSelection,
                 shape = groupedShape(index, items.size),
                 onClick = { onClick(item) },
-                onLongClick = { }, // selection starts in dragToSelect, after its longer, edge-aware hold
+                onLongClick = { }, // selection starts in dragToSelect, which also gives the haptic
                 onMore = { onMore(item) },
                 subtitle = subtitle?.invoke(item),
                 tags = tags[item.path].orEmpty(),
@@ -256,7 +263,7 @@ fun FileGrid(
                 selected = item.path in selection,
                 focused = item.path == focused,
                 onClick = { onClick(item) },
-                onLongClick = { }, // selection starts in dragToSelect, after its longer, edge-aware hold
+                onLongClick = { }, // selection starts in dragToSelect, which also gives the haptic
                 tags = tags[item.path].orEmpty(),
                 modifier = Modifier.animateItem()
             )
@@ -298,7 +305,7 @@ private fun FileRow(
             .fillMaxWidth()
             .clip(shape)
             // onLongClick stops the release after a long-press from also firing onClick (which would deselect).
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick, hapticFeedbackEnabled = false)
             .semantics { this.selected = selected }
     ) {
         Row(
@@ -391,7 +398,7 @@ private fun FileCell(
         border = border,
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick)
+            .combinedClickable(onClick = onClick, onLongClick = onLongClick, hapticFeedbackEnabled = false)
             .semantics { this.selected = selected }
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(Dimens.sm)) {
