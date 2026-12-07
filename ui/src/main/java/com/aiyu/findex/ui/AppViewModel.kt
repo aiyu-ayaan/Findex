@@ -29,6 +29,7 @@ import android.content.Context
 import com.aiyu.findex.core.repository.LibraryRepository
 import com.aiyu.findex.ui.widget.StorageWidget
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.merge
 
 @HiltViewModel
@@ -53,7 +54,10 @@ class AppViewModel @Inject constructor(
 
     val operationResults: SharedFlow<OperationResult> = operationManager.results
 
-    val updateState: StateFlow<UpdateState> = updates.state
+    /** The release the user put off with "Not now" is not offered again on every start. */
+    val updateState: StateFlow<UpdateState> = combine(updates.state, settingsRepository.dismissedUpdateVersion) { state, dismissed ->
+        if (state is UpdateState.Available && state.release.name == dismissed) UpdateState.Idle else state
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, UpdateState.Idle)
     val installedVersion: String get() = updates.installedName
 
     init {
@@ -103,7 +107,12 @@ class AppViewModel @Inject constructor(
         }
     }
 
-    fun dismissUpdate() = updates.dismiss()
+    fun dismissUpdate() {
+        (updates.state.value as? UpdateState.Available)?.let { offer ->
+            viewModelScope.launch { settingsRepository.setDismissedUpdateVersion(offer.release.name) }
+        }
+        updates.dismiss()
+    }
 
     fun completeOnboarding() {
         viewModelScope.launch { settingsRepository.setOnboardingDone() }

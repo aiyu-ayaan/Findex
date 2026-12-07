@@ -37,6 +37,7 @@ class SettingsRepository @Inject constructor(
         val autoUpdate = booleanPreferencesKey("auto_update")
         val updateChannel = stringPreferencesKey("update_channel")
         val lastNotifiedUpdateVersion = stringPreferencesKey("last_notified_update_version")
+        val dismissedUpdateVersion = stringPreferencesKey("dismissed_update_version")
         val storageHistory = booleanPreferencesKey("storage_history")
         val textWrap = booleanPreferencesKey("text_wrap")
         val builtInViewers = booleanPreferencesKey("built_in_viewers")
@@ -68,6 +69,8 @@ class SettingsRepository @Inject constructor(
     }
 
     val lastNotifiedUpdateVersion: Flow<String?> = context.dataStore.data.map { it[Keys.lastNotifiedUpdateVersion] }
+    /** The release the user answered "Not now" to; the global dialog stays quiet until a newer one. */
+    val dismissedUpdateVersion: Flow<String?> = context.dataStore.data.map { it[Keys.dismissedUpdateVersion] }
 
     suspend fun setThemeMode(mode: ThemeMode) = edit { it[Keys.themeMode] = mode.name }
     suspend fun setDynamicColor(enabled: Boolean) = edit { it[Keys.dynamicColor] = enabled }
@@ -76,6 +79,7 @@ class SettingsRepository @Inject constructor(
     suspend fun setAutoUpdate(enabled: Boolean) = edit { it[Keys.autoUpdate] = enabled }
     suspend fun setUpdateChannel(channel: UpdateChannel) = edit { it[Keys.updateChannel] = channel.name }
     suspend fun setLastNotifiedUpdateVersion(version: String) = edit { it[Keys.lastNotifiedUpdateVersion] = version }
+    suspend fun setDismissedUpdateVersion(version: String) = edit { it[Keys.dismissedUpdateVersion] = version }
     suspend fun setStorageHistory(enabled: Boolean) = edit { it[Keys.storageHistory] = enabled }
     suspend fun setTextWrap(enabled: Boolean) = edit { it[Keys.textWrap] = enabled }
     suspend fun setBuiltInViewers(enabled: Boolean) = edit { it[Keys.builtInViewers] = enabled }
