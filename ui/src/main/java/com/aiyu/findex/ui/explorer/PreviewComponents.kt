@@ -1486,7 +1486,7 @@ fun ArchivePreviewCard(
             )
             Spacer(Modifier.height(Dimens.md))
             Text(
-                text = "${item.extension.uppercase()} Archive",
+                text = stringResource(R.string.preview_archive_type, item.extension.uppercase()),
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(Modifier.height(Dimens.xxs))
