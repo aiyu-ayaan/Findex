@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findex: a file explorer for Android</title>
+<meta name="description" content="Findex is a free Android file explorer built on Material 3 Expressive: tabs, storage cleaner, archives, network shares (SMB, WebDAV, FTP, SFTP) and two-way folder sync.">
+<meta name="theme-color" content="#1E6A62" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0F0E" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Findex: a file explorer for Android">
+<meta property="og:description" content="Tabs, cleaner, archives, network shares and two-way folder sync, in Material 3 Expressive.">
+<meta property="og:image" content="screenshots/home.webp">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.remove('no-js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="cookie12" d="M100.00,50.00 L99.79,51.30 L99.17,52.58 L98.20,53.79 L96.98,54.94 L95.61,56.00 L94.21,57.00 L92.92,57.95 L91.83,58.89 L91.03,59.85 L90.57,60.87 L90.46,61.98 L90.67,63.21 L91.15,64.57 L91.79,66.04 L92.50,67.60 L93.15,69.21 L93.64,70.82 L93.87,72.35 L93.77,73.76 L93.30,75.00 L92.47,76.02 L91.29,76.82 L89.85,77.39 L88.21,77.76 L86.49,78.00 L84.79,78.17 L83.19,78.35 L81.78,78.61 L80.61,79.05 L79.70,79.70 L79.05,80.61 L78.61,81.78 L78.35,83.19 L78.17,84.79 L78.00,86.49 L77.76,88.21 L77.39,89.85 L76.82,91.29 L76.02,92.47 L75.00,93.30 L73.76,93.77 L72.35,93.87 L70.82,93.64 L69.21,93.15 L67.60,92.50 L66.04,91.79 L64.57,91.15 L63.21,90.67 L61.98,90.46 L60.87,90.57 L59.85,91.03 L58.89,91.83 L57.95,92.92 L57.00,94.21 L56.00,95.61 L54.94,96.98 L53.79,98.20 L52.58,99.17 L51.30,99.79 L50.00,100.00 L48.70,99.79 L47.42,99.17 L46.21,98.20 L45.06,96.98 L44.00,95.61 L43.00,94.21 L42.05,92.92 L41.11,91.83 L40.15,91.03 L39.13,90.57 L38.02,90.46 L36.79,90.67 L35.43,91.15 L33.96,91.79 L32.40,92.50 L30.79,93.15 L29.18,93.64 L27.65,93.87 L26.24,93.77 L25.00,93.30 L23.98,92.47 L23.18,91.29 L22.61,89.85 L22.24,88.21 L22.00,86.49 L21.83,84.79 L21.65,83.19 L21.39,81.78 L20.95,80.61 L20.30,79.70 L19.39,79.05 L18.22,78.61 L16.81,78.35 L15.21,78.17 L13.51,78.00 L11.79,77.76 L10.15,77.39 L8.71,76.82 L7.53,76.02 L6.70,75.00 L6.23,73.76 L6.13,72.35 L6.36,70.82 L6.85,69.21 L7.50,67.60 L8.21,66.04 L8.85,64.57 L9.33,63.21 L9.54,61.98 L9.43,60.87 L8.97,59.85 L8.17,58.89 L7.08,57.95 L5.79,57.00 L4.39,56.00 L3.02,54.94 L1.80,53.79 L0.83,52.58 L0.21,51.30 L0.00,50.00 L0.21,48.70 L0.83,47.42 L1.80,46.21 L3.02,45.06 L4.39,44.00 L5.79,43.00 L7.08,42.05 L8.17,41.11 L8.97,40.15 L9.43,39.13 L9.54,38.02 L9.33,36.79 L8.85,35.43 L8.21,33.96 L7.50,32.40 L6.85,30.79 L6.36,29.18 L6.13,27.65 L6.23,26.24 L6.70,25.00 L7.53,23.98 L8.71,23.18 L10.15,22.61 L11.79,22.24 L13.51,22.00 L15.21,21.83 L16.81,21.65 L18.22,21.39 L19.39,20.95 L20.30,20.30 L20.95,19.39 L21.39,18.22 L21.65,16.81 L21.83,15.21 L22.00,13.51 L22.24,11.79 L22.61,10.15 L23.18,8.71 L23.98,7.53 L25.00,6.70 L26.24,6.23 L27.65,6.13 L29.18,6.36 L30.79,6.85 L32.40,7.50 L33.96,8.21 L35.43,8.85 L36.79,9.33 L38.02,9.54 L39.13,9.43 L40.15,8.97 L41.11,8.17 L42.05,7.08 L43.00,5.79 L44.00,4.39 L45.06,3.02 L46.21,1.80 L47.42,0.83 L48.70,0.21 L50.00,0.00 L51.30,0.21 L52.58,0.83 L53.79,1.80 L54.94,3.02 L56.00,4.39 L57.00,5.79 L57.95,7.08 L58.89,8.17 L59.85,8.97 L60.87,9.43 L61.98,9.54 L63.21,9.33 L64.57,8.85 L66.04,8.21 L67.60,7.50 L69.21,6.85 L70.82,6.36 L72.35,6.13 L73.76,6.23 L75.00,6.70 L76.02,7.53 L76.82,8.71 L77.39,10.15 L77.76,11.79 L78.00,13.51 L78.17,15.21 L78.35,16.81 L78.61,18.22 L79.05,19.39 L79.70,20.30 L80.61,20.95 L81.78,21.39 L83.19,21.65 L84.79,21.83 L86.49,22.00 L88.21,22.24 L89.85,22.61 L91.29,23.18 L92.47,23.98 L93.30,25.00 L93.77,26.24 L93.87,27.65 L93.64,29.18 L93.15,30.79 L92.50,32.40 L91.79,33.96 L91.15,35.43 L90.67,36.79 L90.46,38.02 L90.57,39.13 L91.03,40.15 L91.83,41.11 L92.92,42.05 L94.21,43.00 L95.61,44.00 L96.98,45.06 L98.20,46.21 L99.17,47.42 L99.79,48.70Z"/>
+    <path id="cookie9" d="M100.00,50.00 L99.82,51.30 L99.28,52.58 L98.41,53.81 L97.27,54.97 L95.90,56.04 L94.39,57.03 L92.80,57.93 L91.22,58.76 L89.74,59.54 L88.40,60.29 L87.28,61.04 L86.42,61.83 L85.84,62.69 L85.55,63.64 L85.53,64.72 L85.76,65.92 L86.20,67.26 L86.78,68.74 L87.44,70.33 L88.11,72.00 L88.71,73.72 L89.19,75.45 L89.47,77.13 L89.52,78.72 L89.31,80.16 L88.80,81.42 L88.01,82.46 L86.94,83.26 L85.63,83.81 L84.11,84.11 L82.45,84.19 L80.68,84.08 L78.88,83.82 L77.10,83.46 L75.39,83.09 L73.79,82.74 L72.34,82.50 L71.05,82.42 L69.94,82.54 L69.00,82.91 L68.21,83.54 L67.55,84.44 L66.98,85.60 L66.46,86.97 L65.96,88.53 L65.43,90.20 L64.84,91.92 L64.17,93.61 L63.39,95.19 L62.49,96.60 L61.47,97.76 L60.33,98.62 L59.11,99.14 L57.81,99.31 L56.47,99.12 L55.11,98.59 L53.76,97.75 L52.45,96.66 L51.19,95.39 L50.00,94.00 L48.88,92.58 L47.84,91.22 L46.85,89.98 L45.91,88.93 L44.98,88.13 L44.04,87.61 L43.07,87.38 L42.04,87.46 L40.92,87.81 L39.71,88.40 L38.39,89.18 L36.98,90.08 L35.47,91.03 L33.90,91.95 L32.28,92.77 L30.67,93.42 L29.09,93.83 L27.60,93.97 L26.22,93.80 L25.00,93.30 L23.96,92.49 L23.12,91.39 L22.49,90.02 L22.06,88.45 L21.82,86.73 L21.72,84.92 L21.73,83.10 L21.80,81.32 L21.87,79.64 L21.89,78.11 L21.79,76.77 L21.54,75.62 L21.09,74.69 L20.41,73.96 L19.49,73.41 L18.33,73.01 L16.95,72.71 L15.38,72.48 L13.68,72.26 L11.89,72.00 L10.10,71.66 L8.37,71.21 L6.77,70.62 L5.37,69.87 L4.23,68.96 L3.39,67.89 L2.89,66.68 L2.73,65.36 L2.91,63.95 L3.40,62.49 L4.17,61.00 L5.15,59.53 L6.27,58.10 L7.47,56.74 L8.65,55.44 L9.75,54.23 L10.68,53.09 L11.40,52.02 L11.85,51.00 L12.00,50.00 L11.85,49.00 L11.40,47.98 L10.68,46.91 L9.75,45.77 L8.65,44.56 L7.47,43.26 L6.27,41.90 L5.15,40.47 L4.17,39.00 L3.40,37.51 L2.91,36.05 L2.73,34.64 L2.89,33.32 L3.39,32.11 L4.23,31.04 L5.37,30.13 L6.77,29.38 L8.37,28.79 L10.10,28.34 L11.89,28.00 L13.68,27.74 L15.38,27.52 L16.95,27.29 L18.33,26.99 L19.49,26.59 L20.41,26.04 L21.09,25.31 L21.54,24.38 L21.79,23.23 L21.89,21.89 L21.87,20.36 L21.80,18.68 L21.73,16.90 L21.72,15.08 L21.82,13.27 L22.06,11.55 L22.49,9.98 L23.12,8.61 L23.96,7.51 L25.00,6.70 L26.22,6.20 L27.60,6.03 L29.09,6.17 L30.67,6.58 L32.28,7.23 L33.90,8.05 L35.47,8.97 L36.98,9.92 L38.39,10.82 L39.71,11.60 L40.92,12.19 L42.04,12.54 L43.07,12.62 L44.04,12.39 L44.98,11.87 L45.91,11.07 L46.85,10.02 L47.84,8.78 L48.88,7.42 L50.00,6.00 L51.19,4.61 L52.45,3.34 L53.76,2.25 L55.11,1.41 L56.47,0.88 L57.81,0.69 L59.11,0.86 L60.33,1.38 L61.47,2.24 L62.49,3.40 L63.39,4.81 L64.17,6.39 L64.84,8.08 L65.43,9.80 L65.96,11.47 L66.46,13.03 L66.98,14.40 L67.55,15.56 L68.21,16.46 L69.00,17.09 L69.94,17.46 L71.05,17.58 L72.34,17.50 L73.79,17.26 L75.39,16.91 L77.10,16.54 L78.88,16.18 L80.68,15.92 L82.45,15.81 L84.11,15.89 L85.63,16.19 L86.94,16.74 L88.01,17.54 L88.80,18.58 L89.31,19.84 L89.52,21.28 L89.47,22.87 L89.19,24.55 L88.71,26.28 L88.11,28.00 L87.44,29.67 L86.78,31.26 L86.20,32.74 L85.76,34.08 L85.53,35.28 L85.55,36.36 L85.84,37.31 L86.42,38.17 L87.28,38.96 L88.40,39.71 L89.74,40.46 L91.22,41.24 L92.80,42.07 L94.39,42.97 L95.90,43.96 L97.27,45.03 L98.41,46.19 L99.28,47.42 L99.82,48.70Z"/>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Findex home">
+      <svg viewBox="0 0 256 256" aria-hidden="true"><rect width="256" height="256" rx="72" fill="#A9F0E5"/><path fill="#065C54" d="M88,48 H176 A20,20 0 0 1 176,88 H108 V118 H124 A20,20 0 0 1 124,158 H108 V188 A20,20 0 0 1 68,188 V68 A20,20 0 0 1 88,48 Z"/><circle cx="172" cy="138" r="20" fill="#EA580C"/></svg>
+      Findex
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a class="hide-sm" href="#screens">Screens</a>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#sync">Sync</a>
+      <a href="https://github.com/aiyu-ayaan/Findex">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="chip"><span class="dot" aria-hidden="true"></span><span data-version>Free and open source</span></span>
+        <h1>Every file, <em>found</em>.</h1>
+        <p class="lead">Findex is a file explorer for Android built on Material 3 Expressive. Browse in tabs, clean up storage, open any archive, reach your network shares and keep folders in sync.</p>
+        <div class="cta">
+          <a class="btn btn-primary" data-download href="https://github.com/aiyu-ayaan/Findex/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15.6 7.4 11l1.4-1.4 2.2 2.2V4h2v7.8l2.2-2.2 1.4 1.4zM5 20v-2h14v2z"/></svg>
+            Download APK
+          </a>
+          <a class="btn btn-tonal" href="https://github.com/aiyu-ayaan/Findex">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2"/></svg>
+            Source code
+          </a>
+        </div>
+        <p class="meta" data-meta aria-live="polite">Android 8.0 and newer.</p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <svg class="cookie" viewBox="0 0 100 100"><use href="#cookie12" fill="currentColor"/></svg>
+        <svg class="cookie small" viewBox="0 0 100 100"><use href="#cookie9" fill="currentColor"/></svg>
+        <div class="phone"><img src="screenshots/home.webp" alt="" width="540" height="1200"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" aria-labelledby="screens-h">
+    <div class="wrap">
+      <span class="eyebrow">Screens</span>
+      <h2 id="screens-h">Looks native, because it is.</h2>
+      <p class="sub">Built in Jetpack Compose with Material 3 Expressive: springy motion, shape morphing and predictive back.</p>
+      <div class="rail-controls">
+        <button class="icon-btn" type="button" data-rail="-1" aria-label="Previous screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m14 18-6-6 6-6 1.4 1.4-4.6 4.6 4.6 4.6z"/></svg></button>
+        <button class="icon-btn" type="button" data-rail="1" aria-label="Next screens"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.6 12 8 7.4 9.4 6l6 6-6 6L8 16.6z"/></svg></button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="rail" id="rail" tabindex="0" aria-label="Screenshots">
+        <figure><img src="screenshots/home.webp" alt="Home screen with storage card and media shortcuts" loading="lazy" width="540" height="1200"><figcaption>Home</figcaption></figure>
+        <figure><img src="screenshots/explorer.webp" alt="File explorer with tabs" loading="lazy" width="540" height="1200"><figcaption>Explorer with tabs</figcaption></figure>
+        <figure><img src="screenshots/selection.webp" alt="Several files selected by dragging" loading="lazy" width="540" height="1200"><figcaption>Drag to select</figcaption></figure>
+        <figure><img src="screenshots/sync.webp" alt="Folder sync jobs list" loading="lazy" width="540" height="1200"><figcaption>Folder sync</figcaption></figure>
+        <figure><img src="screenshots/sync-rules.webp" alt="Sync rules: direction, conflicts and deletions" loading="lazy" width="540" height="1200"><figcaption>Sync rules</figcaption></figure>
+        <figure><img src="screenshots/cleaner.webp" alt="Storage cleaner" loading="lazy" width="540" height="1200"><figcaption>Cleaner</figcaption></figure>
+        <figure><img src="screenshots/analyzer.webp" alt="Storage analyzer" loading="lazy" width="540" height="1200"><figcaption>Storage analyzer</figcaption></figure>
+        <figure><img src="screenshots/photos.webp" alt="Photo grid" loading="lazy" width="540" height="1200"><figcaption>Photos</figcaption></figure>
+        <figure><img src="screenshots/drawer.webp" alt="Navigation drawer" loading="lazy" width="540" height="1200"><figcaption>Drawer</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <span class="eyebrow">Features</span>
+      <h2 id="features-h">Everything a file explorer needs.</h2>
+      <p class="sub">No ads, no account, no tracking. Your files stay on your phone and your network.</p>
+      <div class="grid">
+        <article class="card wide reveal">
+          <div class="shape-icon tone-2"><svg class="bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#cookie9" fill="currentColor"/></svg><svg class="fg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 20q-.8 0-1.4-.6T1 18V6q0-.8.6-1.4T3 4h18q.8 0 1.4.6T23 6v12q0 .8-.6 1.4T21 20zm0-2h18V8h-9V6H3z"/></svg></div>
+          <h3>Tabs for multitasking</h3>
+          <p>Open folders side by side in tabs. Copy in one, paste in another. Long tasks keep running in a foreground service with progress in your notifications.</p>
+        </article>
+        <article class="card reveal">
+          <div class="shape-icon tone-1"><svg class="bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#cookie12" fill="currentColor"/></svg><svg class="fg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 21.95q-3.8-.4-6.4-3.2T2 12t2.6-6.75T11 2.05V11h8.95q-.4 3.8-3.2 6.4T11 21.95m2-10.95V2.05q3.3.35 5.6 2.65T21.95 11z"/></svg></div>
+          <h3>Storage at a glance</h3>
+          <p>See what fills your phone by category, then drill into the biggest folders.</p>
+        </article>
+        <article class="card reveal">
+          <div class="shape-icon tone-3"><svg class="bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#cookie9" fill="currentColor"/></svg><svg class="fg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 22v-5q0-2 1.5-3.5T8 12h1V3q0-.8.6-1.4T11 1h2q.8 0 1.4.6T15 3v9h1q2 0 3.5 1.5T21 17v5zm2-2h2v-3h2v3h2v-3h2v3h2v-3h2v3h2v-3q0-1.25-.9-2.1T16 14H8q-1.2 0-2.1.9T5 17z"/></svg></div>
+          <h3>Cleaner</h3>
+          <p>Find junk, duplicates, large files and old WhatsApp media. Deleted items go to the Recycle Bin first.</p>
+        </article>
+        <article class="card reveal">
+          <div class="shape-icon tone-2"><svg class="bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#cookie12" fill="currentColor"/></svg><svg class="fg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 21q-.8 0-1.4-.6T3 19V6.5q0-.35.1-.68t.35-.57l1.25-1.5q.2-.25.5-.4T5.8 3h12.4q.3 0 .6.15t.5.4l1.25 1.5q.25.25.35.57t.1.68V19q0 .8-.6 1.4T19 21zm.4-15h13.2l-.85-1H6.25zM12 18l4-4-1.4-1.4-1.6 1.6V10h-2v4.2l-1.6-1.6L8 14z"/></svg></div>
+          <h3>Archives</h3>
+          <p>Open ZIP, 7z, RAR and TAR. Create archives in any of those formats, with an optional password.</p>
+        </article>
+        <article class="card reveal">
+          <div class="shape-icon tone-1"><svg class="bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#cookie9" fill="currentColor"/></svg><svg class="fg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 21v-6h6v6zm12 0v-6h6v6zM9 9V3h6v6zm2 4v-2H3V9h2v2h14V9h2v2h-8v2z"/></svg></div>
+          <h3>Network shares</h3>
+          <p>SMB, WebDAV, FTP and SFTP, browsed like local folders. Findex finds SMB servers on your Wi-Fi for you.</p>
+        </article>
+        <article class="card reveal">
+          <div class="shape-icon tone-3"><svg class="bg" viewBox="0 0 100 100" aria-hidden="true"><use href="#cookie12" fill="currentColor"/></svg><svg class="fg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 20.4 7.6 19 12 14.6l4.4 4.4L15 20.4l-3-3zM4 13v-2h16v2zm8-3.6L7.6 5 9 3.6l3 3 3-3L16.4 5z"/></svg></div>
+          <h3>Select like Photos</h3>
+          <p>Long-press, then drag across items to select a run. Tap to add or remove. Actions sit in the toolbar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sync" aria-labelledby="sync-h">
+    <div class="wrap">
+      <div class="band reveal">
+        <div>
+          <span class="eyebrow">New</span>
+          <h2 id="sync-h">Two-way folder sync.</h2>
+          <p class="sub" style="margin-bottom:0">Pick a phone folder and a folder on your SMB share. Findex keeps them in step on a schedule, on Wi-Fi or while charging if you like, and remembers what changed since the last run.</p>
+          <svg class="wave" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q 12.5 2 25 14 T 50 14 T 75 14 T 100 14 T 125 14 T 150 14 T 175 14 T 200 14 T 225 14 T 250 14 T 275 14 T 300 14 T 325 14 T 350 14 T 375 14 T 400 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+        </div>
+        <ul class="rules">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 20 2 15l5-5 1.4 1.45L5.85 14H13v2H5.85l2.55 2.55zm10-6-1.4-1.45L18.15 10H11V8h7.15L15.6 5.45 17 4l5 5z"/></svg><div><b>Direction</b><span>Two-way, phone to server only, or server to phone only.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M1 21 12 2l11 19zm11-3q.4 0 .7-.3t.3-.7-.3-.7-.7-.3-.7.3-.3.7.3.7.7.3m-1-3h2v-5h-2z"/></svg><div><b>Conflicts</b><span>Newer wins, phone wins, server wins, keep both, or skip and tell me.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 21q-.8 0-1.4-.6T5 19V6H4V4h5V3h6v1h5v2h-1v13q0 .8-.6 1.4T17 21zm2-4h2V8H9zm4 0h2V8h-2z"/></svg><div><b>Deletions</b><span>Mirror deletes, or restore missing files. Nothing is erased: phone files go to the Recycle Bin, server files to a hidden folder.</span></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 20q-.4 0-.7-.3T10 19v-6L4.2 5.6q-.4-.5-.1-1T5 4h14q.6 0 .9.6t-.1 1L14 13v6q0 .4-.3.7t-.7.3z"/></svg><div><b>Filters</b><span>Skip hidden files and exclude patterns like <code>*.tmp</code> or <code>cache/**</code>.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="dl-h">
+    <div class="wrap">
+      <div class="download reveal">
+        <svg class="cookie" viewBox="0 0 100 100" aria-hidden="true"><use href="#cookie12" fill="currentColor"/></svg>
+        <svg class="cookie left" viewBox="0 0 100 100" aria-hidden="true"><use href="#cookie9" fill="currentColor"/></svg>
+        <h2 id="dl-h">Get Findex.</h2>
+        <p>One signed APK from GitHub Releases. Findex checks for updates itself.</p>
+        <div class="cta">
+          <a class="btn btn-primary" data-download href="https://github.com/aiyu-ayaan/Findex/releases/latest">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15.6 7.4 11l1.4-1.4 2.2 2.2V4h2v7.8l2.2-2.2 1.4 1.4zM5 20v-2h14v2z"/></svg>
+            <span data-download-label>Download APK</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Findex. Made by Aiyu Ayaan.</span>
+    <span><a href="https://github.com/aiyu-ayaan/Findex/releases">All releases</a> · <a href="https://github.com/aiyu-ayaan/Findex/blob/master/LICENSE">License</a> · <a href="https://github.com/aiyu-ayaan/Findex/issues">Report a bug</a></span>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
