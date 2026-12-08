@@ -841,4 +841,46 @@
     <plurals name="sync_notification_progress">
         <item quantity="other">Đã xong: %d</item>
     </plurals>
+    <string name="preview_archive_type">Tệp nén %1$s</string>
+    <string name="sync_edit">Quy tắc đồng bộ</string>
+    <string name="sync_rules_subtitle">Đồng bộ gì, theo chiều nào và ưu tiên bản nào</string>
+    <string name="sync_save_changes">Lưu quy tắc</string>
+    <string name="sync_section_folders">Thư mục</string>
+    <string name="sync_section_direction">Chiều đồng bộ</string>
+    <string name="sync_section_conflicts">Khi tệp thay đổi ở cả hai bên</string>
+    <string name="sync_section_files">Xóa và bộ lọc</string>
+    <string name="sync_dir_two_way">Hai chiều</string>
+    <string name="sync_dir_two_way_desc">Tệp mới và tệp thay đổi được đồng bộ cả hai chiều.</string>
+    <string name="sync_dir_upload">Điện thoại → máy chủ</string>
+    <string name="sync_dir_upload_desc">Sao lưu: điện thoại gửi tệp lên. Thay đổi trên máy chủ sẽ không được chép về.</string>
+    <string name="sync_dir_download">Máy chủ → điện thoại</string>
+    <string name="sync_dir_download_desc">Phản chiếu: máy chủ gửi tệp về. Thay đổi trên điện thoại sẽ không được gửi lên.</string>
+    <string name="sync_conflict_newer">Bản mới hơn thắng</string>
+    <string name="sync_conflict_newer_desc">Bản được sửa sau cùng sẽ thay thế bản còn lại.</string>
+    <string name="sync_conflict_keep_both">Giữ cả hai</string>
+    <string name="sync_conflict_keep_both_desc">Bản trên máy chủ được lưu bên cạnh với tên “tên (ngày máy chủ)”.</string>
+    <string name="sync_conflict_phone">Điện thoại thắng</string>
+    <string name="sync_conflict_phone_desc">Bản trên điện thoại thay thế bản trên máy chủ.</string>
+    <string name="sync_conflict_server">Máy chủ thắng</string>
+    <string name="sync_conflict_server_desc">Bản trên máy chủ thay thế bản trên điện thoại.</string>
+    <string name="sync_conflict_skip">Bỏ qua</string>
+    <string name="sync_conflict_skip_desc">Giữ nguyên cả hai và báo cáo xung đột.</string>
+    <string name="sync_mirror_deletes">Đồng bộ thao tác xóa</string>
+    <string name="sync_mirror_deletes_desc">Tệp bị xóa ở một bên sẽ bị xóa ở bên kia: vào Thùng rác trên điện thoại, vào .findex-deleted trên máy chủ. Khi tắt: tệp sẽ được chép lại.</string>
+    <string name="sync_skip_hidden">Bỏ qua tệp ẩn</string>
+    <string name="sync_skip_hidden_desc">Tên bắt đầu bằng dấu chấm, như .nomedia và .thumbnails</string>
+    <string name="sync_excludes">Loại trừ</string>
+    <string name="sync_excludes_help">Phân cách bằng dấu phẩy: * khớp trong một thư mục, ** qua nhiều thư mục</string>
+    <string name="sync_wifi_only_desc">Các lần chạy theo lịch sẽ chờ mạng không giới hạn dung lượng</string>
+    <string name="sync_charging_only">Chỉ khi đang sạc</string>
+    <string name="sync_charging_only_desc">Các lần chạy theo lịch sẽ chờ đến khi điện thoại được cắm sạc</string>
+    <plurals name="sync_downloaded">
+        <item quantity="other">Đã nhận %d tệp</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="other">Đã xóa %d</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="other">%d xung đột</item>
+    </plurals>
 </resources>

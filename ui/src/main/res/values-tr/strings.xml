@@ -859,4 +859,49 @@
         <item quantity="one">Tamamlanan: %d</item>
         <item quantity="other">Tamamlanan: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s Arşivi</string>
+    <string name="sync_edit">Eşitleme kuralları</string>
+    <string name="sync_rules_subtitle">Nelerin eşitleneceği, yönü ve çakışmada hangisinin geçerli olacağı</string>
+    <string name="sync_save_changes">Kuralları kaydet</string>
+    <string name="sync_section_folders">Klasörler</string>
+    <string name="sync_section_direction">Yön</string>
+    <string name="sync_section_conflicts">Bir dosya her iki tarafta da değiştiğinde</string>
+    <string name="sync_section_files">Silmeler ve filtreler</string>
+    <string name="sync_dir_two_way">İki yönlü</string>
+    <string name="sync_dir_two_way_desc">Yeni ve değişen dosyalar her iki yöne de aktarılır.</string>
+    <string name="sync_dir_upload">Telefon → sunucu</string>
+    <string name="sync_dir_upload_desc">Yedekleme: telefon dosyalarını gönderir. Sunucuda yapılan değişiklikler geri kopyalanmaz.</string>
+    <string name="sync_dir_download">Sunucu → telefon</string>
+    <string name="sync_dir_download_desc">Yansıtma: sunucu dosyalarını gönderir. Telefonda yapılan değişiklikler gönderilmez.</string>
+    <string name="sync_conflict_newer">Daha yeni olan kazanır</string>
+    <string name="sync_conflict_newer_desc">En son değiştirilen kopya diğerinin yerini alır.</string>
+    <string name="sync_conflict_keep_both">İkisini de koru</string>
+    <string name="sync_conflict_keep_both_desc">Sunucudaki kopya yanına “ad (sunucu tarihi)” olarak kaydedilir.</string>
+    <string name="sync_conflict_phone">Telefon kazanır</string>
+    <string name="sync_conflict_phone_desc">Telefondaki kopya sunucudakinin yerini alır.</string>
+    <string name="sync_conflict_server">Sunucu kazanır</string>
+    <string name="sync_conflict_server_desc">Sunucudaki kopya telefondakinin yerini alır.</string>
+    <string name="sync_conflict_skip">Atla</string>
+    <string name="sync_conflict_skip_desc">İkisine de dokunma ve çakışmayı bildir.</string>
+    <string name="sync_mirror_deletes">Silmeleri eşitle</string>
+    <string name="sync_mirror_deletes_desc">Bir tarafta silinen dosya diğer taraftan da kaldırılır: telefonda Geri dönüşüm kutusuna, sunucuda .findex-deleted klasörüne taşınır. Kapalıysa: dosya geri kopyalanır.</string>
+    <string name="sync_skip_hidden">Gizli dosyaları atla</string>
+    <string name="sync_skip_hidden_desc">.nomedia ve .thumbnails gibi nokta ile başlayan adlar</string>
+    <string name="sync_excludes">Hariç tut</string>
+    <string name="sync_excludes_help">Virgülle ayrılmış: * bir klasör içinde, ** klasörler arasında eşleşir</string>
+    <string name="sync_wifi_only_desc">Zamanlanmış çalıştırmalar ölçülmemiş bir ağ bekler</string>
+    <string name="sync_charging_only">Yalnızca şarj olurken</string>
+    <string name="sync_charging_only_desc">Zamanlanmış çalıştırmalar telefon şarja takılana kadar bekler</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d dosya alındı</item>
+        <item quantity="other">%d dosya alındı</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d silindi</item>
+        <item quantity="other">%d silindi</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d çakışma</item>
+        <item quantity="other">%d çakışma</item>
+    </plurals>
 </resources>

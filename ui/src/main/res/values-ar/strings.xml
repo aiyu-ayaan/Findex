@@ -933,4 +933,61 @@
         <item quantity="many">اكتمل: %d</item>
         <item quantity="other">اكتمل: %d</item>
     </plurals>
+    <string name="preview_archive_type">أرشيف %1$s</string>
+    <string name="sync_edit">قواعد المزامنة</string>
+    <string name="sync_rules_subtitle">ما يُزامَن، وبأي اتجاه، وما الذي يُعتمد عند التعارض</string>
+    <string name="sync_save_changes">حفظ القواعد</string>
+    <string name="sync_section_folders">المجلدات</string>
+    <string name="sync_section_direction">الاتجاه</string>
+    <string name="sync_section_conflicts">عند تعديل ملف في كلا الجانبين</string>
+    <string name="sync_section_files">عمليات الحذف والفلاتر</string>
+    <string name="sync_dir_two_way">ثنائي الاتجاه</string>
+    <string name="sync_dir_two_way_desc">تنتقل الملفات الجديدة والمعدَّلة في كلا الاتجاهين.</string>
+    <string name="sync_dir_upload">الهاتف ← الخادم</string>
+    <string name="sync_dir_upload_desc">نسخ احتياطي: يرسل الهاتف ملفاته. لا تُنسخ التغييرات المُجراة على الخادم إلى الهاتف.</string>
+    <string name="sync_dir_download">الخادم ← الهاتف</string>
+    <string name="sync_dir_download_desc">مطابقة: يرسل الخادم ملفاته. لا تُرسل التغييرات المُجراة على الهاتف.</string>
+    <string name="sync_conflict_newer">الأحدث يفوز</string>
+    <string name="sync_conflict_newer_desc">تحلّ النسخة المُعدَّلة آخرًا محل الأخرى.</string>
+    <string name="sync_conflict_keep_both">الاحتفاظ بالاثنين</string>
+    <string name="sync_conflict_keep_both_desc">تُحفظ نسخة الخادم بجانبها باسم “الاسم (تاريخ الخادم)”.</string>
+    <string name="sync_conflict_phone">الهاتف يفوز</string>
+    <string name="sync_conflict_phone_desc">تحلّ نسخة الهاتف محل نسخة الخادم.</string>
+    <string name="sync_conflict_server">الخادم يفوز</string>
+    <string name="sync_conflict_server_desc">تحلّ نسخة الخادم محل نسخة الهاتف.</string>
+    <string name="sync_conflict_skip">تخطي</string>
+    <string name="sync_conflict_skip_desc">ترك النسختين كما هما والإبلاغ عن التعارض.</string>
+    <string name="sync_mirror_deletes">مزامنة عمليات الحذف</string>
+    <string name="sync_mirror_deletes_desc">عند حذف ملف من أحد الجانبين يُزال من الجانب الآخر: إلى سلة المحذوفات على الهاتف، وإلى ‎.findex-deleted على الخادم. عند الإيقاف: يُنسخ مجددًا.</string>
+    <string name="sync_skip_hidden">تخطي الملفات المخفية</string>
+    <string name="sync_skip_hidden_desc">الأسماء التي تبدأ بنقطة، مثل ‎.nomedia و‎.thumbnails</string>
+    <string name="sync_excludes">استثناء</string>
+    <string name="sync_excludes_help">مفصولة بفواصل: ‎* يطابق داخل المجلد، و‎** عبر المجلدات</string>
+    <string name="sync_wifi_only_desc">تنتظر التشغيلات المجدولة شبكة غير محدودة</string>
+    <string name="sync_charging_only">أثناء الشحن فقط</string>
+    <string name="sync_charging_only_desc">تنتظر التشغيلات المجدولة حتى توصيل الهاتف بالشاحن</string>
+    <plurals name="sync_downloaded">
+        <item quantity="zero">تم استلام %d ملف</item>
+        <item quantity="one">تم استلام %d ملف</item>
+        <item quantity="two">تم استلام %d ملف</item>
+        <item quantity="few">تم استلام %d ملفات</item>
+        <item quantity="many">تم استلام %d ملفًا</item>
+        <item quantity="other">تم استلام %d ملف</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="zero">حُذف: %d</item>
+        <item quantity="one">حُذف: %d</item>
+        <item quantity="two">حُذف: %d</item>
+        <item quantity="few">حُذف: %d</item>
+        <item quantity="many">حُذف: %d</item>
+        <item quantity="other">حُذف: %d</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="zero">%d تعارض</item>
+        <item quantity="one">%d تعارض</item>
+        <item quantity="two">%d تعارض</item>
+        <item quantity="few">%d تعارضات</item>
+        <item quantity="many">%d تعارضًا</item>
+        <item quantity="other">%d تعارض</item>
+    </plurals>
 </resources>

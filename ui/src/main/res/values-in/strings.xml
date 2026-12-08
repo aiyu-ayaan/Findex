@@ -839,4 +839,46 @@
     <plurals name="sync_notification_progress">
         <item quantity="other">Selesai: %d</item>
     </plurals>
+    <string name="preview_archive_type">Arsip %1$s</string>
+    <string name="sync_edit">Aturan sinkronisasi</string>
+    <string name="sync_rules_subtitle">Apa yang disinkronkan, arahnya, dan mana yang diprioritaskan</string>
+    <string name="sync_save_changes">Simpan aturan</string>
+    <string name="sync_section_folders">Folder</string>
+    <string name="sync_section_direction">Arah</string>
+    <string name="sync_section_conflicts">Saat file berubah di kedua sisi</string>
+    <string name="sync_section_files">Penghapusan dan filter</string>
+    <string name="sync_dir_two_way">Dua arah</string>
+    <string name="sync_dir_two_way_desc">File baru dan yang diubah dikirim ke kedua arah.</string>
+    <string name="sync_dir_upload">Ponsel → server</string>
+    <string name="sync_dir_upload_desc">Cadangan: ponsel mengirim file-filenya. Perubahan yang dibuat di server tidak disalin kembali.</string>
+    <string name="sync_dir_download">Server → ponsel</string>
+    <string name="sync_dir_download_desc">Cermin: server mengirim file-filenya. Perubahan yang dibuat di ponsel tidak dikirim.</string>
+    <string name="sync_conflict_newer">Yang lebih baru menang</string>
+    <string name="sync_conflict_newer_desc">Salinan yang terakhir diubah menggantikan yang lain.</string>
+    <string name="sync_conflict_keep_both">Simpan keduanya</string>
+    <string name="sync_conflict_keep_both_desc">Salinan server disimpan di sebelahnya sebagai “nama (tanggal server)”.</string>
+    <string name="sync_conflict_phone">Ponsel menang</string>
+    <string name="sync_conflict_phone_desc">Salinan ponsel menggantikan salinan server.</string>
+    <string name="sync_conflict_server">Server menang</string>
+    <string name="sync_conflict_server_desc">Salinan server menggantikan salinan ponsel.</string>
+    <string name="sync_conflict_skip">Lewati</string>
+    <string name="sync_conflict_skip_desc">Biarkan keduanya dan laporkan konflik.</string>
+    <string name="sync_mirror_deletes">Sinkronkan penghapusan</string>
+    <string name="sync_mirror_deletes_desc">File yang dihapus di satu sisi akan dihapus di sisi lain: ke Keranjang sampah di ponsel, ke .findex-deleted di server. Nonaktif: file disalin kembali.</string>
+    <string name="sync_skip_hidden">Lewati file tersembunyi</string>
+    <string name="sync_skip_hidden_desc">Nama yang diawali titik, seperti .nomedia dan .thumbnails</string>
+    <string name="sync_excludes">Kecualikan</string>
+    <string name="sync_excludes_help">Dipisahkan koma: * cocok di dalam satu folder, ** lintas folder</string>
+    <string name="sync_wifi_only_desc">Jadwal sinkronisasi menunggu jaringan tanpa kuota terbatas</string>
+    <string name="sync_charging_only">Hanya saat mengisi daya</string>
+    <string name="sync_charging_only_desc">Jadwal sinkronisasi menunggu hingga ponsel terhubung ke pengisi daya</string>
+    <plurals name="sync_downloaded">
+        <item quantity="other">%d file diterima</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="other">%d dihapus</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="other">%d konflik</item>
+    </plurals>
 </resources>

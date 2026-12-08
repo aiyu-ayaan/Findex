@@ -841,4 +841,46 @@
     <plurals name="sync_notification_progress">
         <item quantity="other">เสร็จแล้ว: %d</item>
     </plurals>
+    <string name="preview_archive_type">ไฟล์บีบอัด %1$s</string>
+    <string name="sync_edit">กฎการซิงค์</string>
+    <string name="sync_rules_subtitle">สิ่งที่ซิงค์ ทิศทาง และฝ่ายที่ชนะเมื่อชนกัน</string>
+    <string name="sync_save_changes">บันทึกกฎ</string>
+    <string name="sync_section_folders">โฟลเดอร์</string>
+    <string name="sync_section_direction">ทิศทาง</string>
+    <string name="sync_section_conflicts">เมื่อไฟล์เปลี่ยนแปลงทั้งสองฝั่ง</string>
+    <string name="sync_section_files">การลบและตัวกรอง</string>
+    <string name="sync_dir_two_way">สองทาง</string>
+    <string name="sync_dir_two_way_desc">ไฟล์ใหม่และไฟล์ที่แก้ไขจะซิงค์ไปทั้งสองฝั่ง</string>
+    <string name="sync_dir_upload">โทรศัพท์ → เซิร์ฟเวอร์</string>
+    <string name="sync_dir_upload_desc">สำรองข้อมูล: โทรศัพท์จะส่งไฟล์ออกไป การเปลี่ยนแปลงบนเซิร์ฟเวอร์จะไม่ถูกคัดลอกกลับมา</string>
+    <string name="sync_dir_download">เซิร์ฟเวอร์ → โทรศัพท์</string>
+    <string name="sync_dir_download_desc">จำลองข้อมูล: เซิร์ฟเวอร์จะส่งไฟล์มา การเปลี่ยนแปลงบนโทรศัพท์จะไม่ถูกส่งออกไป</string>
+    <string name="sync_conflict_newer">ไฟล์ใหม่กว่าชนะ</string>
+    <string name="sync_conflict_newer_desc">สำเนาที่แก้ไขล่าสุดจะแทนที่อีกฝ่าย</string>
+    <string name="sync_conflict_keep_both">เก็บไว้ทั้งคู่</string>
+    <string name="sync_conflict_keep_both_desc">สำเนาของเซิร์ฟเวอร์จะถูกบันทึกไว้ข้างๆ ในชื่อ “ชื่อ (วันที่ของเซิร์ฟเวอร์)”</string>
+    <string name="sync_conflict_phone">โทรศัพท์ชนะ</string>
+    <string name="sync_conflict_phone_desc">สำเนาของโทรศัพท์จะแทนที่ของเซิร์ฟเวอร์</string>
+    <string name="sync_conflict_server">เซิร์ฟเวอร์ชนะ</string>
+    <string name="sync_conflict_server_desc">สำเนาของเซิร์ฟเวอร์จะแทนที่ของโทรศัพท์</string>
+    <string name="sync_conflict_skip">ข้าม</string>
+    <string name="sync_conflict_skip_desc">ปล่อยไว้ทั้งคู่และรายงานข้อขัดแย้ง</string>
+    <string name="sync_mirror_deletes">ซิงค์การลบ</string>
+    <string name="sync_mirror_deletes_desc">ไฟล์ที่ถูกลบในฝั่งหนึ่งจะถูกลบในอีกฝั่งด้วย: ย้ายไปถังรีไซเคิลบนโทรศัพท์ และไปที่ .findex-deleted บนเซิร์ฟเวอร์ หากปิด: จะคัดลอกไฟล์กลับมา</string>
+    <string name="sync_skip_hidden">ข้ามไฟล์ที่ซ่อนอยู่</string>
+    <string name="sync_skip_hidden_desc">ชื่อที่ขึ้นต้นด้วยจุด เช่น .nomedia และ .thumbnails</string>
+    <string name="sync_excludes">ยกเว้น</string>
+    <string name="sync_excludes_help">คั่นด้วยเครื่องหมายจุลภาค: * จับคู่ภายในโฟลเดอร์, ** ข้ามโฟลเดอร์</string>
+    <string name="sync_wifi_only_desc">การทำงานตามกำหนดเวลาจะรอเครือข่ายที่ไม่คิดค่าบริการตามปริมาณข้อมูล</string>
+    <string name="sync_charging_only">เฉพาะขณะชาร์จ</string>
+    <string name="sync_charging_only_desc">การทำงานตามกำหนดเวลาจะรอจนกว่าจะเสียบสายชาร์จ</string>
+    <plurals name="sync_downloaded">
+        <item quantity="other">ได้รับ %d ไฟล์</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="other">ลบแล้ว %d รายการ</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="other">%d ข้อขัดแย้ง</item>
+    </plurals>
 </resources>
