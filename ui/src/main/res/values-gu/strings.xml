@@ -858,4 +858,49 @@
         <item quantity="one">પૂર્ણ: %d</item>
         <item quantity="other">પૂર્ણ: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s આર્કાઇવ</string>
+    <string name="sync_edit">સિંક નિયમો</string>
+    <string name="sync_rules_subtitle">શું સિંક થાય, કઈ દિશામાં, અને શું જીતે</string>
+    <string name="sync_save_changes">નિયમો સાચવો</string>
+    <string name="sync_section_folders">ફોલ્ડર્સ</string>
+    <string name="sync_section_direction">દિશા</string>
+    <string name="sync_section_conflicts">જ્યારે બંને બાજુ ફાઇલ બદલાય</string>
+    <string name="sync_section_files">ડિલીટ અને ફિલ્ટર્સ</string>
+    <string name="sync_dir_two_way">બે-તરફી</string>
+    <string name="sync_dir_two_way_desc">નવી અને બદલાયેલી ફાઇલો બંને તરફ જાય છે.</string>
+    <string name="sync_dir_upload">ફોન → સર્વર</string>
+    <string name="sync_dir_upload_desc">બેકઅપ: ફોન તેની ફાઇલો મોકલે છે. સર્વર પર કરેલા ફેરફારો પાછા કોપી થતા નથી.</string>
+    <string name="sync_dir_download">સર્વર → ફોન</string>
+    <string name="sync_dir_download_desc">મિરર: સર્વર તેની ફાઇલો મોકલે છે. ફોન પર કરેલા ફેરફારો મોકલાતા નથી.</string>
+    <string name="sync_conflict_newer">નવું જીતે</string>
+    <string name="sync_conflict_newer_desc">છેલ્લે બદલાયેલી કોપી બીજી કોપીને બદલે છે.</string>
+    <string name="sync_conflict_keep_both">બંને રાખો</string>
+    <string name="sync_conflict_keep_both_desc">સર્વરની કોપી તેની બાજુમાં “name (server date)” તરીકે સાચવવામાં આવે છે.</string>
+    <string name="sync_conflict_phone">ફોન જીતે</string>
+    <string name="sync_conflict_phone_desc">ફોનની કોપી સર્વરની કોપીને બદલે છે.</string>
+    <string name="sync_conflict_server">સર્વર જીતે</string>
+    <string name="sync_conflict_server_desc">સર્વરની કોપી ફોનની કોપીને બદલે છે.</string>
+    <string name="sync_conflict_skip">છોડી દો</string>
+    <string name="sync_conflict_skip_desc">બંનેને જેમ છે તેમ રહેવા દો અને વિરોધાભાસની જાણ કરો.</string>
+    <string name="sync_mirror_deletes">ડિલીટ સિંક કરો</string>
+    <string name="sync_mirror_deletes_desc">એક બાજુથી ડિલીટ કરેલી ફાઇલ બીજી બાજુથી પણ દૂર થાય છે: ફોન પર રિસાયકલ બિનમાં, સર્વર પર .findex-deleted માં. બંધ હોય તો: તે પાછી કોપી થાય છે.</string>
+    <string name="sync_skip_hidden">છુપાયેલી ફાઇલો છોડી દો</string>
+    <string name="sync_skip_hidden_desc">ડોટથી શરૂ થતા નામ, જેમ કે .nomedia અને .thumbnails</string>
+    <string name="sync_excludes">બાકાત રાખો</string>
+    <string name="sync_excludes_help">અલ્પવિરામથી અલગ કરો: * ફોલ્ડરની અંદર મેચ થાય, ** બધા ફોલ્ડરમાં</string>
+    <string name="sync_wifi_only_desc">શિડ્યુલ કરેલા રન અનમીટર્ડ નેટવર્કની રાહ જુએ છે</string>
+    <string name="sync_charging_only">ફક્ત ચાર્જિંગ દરમિયાન</string>
+    <string name="sync_charging_only_desc">ફોન ચાર્જરમાં પ્લગ ઇન થાય ત્યાં સુધી શિડ્યુલ કરેલા રન રાહ જુએ છે</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d ફાઇલ મળી</item>
+        <item quantity="other">%d ફાઇલો મળી</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d ડિલીટ થયું</item>
+        <item quantity="other">%d ડિલીટ થયા</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d વિરોધાભાસ</item>
+        <item quantity="other">%d વિરોધાભાસ</item>
+    </plurals>
 </resources>

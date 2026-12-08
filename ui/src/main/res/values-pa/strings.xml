@@ -857,4 +857,49 @@
         <item quantity="one">ਪੂਰੀਆਂ: %d</item>
         <item quantity="other">ਪੂਰੀਆਂ: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s ਆਰਕਾਈਵ</string>
+    <string name="sync_edit">ਸਿੰਕ ਨਿਯਮ</string>
+    <string name="sync_rules_subtitle">ਕੀ ਸਿੰਕ ਹੋਵੇ, ਕਿਸ ਪਾਸੇ, ਅਤੇ ਕਿਹੜਾ ਜਿੱਤੇ</string>
+    <string name="sync_save_changes">ਨਿਯਮ ਸੰਭਾਲੋ</string>
+    <string name="sync_section_folders">ਫੋਲਡਰ</string>
+    <string name="sync_section_direction">ਦਿਸ਼ਾ</string>
+    <string name="sync_section_conflicts">ਜਦੋਂ ਦੋਵਾਂ ਪਾਸੇ ਫ਼ਾਈਲ ਬਦਲੀ ਹੋਵੇ</string>
+    <string name="sync_section_files">ਮਿਟਾਉਣਾ ਅਤੇ ਫਿਲਟਰ</string>
+    <string name="sync_dir_two_way">ਦੋ-ਪਾਸੜ</string>
+    <string name="sync_dir_two_way_desc">ਨਵੀਆਂ ਅਤੇ ਬਦਲੀਆਂ ਫ਼ਾਈਲਾਂ ਦੋਵਾਂ ਪਾਸੇ ਜਾਂਦੀਆਂ ਹਨ।</string>
+    <string name="sync_dir_upload">ਫ਼ੋਨ → ਸਰਵਰ</string>
+    <string name="sync_dir_upload_desc">ਬੈਕਅੱਪ: ਫ਼ੋਨ ਆਪਣੀਆਂ ਫ਼ਾਈਲਾਂ ਭੇਜਦਾ ਹੈ। ਸਰਵਰ ਉੱਤੇ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਵਾਪਸ ਕਾਪੀ ਨਹੀਂ ਹੁੰਦੀਆਂ।</string>
+    <string name="sync_dir_download">ਸਰਵਰ → ਫ਼ੋਨ</string>
+    <string name="sync_dir_download_desc">ਮਿਰਰ: ਸਰਵਰ ਆਪਣੀਆਂ ਫ਼ਾਈਲਾਂ ਭੇਜਦਾ ਹੈ। ਫ਼ੋਨ ਉੱਤੇ ਕੀਤੀਆਂ ਤਬਦੀਲੀਆਂ ਨਹੀਂ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ।</string>
+    <string name="sync_conflict_newer">ਨਵਾਂ ਜਿੱਤੇ</string>
+    <string name="sync_conflict_newer_desc">ਸਭ ਤੋਂ ਅੰਤ ਵਿੱਚ ਬਦਲੀ ਕਾਪੀ ਦੂਜੀ ਦੀ ਥਾਂ ਲੈਂਦੀ ਹੈ।</string>
+    <string name="sync_conflict_keep_both">ਦੋਵੇਂ ਰੱਖੋ</string>
+    <string name="sync_conflict_keep_both_desc">ਸਰਵਰ ਦੀ ਕਾਪੀ ਨਾਲ “name (server date)” ਵਜੋਂ ਸੰਭਾਲੀ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="sync_conflict_phone">ਫ਼ੋਨ ਜਿੱਤੇ</string>
+    <string name="sync_conflict_phone_desc">ਫ਼ੋਨ ਦੀ ਕਾਪੀ ਸਰਵਰ ਦੀ ਕਾਪੀ ਦੀ ਥਾਂ ਲੈਂਦੀ ਹੈ।</string>
+    <string name="sync_conflict_server">ਸਰਵਰ ਜਿੱਤੇ</string>
+    <string name="sync_conflict_server_desc">ਸਰਵਰ ਦੀ ਕਾਪੀ ਫ਼ੋਨ ਦੀ ਕਾਪੀ ਦੀ ਥਾਂ ਲੈਂਦੀ ਹੈ।</string>
+    <string name="sync_conflict_skip">ਛੱਡੋ</string>
+    <string name="sync_conflict_skip_desc">ਦੋਵਾਂ ਨੂੰ ਜਿਵੇਂ ਹਨ ਰਹਿਣ ਦਿਓ ਅਤੇ ਟਕਰਾਅ ਦੀ ਰਿਪੋਰਟ ਕਰੋ।</string>
+    <string name="sync_mirror_deletes">ਮਿਟਾਉਣਾ ਸਿੰਕ ਕਰੋ</string>
+    <string name="sync_mirror_deletes_desc">ਇੱਕ ਪਾਸੇ ਮਿਟਾਈ ਫ਼ਾਈਲ ਦੂਜੇ ਪਾਸਿਓਂ ਵੀ ਹਟਾਈ ਜਾਂਦੀ ਹੈ: ਫ਼ੋਨ \'ਤੇ ਰੀਸਾਈਕਲ ਬਿਨ ਵਿੱਚ, ਸਰਵਰ \'ਤੇ .findex-deleted ਵਿੱਚ। ਬੰਦ: ਇਹ ਵਾਪਸ ਕਾਪੀ ਹੋ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="sync_skip_hidden">ਲੁਕੀਆਂ ਫ਼ਾਈਲਾਂ ਛੱਡੋ</string>
+    <string name="sync_skip_hidden_desc">ਬਿੰਦੀ ਨਾਲ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲੇ ਨਾਮ, ਜਿਵੇਂ .nomedia ਅਤੇ .thumbnails</string>
+    <string name="sync_excludes">ਬਾਹਰ ਰੱਖੋ</string>
+    <string name="sync_excludes_help">ਕਾਮੇ ਨਾਲ ਵੱਖ ਕਰੋ: * ਫੋਲਡਰ ਦੇ ਅੰਦਰ ਮੇਲ ਖਾਂਦਾ ਹੈ, ** ਸਾਰੇ ਫੋਲਡਰਾਂ ਵਿੱਚ</string>
+    <string name="sync_wifi_only_desc">ਨਿਰਧਾਰਤ ਰਨ ਅਨਮੀਟਰਡ ਨੈੱਟਵਰਕ ਦੀ ਉਡੀਕ ਕਰਦੇ ਹਨ</string>
+    <string name="sync_charging_only">ਸਿਰਫ਼ ਚਾਰਜਿੰਗ ਦੌਰਾਨ</string>
+    <string name="sync_charging_only_desc">ਫ਼ੋਨ ਪਲੱਗ ਇਨ ਹੋਣ ਤੱਕ ਨਿਰਧਾਰਤ ਰਨ ਉਡੀਕ ਕਰਦੇ ਹਨ</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d ਫ਼ਾਈਲ ਪ੍ਰਾਪਤ ਹੋਈ</item>
+        <item quantity="other">%d ਫ਼ਾਈਲਾਂ ਪ੍ਰਾਪਤ ਹੋਈਆਂ</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d ਮਿਟਾਈ ਗਈ</item>
+        <item quantity="other">%d ਮਿਟਾਈਆਂ ਗਈਆਂ</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d ਟਕਰਾਅ</item>
+        <item quantity="other">%d ਟਕਰਾਅ</item>
+    </plurals>
 </resources>

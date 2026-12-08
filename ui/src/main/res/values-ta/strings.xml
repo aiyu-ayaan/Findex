@@ -858,4 +858,49 @@
         <item quantity="one">முடிந்தவை: %d</item>
         <item quantity="other">முடிந்தவை: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s காப்பகம்</string>
+    <string name="sync_edit">ஒத்திசைவு விதிகள்</string>
+    <string name="sync_rules_subtitle">எது ஒத்திசைக்கப்படும், எந்த திசையில், எது வெல்லும்</string>
+    <string name="sync_save_changes">விதிகளைச் சேமி</string>
+    <string name="sync_section_folders">கோப்புறைகள்</string>
+    <string name="sync_section_direction">திசை</string>
+    <string name="sync_section_conflicts">இரு பக்கமும் கோப்பு மாறும்போது</string>
+    <string name="sync_section_files">நீக்கங்களும் வடிப்பான்களும்</string>
+    <string name="sync_dir_two_way">இருவழி</string>
+    <string name="sync_dir_two_way_desc">புதிய மற்றும் மாறிய கோப்புகள் இரு பக்கமும் செல்லும்.</string>
+    <string name="sync_dir_upload">தொலைபேசி → சேவையகம்</string>
+    <string name="sync_dir_upload_desc">காப்புப்பிரதி: தொலைபேசி தன் கோப்புகளை அனுப்பும். சேவையகத்தில் செய்த மாற்றங்கள் திரும்ப நகலெடுக்கப்படாது.</string>
+    <string name="sync_dir_download">சேவையகம் → தொலைபேசி</string>
+    <string name="sync_dir_download_desc">பிரதிபலிப்பு: சேவையகம் தன் கோப்புகளை அனுப்பும். தொலைபேசியில் செய்த மாற்றங்கள் அனுப்பப்படாது.</string>
+    <string name="sync_conflict_newer">புதியது வெல்லும்</string>
+    <string name="sync_conflict_newer_desc">கடைசியாக மாறிய நகல் மற்றொன்றை மாற்றும்.</string>
+    <string name="sync_conflict_keep_both">இரண்டையும் வைத்திரு</string>
+    <string name="sync_conflict_keep_both_desc">சேவையக நகல் அருகில் “name (server date)” எனச் சேமிக்கப்படும்.</string>
+    <string name="sync_conflict_phone">தொலைபேசி வெல்லும்</string>
+    <string name="sync_conflict_phone_desc">தொலைபேசி நகல் சேவையக நகலை மாற்றும்.</string>
+    <string name="sync_conflict_server">சேவையகம் வெல்லும்</string>
+    <string name="sync_conflict_server_desc">சேவையக நகல் தொலைபேசி நகலை மாற்றும்.</string>
+    <string name="sync_conflict_skip">தவிர்</string>
+    <string name="sync_conflict_skip_desc">இரண்டையும் அப்படியே விட்டு முரண்பாட்டைப் புகாரளிக்கவும்.</string>
+    <string name="sync_mirror_deletes">நீக்கங்களை ஒத்திசை</string>
+    <string name="sync_mirror_deletes_desc">ஒரு பக்கம் நீக்கப்பட்ட கோப்பு மறு பக்கமும் நீக்கப்படும்: தொலைபேசியில் மறுசுழற்சிக் கூடையில், சேவையகத்தில் .findex-deleted இல். அணைத்தால்: அது திரும்ப நகலெடுக்கப்படும்.</string>
+    <string name="sync_skip_hidden">மறைந்த கோப்புகளைத் தவிர்</string>
+    <string name="sync_skip_hidden_desc">.nomedia மற்றும் .thumbnails போன்ற புள்ளியில் தொடங்கும் பெயர்கள்</string>
+    <string name="sync_excludes">விலக்கு</string>
+    <string name="sync_excludes_help">காற்புள்ளியால் பிரிக்கவும்: * ஒரு கோப்புறைக்குள் பொருந்தும், ** எல்லா கோப்புறைகளிலும்</string>
+    <string name="sync_wifi_only_desc">திட்டமிட்ட இயக்கங்கள் வரம்பற்ற பிணையத்திற்காகக் காத்திருக்கும்</string>
+    <string name="sync_charging_only">சார்ஜ் ஆகும்போது மட்டும்</string>
+    <string name="sync_charging_only_desc">தொலைபேசி சார்ஜரில் இணைக்கப்படும் வரை திட்டமிட்ட இயக்கங்கள் காத்திருக்கும்</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d கோப்பு பெறப்பட்டது</item>
+        <item quantity="other">%d கோப்புகள் பெறப்பட்டன</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d நீக்கப்பட்டது</item>
+        <item quantity="other">%d நீக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d முரண்பாடு</item>
+        <item quantity="other">%d முரண்பாடுகள்</item>
+    </plurals>
 </resources>

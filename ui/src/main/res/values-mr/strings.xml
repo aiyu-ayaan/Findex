@@ -857,4 +857,49 @@
         <item quantity="one">पूर्ण: %d</item>
         <item quantity="other">पूर्ण: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s संग्रह</string>
+    <string name="sync_edit">सिंक नियम</string>
+    <string name="sync_rules_subtitle">काय सिंक होईल, कोणत्या दिशेने, आणि काय जिंकेल</string>
+    <string name="sync_save_changes">नियम जतन करा</string>
+    <string name="sync_section_folders">फोल्डर्स</string>
+    <string name="sync_section_direction">दिशा</string>
+    <string name="sync_section_conflicts">दोन्ही बाजूंनी फाइल बदलल्यास</string>
+    <string name="sync_section_files">हटवणे आणि फिल्टर्स</string>
+    <string name="sync_dir_two_way">दुहेरी</string>
+    <string name="sync_dir_two_way_desc">नवीन आणि बदललेल्या फाइल्स दोन्ही दिशांनी जातात.</string>
+    <string name="sync_dir_upload">फोन → सर्व्हर</string>
+    <string name="sync_dir_upload_desc">बॅकअप: फोन त्याच्या फाइल्स पाठवतो. सर्व्हरवर केलेले बदल परत कॉपी केले जात नाहीत.</string>
+    <string name="sync_dir_download">सर्व्हर → फोन</string>
+    <string name="sync_dir_download_desc">मिरर: सर्व्हर त्याच्या फाइल्स पाठवतो. फोनवर केलेले बदल पाठवले जात नाहीत.</string>
+    <string name="sync_conflict_newer">नवीन जिंकेल</string>
+    <string name="sync_conflict_newer_desc">शेवटी बदललेली प्रत दुसऱ्या प्रतीची जागा घेते.</string>
+    <string name="sync_conflict_keep_both">दोन्ही ठेवा</string>
+    <string name="sync_conflict_keep_both_desc">सर्व्हरची प्रत बाजूला “name (server date)” म्हणून जतन केली जाते.</string>
+    <string name="sync_conflict_phone">फोन जिंकेल</string>
+    <string name="sync_conflict_phone_desc">फोनची प्रत सर्व्हरच्या प्रतीची जागा घेते.</string>
+    <string name="sync_conflict_server">सर्व्हर जिंकेल</string>
+    <string name="sync_conflict_server_desc">सर्व्हरची प्रत फोनच्या प्रतीची जागा घेते.</string>
+    <string name="sync_conflict_skip">वगळा</string>
+    <string name="sync_conflict_skip_desc">दोन्ही जसे आहेत तसे ठेवा आणि विरोधाभासाची तक्रार करा.</string>
+    <string name="sync_mirror_deletes">हटवणे सिंक करा</string>
+    <string name="sync_mirror_deletes_desc">एका बाजूने हटवलेली फाइल दुसऱ्या बाजूनेही काढली जाते: फोनवर रिसायकल बिनमध्ये, सर्व्हरवर .findex-deleted मध्ये. बंद: ती परत कॉपी केली जाते.</string>
+    <string name="sync_skip_hidden">लपवलेल्या फाइल्स वगळा</string>
+    <string name="sync_skip_hidden_desc">ठिपक्याने सुरू होणारी नावे, जसे की .nomedia आणि .thumbnails</string>
+    <string name="sync_excludes">वगळा</string>
+    <string name="sync_excludes_help">स्वल्पविरामाने वेगळे करा: * एका फोल्डरमध्ये जुळते, ** सर्व फोल्डरमध्ये</string>
+    <string name="sync_wifi_only_desc">नियोजित रन्स अनमीटर्ड नेटवर्कची वाट पाहतात</string>
+    <string name="sync_charging_only">फक्त चार्जिंग सुरू असताना</string>
+    <string name="sync_charging_only_desc">फोन प्लग इन करेपर्यंत नियोजित रन्स वाट पाहतात</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d फाइल मिळाली</item>
+        <item quantity="other">%d फाइल्स मिळाल्या</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d हटवली</item>
+        <item quantity="other">%d हटवल्या</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d विरोधाभास</item>
+        <item quantity="other">%d विरोधाभास</item>
+    </plurals>
 </resources>

@@ -858,4 +858,49 @@
         <item quantity="one">ಮುಗಿದಿದೆ: %d</item>
         <item quantity="other">ಮುಗಿದಿದೆ: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s ಆರ್ಕೈವ್</string>
+    <string name="sync_edit">ಸಿಂಕ್ ನಿಯಮಗಳು</string>
+    <string name="sync_rules_subtitle">ಏನು ಸಿಂಕ್ ಆಗುತ್ತದೆ, ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ, ಮತ್ತು ಯಾವುದು ಗೆಲ್ಲುತ್ತದೆ</string>
+    <string name="sync_save_changes">ನಿಯಮಗಳನ್ನು ಉಳಿಸಿ</string>
+    <string name="sync_section_folders">ಫೋಲ್ಡರ್‌ಗಳು</string>
+    <string name="sync_section_direction">ದಿಕ್ಕು</string>
+    <string name="sync_section_conflicts">ಎರಡೂ ಬದಿಯಲ್ಲಿ ಫೈಲ್ ಬದಲಾದಾಗ</string>
+    <string name="sync_section_files">ಅಳಿಸುವಿಕೆಗಳು ಮತ್ತು ಫಿಲ್ಟರ್‌ಗಳು</string>
+    <string name="sync_dir_two_way">ದ್ವಿಮುಖ</string>
+    <string name="sync_dir_two_way_desc">ಹೊಸ ಮತ್ತು ಬದಲಾದ ಫೈಲ್‌ಗಳು ಎರಡೂ ಕಡೆ ಹೋಗುತ್ತವೆ.</string>
+    <string name="sync_dir_upload">ಫೋನ್ → ಸರ್ವರ್</string>
+    <string name="sync_dir_upload_desc">ಬ್ಯಾಕಪ್: ಫೋನ್ ತನ್ನ ಫೈಲ್‌ಗಳನ್ನು ಕಳುಹಿಸುತ್ತದೆ. ಸರ್ವರ್‌ನಲ್ಲಿ ಮಾಡಿದ ಬದಲಾವಣೆಗಳು ಹಿಂದಕ್ಕೆ ನಕಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="sync_dir_download">ಸರ್ವರ್ → ಫೋನ್</string>
+    <string name="sync_dir_download_desc">ಮಿರರ್: ಸರ್ವರ್ ತನ್ನ ಫೈಲ್‌ಗಳನ್ನು ಕಳುಹಿಸುತ್ತದೆ. ಫೋನ್‌ನಲ್ಲಿ ಮಾಡಿದ ಬದಲಾವಣೆಗಳನ್ನು ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="sync_conflict_newer">ಹೊಸದು ಗೆಲ್ಲುತ್ತದೆ</string>
+    <string name="sync_conflict_newer_desc">ಕೊನೆಯದಾಗಿ ಬದಲಾದ ನಕಲು ಇನ್ನೊಂದನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ.</string>
+    <string name="sync_conflict_keep_both">ಎರಡನ್ನೂ ಇರಿಸಿ</string>
+    <string name="sync_conflict_keep_both_desc">ಸರ್ವರ್‌ನ ನಕಲನ್ನು ಅದರ ಪಕ್ಕದಲ್ಲಿ “name (server date)” ಎಂದು ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="sync_conflict_phone">ಫೋನ್ ಗೆಲ್ಲುತ್ತದೆ</string>
+    <string name="sync_conflict_phone_desc">ಫೋನ್‌ನ ನಕಲು ಸರ್ವರ್‌ನ ನಕಲನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ.</string>
+    <string name="sync_conflict_server">ಸರ್ವರ್ ಗೆಲ್ಲುತ್ತದೆ</string>
+    <string name="sync_conflict_server_desc">ಸರ್ವರ್‌ನ ನಕಲು ಫೋನ್‌ನ ನಕಲನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ.</string>
+    <string name="sync_conflict_skip">ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="sync_conflict_skip_desc">ಎರಡನ್ನೂ ಹಾಗೆಯೇ ಬಿಟ್ಟು ಸಂಘರ್ಷವನ್ನು ವರದಿ ಮಾಡಿ.</string>
+    <string name="sync_mirror_deletes">ಅಳಿಸುವಿಕೆಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಿ</string>
+    <string name="sync_mirror_deletes_desc">ಒಂದು ಬದಿಯಲ್ಲಿ ಅಳಿಸಲಾದ ಫೈಲ್ ಇನ್ನೊಂದು ಬದಿಯಲ್ಲಿ ತೆಗೆದುಹಾಕಲ್ಪಡುತ್ತದೆ: ಫೋನ್‌ನಲ್ಲಿ ರಿಸೈಕಲ್ ಬಿನ್‌ಗೆ, ಸರ್ವರ್‌ನಲ್ಲಿ .findex-deleted ಗೆ. ಆಫ್: ಅದನ್ನು ಹಿಂದಕ್ಕೆ ನಕಲಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="sync_skip_hidden">ಮರೆಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="sync_skip_hidden_desc">.nomedia ಮತ್ತು .thumbnails ನಂತಹ ಚುಕ್ಕಿಯಿಂದ ಪ್ರಾರಂಭವಾಗುವ ಹೆಸರುಗಳು</string>
+    <string name="sync_excludes">ಹೊರತುಪಡಿಸಿ</string>
+    <string name="sync_excludes_help">ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ: * ಫೋಲ್ಡರ್ ಒಳಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ, ** ಫೋಲ್ಡರ್‌ಗಳಾದ್ಯಂತ</string>
+    <string name="sync_wifi_only_desc">ನಿಗದಿತ ರನ್‌ಗಳು ಅನ್‌ಮೀಟರ್ಡ್ ನೆಟ್‌ವರ್ಕ್‌ಗಾಗಿ ಕಾಯುತ್ತವೆ</string>
+    <string name="sync_charging_only">ಚಾರ್ಜ್ ಆಗುವಾಗ ಮಾತ್ರ</string>
+    <string name="sync_charging_only_desc">ಫೋನ್ ಪ್ಲಗ್ ಇನ್ ಆಗುವವರೆಗೆ ನಿಗದಿತ ರನ್‌ಗಳು ಕಾಯುತ್ತವೆ</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d ಫೈಲ್ ಸ್ವೀಕರಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%d ಫೈಲ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d ಅಳಿಸಲಾಗಿದೆ</item>
+        <item quantity="other">%d ಅಳಿಸಲಾಗಿದೆ</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d ಸಂಘರ್ಷ</item>
+        <item quantity="other">%d ಸಂಘರ್ಷಗಳು</item>
+    </plurals>
 </resources>

@@ -859,4 +859,49 @@
         <item quantity="one">مکمل: %d</item>
         <item quantity="other">مکمل: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s آرکائیو</string>
+    <string name="sync_edit">سنک قوانین</string>
+    <string name="sync_rules_subtitle">کیا سنک ہو، کس سمت میں، اور کون جیتے</string>
+    <string name="sync_save_changes">قوانین محفوظ کریں</string>
+    <string name="sync_section_folders">فولڈرز</string>
+    <string name="sync_section_direction">سمت</string>
+    <string name="sync_section_conflicts">جب دونوں طرف فائل تبدیل ہو</string>
+    <string name="sync_section_files">حذف اور فلٹرز</string>
+    <string name="sync_dir_two_way">دو طرفہ</string>
+    <string name="sync_dir_two_way_desc">نئی اور تبدیل شدہ فائلیں دونوں طرف جاتی ہیں۔</string>
+    <string name="sync_dir_upload">فون ← سرور</string>
+    <string name="sync_dir_upload_desc">بیک اپ: فون اپنی فائلیں بھیجتا ہے۔ سرور پر کی گئی تبدیلیاں واپس کاپی نہیں ہوتیں۔</string>
+    <string name="sync_dir_download">سرور ← فون</string>
+    <string name="sync_dir_download_desc">مرر: سرور اپنی فائلیں بھیجتا ہے۔ فون پر کی گئی تبدیلیاں نہیں بھیجی جاتیں۔</string>
+    <string name="sync_conflict_newer">نیا جیتے</string>
+    <string name="sync_conflict_newer_desc">سب سے آخر میں تبدیل ہونے والی کاپی دوسری کی جگہ لیتی ہے۔</string>
+    <string name="sync_conflict_keep_both">دونوں رکھیں</string>
+    <string name="sync_conflict_keep_both_desc">سرور کی کاپی اس کے ساتھ “name (server date)” کے طور پر محفوظ ہوتی ہے۔</string>
+    <string name="sync_conflict_phone">فون جیتے</string>
+    <string name="sync_conflict_phone_desc">فون کی کاپی سرور کی کاپی کی جگہ لیتی ہے۔</string>
+    <string name="sync_conflict_server">سرور جیتے</string>
+    <string name="sync_conflict_server_desc">سرور کی کاپی فون کی کاپی کی جگہ لیتی ہے۔</string>
+    <string name="sync_conflict_skip">چھوڑ دیں</string>
+    <string name="sync_conflict_skip_desc">دونوں کو ویسا ہی رہنے دیں اور تصادم کی اطلاع دیں۔</string>
+    <string name="sync_mirror_deletes">حذف شدہ کو سنک کریں</string>
+    <string name="sync_mirror_deletes_desc">ایک طرف سے حذف کی گئی فائل دوسری طرف سے بھی ہٹا دی جاتی ہے: فون پر ری سائیکل بن میں، سرور پر .findex-deleted میں۔ بند: یہ واپس کاپی ہو جاتی ہے۔</string>
+    <string name="sync_skip_hidden">پوشیدہ فائلیں چھوڑ دیں</string>
+    <string name="sync_skip_hidden_desc">نقطے سے شروع ہونے والے نام، جیسے .nomedia اور .thumbnails</string>
+    <string name="sync_excludes">مستثنیٰ کریں</string>
+    <string name="sync_excludes_help">کاما سے الگ کریں: * فولڈر کے اندر میل کھاتا ہے، ** تمام فولڈرز میں</string>
+    <string name="sync_wifi_only_desc">شیڈول کردہ رنز ان میٹرڈ نیٹ ورک کا انتظار کرتے ہیں</string>
+    <string name="sync_charging_only">صرف چارجنگ کے دوران</string>
+    <string name="sync_charging_only_desc">فون پلگ ان ہونے تک شیڈول کردہ رنز انتظار کرتے ہیں</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d فائل موصول ہوئی</item>
+        <item quantity="other">%d فائلیں موصول ہوئیں</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d حذف ہوئی</item>
+        <item quantity="other">%d حذف ہوئیں</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d تصادم</item>
+        <item quantity="other">%d تصادم</item>
+    </plurals>
 </resources>

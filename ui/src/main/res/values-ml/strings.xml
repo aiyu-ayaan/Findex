@@ -857,4 +857,49 @@
         <item quantity="one">പൂർത്തിയായത്: %d</item>
         <item quantity="other">പൂർത്തിയായത്: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s ആർക്കൈവ്</string>
+    <string name="sync_edit">സിങ്ക് നിയമങ്ങൾ</string>
+    <string name="sync_rules_subtitle">എന്തൊക്കെ സിങ്ക് ചെയ്യണം, ഏത് ദിശയിൽ, ഏത് നിലനിർത്തണം</string>
+    <string name="sync_save_changes">നിയമങ്ങൾ സംരക്ഷിക്കുക</string>
+    <string name="sync_section_folders">ഫോൾഡറുകൾ</string>
+    <string name="sync_section_direction">ദിശ</string>
+    <string name="sync_section_conflicts">രണ്ട് വശത്തും ഫയൽ മാറുമ്പോൾ</string>
+    <string name="sync_section_files">നീക്കം ചെയ്യലുകളും ഫിൽട്ടറുകളും</string>
+    <string name="sync_dir_two_way">ഇരുവശത്തേക്കും</string>
+    <string name="sync_dir_two_way_desc">പുതിയതും മാറിയതുമായ ഫയലുകൾ രണ്ട് വശത്തേക്കും പോകുന്നു.</string>
+    <string name="sync_dir_upload">ഫോൺ → സെർവർ</string>
+    <string name="sync_dir_upload_desc">ബാക്കപ്പ്: ഫോൺ അതിന്റെ ഫയലുകൾ അയയ്ക്കുന്നു. സെർവറിൽ വരുത്തിയ മാറ്റങ്ങൾ തിരികെ പകർത്തുന്നില്ല.</string>
+    <string name="sync_dir_download">സെർവർ → ഫോൺ</string>
+    <string name="sync_dir_download_desc">മിറർ: സെർവർ അതിന്റെ ഫയലുകൾ അയയ്ക്കുന്നു. ഫോണിൽ വരുത്തിയ മാറ്റങ്ങൾ അയയ്ക്കുന്നില്ല.</string>
+    <string name="sync_conflict_newer">പുതിയത് നിലനിർത്തുക</string>
+    <string name="sync_conflict_newer_desc">അവസാനം മാറ്റിയ പകർപ്പ് മറ്റേതിന് പകരമാകുന്നു.</string>
+    <string name="sync_conflict_keep_both">രണ്ടും സൂക്ഷിക്കുക</string>
+    <string name="sync_conflict_keep_both_desc">സെർവറിന്റെ പകർപ്പ് അതിനൊപ്പം “name (server date)” ആയി സംരക്ഷിക്കുന്നു.</string>
+    <string name="sync_conflict_phone">ഫോൺ നിലനിർത്തുക</string>
+    <string name="sync_conflict_phone_desc">ഫോണിന്റെ പകർപ്പ് സെർവറിന്റെ പകർപ്പിന് പകരമാകുന്നു.</string>
+    <string name="sync_conflict_server">സെർവർ നിലനിർത്തുക</string>
+    <string name="sync_conflict_server_desc">സെർവറിന്റെ പകർപ്പ് ഫോണിന്റെ പകർപ്പിന് പകരമാകുന്നു.</string>
+    <string name="sync_conflict_skip">ഒഴിവാക്കുക</string>
+    <string name="sync_conflict_skip_desc">രണ്ടും മാറ്റാതെ നിലനിർത്തി പൊരുത്തക്കേട് റിപ്പോർട്ട് ചെയ്യുക.</string>
+    <string name="sync_mirror_deletes">നീക്കം ചെയ്യലുകൾ സിങ്ക് ചെയ്യുക</string>
+    <string name="sync_mirror_deletes_desc">ഒരു വശത്ത് നീക്കം ചെയ്ത ഫയൽ മറുവശത്തും നീക്കം ചെയ്യപ്പെടുന്നു: ഫോണിൽ റീസൈക്കിൾ ബിന്നിലേക്ക്, സെർവറിൽ .findex-deleted-ലേക്ക്. ഓഫ്: അത് തിരികെ പകർത്തപ്പെടുന്നു.</string>
+    <string name="sync_skip_hidden">മറഞ്ഞ ഫയലുകൾ ഒഴിവാക്കുക</string>
+    <string name="sync_skip_hidden_desc">.nomedia, .thumbnails പോലെ കുത്തിൽ തുടങ്ങുന്ന പേരുകൾ</string>
+    <string name="sync_excludes">ഒഴിവാക്കേണ്ടവ</string>
+    <string name="sync_excludes_help">കോമ ഉപയോഗിച്ച് വേർതിരിക്കുക: * ഒരു ഫോൾഡറിനുള്ളിൽ, ** എല്ലാ ഫോൾഡറുകളിലും</string>
+    <string name="sync_wifi_only_desc">ഷെഡ്യൂൾ ചെയ്ത റണ്ണുകൾ അൺമീറ്റേർഡ് നെറ്റ്‌വർക്കിനായി കാത്തിരിക്കുന്നു</string>
+    <string name="sync_charging_only">ചാർജ് ചെയ്യുമ്പോൾ മാത്രം</string>
+    <string name="sync_charging_only_desc">ഫോൺ പ്ലഗ് ഇൻ ചെയ്യുന്നത് വരെ ഷെഡ്യൂൾ ചെയ്ത റണ്ണുകൾ കാത്തിരിക്കുന്നു</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d ഫയൽ ലഭിച്ചു</item>
+        <item quantity="other">%d ഫയലുകൾ ലഭിച്ചു</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d നീക്കം ചെയ്തു</item>
+        <item quantity="other">%d നീക്കം ചെയ്തു</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d പൊരുത്തക്കേട്</item>
+        <item quantity="other">%d പൊരുത്തക്കേടുകൾ</item>
+    </plurals>
 </resources>

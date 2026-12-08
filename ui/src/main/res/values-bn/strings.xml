@@ -858,4 +858,49 @@
         <item quantity="one">সম্পন্ন: %d</item>
         <item quantity="other">সম্পন্ন: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s আর্কাইভ</string>
+    <string name="sync_edit">সিঙ্ক নিয়ম</string>
+    <string name="sync_rules_subtitle">কী সিঙ্ক হবে, কোন দিকে, এবং কোনটি প্রাধান্য পাবে</string>
+    <string name="sync_save_changes">নিয়ম সেভ করুন</string>
+    <string name="sync_section_folders">ফোল্ডার</string>
+    <string name="sync_section_direction">দিক</string>
+    <string name="sync_section_conflicts">উভয় দিকেই ফাইল পরিবর্তিত হলে</string>
+    <string name="sync_section_files">মুছে ফেলা ও ফিল্টার</string>
+    <string name="sync_dir_two_way">উভয়মুখী</string>
+    <string name="sync_dir_two_way_desc">নতুন ও পরিবর্তিত ফাইল উভয় দিকেই যায়।</string>
+    <string name="sync_dir_upload">ফোন → সার্ভার</string>
+    <string name="sync_dir_upload_desc">ব্যাকআপ: ফোন তার ফাইল পাঠায়। সার্ভারে করা পরিবর্তন ফিরে কপি হয় না।</string>
+    <string name="sync_dir_download">সার্ভার → ফোন</string>
+    <string name="sync_dir_download_desc">মিরর: সার্ভার তার ফাইল পাঠায়। ফোনে করা পরিবর্তন পাঠানো হয় না।</string>
+    <string name="sync_conflict_newer">নতুনটি জিতবে</string>
+    <string name="sync_conflict_newer_desc">সবচেয়ে শেষে পরিবর্তিত কপিটি অন্যটিকে প্রতিস্থাপন করে।</string>
+    <string name="sync_conflict_keep_both">দুটোই রাখুন</string>
+    <string name="sync_conflict_keep_both_desc">সার্ভারের কপিটি পাশে “name (server date)” হিসেবে সেভ হয়।</string>
+    <string name="sync_conflict_phone">ফোন জিতবে</string>
+    <string name="sync_conflict_phone_desc">ফোনের কপিটি সার্ভারের কপিকে প্রতিস্থাপন করে।</string>
+    <string name="sync_conflict_server">সার্ভার জিতবে</string>
+    <string name="sync_conflict_server_desc">সার্ভারের কপিটি ফোনের কপিকে প্রতিস্থাপন করে।</string>
+    <string name="sync_conflict_skip">এড়িয়ে যান</string>
+    <string name="sync_conflict_skip_desc">দুটোই যেমন আছে তেমন রাখুন এবং দ্বন্দ্ব রিপোর্ট করুন।</string>
+    <string name="sync_mirror_deletes">মুছে ফেলা সিঙ্ক করুন</string>
+    <string name="sync_mirror_deletes_desc">এক পাশে মুছে ফেলা ফাইল অন্য পাশ থেকেও সরানো হয়: ফোনে রিসাইকেল বিনে, সার্ভারে .findex-deleted-এ। বন্ধ থাকলে: এটি আবার কপি হয়ে ফিরে আসে।</string>
+    <string name="sync_skip_hidden">লুকানো ফাইল এড়িয়ে যান</string>
+    <string name="sync_skip_hidden_desc">ডট দিয়ে শুরু হওয়া নাম, যেমন .nomedia ও .thumbnails</string>
+    <string name="sync_excludes">বাদ দিন</string>
+    <string name="sync_excludes_help">কমা দিয়ে আলাদা করুন: * একটি ফোল্ডারের ভেতরে মেলে, ** সব ফোল্ডার জুড়ে</string>
+    <string name="sync_wifi_only_desc">নির্ধারিত রান আনমিটার্ড নেটওয়ার্কের জন্য অপেক্ষা করে</string>
+    <string name="sync_charging_only">শুধু চার্জ হওয়ার সময়</string>
+    <string name="sync_charging_only_desc">ফোন চার্জারে প্লাগ ইন করা পর্যন্ত নির্ধারিত রান অপেক্ষা করে</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%dটি ফাইল পাওয়া গেছে</item>
+        <item quantity="other">%dটি ফাইল পাওয়া গেছে</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%dটি মুছে ফেলা হয়েছে</item>
+        <item quantity="other">%dটি মুছে ফেলা হয়েছে</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%dটি দ্বন্দ্ব</item>
+        <item quantity="other">%dটি দ্বন্দ্ব</item>
+    </plurals>
 </resources>

@@ -858,4 +858,49 @@
         <item quantity="one">పూర్తయినవి: %d</item>
         <item quantity="other">పూర్తయినవి: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s ఆర్కైవ్</string>
+    <string name="sync_edit">సింక్ నియమాలు</string>
+    <string name="sync_rules_subtitle">ఏది సింక్ అవుతుంది, ఏ దిశలో, ఏది గెలుస్తుంది</string>
+    <string name="sync_save_changes">నియమాలను సేవ్ చేయండి</string>
+    <string name="sync_section_folders">ఫోల్డర్‌లు</string>
+    <string name="sync_section_direction">దిశ</string>
+    <string name="sync_section_conflicts">రెండు వైపులా ఫైల్ మారినప్పుడు</string>
+    <string name="sync_section_files">తొలగింపులు మరియు ఫిల్టర్‌లు</string>
+    <string name="sync_dir_two_way">రెండు వైపులా</string>
+    <string name="sync_dir_two_way_desc">కొత్త మరియు మారిన ఫైల్‌లు రెండు వైపులా వెళ్తాయి.</string>
+    <string name="sync_dir_upload">ఫోన్ → సర్వర్</string>
+    <string name="sync_dir_upload_desc">బ్యాకప్: ఫోన్ తన ఫైల్‌లను పంపుతుంది. సర్వర్‌లో చేసిన మార్పులు తిరిగి కాపీ కావు.</string>
+    <string name="sync_dir_download">సర్వర్ → ఫోన్</string>
+    <string name="sync_dir_download_desc">మిర్రర్: సర్వర్ తన ఫైల్‌లను పంపుతుంది. ఫోన్‌లో చేసిన మార్పులు పంపబడవు.</string>
+    <string name="sync_conflict_newer">కొత్తది గెలుస్తుంది</string>
+    <string name="sync_conflict_newer_desc">చివరిగా మారిన కాపీ మరొకదానిని భర్తీ చేస్తుంది.</string>
+    <string name="sync_conflict_keep_both">రెండూ ఉంచండి</string>
+    <string name="sync_conflict_keep_both_desc">సర్వర్ కాపీ పక్కన “name (server date)” గా సేవ్ అవుతుంది.</string>
+    <string name="sync_conflict_phone">ఫోన్ గెలుస్తుంది</string>
+    <string name="sync_conflict_phone_desc">ఫోన్ కాపీ సర్వర్ కాపీని భర్తీ చేస్తుంది.</string>
+    <string name="sync_conflict_server">సర్వర్ గెలుస్తుంది</string>
+    <string name="sync_conflict_server_desc">సర్వర్ కాపీ ఫోన్ కాపీని భర్తీ చేస్తుంది.</string>
+    <string name="sync_conflict_skip">వదిలేయండి</string>
+    <string name="sync_conflict_skip_desc">రెండింటినీ అలాగే ఉంచి వైరుధ్యాన్ని నివేదించండి.</string>
+    <string name="sync_mirror_deletes">తొలగింపులను సింక్ చేయండి</string>
+    <string name="sync_mirror_deletes_desc">ఒక వైపు తొలగించిన ఫైల్ మరొక వైపు కూడా తొలగించబడుతుంది: ఫోన్‌లో రీసైకిల్ బిన్‌కు, సర్వర్‌లో .findex-deleted కు. ఆఫ్: అది తిరిగి కాపీ అవుతుంది.</string>
+    <string name="sync_skip_hidden">దాచిన ఫైల్‌లను వదిలేయండి</string>
+    <string name="sync_skip_hidden_desc">.nomedia మరియు .thumbnails వంటి చుక్కతో మొదలయ్యే పేర్లు</string>
+    <string name="sync_excludes">మినహాయించండి</string>
+    <string name="sync_excludes_help">కామాతో వేరు చేయండి: * ఫోల్డర్ లోపల సరిపోలుతుంది, ** అన్ని ఫోల్డర్‌లలో</string>
+    <string name="sync_wifi_only_desc">షెడ్యూల్ చేసిన రన్‌లు అన్‌మీటర్డ్ నెట్‌వర్క్ కోసం వేచి ఉంటాయి</string>
+    <string name="sync_charging_only">ఛార్జింగ్ అవుతున్నప్పుడు మాత్రమే</string>
+    <string name="sync_charging_only_desc">ఫోన్ ప్లగ్ ఇన్ చేసే వరకు షెడ్యూల్ చేసిన రన్‌లు వేచి ఉంటాయి</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d ఫైల్ అందింది</item>
+        <item quantity="other">%d ఫైల్‌లు అందాయి</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d తొలగించబడింది</item>
+        <item quantity="other">%d తొలగించబడ్డాయి</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d వైరుధ్యం</item>
+        <item quantity="other">%d వైరుధ్యాలు</item>
+    </plurals>
 </resources>
