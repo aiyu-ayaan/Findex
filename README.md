@@ -11,6 +11,12 @@
 ![Material 3 Expressive](https://img.shields.io/badge/design-Material%203%20Expressive-0D9488?logo=materialdesign&logoColor=white)
 ![Min SDK](https://img.shields.io/badge/minSdk-26-3DDC84?logo=android&logoColor=white)
 
+<p>
+  <a href="https://github.com/aiyu-ayaan/Findex/releases/latest"><img src="https://img.shields.io/badge/Download-latest%20APK-1E6A62?style=for-the-badge&logo=android&logoColor=white" alt="Download the latest APK" height="40" /></a>
+  &nbsp;
+  <a href="https://aiyu-ayaan.github.io/Findex/"><img src="https://img.shields.io/badge/Website-Findex-A9F0E5?style=for-the-badge&logoColor=065C54" alt="Findex website" height="40" /></a>
+</p>
+
 A modern, native Android file explorer built with **Jetpack Compose** and **Material 3 Expressive** design. Findex combines fluid motion, expressive shape morphing, multi-tab multitasking, deep storage analytics, an encrypted vault, network storage (SMB, WebDAV, FTP, SFTP), and powerful archive utilities into a fast, privacy-respecting file manager. It can also share your phone's files with a computer's browser over Wi-Fi.
 
 ---
@@ -47,6 +53,14 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
   <img src="screenshots/photos.png" width="30%" alt="Media Categories" />
 </p>
 
+<p align="center">
+  <img src="screenshots/sync.png" width="30%" alt="Folder sync" />
+  &nbsp;&nbsp;
+  <img src="screenshots/sync-rules.png" width="30%" alt="Folder sync rules: direction and conflicts" />
+  &nbsp;&nbsp;
+  <img src="screenshots/cleaner.png" width="30%" alt="Cleaner hub" />
+</p>
+
 ---
 
 ## ✨ Features
@@ -76,6 +90,8 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 
 ### Network & sharing
 - **Network storage**: SMB, WebDAV, FTP, SFTP. Shares open as normal Explorer tabs, with live status, thumbnails and video streaming. Passwords are Keystore-encrypted, or session-only.
+- **Nearby SMB servers**: the add-server sheet lists SMB servers found on your Wi-Fi (mDNS plus a port 445 scan of your subnet). Tap one to fill the form.
+- **Folder sync**: pair a phone folder with a folder on an SMB share. Two-way, phone → server or server → phone. Conflict rules: newer wins, phone wins, server wins, keep both, or skip. Optional mirrored deletions (phone files go to the Recycle Bin, server files to `.findex-deleted`), hidden-file and glob filters, and a schedule (manual, 6 h, daily, weekly) on Wi-Fi and while charging if you like. Runs through WorkManager; *Sync with network* on any folder starts one.
 - ~~**Computers (Findex Link)**: pair with Findex for desktop, browse each other, send files and text.~~ **❌ Removed**; see [Findex ecosystem](#-findex-ecosystem--removed).
 - **Share this phone**: local web server with address and random 6-digit PIN. Browse, preview, download, upload, rename and delete from a computer's browser. Access presets (View / Download / Full) apply live. Stops itself after an idle timeout. Plain HTTP: trusted networks only.
 
