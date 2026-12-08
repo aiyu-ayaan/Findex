@@ -134,12 +134,10 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 - [x] Image compress and resize as a foreground-service operation
 
 ### Network
-- [x] Findex Link with the desktop app: Computers tab, pairing (6-digit code, Keystore identity, pinned TLS), browse and stream the PC, Send to computer, phone server for the PC (`development/docs/ECOSYSTEM.md`)
-- [x] Findex Link: pair by scanning the desktop's QR code (own CameraX scanner + ZXing core, `QrScannerDialog`, `LinkQr`)
-- [ ] Findex Link: translate the new `link_*` strings into the 26 locales (English only for now)
-- [ ] Findex Link: thumbnails of PC files over the link, clipboard sync (Universal Clipboard style)
-- [ ] Folder sync / backup to a share (one-way, scheduled via WorkManager)
-- [ ] Local network discovery of SMB hosts and servers
+- [x] ~~Findex Link with the desktop app~~ (removed, #12): Computers tab, pairing (6-digit code, Keystore identity, pinned TLS), browse and stream the PC, Send to computer, phone server for the PC (`development/docs/ECOSYSTEM.md`)
+- [x] ~~Findex Link: pair by scanning the desktop's QR code (own CameraX scanner + ZXing core, `QrScannerDialog`, `LinkQr`)~~ (removed, #12)
+- [ ] Folder sync / backup to a share (one-way, scheduled via WorkManager) (#14)
+- [ ] Local network discovery of SMB hosts and servers (#13)
 - [x] Share this phone: LAN HTTP server (NanoHTTPD) with 6-digit PIN, M3 web app (media sections, file explorer, preview, download, upload, rename, delete to Recycle Bin), live per-permission access, idle auto-stop (default 5 min), foreground service
 - [ ] WebDAV provider presets (Nextcloud, Box, pCloud)
 
@@ -165,7 +163,7 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 - [x] Localization (27 languages in `ui/src/main/res/values*`, `AppLocale` per-app language picker in Settings, `localeConfig` enabled)
 - [x] Instrumented tests for `FileOperationExecutor` and `OperationManager` (`core/src/androidTest`, run with `./gradlew :core:connectedDebugAndroidTest`)
 - [x] Issue #10 feedback: full-screen music player (cover art, tags, queue sheet), edge-to-edge grid previews without cards, Cleaner hub page
-- [ ] Translate the new hub and player strings (`cleaner_hub_*`, `large_files_desc`, `viewer_audio_now_playing`) into the 26 locales
+- [x] Translate the new hub and player strings (`cleaner_hub_*`, `large_files_desc`, `viewer_audio_now_playing`) into the 26 locales
 
 ### Needs console setup (parked)
 - [ ] Cloud storage via OAuth (Drive, Dropbox, OneDrive); needs Google Cloud / Dropbox / Azure app registration and CI secrets

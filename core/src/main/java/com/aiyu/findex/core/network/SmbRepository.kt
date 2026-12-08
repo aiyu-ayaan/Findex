@@ -49,9 +49,7 @@ enum class NetworkProtocol(val defaultPort: Int, val displayName: String) {
     SFTP(22, "SFTP"),
     FTP(21, "FTP"),
     WEBDAV(80, "WebDAV"),
-    WEBDAVS(443, "WebDAVS"),
-    /** A computer paired over Findex Link; added by `LinkRepository`, never typed in by hand. */
-    FINDEX(47100, "Findex");
+    WEBDAVS(443, "WebDAVS");
 
     val isWebDav: Boolean get() = this == WEBDAV || this == WEBDAVS
 
@@ -91,7 +89,6 @@ data class NetworkServer(
                 NetworkProtocol.FTP -> if (cleanShare.isEmpty()) "ftp://$host$customPort" else "ftp://$host$customPort/$cleanShare"
                 NetworkProtocol.WEBDAV -> if (cleanShare.isEmpty()) "http://$host$customPort" else "http://$host$customPort/$cleanShare"
                 NetworkProtocol.WEBDAVS -> if (cleanShare.isEmpty()) "https://$host$customPort" else "https://$host$customPort/$cleanShare"
-                NetworkProtocol.FINDEX -> "$host:$effectivePort"
             }
         }
 
@@ -292,7 +289,7 @@ class SmbRepository @Inject constructor(
         })
     }
 
-    /** Drops the live session of [id], so the next call reconnects (a paired computer moved to a new address). */
+    /** Drops the live session of [id], so the next call reconnects. */
     fun dropSession(id: Long) {
         sessions.remove(id)?.runCatching { close() }
     }
@@ -386,9 +383,7 @@ class SmbRepository @Inject constructor(
     suspend fun probe(id: Long): NetworkStatus = withContext(Dispatchers.IO) {
         try {
             withSession(id) { session ->
-                // A Findex Link session holds no connection, so only a real request tells whether the computer is up.
-                if (session is com.aiyu.findex.core.link.FindexLinkSession) NetworkStatus.Online(session.space())
-                else NetworkStatus.Online(runCatching { session.space() }.getOrNull())
+                NetworkStatus.Online(runCatching { session.space() }.getOrNull())
             }
         } catch (e: Exception) {
             NetworkStatus.Offline((e as? NetworkException)?.error ?: NetworkError.UNKNOWN)
@@ -526,10 +521,6 @@ class SmbRepository @Inject constructor(
             NetworkProtocol.SMB -> openSmb(entity, password, effectivePort)
             NetworkProtocol.SFTP -> SftpSession.connect(entity.host, effectivePort, entity.share, entity.username, password)
             NetworkProtocol.FTP -> FtpSession.connect(entity.host, effectivePort, entity.share, entity.username, password)
-            // username holds the pinned certificate fingerprint, the password the bearer token.
-            NetworkProtocol.FINDEX -> com.aiyu.findex.core.link.FindexLinkSession(
-                com.aiyu.findex.core.link.LinkClient(entity.host, effectivePort, com.aiyu.findex.core.link.LinkCrypto.unhex(entity.username), password)
-            ).also { it.verify() }
             NetworkProtocol.WEBDAV, NetworkProtocol.WEBDAVS -> {
                 WebDavSession(
                     host = entity.host,

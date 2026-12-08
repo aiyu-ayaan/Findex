@@ -3,6 +3,7 @@ package com.aiyu.findex.core.db
 import androidx.room.AutoMigration
 import androidx.room.ColumnInfo
 import androidx.room.Dao
+import androidx.room.DeleteTable
 import androidx.room.Database
 import androidx.room.Entity
 import androidx.room.Index
@@ -13,6 +14,8 @@ import androidx.room.Query
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
 import androidx.room.Upsert
+import androidx.room.migration.AutoMigrationSpec
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "bookmarks")
@@ -193,43 +196,6 @@ interface NetworkServerDao {
 
     @Query("DELETE FROM network_servers WHERE id = :id")
     suspend fun delete(id: Long)
-
-    /** The browsable entry of a paired Findex computer; [fingerprint] is kept in `username`. */
-    @Query("SELECT * FROM network_servers WHERE protocol = 'FINDEX' AND username = :fingerprint LIMIT 1")
-    suspend fun byLinkFingerprint(fingerprint: String): NetworkServerEntity?
-}
-
-/**
- * A device paired over Findex Link. [tokenInCipher] is the bearer token that device presents to this
- * phone, encrypted with the Keystore (`CredentialCipher`). The token this phone presents to it, its
- * address and port live in its `network_servers` row (protocol FINDEX), which the Explorer browses.
- */
-@Entity(tableName = "link_peers")
-data class LinkPeerEntity(
-    /** Hex SHA-256 of the device's certificate. */
-    @PrimaryKey val id: String,
-    val name: String,
-    val platform: String,
-    val tokenInCipher: String,
-    val createdAt: Long = System.currentTimeMillis()
-)
-
-@Dao
-interface LinkPeerDao {
-    @Query("SELECT * FROM link_peers ORDER BY createdAt ASC")
-    fun observeAll(): Flow<List<LinkPeerEntity>>
-
-    @Query("SELECT * FROM link_peers")
-    suspend fun all(): List<LinkPeerEntity>
-
-    @Query("SELECT * FROM link_peers WHERE id = :id")
-    suspend fun byId(id: String): LinkPeerEntity?
-
-    @Upsert
-    suspend fun upsert(peer: LinkPeerEntity)
-
-    @Query("DELETE FROM link_peers WHERE id = :id")
-    suspend fun delete(id: String)
 }
 
 @Database(
@@ -241,10 +207,9 @@ interface LinkPeerDao {
         StorageSnapshotEntity::class,
         // v8
         ClipboardEntity::class,
-        // v9
-        LinkPeerEntity::class
+        // v9 had LinkPeerEntity (Findex Link, removed in v10)
     ],
-    version = 9,
+    version = 10,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -254,7 +219,8 @@ interface LinkPeerDao {
         AutoMigration(from = 5, to = 6),
         AutoMigration(from = 6, to = 7),
         AutoMigration(from = 7, to = 8),
-        AutoMigration(from = 8, to = 9)
+        AutoMigration(from = 8, to = 9),
+        AutoMigration(from = 9, to = 10, spec = RemoveFindexLink::class)
     ]
 )
 abstract class FindexDatabase : RoomDatabase() {
@@ -268,5 +234,12 @@ abstract class FindexDatabase : RoomDatabase() {
     abstract fun storageSnapshotDao(): StorageSnapshotDao
     abstract fun pathIndexDao(): PathIndexDao
     abstract fun clipboardDao(): ClipboardDao
-    abstract fun linkPeerDao(): LinkPeerDao
+}
+
+/** v10: Findex Link is gone; drop its peers and the paired computers saved as network servers. */
+@DeleteTable(tableName = "link_peers")
+class RemoveFindexLink : AutoMigrationSpec {
+    override fun onPostMigrate(db: SupportSQLiteDatabase) {
+        db.execSQL("DELETE FROM network_servers WHERE protocol = 'FINDEX'")
+    }
 }

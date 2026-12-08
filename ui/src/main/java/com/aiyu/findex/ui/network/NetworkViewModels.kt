@@ -35,7 +35,6 @@ fun NetworkProtocol.labelRes(): Int = when (this) {
     NetworkProtocol.FTP -> R.string.network_protocol_ftp
     NetworkProtocol.WEBDAV -> R.string.network_protocol_webdav
     NetworkProtocol.WEBDAVS -> R.string.network_protocol_webdavs
-    NetworkProtocol.FINDEX -> R.string.tab_computers
 }
 
 private fun Throwable.networkError() = (this as? NetworkException)?.error ?: NetworkError.UNKNOWN
@@ -56,7 +55,7 @@ class NetworkViewModel @Inject constructor(
 ) : ViewModel() {
 
     // Paired computers are managed in Home > Computers, not edited here.
-    val servers: StateFlow<List<NetworkServer>?> = smb.servers.map { all -> all.filter { it.protocol != NetworkProtocol.FINDEX } }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val servers: StateFlow<List<NetworkServer>?> = smb.servers.map<List<NetworkServer>, List<NetworkServer>?> { it }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _add = MutableStateFlow(AddServerState())
     val add: StateFlow<AddServerState> = _add.asStateFlow()

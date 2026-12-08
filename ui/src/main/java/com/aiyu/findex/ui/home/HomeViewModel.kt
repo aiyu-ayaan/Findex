@@ -40,11 +40,10 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch { libraryRepository.recentFiles(6).collect { r -> _uiState.update { it.copy(recents = r) } } }
         viewModelScope.launch {
             smbRepository.servers.collect { all ->
-                val (computers, shares) = all.partition { it.protocol == NetworkProtocol.FINDEX }
+                val shares = all
                 _uiState.update {
                     it.copy(
                         networkDrives = shares,
-                        computers = computers,
                         selectedTabIndex = if (shares.isEmpty() && it.selectedTabIndex == TAB_NETWORK) TAB_DEVICE else it.selectedTabIndex
                     )
                 }
@@ -74,7 +73,6 @@ class HomeViewModel @Inject constructor(
         _uiState.update { it.copy(selectedTabIndex = index) }
         // Re-check on every visit so a share that dropped (Wi-Fi change, server off) shows as offline.
         if (index == TAB_NETWORK) _uiState.value.networkDrives.forEach { probe(it.id) }
-        if (index == TAB_COMPUTERS) _uiState.value.computers.forEach { probe(it.id) }
     }
 
     suspend fun unlock(id: Long, password: String): NetworkError? =
