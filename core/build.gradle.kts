@@ -19,6 +19,13 @@ android {
         schemaDirectory("$projectDir/schemas")
     }
 
+    // The androidTest APK merges our 16 KB-aligned rebuild and the AAR copy; keep ours, as :app does.
+    packaging {
+        jniLibs {
+            pickFirsts += "**/lib7-Zip-JBinding.so"
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
