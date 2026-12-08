@@ -839,4 +839,46 @@
     <plurals name="sync_notification_progress">
         <item quantity="other">完了: %d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s アーカイブ</string>
+    <string name="sync_edit">同期ルール</string>
+    <string name="sync_rules_subtitle">同期対象、方向、競合時の優先ルール</string>
+    <string name="sync_save_changes">ルールを保存</string>
+    <string name="sync_section_folders">フォルダ</string>
+    <string name="sync_section_direction">方向</string>
+    <string name="sync_section_conflicts">両方でファイルが変更されたとき</string>
+    <string name="sync_section_files">削除とフィルター</string>
+    <string name="sync_dir_two_way">双方向</string>
+    <string name="sync_dir_two_way_desc">新規作成および変更されたファイルが双方向に同期されます。</string>
+    <string name="sync_dir_upload">スマートフォン → サーバー</string>
+    <string name="sync_dir_upload_desc">バックアップ: スマートフォンからファイルを送信します。サーバー側の変更はスマートフォンにコピーされません。</string>
+    <string name="sync_dir_download">サーバー → スマートフォン</string>
+    <string name="sync_dir_download_desc">ミラー: サーバーからファイルを送信します。スマートフォン側の変更は送信されません。</string>
+    <string name="sync_conflict_newer">新しい方を優先</string>
+    <string name="sync_conflict_newer_desc">最後に変更されたコピーで他方を置き換えます。</string>
+    <string name="sync_conflict_keep_both">両方保持</string>
+    <string name="sync_conflict_keep_both_desc">サーバー側のコピーが「名前 (サーバーの日付)」として隣に保存されます。</string>
+    <string name="sync_conflict_phone">スマートフォンを優先</string>
+    <string name="sync_conflict_phone_desc">スマートフォン側のコピーでサーバー側を置き換えます。</string>
+    <string name="sync_conflict_server">サーバーを優先</string>
+    <string name="sync_conflict_server_desc">サーバー側のコピーでスマートフォン側を置き換えます。</string>
+    <string name="sync_conflict_skip">スキップ</string>
+    <string name="sync_conflict_skip_desc">両方ともそのまま残し、競合として報告します。</string>
+    <string name="sync_mirror_deletes">削除を同期</string>
+    <string name="sync_mirror_deletes_desc">一方で削除されたファイルはもう一方からも削除されます（スマートフォンではゴミ箱へ、サーバーでは .findex-deleted へ移動）。オフの場合はコピーして戻されます。</string>
+    <string name="sync_skip_hidden">隠しファイルをスキップ</string>
+    <string name="sync_skip_hidden_desc">.nomedia や .thumbnails など、ドットで始まる名前</string>
+    <string name="sync_excludes">除外</string>
+    <string name="sync_excludes_help">カンマ区切り: * はフォルダ内、** はフォルダをまたいで一致</string>
+    <string name="sync_wifi_only_desc">スケジュール実行は従量制課金でないネットワークを待機します</string>
+    <string name="sync_charging_only">充電中のみ</string>
+    <string name="sync_charging_only_desc">スケジュール実行は電源に接続されるまで待機します</string>
+    <plurals name="sync_downloaded">
+        <item quantity="other">受信: %d</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="other">削除: %d</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="other">競合: %d</item>
+    </plurals>
 </resources>

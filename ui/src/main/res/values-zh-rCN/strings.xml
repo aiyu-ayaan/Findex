@@ -838,4 +838,46 @@
     <plurals name="sync_notification_progress">
         <item quantity="other">已完成：%d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s 压缩包</string>
+    <string name="sync_edit">同步规则</string>
+    <string name="sync_rules_subtitle">同步内容、方向及冲突处理方式</string>
+    <string name="sync_save_changes">保存规则</string>
+    <string name="sync_section_folders">文件夹</string>
+    <string name="sync_section_direction">方向</string>
+    <string name="sync_section_conflicts">当两侧文件均已更改时</string>
+    <string name="sync_section_files">删除与过滤</string>
+    <string name="sync_dir_two_way">双向</string>
+    <string name="sync_dir_two_way_desc">新增和更改的文件将双向同步。</string>
+    <string name="sync_dir_upload">手机 → 服务器</string>
+    <string name="sync_dir_upload_desc">备份：手机发送文件。服务器上的更改不会复制回手机。</string>
+    <string name="sync_dir_download">服务器 → 手机</string>
+    <string name="sync_dir_download_desc">镜像：服务器发送文件。手机上的更改不会上传。</string>
+    <string name="sync_conflict_newer">较新者优先</string>
+    <string name="sync_conflict_newer_desc">最后修改的副本将替换另一侧。</string>
+    <string name="sync_conflict_keep_both">保留两者</string>
+    <string name="sync_conflict_keep_both_desc">服务器的副本将作为“名称 (服务器日期)”保存在旁边。</string>
+    <string name="sync_conflict_phone">手机优先</string>
+    <string name="sync_conflict_phone_desc">手机上的副本将替换服务器上的副本。</string>
+    <string name="sync_conflict_server">服务器优先</string>
+    <string name="sync_conflict_server_desc">服务器上的副本将替换手机上的副本。</string>
+    <string name="sync_conflict_skip">跳过</string>
+    <string name="sync_conflict_skip_desc">保留两侧文件并报告冲突。</string>
+    <string name="sync_mirror_deletes">同步删除</string>
+    <string name="sync_mirror_deletes_desc">一侧删除的文件也会从另一侧移除：手机上移至回收站，服务器上移至 .findex-deleted。关闭时将复制回原处。</string>
+    <string name="sync_skip_hidden">跳过隐藏文件</string>
+    <string name="sync_skip_hidden_desc">以点开头的文件名，如 .nomedia 和 .thumbnails</string>
+    <string name="sync_excludes">排除</string>
+    <string name="sync_excludes_help">用逗号分隔：* 匹配当前文件夹内，** 跨文件夹匹配</string>
+    <string name="sync_wifi_only_desc">计划任务将等待不计费网络后再运行</string>
+    <string name="sync_charging_only">仅在充电时</string>
+    <string name="sync_charging_only_desc">计划任务将等待手机接通电源后再运行</string>
+    <plurals name="sync_downloaded">
+        <item quantity="other">已接收：%d</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="other">已删除：%d</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="other">冲突：%d</item>
+    </plurals>
 </resources>

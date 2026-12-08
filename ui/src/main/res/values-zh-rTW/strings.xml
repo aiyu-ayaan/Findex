@@ -838,4 +838,46 @@
     <plurals name="sync_notification_progress">
         <item quantity="other">已完成：%d</item>
     </plurals>
+    <string name="preview_archive_type">%1$s 壓縮檔</string>
+    <string name="sync_edit">同步規則</string>
+    <string name="sync_rules_subtitle">同步內容、方向及衝突處理方式</string>
+    <string name="sync_save_changes">儲存規則</string>
+    <string name="sync_section_folders">資料夾</string>
+    <string name="sync_section_direction">方向</string>
+    <string name="sync_section_conflicts">當兩側檔案皆已變更時</string>
+    <string name="sync_section_files">刪除與篩選</string>
+    <string name="sync_dir_two_way">雙向</string>
+    <string name="sync_dir_two_way_desc">新增與變更的檔案會雙向同步。</string>
+    <string name="sync_dir_upload">手機 → 伺服器</string>
+    <string name="sync_dir_upload_desc">備份：手機傳送檔案。伺服器上的變更不會複製回手機。</string>
+    <string name="sync_dir_download">伺服器 → 手機</string>
+    <string name="sync_dir_download_desc">鏡像：伺服器傳送檔案。手機上的變更不會上傳。</string>
+    <string name="sync_conflict_newer">較新者優先</string>
+    <string name="sync_conflict_newer_desc">最後變更的複本將取代另一側。</string>
+    <string name="sync_conflict_keep_both">保留兩者</string>
+    <string name="sync_conflict_keep_both_desc">伺服器的複本會以「名稱 (伺服器日期)」另存於旁。</string>
+    <string name="sync_conflict_phone">手機優先</string>
+    <string name="sync_conflict_phone_desc">手機上的複本將取代伺服器上的複本。</string>
+    <string name="sync_conflict_server">伺服器優先</string>
+    <string name="sync_conflict_server_desc">伺服器上的複本將取代手機上的複本。</string>
+    <string name="sync_conflict_skip">略過</string>
+    <string name="sync_conflict_skip_desc">保留兩側檔案並回報衝突。</string>
+    <string name="sync_mirror_deletes">同步刪除</string>
+    <string name="sync_mirror_deletes_desc">一側刪除的檔案也會從另一側移除：手機上移至資源回收筒，伺服器上移至 .findex-deleted。關閉時會複製回原處。</string>
+    <string name="sync_skip_hidden">略過隱藏檔案</string>
+    <string name="sync_skip_hidden_desc">以點開頭的名稱，例如 .nomedia 和 .thumbnails</string>
+    <string name="sync_excludes">排除</string>
+    <string name="sync_excludes_help">以逗號分隔：* 符合資料夾內項目，** 跨資料夾符合</string>
+    <string name="sync_wifi_only_desc">排程執行會等待非計量網路連線</string>
+    <string name="sync_charging_only">僅在充電時</string>
+    <string name="sync_charging_only_desc">排程執行會等待手機接上電源</string>
+    <plurals name="sync_downloaded">
+        <item quantity="other">已接收：%d</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="other">已刪除：%d</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="other">衝突：%d</item>
+    </plurals>
 </resources>
