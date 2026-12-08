@@ -6,16 +6,18 @@ import com.aiyu.findex.core.network.NetworkError
 import com.aiyu.findex.core.network.NetworkException
 import com.aiyu.findex.core.network.NetworkProtocol
 import com.aiyu.findex.core.network.NetworkServer
+import com.aiyu.findex.core.network.SmbDiscovery
 import com.aiyu.findex.core.network.SmbRepository
+import com.aiyu.findex.core.network.SmbScan
 import com.aiyu.findex.ui.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -51,11 +53,14 @@ data class AddServerState(val isConnecting: Boolean = false, val error: NetworkE
 
 @HiltViewModel
 class NetworkViewModel @Inject constructor(
-    private val smb: SmbRepository
+    private val smb: SmbRepository,
+    private val discovery: SmbDiscovery
 ) : ViewModel() {
 
-    // Paired computers are managed in Home > Computers, not edited here.
-    val servers: StateFlow<List<NetworkServer>?> = smb.servers.map<List<NetworkServer>, List<NetworkServer>?> { it }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    /** SMB servers on the LAN; scanning runs while collected. */
+    fun nearby(): Flow<SmbScan> = discovery.discover()
+
+    val servers: StateFlow<List<NetworkServer>?> = smb.servers.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private val _add = MutableStateFlow(AddServerState())
     val add: StateFlow<AddServerState> = _add.asStateFlow()

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -35,7 +36,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.graphics.Color
@@ -87,6 +90,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import com.aiyu.findex.core.network.NetworkError
 import com.aiyu.findex.core.network.NetworkProtocol
+import com.aiyu.findex.core.network.SmbScan
 import com.aiyu.findex.core.network.NetworkServer
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.components.ShapeIcon
@@ -427,6 +431,29 @@ fun AddServerSheet(viewModel: NetworkViewModel, editing: NetworkServer? = null, 
                 keyboardType = KeyboardType.Uri,
                 enabled = !state.isConnecting
             )
+
+            // New SMB servers only: scan the LAN while the sheet is open, tap a result to fill the host.
+            if (editing == null && selectedBase == NetworkProtocol.SMB) {
+                val scan by remember { viewModel.nearby() }.collectAsStateWithLifecycle(SmbScan())
+                Text(stringResource(R.string.network_nearby), style = MaterialTheme.typography.titleSmall)
+                if (scan.scanning) LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth())
+                if (scan.hosts.isEmpty() && !scan.scanning) {
+                    Text(stringResource(R.string.network_nearby_none), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Dimens.sm)) {
+                    scan.hosts.forEach { found ->
+                        SuggestionChip(
+                            onClick = {
+                                host = found.host
+                                if (name.isBlank() && found.name != found.host) name = found.name
+                            },
+                            enabled = !state.isConnecting,
+                            label = { Text(if (found.name == found.host) found.host else "${found.name} · ${found.host}", maxLines = 1) },
+                            icon = { Icon(Icons.Rounded.Dns, contentDescription = null, modifier = Modifier.size(18.dp)) }
+                        )
+                    }
+                }
+            }
 
             OutlinedTextField(
                 value = portText,

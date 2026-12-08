@@ -467,6 +467,8 @@
     <string name="network_field_name">Display name (optional)</string>
     <string name="network_field_host">Host or IP address</string>
     <string name="network_field_host_help">For example 192.168.1.20 or my-nas.local</string>
+    <string name="network_nearby">Nearby servers</string>
+    <string name="network_nearby_none">No SMB servers found on this network</string>
     <string name="network_field_port">Port (optional)</string>
     <string name="network_field_port_default">Default %1$d</string>
     <string name="network_field_share">Share name</string>
