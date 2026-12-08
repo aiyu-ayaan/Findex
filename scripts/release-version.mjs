@@ -72,6 +72,7 @@ function selfCheck() {
   eq('0.0.1', 'alpha', '0.0.2-alpha.1')
   eq('0.0.1', 'feat', '0.1.0')
   eq('0.1.0', 'major', '1.0.0')
+  eq('0.0.1-alpha.7', 'major', '1.0.0')
   eq('0.0.2-beta.1', 'fix', '0.0.3')
   eq('0.0.2-alpha.3', 'patch', '0.0.2-alpha.3')
   throws(() => nextVersion('0.0.1', 'stable'), /already stable/)
