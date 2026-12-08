@@ -673,6 +673,12 @@
     <string name="viewer_audio_repeat">Ulangi</string>
     <string name="viewer_audio_shuffle">Acak</string>
     <string name="viewer_audio_queue">Antrean</string>
+    <string name="viewer_audio_now_playing">Sedang diputar</string>
+    <string name="cleaner_hub_title">Pembersih</string>
+    <string name="cleaner_hub_subtitle">Semua yang mengosongkan ruang, di satu tempat</string>
+    <string name="cleaner_hub_apps">Media aplikasi</string>
+    <string name="cleaner_hub_files">Temukan pemakan ruang</string>
+    <string name="large_files_desc">File besar dan lama yang layak ditinjau ulang</string>
     <string name="viewer_audio_error">Tidak dapat memutar file ini</string>
     <string name="viewer_text_error">Tidak dapat membaca atau menyimpan file ini</string>
     <!-- END viewers -->
@@ -788,4 +794,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Disalin. Buka folder lalu ketuk Tempel.</string>
     <string name="clipboard_cut_hint">Dipotong. Buka folder lalu ketuk Pindahkan ke sini.</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">Komputer</string>
+    <string name="link_this_phone">Ponsel ini</string>
+    <string name="link_visible">Izinkan komputer terhubung</string>
+    <string name="link_visible_off">Komputer yang dipasangkan dapat menelusuri ponsel ini dan mengirim file ke ponsel ini saat fitur ini aktif.</string>
+    <string name="link_visible_starting">Memulai…</string>
+    <string name="link_visible_on">Dapat dijangkau di %1$s</string>
+    <string name="link_no_network">Hubungkan ke Wi-Fi atau nyalakan hotspot terlebih dahulu.</string>
+    <string name="link_paired">Komputer yang dipasangkan</string>
+    <string name="link_nearby">Di sekitar</string>
+    <string name="link_searching">Mencari komputer yang menjalankan Findex di jaringan ini…</string>
+    <string name="link_none_paired">Belum ada komputer. Instal Findex di PC Anda, lalu pasangkan di sini.</string>
+    <string name="link_pair_by_address">Pasangkan dengan alamat</string>
+    <string name="link_scan_qr">Pindai kode QR</string>
+    <string name="link_scan_prompt">Arahkan ke kode QR di Findex pada PC Anda (⋯ &gt; Pasangkan ponsel)</string>
+    <string name="link_camera_denied">Findex memerlukan kamera untuk memindai kode pemasangan. Izinkan di Pengaturan, atau pasangkan dengan alamat.</string>
+    <string name="link_camera_error">Kamera tidak dapat dimulai. Pasangkan dengan alamat saja.</string>
+    <string name="link_qr_invalid">Kode QR tersebut bukan kode pemasangan Findex.</string>
+    <string name="link_address_label">Alamat komputer (IP atau IP:port)</string>
+    <string name="link_pair">Pasangkan</string>
+    <string name="link_pairing">Menghubungkan…</string>
+    <string name="link_check_code_title">Periksa kode</string>
+    <string name="link_check_code">Pasangkan hanya jika %1$s menampilkan kode yang sama. Lalu terima juga di komputer.</string>
+    <string name="link_waiting">Menunggu komputer menerima…</string>
+    <string name="link_paired_with">Dipasangkan dengan %1$s</string>
+    <string name="link_err_unreachable">Tidak dapat menjangkau komputer. Pastikan Findex terbuka di komputer tersebut dan berada di jaringan yang sama.</string>
+    <string name="link_err_declined">Komputer menolak, atau kode tidak cocok. Tidak ada yang dipasangkan.</string>
+    <string name="link_err_identity">Identitas komputer tidak valid. Tidak ada yang dipasangkan.</string>
+    <string name="link_request_title">Permintaan pemasangan</string>
+    <string name="link_request_text">%1$s ingin berpasangan dengan ponsel ini. Komputer yang dipasangkan dapat menelusuri file Anda dan mengirimi Anda file. Pasangkan hanya jika menampilkan kode ini:</string>
+    <string name="link_decline">Tolak</string>
+    <string name="link_send_text">Kirim teks</string>
+    <string name="link_send_text_hint">Teks atau tautan</string>
+    <string name="link_text_sent">Terkirim ke %1$s</string>
+    <string name="link_unpair">Putuskan pasangan</string>
+    <string name="link_unpair_confirm">Putuskan pasangan %1$s? Komputer tersebut tidak lagi dapat menelusuri ponsel ini, dan ponsel ini tidak lagi dapat membukanya.</string>
+    <string name="link_received">%1$s mengirim %2$s · di Download/Findex</string>
+    <string name="link_text_received">%1$s mengirim teks (disalin)</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">Komputer dapat terhubung</string>
+    <string name="link_stop">Hentikan</string>
+    <string name="action_send_to_computer">Kirim ke komputer</string>
+    <string name="link_choose_computer">Kirim ke komputer mana?</string>
+    <string name="link_send">Kirim</string>
+    <string name="about_desktop">Findex untuk desktop</string>
+    <string name="about_desktop_subtitle">Linux dan Windows · pasangkan untuk menelusuri ponsel ini dari PC Anda</string>
 </resources>

@@ -673,6 +673,12 @@
     <string name="viewer_audio_repeat">반복</string>
     <string name="viewer_audio_shuffle">셔플</string>
     <string name="viewer_audio_queue">대기열</string>
+    <string name="viewer_audio_now_playing">지금 재생 중</string>
+    <string name="cleaner_hub_title">정리</string>
+    <string name="cleaner_hub_subtitle">저장 공간을 확보하는 모든 기능을 한곳에서</string>
+    <string name="cleaner_hub_apps">앱 미디어</string>
+    <string name="cleaner_hub_files">용량 차지 파일 찾기</string>
+    <string name="large_files_desc">다시 살펴볼 만한 크고 오래된 파일</string>
     <string name="viewer_audio_error">이 파일을 재생할 수 없습니다</string>
     <string name="viewer_text_error">이 파일을 읽거나 저장할 수 없습니다</string>
     <!-- END viewers -->
@@ -788,4 +794,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">복사했습니다. 폴더를 열고 붙여넣기를 누르세요.</string>
     <string name="clipboard_cut_hint">잘라냈습니다. 폴더를 열고 여기로 이동을 누르세요.</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">컴퓨터</string>
+    <string name="link_this_phone">이 휴대전화</string>
+    <string name="link_visible">컴퓨터 연결 허용</string>
+    <string name="link_visible_off">켜져 있는 동안 페어링된 컴퓨터가 이 휴대전화를 탐색하고 파일을 보낼 수 있습니다.</string>
+    <string name="link_visible_starting">시작하는 중…</string>
+    <string name="link_visible_on">%1$s에서 연결 가능</string>
+    <string name="link_no_network">먼저 Wi-Fi에 연결하거나 핫스팟을 켜세요.</string>
+    <string name="link_paired">페어링된 컴퓨터</string>
+    <string name="link_nearby">주변</string>
+    <string name="link_searching">이 네트워크에서 Findex가 실행 중인 컴퓨터를 찾는 중…</string>
+    <string name="link_none_paired">아직 컴퓨터가 없습니다. PC에 Findex를 설치한 다음 여기에서 페어링하세요.</string>
+    <string name="link_pair_by_address">주소로 페어링</string>
+    <string name="link_scan_qr">QR 코드 스캔</string>
+    <string name="link_scan_prompt">PC의 Findex에 표시된 QR 코드(⋯ &gt; 휴대전화 페어링)를 비추세요</string>
+    <string name="link_camera_denied">페어링 코드를 스캔하려면 카메라 권한이 필요합니다. 설정에서 허용하거나 주소로 페어링하세요.</string>
+    <string name="link_camera_error">카메라를 시작할 수 없습니다. 대신 주소로 페어링하세요.</string>
+    <string name="link_qr_invalid">Findex 페어링 QR 코드가 아닙니다.</string>
+    <string name="link_address_label">컴퓨터 주소(IP 또는 IP:포트)</string>
+    <string name="link_pair">페어링</string>
+    <string name="link_pairing">연결 중…</string>
+    <string name="link_check_code_title">코드 확인</string>
+    <string name="link_check_code">%1$s에 같은 코드가 표시된 경우에만 페어링하세요. 그런 다음 컴퓨터에서도 수락하세요.</string>
+    <string name="link_waiting">컴퓨터의 수락을 기다리는 중…</string>
+    <string name="link_paired_with">%1$s와(과) 페어링됨</string>
+    <string name="link_err_unreachable">컴퓨터에 연결할 수 없습니다. 컴퓨터에서 Findex가 열려 있고 같은 네트워크에 있는지 확인하세요.</string>
+    <string name="link_err_declined">컴퓨터가 거절했거나 코드가 일치하지 않습니다. 페어링되지 않았습니다.</string>
+    <string name="link_err_identity">컴퓨터의 신원을 확인할 수 없습니다. 페어링되지 않았습니다.</string>
+    <string name="link_request_title">페어링 요청</string>
+    <string name="link_request_text">%1$s이(가) 이 휴대전화와 페어링하려고 합니다. 페어링된 컴퓨터는 파일을 탐색하고 파일을 보낼 수 있습니다. 이 코드가 표시된 경우에만 페어링하세요:</string>
+    <string name="link_decline">거절</string>
+    <string name="link_send_text">텍스트 보내기</string>
+    <string name="link_send_text_hint">텍스트 또는 링크</string>
+    <string name="link_text_sent">%1$s(으)로 보냄</string>
+    <string name="link_unpair">페어링 해제</string>
+    <string name="link_unpair_confirm">%1$s의 페어링을 해제할까요? 더 이상 이 휴대전화를 탐색할 수 없으며 이 휴대전화에서도 열 수 없게 됩니다.</string>
+    <string name="link_received">%1$s이(가) %2$s을(를) 보냄 · Download/Findex</string>
+    <string name="link_text_received">%1$s이(가) 텍스트를 보냄(복사됨)</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">컴퓨터 연결 가능</string>
+    <string name="link_stop">중지</string>
+    <string name="action_send_to_computer">컴퓨터로 보내기</string>
+    <string name="link_choose_computer">어느 컴퓨터로 보낼까요?</string>
+    <string name="link_send">보내기</string>
+    <string name="about_desktop">데스크톱용 Findex</string>
+    <string name="about_desktop_subtitle">Linux 및 Windows · 페어링하여 PC에서 이 휴대전화 탐색</string>
 </resources>

@@ -688,6 +688,12 @@
     <string name="viewer_audio_repeat">Répéter</string>
     <string name="viewer_audio_shuffle">Aléatoire</string>
     <string name="viewer_audio_queue">File d\'attente</string>
+    <string name="viewer_audio_now_playing">Lecture en cours</string>
+    <string name="cleaner_hub_title">Nettoyeur</string>
+    <string name="cleaner_hub_subtitle">Tout ce qui libère de l\'espace, au même endroit</string>
+    <string name="cleaner_hub_apps">Médias des apps</string>
+    <string name="cleaner_hub_files">Trouver les fichiers volumineux</string>
+    <string name="large_files_desc">Fichiers volumineux et anciens qui méritent un coup d\'œil</string>
     <string name="viewer_audio_error">Impossible de lire ce fichier</string>
     <string name="viewer_text_error">Impossible de lire ou d\'enregistrer ce fichier</string>
     <!-- END viewers -->
@@ -804,4 +810,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Copié. Ouvrez un dossier et appuyez sur Coller.</string>
     <string name="clipboard_cut_hint">Coupé. Ouvrez un dossier et appuyez sur Déplacer ici.</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">Ordinateurs</string>
+    <string name="link_this_phone">Ce téléphone</string>
+    <string name="link_visible">Autoriser la connexion des ordinateurs</string>
+    <string name="link_visible_off">Les ordinateurs associés peuvent parcourir ce téléphone et lui envoyer des fichiers tant que cette option est activée.</string>
+    <string name="link_visible_starting">Démarrage…</string>
+    <string name="link_visible_on">Joignable sur %1$s</string>
+    <string name="link_no_network">Connectez-vous d\'abord au Wi-Fi ou activez le point d\'accès.</string>
+    <string name="link_paired">Ordinateurs associés</string>
+    <string name="link_nearby">À proximité</string>
+    <string name="link_searching">Recherche d\'ordinateurs exécutant Findex sur ce réseau…</string>
+    <string name="link_none_paired">Aucun ordinateur pour le moment. Installez Findex sur votre PC, puis associez-le ici.</string>
+    <string name="link_pair_by_address">Associer par adresse</string>
+    <string name="link_scan_qr">Scanner un code QR</string>
+    <string name="link_scan_prompt">Visez le code QR dans Findex sur votre PC (⋯ &gt; Associer un téléphone)</string>
+    <string name="link_camera_denied">Findex a besoin de l\'appareil photo pour scanner le code d\'association. Autorisez-le dans les Paramètres ou associez par adresse.</string>
+    <string name="link_camera_error">L\'appareil photo n\'a pas pu démarrer. Associez plutôt par adresse.</string>
+    <string name="link_qr_invalid">Ce code QR n\'est pas un code d\'association Findex.</string>
+    <string name="link_address_label">Adresse de l\'ordinateur (IP ou IP:port)</string>
+    <string name="link_pair">Associer</string>
+    <string name="link_pairing">Connexion…</string>
+    <string name="link_check_code_title">Vérifiez le code</string>
+    <string name="link_check_code">N\'associez que si %1$s affiche le même code. Acceptez ensuite également sur l\'ordinateur.</string>
+    <string name="link_waiting">En attente de l\'acceptation sur l\'ordinateur…</string>
+    <string name="link_paired_with">Associé à %1$s</string>
+    <string name="link_err_unreachable">Impossible de joindre l\'ordinateur. Vérifiez que Findex y est ouvert et sur le même réseau.</string>
+    <string name="link_err_declined">L\'ordinateur a refusé ou les codes ne correspondaient pas. Rien n\'a été associé.</string>
+    <string name="link_err_identity">L\'identité de l\'ordinateur n\'a pas pu être vérifiée. Rien n\'a été associé.</string>
+    <string name="link_request_title">Demande d\'association</string>
+    <string name="link_request_text">%1$s souhaite s\'associer à ce téléphone. Les ordinateurs associés peuvent parcourir vos fichiers et vous en envoyer. N\'associez que s\'il affiche ce code :</string>
+    <string name="link_decline">Refuser</string>
+    <string name="link_send_text">Envoyer du texte</string>
+    <string name="link_send_text_hint">Texte ou lien</string>
+    <string name="link_text_sent">Envoyé à %1$s</string>
+    <string name="link_unpair">Dissocier</string>
+    <string name="link_unpair_confirm">Dissocier %1$s ? Il ne pourra plus parcourir ce téléphone et ce téléphone ne pourra plus l\'ouvrir.</string>
+    <string name="link_received">%1$s a envoyé %2$s · dans Download/Findex</string>
+    <string name="link_text_received">%1$s a envoyé du texte (copié)</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">Les ordinateurs peuvent se connecter</string>
+    <string name="link_stop">Arrêter</string>
+    <string name="action_send_to_computer">Envoyer à l\'ordinateur</string>
+    <string name="link_choose_computer">Envoyer à quel ordinateur ?</string>
+    <string name="link_send">Envoyer</string>
+    <string name="about_desktop">Findex pour ordinateur</string>
+    <string name="about_desktop_subtitle">Linux et Windows · associez-le pour parcourir ce téléphone depuis votre PC</string>
 </resources>

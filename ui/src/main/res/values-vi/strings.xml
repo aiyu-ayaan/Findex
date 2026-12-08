@@ -675,6 +675,12 @@
     <string name="viewer_audio_repeat">Lặp lại</string>
     <string name="viewer_audio_shuffle">Trộn bài</string>
     <string name="viewer_audio_queue">Hàng đợi</string>
+    <string name="viewer_audio_now_playing">Đang phát</string>
+    <string name="cleaner_hub_title">Dọn dẹp</string>
+    <string name="cleaner_hub_subtitle">Mọi công cụ giải phóng dung lượng, ở cùng một nơi</string>
+    <string name="cleaner_hub_apps">Phương tiện ứng dụng</string>
+    <string name="cleaner_hub_files">Tìm tệp chiếm nhiều dung lượng</string>
+    <string name="large_files_desc">Các tệp lớn và cũ đáng để xem lại</string>
     <string name="viewer_audio_error">Không thể phát tệp này</string>
     <string name="viewer_text_error">Không thể đọc hoặc lưu tệp này</string>
     <!-- END viewers -->
@@ -790,4 +796,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Đã sao chép. Mở một thư mục rồi nhấn Dán.</string>
     <string name="clipboard_cut_hint">Đã cắt. Mở một thư mục rồi nhấn Di chuyển tới đây.</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">Máy tính</string>
+    <string name="link_this_phone">Điện thoại này</string>
+    <string name="link_visible">Cho phép máy tính kết nối</string>
+    <string name="link_visible_off">Máy tính đã ghép nối có thể duyệt điện thoại này và gửi tệp tới đây khi tính năng này đang bật.</string>
+    <string name="link_visible_starting">Đang khởi động…</string>
+    <string name="link_visible_on">Có thể kết nối tại %1$s</string>
+    <string name="link_no_network">Hãy kết nối Wi-Fi hoặc bật điểm phát sóng trước.</string>
+    <string name="link_paired">Máy tính đã ghép nối</string>
+    <string name="link_nearby">Ở gần</string>
+    <string name="link_searching">Đang tìm máy tính chạy Findex trên mạng này…</string>
+    <string name="link_none_paired">Chưa có máy tính nào. Hãy cài đặt Findex trên PC của bạn, rồi ghép nối tại đây.</string>
+    <string name="link_pair_by_address">Ghép nối bằng địa chỉ</string>
+    <string name="link_scan_qr">Quét mã QR</string>
+    <string name="link_scan_prompt">Hướng camera vào mã QR trong Findex trên PC của bạn (⋯ &gt; Ghép nối điện thoại)</string>
+    <string name="link_camera_denied">Findex cần quyền truy cập máy ảnh để quét mã ghép nối. Hãy cấp quyền trong Cài đặt hoặc ghép nối bằng địa chỉ.</string>
+    <string name="link_camera_error">Không thể khởi động máy ảnh. Hãy ghép nối bằng địa chỉ.</string>
+    <string name="link_qr_invalid">Mã QR đó không phải là mã ghép nối Findex.</string>
+    <string name="link_address_label">Địa chỉ máy tính (IP hoặc IP:port)</string>
+    <string name="link_pair">Ghép nối</string>
+    <string name="link_pairing">Đang kết nối…</string>
+    <string name="link_check_code_title">Kiểm tra mã</string>
+    <string name="link_check_code">Chỉ ghép nối nếu %1$s hiển thị cùng mã này. Sau đó cũng nhấn chấp nhận trên máy tính.</string>
+    <string name="link_waiting">Đang chờ máy tính chấp nhận…</string>
+    <string name="link_paired_with">Đã ghép nối với %1$s</string>
+    <string name="link_err_unreachable">Không thể kết nối tới máy tính. Hãy kiểm tra xem Findex đã mở trên máy tính và ở cùng mạng chưa.</string>
+    <string name="link_err_declined">Máy tính đã từ chối hoặc mã không khớp. Chưa có thiết bị nào được ghép nối.</string>
+    <string name="link_err_identity">Không xác minh được danh tính của máy tính. Chưa có thiết bị nào được ghép nối.</string>
+    <string name="link_request_title">Yêu cầu ghép nối</string>
+    <string name="link_request_text">%1$s muốn ghép nối với điện thoại này. Máy tính đã ghép nối có thể duyệt tệp của bạn và gửi tệp cho bạn. Chỉ ghép nối nếu thiết bị đó hiển thị mã này:</string>
+    <string name="link_decline">Từ chối</string>
+    <string name="link_send_text">Gửi văn bản</string>
+    <string name="link_send_text_hint">Văn bản hoặc liên kết</string>
+    <string name="link_text_sent">Đã gửi tới %1$s</string>
+    <string name="link_unpair">Hủy ghép nối</string>
+    <string name="link_unpair_confirm">Hủy ghép nối với %1$s? Thiết bị đó sẽ không thể duyệt điện thoại này nữa và điện thoại này cũng không thể mở thiết bị đó nữa.</string>
+    <string name="link_received">%1$s đã gửi %2$s · trong Download/Findex</string>
+    <string name="link_text_received">%1$s đã gửi văn bản (đã sao chép)</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">Máy tính có thể kết nối</string>
+    <string name="link_stop">Dừng</string>
+    <string name="action_send_to_computer">Gửi tới máy tính</string>
+    <string name="link_choose_computer">Gửi tới máy tính nào?</string>
+    <string name="link_send">Gửi</string>
+    <string name="about_desktop">Findex cho máy tính</string>
+    <string name="about_desktop_subtitle">Linux và Windows · ghép nối để duyệt điện thoại này từ PC của bạn</string>
 </resources>

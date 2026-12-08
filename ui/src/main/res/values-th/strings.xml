@@ -675,6 +675,12 @@
     <string name="viewer_audio_repeat">เล่นซ้ำ</string>
     <string name="viewer_audio_shuffle">สุ่ม</string>
     <string name="viewer_audio_queue">คิว</string>
+    <string name="viewer_audio_now_playing">กำลังเล่น</string>
+    <string name="cleaner_hub_title">ตัวล้าง</string>
+    <string name="cleaner_hub_subtitle">ทุกอย่างที่ช่วยเพิ่มพื้นที่ว่าง รวมไว้ในที่เดียว</string>
+    <string name="cleaner_hub_apps">สื่อของแอป</string>
+    <string name="cleaner_hub_files">ค้นหาไฟล์กินพื้นที่</string>
+    <string name="large_files_desc">ไฟล์ขนาดใหญ่และไฟล์เก่าที่ควรตรวจสอบอีกครั้ง</string>
     <string name="viewer_audio_error">ไม่สามารถเล่นไฟล์นี้ได้</string>
     <string name="viewer_text_error">ไม่สามารถอ่านหรือบันทึกไฟล์นี้ได้</string>
     <!-- END viewers -->
@@ -790,4 +796,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">คัดลอกแล้ว เปิดโฟลเดอร์แล้วแตะวาง</string>
     <string name="clipboard_cut_hint">ตัดแล้ว เปิดโฟลเดอร์แล้วแตะย้ายมาที่นี่</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">คอมพิวเตอร์</string>
+    <string name="link_this_phone">โทรศัพท์เครื่องนี้</string>
+    <string name="link_visible">อนุญาตให้คอมพิวเตอร์เชื่อมต่อ</string>
+    <string name="link_visible_off">คอมพิวเตอร์ที่จับคู่ไว้สามารถเรียกดูโทรศัพท์เครื่องนี้และส่งไฟล์มาได้ขณะที่เปิดใช้งาน</string>
+    <string name="link_visible_starting">กำลังเริ่ม…</string>
+    <string name="link_visible_on">เข้าถึงได้ที่ %1$s</string>
+    <string name="link_no_network">เชื่อมต่อ Wi-Fi หรือเปิดฮอตสปอตก่อน</string>
+    <string name="link_paired">คอมพิวเตอร์ที่จับคู่แล้ว</string>
+    <string name="link_nearby">ใกล้เคียง</string>
+    <string name="link_searching">กำลังค้นหาคอมพิวเตอร์ที่เปิดใช้งาน Findex บนเครือข่ายนี้…</string>
+    <string name="link_none_paired">ยังไม่มีคอมพิวเตอร์ ติดตั้ง Findex บนพีซีของคุณ แล้วจับคู่ที่นี่</string>
+    <string name="link_pair_by_address">จับคู่ด้วยที่อยู่</string>
+    <string name="link_scan_qr">สแกนรหัส QR</string>
+    <string name="link_scan_prompt">เล็งไปที่รหัส QR ใน Findex บนพีซีของคุณ (⋯ &gt; จับคู่โทรศัพท์)</string>
+    <string name="link_camera_denied">Findex ต้องการสิทธิ์ใช้กล้องเพื่อสแกนรหัสจับคู่ อนุญาตในการตั้งค่า หรือจับคู่ด้วยที่อยู่</string>
+    <string name="link_camera_error">ไม่สามารถเริ่มการทำงานของกล้องได้ โปรดจับคู่ด้วยที่อยู่แทน</string>
+    <string name="link_qr_invalid">รหัส QR นั้นไม่ใช่รหัสจับคู่ของ Findex</string>
+    <string name="link_address_label">ที่อยู่คอมพิวเตอร์ (IP หรือ IP:port)</string>
+    <string name="link_pair">จับคู่</string>
+    <string name="link_pairing">กำลังเชื่อมต่อ…</string>
+    <string name="link_check_code_title">ตรวจสอบรหัส</string>
+    <string name="link_check_code">จับคู่เฉพาะเมื่อ %1$s แสดงรหัสเดียวกัน จากนั้นกดยอมรับบนคอมพิวเตอร์ด้วย</string>
+    <string name="link_waiting">กำลังรอให้คอมพิวเตอร์ตอบรับ…</string>
+    <string name="link_paired_with">จับคู่กับ %1$s แล้ว</string>
+    <string name="link_err_unreachable">ไม่สามารถเชื่อมต่อคอมพิวเตอร์ได้ ตรวจสอบว่าเปิด Findex อยู่และอยู่ในเครือข่ายเดียวกัน</string>
+    <string name="link_err_declined">คอมพิวเตอร์ปฏิเสธ หรือรหัสไม่ตรงกัน ไม่มีการจับคู่เกิดขึ้น</string>
+    <string name="link_err_identity">การยืนยันตัวตนของคอมพิวเตอร์ไม่ผ่าน ไม่มีการจับคู่เกิดขึ้น</string>
+    <string name="link_request_title">คำขอจับคู่</string>
+    <string name="link_request_text">%1$s ต้องการจับคู่กับโทรศัพท์เครื่องนี้ คอมพิวเตอร์ที่จับคู่ไว้สามารถเรียกดูไฟล์ของคุณและส่งไฟล์มาให้คุณได้ จับคู่เฉพาะเมื่อแสดงรหัสนี้:</string>
+    <string name="link_decline">ปฏิเสธ</string>
+    <string name="link_send_text">ส่งข้อความ</string>
+    <string name="link_send_text_hint">ข้อความหรือลิงก์</string>
+    <string name="link_text_sent">ส่งไปยัง %1$s แล้ว</string>
+    <string name="link_unpair">ยกเลิกการจับคู่</string>
+    <string name="link_unpair_confirm">ยกเลิกการจับคู่กับ %1$s หรือไม่ คอมพิวเตอร์ดังกล่าวจะไม่สามารถเรียกดูโทรศัพท์เครื่องนี้ได้อีก และโทรศัพท์เครื่องนี้จะไม่สามารถเปิดดูได้อีกเช่นกัน</string>
+    <string name="link_received">%1$s ส่ง %2$s · ใน Download/Findex</string>
+    <string name="link_text_received">%1$s ส่งข้อความ (คัดลอกแล้ว)</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">คอมพิวเตอร์สามารถเชื่อมต่อได้</string>
+    <string name="link_stop">หยุด</string>
+    <string name="action_send_to_computer">ส่งไปยังคอมพิวเตอร์</string>
+    <string name="link_choose_computer">ส่งไปยังคอมพิวเตอร์เครื่องใด</string>
+    <string name="link_send">ส่ง</string>
+    <string name="about_desktop">Findex สำหรับเดสก์ท็อป</string>
+    <string name="about_desktop_subtitle">Linux และ Windows · จับคู่เพื่อเรียกดูโทรศัพท์เครื่องนี้จากพีซีของคุณ</string>
 </resources>

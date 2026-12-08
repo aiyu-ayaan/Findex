@@ -688,6 +688,12 @@
     <string name="viewer_audio_repeat">Wiederholen</string>
     <string name="viewer_audio_shuffle">Zufallswiedergabe</string>
     <string name="viewer_audio_queue">Warteschlange</string>
+    <string name="viewer_audio_now_playing">Wird abgespielt</string>
+    <string name="cleaner_hub_title">Bereinigung</string>
+    <string name="cleaner_hub_subtitle">Alles, was Speicherplatz freigibt, an einem Ort</string>
+    <string name="cleaner_hub_apps">App-Medien</string>
+    <string name="cleaner_hub_files">Speicherfresser finden</string>
+    <string name="large_files_desc">Große und alte Dateien, die einen zweiten Blick wert sind</string>
     <string name="viewer_audio_error">Diese Datei konnte nicht abgespielt werden</string>
     <string name="viewer_text_error">Diese Datei konnte nicht gelesen oder gespeichert werden</string>
     <!-- END viewers -->
@@ -804,4 +810,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Kopiert. Öffne einen Ordner und tippe auf Einfügen.</string>
     <string name="clipboard_cut_hint">Ausgeschnitten. Öffne einen Ordner und tippe auf Hierher verschieben.</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">Computer</string>
+    <string name="link_this_phone">Dieses Telefon</string>
+    <string name="link_visible">Computer verbinden lassen</string>
+    <string name="link_visible_off">Gekoppelte Computer können dieses Telefon durchsuchen und ihm Dateien senden, solange dies aktiviert ist.</string>
+    <string name="link_visible_starting">Wird gestartet…</string>
+    <string name="link_visible_on">Erreichbar unter %1$s</string>
+    <string name="link_no_network">Verbinde dich zuerst mit dem WLAN oder aktiviere den Hotspot.</string>
+    <string name="link_paired">Gekoppelte Computer</string>
+    <string name="link_nearby">In der Nähe</string>
+    <string name="link_searching">Suche nach Computern mit Findex in diesem Netzwerk…</string>
+    <string name="link_none_paired">Noch keine Computer. Installiere Findex auf deinem PC und kopple ihn hier.</string>
+    <string name="link_pair_by_address">Über Adresse koppeln</string>
+    <string name="link_scan_qr">QR-Code scannen</string>
+    <string name="link_scan_prompt">Richte die Kamera auf den QR-Code in Findex auf deinem PC (⋯ &gt; Telefon koppeln)</string>
+    <string name="link_camera_denied">Findex benötigt die Kamera, um den Kopplungscode zu scannen. Erlaube den Zugriff in den Einstellungen oder kopple über die Adresse.</string>
+    <string name="link_camera_error">Die Kamera konnte nicht gestartet werden. Kopple stattdessen über die Adresse.</string>
+    <string name="link_qr_invalid">Dieser QR-Code ist kein Findex-Kopplungscode.</string>
+    <string name="link_address_label">Computeradresse (IP oder IP:Port)</string>
+    <string name="link_pair">Koppeln</string>
+    <string name="link_pairing">Wird verbunden…</string>
+    <string name="link_check_code_title">Code prüfen</string>
+    <string name="link_check_code">Kopple nur, wenn %1$s denselben Code anzeigt. Bestätige dann auch auf dem Computer.</string>
+    <string name="link_waiting">Warte auf Bestätigung vom Computer…</string>
+    <string name="link_paired_with">Gekoppelt mit %1$s</string>
+    <string name="link_err_unreachable">Der Computer konnte nicht erreicht werden. Prüfe, ob Findex dort geöffnet und im selben Netzwerk ist.</string>
+    <string name="link_err_declined">Der Computer hat abgelehnt oder die Codes stimmten nicht überein. Es wurde nichts gekoppelt.</string>
+    <string name="link_err_identity">Die Identität des Computers konnte nicht bestätigt werden. Es wurde nichts gekoppelt.</string>
+    <string name="link_request_title">Kopplungsanfrage</string>
+    <string name="link_request_text">%1$s möchte sich mit diesem Telefon koppeln. Gekoppelte Computer können deine Dateien durchsuchen und dir Dateien senden. Kopple nur, wenn dieser Code angezeigt wird:</string>
+    <string name="link_decline">Ablehnen</string>
+    <string name="link_send_text">Text senden</string>
+    <string name="link_send_text_hint">Text oder Link</string>
+    <string name="link_text_sent">An %1$s gesendet</string>
+    <string name="link_unpair">Entkoppeln</string>
+    <string name="link_unpair_confirm">%1$s entkoppeln? Der Computer kann dieses Telefon dann nicht mehr durchsuchen und dieses Telefon kann ihn nicht mehr öffnen.</string>
+    <string name="link_received">%1$s hat %2$s gesendet · in Download/Findex</string>
+    <string name="link_text_received">%1$s hat Text gesendet (kopiert)</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">Computer können sich verbinden</string>
+    <string name="link_stop">Stoppen</string>
+    <string name="action_send_to_computer">An Computer senden</string>
+    <string name="link_choose_computer">An welchen Computer senden?</string>
+    <string name="link_send">Senden</string>
+    <string name="about_desktop">Findex für Desktop</string>
+    <string name="about_desktop_subtitle">Linux und Windows · koppeln, um dieses Telefon vom PC aus zu durchsuchen</string>
 </resources>

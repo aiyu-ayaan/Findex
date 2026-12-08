@@ -688,6 +688,12 @@
     <string name="viewer_audio_repeat">ಪುನರಾವರ್ತಿಸಿ</string>
     <string name="viewer_audio_shuffle">ಷಫಲ್</string>
     <string name="viewer_audio_queue">ಸರದಿ</string>
+    <string name="viewer_audio_now_playing">ಈಗ ಪ್ಲೇ ಆಗುತ್ತಿದೆ</string>
+    <string name="cleaner_hub_title">ಕ್ಲೀನರ್</string>
+    <string name="cleaner_hub_subtitle">ಜಾಗವನ್ನು ಮುಕ್ತಗೊಳಿಸುವ ಎಲ್ಲವೂ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ</string>
+    <string name="cleaner_hub_apps">ಆ್ಯಪ್ ಮೀಡಿಯಾ</string>
+    <string name="cleaner_hub_files">ಹೆಚ್ಚು ಜಾಗ ತೆಗೆದುಕೊಳ್ಳುವ ಫೈಲ್‌ಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="large_files_desc">ಮತ್ತೊಮ್ಮೆ ಪರಿಶೀಲಿಸಬೇಕಾದ ದೊಡ್ಡ ಮತ್ತು ಹಳೆಯ ಫೈಲ್‌ಗಳು</string>
     <string name="viewer_audio_error">ಈ ಫೈಲ್ ಅನ್ನು ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="viewer_text_error">ಈ ಫೈಲ್ ಅನ್ನು ಓದಲು ಅಥವಾ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <!-- END viewers -->
@@ -804,4 +810,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">ನಕಲಿಸಲಾಗಿದೆ. ಫೋಲ್ಡರ್ ತೆರೆದು ಅಂಟಿಸಿ ಒತ್ತಿ.</string>
     <string name="clipboard_cut_hint">ಕತ್ತರಿಸಲಾಗಿದೆ. ಫೋಲ್ಡರ್ ತೆರೆದು ಇಲ್ಲಿಗೆ ಸರಿಸಿ ಒತ್ತಿ.</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">ಕಂಪ್ಯೂಟರ್‌ಗಳು</string>
+    <string name="link_this_phone">ಈ ಫೋನ್</string>
+    <string name="link_visible">ಕಂಪ್ಯೂಟರ್‌ಗಳನ್ನು ಸಂಪರ್ಕಿಸಲು ಅನುಮತಿಸಿ</string>
+    <string name="link_visible_off">ಇದು ಆನ್ ಆಗಿರುವಾಗ ಜೋಡಿಸಲಾದ ಕಂಪ್ಯೂಟರ್‌ಗಳು ಈ ಫೋನ್ ಅನ್ನು ಬ್ರೌಸ್ ಮಾಡಬಹುದು ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಕಳುಹಿಸಬಹುದು.</string>
+    <string name="link_visible_starting">ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="link_visible_on">%1$s ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಬಹುದು</string>
+    <string name="link_no_network">ಮೊದಲು Wi-Fi ಗೆ ಸಂಪರ್ಕಿಸಿ ಅಥವಾ ಹಾಟ್‌ಸ್ಪಾಟ್ ಆನ್ ಮಾಡಿ.</string>
+    <string name="link_paired">ಜೋಡಿಸಲಾದ ಕಂಪ್ಯೂಟರ್‌ಗಳು</string>
+    <string name="link_nearby">ಹತ್ತಿರದ</string>
+    <string name="link_searching">ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ Findex ಚಾಲನೆಯಲ್ಲಿರುವ ಕಂಪ್ಯೂಟರ್‌ಗಳಿಗಾಗಿ ಹುಡುಕುತ್ತಿದೆ…</string>
+    <string name="link_none_paired">ಇನ್ನೂ ಯಾವುದೇ ಕಂಪ್ಯೂಟರ್‌ಗಳಿಲ್ಲ. ನಿಮ್ಮ PC ಯಲ್ಲಿ Findex ಅನ್ನು ಸ್ಥಾಪಿಸಿ, ನಂತರ ಇಲ್ಲಿ ಜೋಡಿಸಿ.</string>
+    <string name="link_pair_by_address">ವಿಳಾಸದ ಮೂಲಕ ಜೋಡಿಸಿ</string>
+    <string name="link_scan_qr">QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ</string>
+    <string name="link_scan_prompt">ನಿಮ್ಮ PC ಯಲ್ಲಿನ Findex ನಲ್ಲಿರುವ QR ಕೋಡ್ ಕಡೆಗೆ ತೋರಿಸಿ (⋯ &gt; Pair a phone)</string>
+    <string name="link_camera_denied">ಜೋಡಣೆ ಕೋಡ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲು Findex ಗೆ ಕ್ಯಾಮರಾ ಅಗತ್ಯವಿದೆ. ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ ಅಥವಾ ವಿಳಾಸದ ಮೂಲಕ ಜೋಡಿಸಿ.</string>
+    <string name="link_camera_error">ಕ್ಯಾಮರಾ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ. ಬದಲಾಗಿ ವಿಳಾಸದ ಮೂಲಕ ಜೋಡಿಸಿ.</string>
+    <string name="link_qr_invalid">ಆ QR ಕೋಡ್ Findex ಜೋಡಣೆ ಕೋಡ್ ಅಲ್ಲ.</string>
+    <string name="link_address_label">ಕಂಪ್ಯೂಟರ್ ವಿಳಾಸ (IP ಅಥವಾ IP:port)</string>
+    <string name="link_pair">ಜೋಡಿಸಿ</string>
+    <string name="link_pairing">ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="link_check_code_title">ಕೋಡ್ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="link_check_code">%1$s ಅದೇ ಕೋಡ್ ಅನ್ನು ತೋರಿಸಿದರೆ ಮಾತ್ರ ಜೋಡಿಸಿ. ನಂತರ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿಯೂ ಸ್ವೀಕರಿಸಿ.</string>
+    <string name="link_waiting">ಕಂಪ್ಯೂಟರ್ ಸ್ವೀಕರಿಸಲು ಕಾಯುತ್ತಿದೆ…</string>
+    <string name="link_paired_with">%1$s ನೊಂದಿಗೆ ಜೋಡಿಸಲಾಗಿದೆ</string>
+    <string name="link_err_unreachable">ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಅದರಲ್ಲಿ Findex ತೆರೆದಿದೆಯೇ ಮತ್ತು ಅದೇ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="link_err_declined">ಕಂಪ್ಯೂಟರ್ ನಿರಾಕರಿಸಿದೆ ಅಥವಾ ಕೋಡ್‌ಗಳು ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ. ಯಾವುದೂ ಜೋಡಣೆಯಾಗಿಲ್ಲ.</string>
+    <string name="link_err_identity">ಕಂಪ್ಯೂಟರ್‌ನ ಗುರುತು ದೃಢೀಕರಿಸಲಾಗಲಿಲ್ಲ. ಯಾವುದೂ ಜೋಡಣೆಯಾಗಿಲ್ಲ.</string>
+    <string name="link_request_title">ಜೋಡಣೆ ವಿನಂತಿ</string>
+    <string name="link_request_text">%1$s ಈ ಫೋನ್‌ನೊಂದಿಗೆ ಜೋಡಿಸಲು ಬಯಸುತ್ತದೆ. ಜೋಡಿಸಲಾದ ಕಂಪ್ಯೂಟರ್‌ಗಳು ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಬಹುದು ಮತ್ತು ನಿಮಗೆ ಫೈಲ್‌ಗಳನ್ನು ಕಳುಹಿಸಬಹುದು. ಅದು ಈ ಕೋಡ್ ಅನ್ನು ತೋರಿಸಿದರೆ ಮಾತ್ರ ಜೋಡಿಸಿ:</string>
+    <string name="link_decline">ನಿರಾಕರಿಸಿ</string>
+    <string name="link_send_text">ಪಠ್ಯ ಕಳುಹಿಸಿ</string>
+    <string name="link_send_text_hint">ಪಠ್ಯ ಅಥವಾ ಲಿಂಕ್</string>
+    <string name="link_text_sent">%1$s ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ</string>
+    <string name="link_unpair">ಜೋಡಣೆ ರದ್ದುಗೊಳಿಸಿ</string>
+    <string name="link_unpair_confirm">%1$s ಜೋಡಣೆಯನ್ನು ರದ್ದುಗೊಳಿಸುವುದೇ? ಅದು ಇನ್ನು ಮುಂದೆ ಈ ಫೋನ್ ಅನ್ನು ಬ್ರೌಸ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ, ಮತ್ತು ಈ ಫೋನ್ ಇನ್ನು ಮುಂದೆ ಅದನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="link_received">%1$s %2$s ಕಳುಹಿಸಿದೆ · Download/Findex ನಲ್ಲಿದೆ</string>
+    <string name="link_text_received">%1$s ಪಠ್ಯವನ್ನು ಕಳುಹಿಸಿದೆ (ನಕಲಿಸಲಾಗಿದೆ)</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">ಕಂಪ್ಯೂಟರ್‌ಗಳು ಸಂಪರ್ಕಿಸಬಹುದು</string>
+    <string name="link_stop">ನಿಲ್ಲಿಸಿ</string>
+    <string name="action_send_to_computer">ಕಂಪ್ಯೂಟರ್‌ಗೆ ಕಳುಹಿಸಿ</string>
+    <string name="link_choose_computer">ಯಾವ ಕಂಪ್ಯೂಟರ್‌ಗೆ ಕಳುಹಿಸಬೇಕು?</string>
+    <string name="link_send">ಕಳುಹಿಸಿ</string>
+    <string name="about_desktop">ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗಾಗಿ Findex</string>
+    <string name="about_desktop_subtitle">Linux ಮತ್ತು Windows · ನಿಮ್ಮ PC ಯಿಂದ ಈ ಫೋನ್ ಅನ್ನು ಬ್ರೌಸ್ ಮಾಡಲು ಇದನ್ನು ಜೋಡಿಸಿ</string>
 </resources>

@@ -672,6 +672,12 @@
     <string name="viewer_audio_repeat">重复播放</string>
     <string name="viewer_audio_shuffle">随机播放</string>
     <string name="viewer_audio_queue">播放队列</string>
+    <string name="viewer_audio_now_playing">正在播放</string>
+    <string name="cleaner_hub_title">清理</string>
+    <string name="cleaner_hub_subtitle">将所有释放空间的工具集中在一处</string>
+    <string name="cleaner_hub_apps">应用媒体</string>
+    <string name="cleaner_hub_files">查找占用空间的文件</string>
+    <string name="large_files_desc">值得重新查看的大文件和旧文件</string>
     <string name="viewer_audio_error">无法播放此文件</string>
     <string name="viewer_text_error">无法读取或保存此文件</string>
     <!-- END viewers -->
@@ -787,4 +793,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">已复制。打开一个文件夹并点按“粘贴”。</string>
     <string name="clipboard_cut_hint">已剪切。打开一个文件夹并点按“移到此处”。</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">电脑</string>
+    <string name="link_this_phone">此手机</string>
+    <string name="link_visible">允许电脑连接</string>
+    <string name="link_visible_off">开启后，已配对的电脑可以浏览此手机并向其发送文件。</string>
+    <string name="link_visible_starting">正在启动…</string>
+    <string name="link_visible_on">可通过 %1$s 访问</string>
+    <string name="link_no_network">请先连接到 Wi-Fi 或开启热点。</string>
+    <string name="link_paired">已配对的电脑</string>
+    <string name="link_nearby">附近</string>
+    <string name="link_searching">正在搜索此网络上运行 Findex 的电脑…</string>
+    <string name="link_none_paired">暂无电脑。请在电脑上安装 Findex，然后在此处配对。</string>
+    <string name="link_pair_by_address">通过地址配对</string>
+    <string name="link_scan_qr">扫描二维码</string>
+    <string name="link_scan_prompt">请对准电脑端 Findex 中的二维码（⋯ &gt; 配对手机）</string>
+    <string name="link_camera_denied">Findex 需要相机权限来扫描配对码。请在设置中允许，或通过地址配对。</string>
+    <string name="link_camera_error">无法启动相机。请改用通过地址配对。</string>
+    <string name="link_qr_invalid">该二维码不是 Findex 配对码。</string>
+    <string name="link_address_label">电脑地址（IP 或 IP:端口）</string>
+    <string name="link_pair">配对</string>
+    <string name="link_pairing">正在连接…</string>
+    <string name="link_check_code_title">核对配对码</string>
+    <string name="link_check_code">仅当 %1$s 显示相同的配对码时才进行配对，然后在电脑上也点击接受。</string>
+    <string name="link_waiting">正在等待电脑接受…</string>
+    <string name="link_paired_with">已与 %1$s 配对</string>
+    <string name="link_err_unreachable">无法连接到该电脑。请检查电脑上的 Findex 是否已打开且处于同一网络。</string>
+    <string name="link_err_declined">电脑拒绝了请求，或配对码不匹配。未完成配对。</string>
+    <string name="link_err_identity">无法验证电脑身份。未完成配对。</string>
+    <string name="link_request_title">配对请求</string>
+    <string name="link_request_text">%1$s 想要与此手机配对。已配对的电脑可以浏览您的文件并向您发送文件。仅当对方显示此配对码时才进行配对：</string>
+    <string name="link_decline">拒绝</string>
+    <string name="link_send_text">发送文本</string>
+    <string name="link_send_text_hint">文本或链接</string>
+    <string name="link_text_sent">已发送至 %1$s</string>
+    <string name="link_unpair">取消配对</string>
+    <string name="link_unpair_confirm">要取消与 %1$s 的配对吗？取消后，该电脑将无法再浏览此手机，此手机也无法再打开它。</string>
+    <string name="link_received">%1$s 发送了 %2$s · 位于 Download/Findex</string>
+    <string name="link_text_received">%1$s 发送了文本（已复制）</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">电脑可连接</string>
+    <string name="link_stop">停止</string>
+    <string name="action_send_to_computer">发送到电脑</string>
+    <string name="link_choose_computer">发送到哪台电脑？</string>
+    <string name="link_send">发送</string>
+    <string name="about_desktop">桌面版 Findex</string>
+    <string name="about_desktop_subtitle">支持 Linux 和 Windows · 配对后即可从电脑浏览此手机</string>
 </resources>

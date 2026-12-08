@@ -687,6 +687,12 @@
     <string name="viewer_audio_repeat">ਦੁਹਰਾਓ</string>
     <string name="viewer_audio_shuffle">ਸ਼ਫਲ</string>
     <string name="viewer_audio_queue">ਕਤਾਰ</string>
+    <string name="viewer_audio_now_playing">ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ</string>
+    <string name="cleaner_hub_title">ਕਲੀਨਰ</string>
+    <string name="cleaner_hub_subtitle">ਥਾਂ ਖਾਲੀ ਕਰਨ ਦੀ ਹਰ ਸਹੂਲਤ, ਇੱਕੋ ਥਾਂ</string>
+    <string name="cleaner_hub_apps">ਐਪ ਮੀਡੀਆ</string>
+    <string name="cleaner_hub_files">ਥਾਂ ਘੇਰਨ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ ਲੱਭੋ</string>
+    <string name="large_files_desc">ਵੱਡੀਆਂ ਅਤੇ ਪੁਰਾਣੀਆਂ ਫ਼ਾਈਲਾਂ ਜਿਨ੍ਹਾਂ ਨੂੰ ਦੁਬਾਰਾ ਦੇਖਣਾ ਬਣਦਾ ਹੈ</string>
     <string name="viewer_audio_error">ਇਸ ਫ਼ਾਈਲ ਨੂੰ ਨਹੀਂ ਚਲਾਇਆ ਜਾ ਸਕਿਆ</string>
     <string name="viewer_text_error">ਇਸ ਫ਼ਾਈਲ ਨੂੰ ਪੜ੍ਹਿਆ ਜਾਂ ਸੇਵ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ</string>
     <!-- END viewers -->
@@ -803,4 +809,51 @@
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">ਕਾਪੀ ਹੋ ਗਿਆ। ਕੋਈ ਫੋਲਡਰ ਖੋਲ੍ਹੋ ਅਤੇ ਪੇਸਟ ਦਬਾਓ।</string>
     <string name="clipboard_cut_hint">ਕੱਟ ਹੋ ਗਿਆ। ਕੋਈ ਫੋਲਡਰ ਖੋਲ੍ਹੋ ਅਤੇ ਇੱਥੇ ਭੇਜੋ ਦਬਾਓ।</string>
+
+    <!-- Findex Link: computers (desktop Findex) -->
+    <string name="tab_computers">ਕੰਪਿਊਟਰ</string>
+    <string name="link_this_phone">ਇਹ ਫ਼ੋਨ</string>
+    <string name="link_visible">ਕੰਪਿਊਟਰਾਂ ਨੂੰ ਕਨੈਕਟ ਹੋਣ ਦਿਓ</string>
+    <string name="link_visible_off">ਇਹ ਚਾਲੂ ਹੋਣ ਵੇਲੇ ਪੇਅਰ ਕੀਤੇ ਕੰਪਿਊਟਰ ਇਸ ਫ਼ੋਨ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਕਰ ਸਕਦੇ ਹਨ ਅਤੇ ਫ਼ਾਈਲਾਂ ਭੇਜ ਸਕਦੇ ਹਨ।</string>
+    <string name="link_visible_starting">ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="link_visible_on">%1$s \'ਤੇ ਉਪਲਬਧ</string>
+    <string name="link_no_network">ਪਹਿਲਾਂ Wi-Fi ਨਾਲ ਕਨੈਕਟ ਕਰੋ ਜਾਂ ਹੌਟਸਪੌਟ ਚਾਲੂ ਕਰੋ।</string>
+    <string name="link_paired">ਪੇਅਰ ਕੀਤੇ ਕੰਪਿਊਟਰ</string>
+    <string name="link_nearby">ਨੇੜੇ</string>
+    <string name="link_searching">ਇਸ ਨੈੱਟਵਰਕ \'ਤੇ Findex ਚਲਾਉਣ ਵਾਲੇ ਕੰਪਿਊਟਰ ਲੱਭੇ ਜਾ ਰਹੇ ਹਨ…</string>
+    <string name="link_none_paired">ਅਜੇ ਕੋਈ ਕੰਪਿਊਟਰ ਨਹੀਂ ਹੈ। ਆਪਣੇ PC \'ਤੇ Findex ਇੰਸਟਾਲ ਕਰੋ, ਫਿਰ ਇੱਥੇ ਪੇਅਰ ਕਰੋ।</string>
+    <string name="link_pair_by_address">ਪਤੇ ਰਾਹੀਂ ਪੇਅਰ ਕਰੋ</string>
+    <string name="link_scan_qr">QR ਕੋਡ ਸਕੈਨ ਕਰੋ</string>
+    <string name="link_scan_prompt">ਆਪਣੇ PC \'ਤੇ Findex ਵਿੱਚ QR ਕੋਡ ਵੱਲ ਕੈਮਰਾ ਕਰੋ (⋯ &gt; ਫ਼ੋਨ ਪੇਅਰ ਕਰੋ)</string>
+    <string name="link_camera_denied">ਪੇਅਰਿੰਗ ਕੋਡ ਸਕੈਨ ਕਰਨ ਲਈ Findex ਨੂੰ ਕੈਮਰੇ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਇਜਾਜ਼ਤ ਦਿਓ, ਜਾਂ ਪਤੇ ਰਾਹੀਂ ਪੇਅਰ ਕਰੋ।</string>
+    <string name="link_camera_error">ਕੈਮਰਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਇਸ ਦੀ ਬਜਾਏ ਪਤੇ ਰਾਹੀਂ ਪੇਅਰ ਕਰੋ।</string>
+    <string name="link_qr_invalid">ਇਹ QR ਕੋਡ Findex ਪੇਅਰਿੰਗ ਕੋਡ ਨਹੀਂ ਹੈ।</string>
+    <string name="link_address_label">ਕੰਪਿਊਟਰ ਦਾ ਪਤਾ (IP ਜਾਂ IP:port)</string>
+    <string name="link_pair">ਪੇਅਰ ਕਰੋ</string>
+    <string name="link_pairing">ਕਨੈਕਟ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="link_check_code_title">ਕੋਡ ਦੀ ਜਾਂਚ ਕਰੋ</string>
+    <string name="link_check_code">ਤਾਂ ਹੀ ਪੇਅਰ ਕਰੋ ਜੇ %1$s \'ਤੇ ਵੀ ਇਹੀ ਕੋਡ ਦਿਖਾਈ ਦੇਵੇ। ਫਿਰ ਕੰਪਿਊਟਰ \'ਤੇ ਵੀ ਸਵੀਕਾਰ ਕਰੋ।</string>
+    <string name="link_waiting">ਕੰਪਿਊਟਰ ਵੱਲੋਂ ਸਵੀਕਾਰ ਕਰਨ ਦੀ ਉਡੀਕ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…</string>
+    <string name="link_paired_with">%1$s ਨਾਲ ਪੇਅਰ ਕੀਤਾ ਗਿਆ</string>
+    <string name="link_err_unreachable">ਕੰਪਿਊਟਰ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੋ ਸਕੀ। ਜਾਂਚ ਕਰੋ ਕਿ ਉਸ \'ਤੇ Findex ਖੁੱਲ੍ਹਾ ਹੈ ਅਤੇ ਉਹ ਇੱਕੋ ਨੈੱਟਵਰਕ \'ਤੇ ਹੈ।</string>
+    <string name="link_err_declined">ਕੰਪਿਊਟਰ ਨੇ ਇਨਕਾਰ ਕਰ ਦਿੱਤਾ, ਜਾਂ ਕੋਡ ਮੇਲ ਨਹੀਂ ਖਾਧੇ। ਕੁਝ ਵੀ ਪੇਅਰ ਨਹੀਂ ਹੋਇਆ।</string>
+    <string name="link_err_identity">ਕੰਪਿਊਟਰ ਦੀ ਪਛਾਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋ ਸਕੀ। ਕੁਝ ਵੀ ਪੇਅਰ ਨਹੀਂ ਹੋਇਆ।</string>
+    <string name="link_request_title">ਪੇਅਰਿੰਗ ਬੇਨਤੀ</string>
+    <string name="link_request_text">%1$s ਇਸ ਫ਼ੋਨ ਨਾਲ ਪੇਅਰ ਹੋਣਾ ਚਾਹੁੰਦਾ ਹੈ। ਪੇਅਰ ਕੀਤੇ ਕੰਪਿਊਟਰ ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਬ੍ਰਾਊਜ਼ ਕਰ ਸਕਦੇ ਹਨ ਅਤੇ ਤੁਹਾਨੂੰ ਫ਼ਾਈਲਾਂ ਭੇਜ ਸਕਦੇ ਹਨ। ਤਾਂ ਹੀ ਪੇਅਰ ਕਰੋ ਜੇ ਉਸ \'ਤੇ ਇਹ ਕੋਡ ਦਿਖਾਈ ਦੇਵੇ:</string>
+    <string name="link_decline">ਇਨਕਾਰ ਕਰੋ</string>
+    <string name="link_send_text">ਟੈਕਸਟ ਭੇਜੋ</string>
+    <string name="link_send_text_hint">ਟੈਕਸਟ ਜਾਂ ਲਿੰਕ</string>
+    <string name="link_text_sent">%1$s ਨੂੰ ਭੇਜਿਆ ਗਿਆ</string>
+    <string name="link_unpair">ਅਨਪੇਅਰ ਕਰੋ</string>
+    <string name="link_unpair_confirm">%1$s ਨੂੰ ਅਨਪੇਅਰ ਕਰਨਾ ਹੈ? ਇਹ ਹੁਣ ਇਸ ਫ਼ੋਨ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਨਹੀਂ ਕਰ ਸਕੇਗਾ, ਅਤੇ ਇਹ ਫ਼ੋਨ ਵੀ ਇਸ ਨੂੰ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕੇਗਾ।</string>
+    <string name="link_received">%1$s ਨੇ %2$s ਭੇਜਿਆ · Download/Findex ਵਿੱਚ</string>
+    <string name="link_text_received">%1$s ਨੇ ਟੈਕਸਟ ਭੇਜਿਆ (ਕਾਪੀ ਕੀਤਾ ਗਿਆ)</string>
+    <string name="link_channel_name">Findex Link</string>
+    <string name="link_notification_title">ਕੰਪਿਊਟਰ ਕਨੈਕਟ ਹੋ ਸਕਦੇ ਹਨ</string>
+    <string name="link_stop">ਰੋਕੋ</string>
+    <string name="action_send_to_computer">ਕੰਪਿਊਟਰ \'ਤੇ ਭੇਜੋ</string>
+    <string name="link_choose_computer">ਕਿਸ ਕੰਪਿਊਟਰ \'ਤੇ ਭੇਜਣਾ ਹੈ?</string>
+    <string name="link_send">ਭੇਜੋ</string>
+    <string name="about_desktop">ਡੈਸਕਟੌਪ ਲਈ Findex</string>
+    <string name="about_desktop_subtitle">Linux ਅਤੇ Windows · ਆਪਣੇ PC ਤੋਂ ਇਸ ਫ਼ੋਨ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਕਰਨ ਲਈ ਪੇਅਰ ਕਰੋ</string>
 </resources>
