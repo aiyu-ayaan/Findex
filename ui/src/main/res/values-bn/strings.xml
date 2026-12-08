@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">কপি হয়েছে। একটি ফোল্ডার খুলে পেস্ট চাপুন।</string>
     <string name="clipboard_cut_hint">কাট হয়েছে। একটি ফোল্ডার খুলে এখানে সরান চাপুন।</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">কাছাকাছি সার্ভার</string>
+    <string name="network_nearby_none">এই নেটওয়ার্কে কোনো SMB সার্ভার পাওয়া যায়নি</string>
+    <string name="sync_title">ফোল্ডার ব্যাকআপ</string>
+    <string name="sync_subtitle">ফোনের ফোল্ডার নেটওয়ার্ক শেয়ারে কপি করুন</string>
+    <string name="sync_empty">এখনও কোনো ব্যাকআপ নেই। ফোনের একটি ফোল্ডার আপনার নেটওয়ার্ক সার্ভারে ব্যাকআপ করুন।</string>
+    <string name="sync_add">নতুন ব্যাকআপ</string>
+    <string name="sync_save">সেভ করে এখনই ব্যাকআপ</string>
+    <string name="sync_field_name">নাম</string>
+    <string name="sync_field_source">ফোনের ফোল্ডার</string>
+    <string name="sync_field_source_help">সাবফোল্ডারও অন্তর্ভুক্ত</string>
+    <string name="sync_field_server">নেটওয়ার্ক সার্ভার</string>
+    <string name="sync_field_remote">সার্ভারের ফোল্ডার</string>
+    <string name="sync_field_remote_help">না থাকলে তৈরি হয়। ফাইল শুধু যোগ বা আপডেট হয়, কখনও মোছা হয় না।</string>
+    <string name="sync_no_servers">আগে একটি নেটওয়ার্ক সার্ভার যোগ করুন</string>
+    <string name="sync_locked_hint">যে সার্ভার প্রতিবার পাসওয়ার্ড চায় সেগুলি দেখানো হয় না: ব্যাকআপ ব্যাকগ্রাউন্ডে চলে।</string>
+    <string name="sync_interval">সময়সূচি</string>
+    <string name="sync_interval_manual">শুধু ম্যানুয়াল</string>
+    <string name="sync_interval_6h">প্রতি ৬ ঘণ্টায়</string>
+    <string name="sync_interval_daily">প্রতিদিন</string>
+    <string name="sync_interval_weekly">প্রতি সপ্তাহে</string>
+    <string name="sync_wifi_only">শুধু Wi-Fi-তে</string>
+    <string name="sync_run_now">এখনই ব্যাকআপ</string>
+    <string name="sync_delete">ব্যাকআপ মুছুন</string>
+    <string name="sync_delete_title">%1$s মুছবেন?</string>
+    <string name="sync_delete_body">নির্ধারিত রান বন্ধ হবে। সার্ভারের ফাইল থেকে যাবে।</string>
+    <string name="sync_never_run">এখনও চলেনি</string>
+    <string name="sync_last_run">শেষ রান %1$s</string>
+    <string name="sync_error_source">ফোনের ফোল্ডার পাওয়া যায়নি</string>
+    <string name="sync_error_server">সার্ভারটি সরানো হয়েছে</string>
+    <string name="sync_error_locked">সার্ভারের পাসওয়ার্ড সেভ নেই</string>
+    <string name="sync_error_other">ব্যর্থ: %1$s</string>
+    <string name="sync_channel_name">ফোল্ডার ব্যাকআপ</string>
+    <string name="sync_notification_title">%1$s ব্যাকআপ হচ্ছে</string>
+    <string name="action_back_up">নেটওয়ার্কে ব্যাকআপ</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">পাঠানো: %d</item>
+        <item quantity="other">পাঠানো: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">ব্যর্থ: %d</item>
+        <item quantity="other">ব্যর্থ: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">সম্পন্ন: %d</item>
+        <item quantity="other">সম্পন্ন: %d</item>
+    </plurals>
 </resources>

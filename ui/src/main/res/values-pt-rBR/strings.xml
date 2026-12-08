@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">Copiado. Abra uma pasta e toque em Colar.</string>
     <string name="clipboard_cut_hint">Recortado. Abra uma pasta e toque em Mover para cá.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Servidores próximos</string>
+    <string name="network_nearby_none">Nenhum servidor SMB encontrado nesta rede</string>
+    <string name="sync_title">Backup de pastas</string>
+    <string name="sync_subtitle">Copie pastas do celular para um compartilhamento de rede</string>
+    <string name="sync_empty">Nenhum backup ainda. Faça backup de uma pasta do celular em um dos seus servidores de rede.</string>
+    <string name="sync_add">Novo backup</string>
+    <string name="sync_save">Salvar e fazer backup agora</string>
+    <string name="sync_field_name">Nome</string>
+    <string name="sync_field_source">Pasta do celular</string>
+    <string name="sync_field_source_help">Subpastas são incluídas</string>
+    <string name="sync_field_server">Servidor de rede</string>
+    <string name="sync_field_remote">Pasta no servidor</string>
+    <string name="sync_field_remote_help">Criada se não existir. Os arquivos são apenas adicionados ou atualizados, nunca excluídos.</string>
+    <string name="sync_no_servers">Adicione um servidor de rede primeiro</string>
+    <string name="sync_locked_hint">Servidores que pedem a senha toda vez não aparecem: o backup roda em segundo plano.</string>
+    <string name="sync_interval">Agendamento</string>
+    <string name="sync_interval_manual">Somente manual</string>
+    <string name="sync_interval_6h">A cada 6 horas</string>
+    <string name="sync_interval_daily">Diário</string>
+    <string name="sync_interval_weekly">Semanal</string>
+    <string name="sync_wifi_only">Somente no Wi-Fi</string>
+    <string name="sync_run_now">Fazer backup agora</string>
+    <string name="sync_delete">Excluir backup</string>
+    <string name="sync_delete_title">Excluir %1$s?</string>
+    <string name="sync_delete_body">As execuções agendadas param. Os arquivos no servidor continuam lá.</string>
+    <string name="sync_never_run">Ainda não executado</string>
+    <string name="sync_last_run">Última execução %1$s</string>
+    <string name="sync_error_source">Pasta do celular não encontrada</string>
+    <string name="sync_error_server">O servidor foi removido</string>
+    <string name="sync_error_locked">A senha do servidor não está salva</string>
+    <string name="sync_error_other">Falhou: %1$s</string>
+    <string name="sync_channel_name">Backup de pastas</string>
+    <string name="sync_notification_title">Fazendo backup de %1$s</string>
+    <string name="action_back_up">Backup na rede</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Enviados: %d</item>
+        <item quantity="other">Enviados: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">Falhas: %d</item>
+        <item quantity="other">Falhas: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">Concluídos: %d</item>
+        <item quantity="other">Concluídos: %d</item>
+    </plurals>
 </resources>

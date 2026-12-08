@@ -841,4 +841,57 @@
     <string name="cleaner_hub_apps">Media aplikacji</string>
     <string name="cleaner_hub_files">Znajdź pożeracze miejsca</string>
     <string name="large_files_desc">Duże i stare pliki, którym warto się przyjrzeć</string>
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Serwery w pobliżu</string>
+    <string name="network_nearby_none">Nie znaleziono serwerów SMB w tej sieci</string>
+    <string name="sync_title">Kopia folderów</string>
+    <string name="sync_subtitle">Kopiuj foldery telefonu do udziału sieciowego</string>
+    <string name="sync_empty">Brak kopii. Zrób kopię folderu telefonu na jednym z serwerów sieciowych.</string>
+    <string name="sync_add">Nowa kopia</string>
+    <string name="sync_save">Zapisz i skopiuj teraz</string>
+    <string name="sync_field_name">Nazwa</string>
+    <string name="sync_field_source">Folder w telefonie</string>
+    <string name="sync_field_source_help">Podfoldery są uwzględniane</string>
+    <string name="sync_field_server">Serwer sieciowy</string>
+    <string name="sync_field_remote">Folder na serwerze</string>
+    <string name="sync_field_remote_help">Tworzony, jeśli go brak. Pliki są tylko dodawane lub aktualizowane, nigdy usuwane.</string>
+    <string name="sync_no_servers">Najpierw dodaj serwer sieciowy</string>
+    <string name="sync_locked_hint">Serwery pytające za każdym razem o hasło nie są widoczne: kopia działa w tle.</string>
+    <string name="sync_interval">Harmonogram</string>
+    <string name="sync_interval_manual">Tylko ręcznie</string>
+    <string name="sync_interval_6h">Co 6 godzin</string>
+    <string name="sync_interval_daily">Codziennie</string>
+    <string name="sync_interval_weekly">Co tydzień</string>
+    <string name="sync_wifi_only">Tylko przez Wi-Fi</string>
+    <string name="sync_run_now">Skopiuj teraz</string>
+    <string name="sync_delete">Usuń kopię</string>
+    <string name="sync_delete_title">Usunąć %1$s?</string>
+    <string name="sync_delete_body">Zaplanowane uruchomienia zostaną zatrzymane. Pliki na serwerze pozostaną.</string>
+    <string name="sync_never_run">Jeszcze nie uruchomiono</string>
+    <string name="sync_last_run">Ostatnio %1$s</string>
+    <string name="sync_error_source">Nie znaleziono folderu w telefonie</string>
+    <string name="sync_error_server">Serwer został usunięty</string>
+    <string name="sync_error_locked">Hasło serwera nie jest zapisane</string>
+    <string name="sync_error_other">Błąd: %1$s</string>
+    <string name="sync_channel_name">Kopia folderów</string>
+    <string name="sync_notification_title">Kopiowanie: %1$s</string>
+    <string name="action_back_up">Kopia do sieci</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Wysłano: %d</item>
+        <item quantity="few">Wysłano: %d</item>
+        <item quantity="many">Wysłano: %d</item>
+        <item quantity="other">Wysłano: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">Błędy: %d</item>
+        <item quantity="few">Błędy: %d</item>
+        <item quantity="many">Błędy: %d</item>
+        <item quantity="other">Błędy: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">Gotowe: %d</item>
+        <item quantity="few">Gotowe: %d</item>
+        <item quantity="many">Gotowe: %d</item>
+        <item quantity="other">Gotowe: %d</item>
+    </plurals>
 </resources>

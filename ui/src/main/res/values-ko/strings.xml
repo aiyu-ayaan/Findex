@@ -795,4 +795,48 @@
     <string name="clipboard_copied_hint">복사했습니다. 폴더를 열고 붙여넣기를 누르세요.</string>
     <string name="clipboard_cut_hint">잘라냈습니다. 폴더를 열고 여기로 이동을 누르세요.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">주변 서버</string>
+    <string name="network_nearby_none">이 네트워크에서 SMB 서버를 찾을 수 없습니다</string>
+    <string name="sync_title">폴더 백업</string>
+    <string name="sync_subtitle">휴대전화 폴더를 네트워크 공유에 복사</string>
+    <string name="sync_empty">아직 백업이 없습니다. 휴대전화 폴더를 네트워크 서버에 백업해 보세요.</string>
+    <string name="sync_add">새 백업</string>
+    <string name="sync_save">저장하고 지금 백업</string>
+    <string name="sync_field_name">이름</string>
+    <string name="sync_field_source">휴대전화 폴더</string>
+    <string name="sync_field_source_help">하위 폴더도 포함됩니다</string>
+    <string name="sync_field_server">네트워크 서버</string>
+    <string name="sync_field_remote">서버의 폴더</string>
+    <string name="sync_field_remote_help">없으면 만듭니다. 파일은 추가하거나 업데이트만 하고 삭제하지 않습니다.</string>
+    <string name="sync_no_servers">먼저 네트워크 서버를 추가하세요</string>
+    <string name="sync_locked_hint">매번 비밀번호를 묻는 서버는 표시되지 않습니다. 백업은 백그라운드에서 실행됩니다.</string>
+    <string name="sync_interval">일정</string>
+    <string name="sync_interval_manual">수동만</string>
+    <string name="sync_interval_6h">6시간마다</string>
+    <string name="sync_interval_daily">매일</string>
+    <string name="sync_interval_weekly">매주</string>
+    <string name="sync_wifi_only">Wi-Fi에서만</string>
+    <string name="sync_run_now">지금 백업</string>
+    <string name="sync_delete">백업 삭제</string>
+    <string name="sync_delete_title">%1$s을(를) 삭제할까요?</string>
+    <string name="sync_delete_body">예약 실행이 중지됩니다. 서버의 파일은 그대로 남습니다.</string>
+    <string name="sync_never_run">아직 실행 안 됨</string>
+    <string name="sync_last_run">마지막 실행 %1$s</string>
+    <string name="sync_error_source">휴대전화 폴더를 찾을 수 없습니다</string>
+    <string name="sync_error_server">서버가 삭제되었습니다</string>
+    <string name="sync_error_locked">서버 비밀번호가 저장되어 있지 않습니다</string>
+    <string name="sync_error_other">실패: %1$s</string>
+    <string name="sync_channel_name">폴더 백업</string>
+    <string name="sync_notification_title">%1$s 백업 중</string>
+    <string name="action_back_up">네트워크에 백업</string>
+    <plurals name="sync_uploaded">
+        <item quantity="other">전송: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="other">실패: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="other">완료: %d</item>
+    </plurals>
 </resources>

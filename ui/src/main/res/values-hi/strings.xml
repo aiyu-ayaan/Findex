@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">कॉपी हो गया। कोई फ़ोल्डर खोलें और पेस्ट दबाएँ।</string>
     <string name="clipboard_cut_hint">कट हो गया। कोई फ़ोल्डर खोलें और यहाँ ले जाएँ दबाएँ।</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">आस-पास के सर्वर</string>
+    <string name="network_nearby_none">इस नेटवर्क पर कोई SMB सर्वर नहीं मिला</string>
+    <string name="sync_title">फ़ोल्डर बैकअप</string>
+    <string name="sync_subtitle">फ़ोन के फ़ोल्डर नेटवर्क शेयर पर कॉपी करें</string>
+    <string name="sync_empty">अभी कोई बैकअप नहीं। फ़ोन का कोई फ़ोल्डर अपने नेटवर्क सर्वर पर बैकअप करें।</string>
+    <string name="sync_add">नया बैकअप</string>
+    <string name="sync_save">सेव करें और अभी बैकअप लें</string>
+    <string name="sync_field_name">नाम</string>
+    <string name="sync_field_source">फ़ोन का फ़ोल्डर</string>
+    <string name="sync_field_source_help">सबफ़ोल्डर भी शामिल हैं</string>
+    <string name="sync_field_server">नेटवर्क सर्वर</string>
+    <string name="sync_field_remote">सर्वर पर फ़ोल्डर</string>
+    <string name="sync_field_remote_help">न होने पर बनाया जाता है। फ़ाइलें सिर्फ़ जोड़ी या अपडेट होती हैं, कभी हटाई नहीं जातीं।</string>
+    <string name="sync_no_servers">पहले कोई नेटवर्क सर्वर जोड़ें</string>
+    <string name="sync_locked_hint">हर बार पासवर्ड माँगने वाले सर्वर नहीं दिखते: बैकअप बैकग्राउंड में चलता है।</string>
+    <string name="sync_interval">शेड्यूल</string>
+    <string name="sync_interval_manual">सिर्फ़ मैन्युअल</string>
+    <string name="sync_interval_6h">हर 6 घंटे</string>
+    <string name="sync_interval_daily">रोज़</string>
+    <string name="sync_interval_weekly">हर हफ़्ते</string>
+    <string name="sync_wifi_only">सिर्फ़ Wi-Fi पर</string>
+    <string name="sync_run_now">अभी बैकअप लें</string>
+    <string name="sync_delete">बैकअप हटाएँ</string>
+    <string name="sync_delete_title">%1$s हटाएँ?</string>
+    <string name="sync_delete_body">शेड्यूल किए गए रन रुक जाएँगे। सर्वर पर फ़ाइलें बनी रहेंगी।</string>
+    <string name="sync_never_run">अभी तक नहीं चला</string>
+    <string name="sync_last_run">पिछला रन %1$s</string>
+    <string name="sync_error_source">फ़ोन का फ़ोल्डर नहीं मिला</string>
+    <string name="sync_error_server">सर्वर हटा दिया गया</string>
+    <string name="sync_error_locked">सर्वर का पासवर्ड सेव नहीं है</string>
+    <string name="sync_error_other">विफल: %1$s</string>
+    <string name="sync_channel_name">फ़ोल्डर बैकअप</string>
+    <string name="sync_notification_title">%1$s का बैकअप हो रहा है</string>
+    <string name="action_back_up">नेटवर्क पर बैकअप</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">भेजी गईं: %d</item>
+        <item quantity="other">भेजी गईं: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">विफल: %d</item>
+        <item quantity="other">विफल: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">पूरी: %d</item>
+        <item quantity="other">पूरी: %d</item>
+    </plurals>
 </resources>

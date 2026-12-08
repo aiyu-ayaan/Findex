@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">Kopiert. Öffne einen Ordner und tippe auf Einfügen.</string>
     <string name="clipboard_cut_hint">Ausgeschnitten. Öffne einen Ordner und tippe auf Hierher verschieben.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Server in der Nähe</string>
+    <string name="network_nearby_none">Keine SMB-Server in diesem Netzwerk gefunden</string>
+    <string name="sync_title">Ordner-Backup</string>
+    <string name="sync_subtitle">Handyordner auf eine Netzwerkfreigabe kopieren</string>
+    <string name="sync_empty">Noch keine Backups. Sichere einen Handyordner auf einem deiner Netzwerkserver.</string>
+    <string name="sync_add">Neues Backup</string>
+    <string name="sync_save">Speichern und jetzt sichern</string>
+    <string name="sync_field_name">Name</string>
+    <string name="sync_field_source">Handyordner</string>
+    <string name="sync_field_source_help">Unterordner werden einbezogen</string>
+    <string name="sync_field_server">Netzwerkserver</string>
+    <string name="sync_field_remote">Ordner auf dem Server</string>
+    <string name="sync_field_remote_help">Wird bei Bedarf erstellt. Dateien werden nur hinzugefügt oder aktualisiert, nie gelöscht.</string>
+    <string name="sync_no_servers">Füge zuerst einen Netzwerkserver hinzu</string>
+    <string name="sync_locked_hint">Server, die jedes Mal nach dem Passwort fragen, fehlen hier: Ein Backup läuft im Hintergrund.</string>
+    <string name="sync_interval">Zeitplan</string>
+    <string name="sync_interval_manual">Nur manuell</string>
+    <string name="sync_interval_6h">Alle 6 Stunden</string>
+    <string name="sync_interval_daily">Täglich</string>
+    <string name="sync_interval_weekly">Wöchentlich</string>
+    <string name="sync_wifi_only">Nur im WLAN</string>
+    <string name="sync_run_now">Jetzt sichern</string>
+    <string name="sync_delete">Backup löschen</string>
+    <string name="sync_delete_title">%1$s löschen?</string>
+    <string name="sync_delete_body">Geplante Läufe enden. Dateien auf dem Server bleiben erhalten.</string>
+    <string name="sync_never_run">Noch nicht ausgeführt</string>
+    <string name="sync_last_run">Zuletzt %1$s</string>
+    <string name="sync_error_source">Handyordner nicht gefunden</string>
+    <string name="sync_error_server">Der Server wurde entfernt</string>
+    <string name="sync_error_locked">Das Serverpasswort ist nicht gespeichert</string>
+    <string name="sync_error_other">Fehlgeschlagen: %1$s</string>
+    <string name="sync_channel_name">Ordner-Backup</string>
+    <string name="sync_notification_title">%1$s wird gesichert</string>
+    <string name="action_back_up">Auf Netzwerk sichern</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Gesendet: %d</item>
+        <item quantity="other">Gesendet: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">Fehler: %d</item>
+        <item quantity="other">Fehler: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">Erledigt: %d</item>
+        <item quantity="other">Erledigt: %d</item>
+    </plurals>
 </resources>

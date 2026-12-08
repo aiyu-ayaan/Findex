@@ -794,4 +794,48 @@
     <string name="clipboard_copied_hint">已复制。打开一个文件夹并点按“粘贴”。</string>
     <string name="clipboard_cut_hint">已剪切。打开一个文件夹并点按“移到此处”。</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">附近的服务器</string>
+    <string name="network_nearby_none">此网络中未找到 SMB 服务器</string>
+    <string name="sync_title">文件夹备份</string>
+    <string name="sync_subtitle">将手机文件夹复制到网络共享</string>
+    <string name="sync_empty">还没有备份。将手机文件夹备份到你的网络服务器。</string>
+    <string name="sync_add">新建备份</string>
+    <string name="sync_save">保存并立即备份</string>
+    <string name="sync_field_name">名称</string>
+    <string name="sync_field_source">手机文件夹</string>
+    <string name="sync_field_source_help">包含子文件夹</string>
+    <string name="sync_field_server">网络服务器</string>
+    <string name="sync_field_remote">服务器上的文件夹</string>
+    <string name="sync_field_remote_help">不存在时自动创建。文件只会添加或更新，从不删除。</string>
+    <string name="sync_no_servers">请先添加网络服务器</string>
+    <string name="sync_locked_hint">每次都要求输入密码的服务器不会列出：备份在后台运行。</string>
+    <string name="sync_interval">计划</string>
+    <string name="sync_interval_manual">仅手动</string>
+    <string name="sync_interval_6h">每 6 小时</string>
+    <string name="sync_interval_daily">每天</string>
+    <string name="sync_interval_weekly">每周</string>
+    <string name="sync_wifi_only">仅限 Wi-Fi</string>
+    <string name="sync_run_now">立即备份</string>
+    <string name="sync_delete">删除备份</string>
+    <string name="sync_delete_title">删除 %1$s？</string>
+    <string name="sync_delete_body">计划运行将停止。服务器上的文件会保留。</string>
+    <string name="sync_never_run">尚未运行</string>
+    <string name="sync_last_run">上次运行 %1$s</string>
+    <string name="sync_error_source">找不到手机文件夹</string>
+    <string name="sync_error_server">服务器已被移除</string>
+    <string name="sync_error_locked">未保存服务器密码</string>
+    <string name="sync_error_other">失败：%1$s</string>
+    <string name="sync_channel_name">文件夹备份</string>
+    <string name="sync_notification_title">正在备份 %1$s</string>
+    <string name="action_back_up">备份到网络</string>
+    <plurals name="sync_uploaded">
+        <item quantity="other">已发送：%d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="other">失败：%d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="other">已完成：%d</item>
+    </plurals>
 </resources>

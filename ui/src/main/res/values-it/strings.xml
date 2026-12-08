@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">Copiato. Apri una cartella e tocca Incolla.</string>
     <string name="clipboard_cut_hint">Tagliato. Apri una cartella e tocca Sposta qui.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Server vicini</string>
+    <string name="network_nearby_none">Nessun server SMB trovato su questa rete</string>
+    <string name="sync_title">Backup cartelle</string>
+    <string name="sync_subtitle">Copia cartelle del telefono su una condivisione di rete</string>
+    <string name="sync_empty">Nessun backup. Esegui il backup di una cartella del telefono su uno dei tuoi server di rete.</string>
+    <string name="sync_add">Nuovo backup</string>
+    <string name="sync_save">Salva ed esegui ora</string>
+    <string name="sync_field_name">Nome</string>
+    <string name="sync_field_source">Cartella del telefono</string>
+    <string name="sync_field_source_help">Le sottocartelle sono incluse</string>
+    <string name="sync_field_server">Server di rete</string>
+    <string name="sync_field_remote">Cartella sul server</string>
+    <string name="sync_field_remote_help">Creata se manca. I file vengono solo aggiunti o aggiornati, mai eliminati.</string>
+    <string name="sync_no_servers">Aggiungi prima un server di rete</string>
+    <string name="sync_locked_hint">I server che chiedono la password ogni volta non sono elencati: il backup viene eseguito in background.</string>
+    <string name="sync_interval">Pianificazione</string>
+    <string name="sync_interval_manual">Solo manuale</string>
+    <string name="sync_interval_6h">Ogni 6 ore</string>
+    <string name="sync_interval_daily">Giornaliero</string>
+    <string name="sync_interval_weekly">Settimanale</string>
+    <string name="sync_wifi_only">Solo con Wi-Fi</string>
+    <string name="sync_run_now">Esegui backup ora</string>
+    <string name="sync_delete">Elimina backup</string>
+    <string name="sync_delete_title">Eliminare %1$s?</string>
+    <string name="sync_delete_body">Le esecuzioni pianificate si fermano. I file sul server restano.</string>
+    <string name="sync_never_run">Mai eseguito</string>
+    <string name="sync_last_run">Ultima esecuzione %1$s</string>
+    <string name="sync_error_source">Cartella del telefono non trovata</string>
+    <string name="sync_error_server">Il server è stato rimosso</string>
+    <string name="sync_error_locked">La password del server non è salvata</string>
+    <string name="sync_error_other">Non riuscito: %1$s</string>
+    <string name="sync_channel_name">Backup cartelle</string>
+    <string name="sync_notification_title">Backup di %1$s</string>
+    <string name="action_back_up">Backup in rete</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Inviati: %d</item>
+        <item quantity="other">Inviati: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">Non riusciti: %d</item>
+        <item quantity="other">Non riusciti: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">Completati: %d</item>
+        <item quantity="other">Completati: %d</item>
+    </plurals>
 </resources>

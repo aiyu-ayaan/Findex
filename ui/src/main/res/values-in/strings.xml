@@ -795,4 +795,48 @@
     <string name="clipboard_copied_hint">Disalin. Buka folder lalu ketuk Tempel.</string>
     <string name="clipboard_cut_hint">Dipotong. Buka folder lalu ketuk Pindahkan ke sini.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Server di sekitar</string>
+    <string name="network_nearby_none">Tidak ada server SMB di jaringan ini</string>
+    <string name="sync_title">Cadangan folder</string>
+    <string name="sync_subtitle">Salin folder ponsel ke berbagi jaringan</string>
+    <string name="sync_empty">Belum ada cadangan. Cadangkan folder ponsel ke salah satu server jaringan Anda.</string>
+    <string name="sync_add">Cadangan baru</string>
+    <string name="sync_save">Simpan dan cadangkan sekarang</string>
+    <string name="sync_field_name">Nama</string>
+    <string name="sync_field_source">Folder ponsel</string>
+    <string name="sync_field_source_help">Subfolder ikut disertakan</string>
+    <string name="sync_field_server">Server jaringan</string>
+    <string name="sync_field_remote">Folder di server</string>
+    <string name="sync_field_remote_help">Dibuat jika belum ada. File hanya ditambah atau diperbarui, tidak pernah dihapus.</string>
+    <string name="sync_no_servers">Tambahkan server jaringan terlebih dahulu</string>
+    <string name="sync_locked_hint">Server yang selalu meminta sandi tidak ditampilkan: cadangan berjalan di latar belakang.</string>
+    <string name="sync_interval">Jadwal</string>
+    <string name="sync_interval_manual">Manual saja</string>
+    <string name="sync_interval_6h">Setiap 6 jam</string>
+    <string name="sync_interval_daily">Harian</string>
+    <string name="sync_interval_weekly">Mingguan</string>
+    <string name="sync_wifi_only">Hanya lewat Wi-Fi</string>
+    <string name="sync_run_now">Cadangkan sekarang</string>
+    <string name="sync_delete">Hapus cadangan</string>
+    <string name="sync_delete_title">Hapus %1$s?</string>
+    <string name="sync_delete_body">Jadwal berhenti. File di server tetap ada.</string>
+    <string name="sync_never_run">Belum pernah dijalankan</string>
+    <string name="sync_last_run">Terakhir %1$s</string>
+    <string name="sync_error_source">Folder ponsel tidak ditemukan</string>
+    <string name="sync_error_server">Server telah dihapus</string>
+    <string name="sync_error_locked">Sandi server tidak disimpan</string>
+    <string name="sync_error_other">Gagal: %1$s</string>
+    <string name="sync_channel_name">Cadangan folder</string>
+    <string name="sync_notification_title">Mencadangkan %1$s</string>
+    <string name="action_back_up">Cadangkan ke jaringan</string>
+    <plurals name="sync_uploaded">
+        <item quantity="other">Terkirim: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="other">Gagal: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="other">Selesai: %d</item>
+    </plurals>
 </resources>

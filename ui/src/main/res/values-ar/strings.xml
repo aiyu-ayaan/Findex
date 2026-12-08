@@ -874,4 +874,63 @@
     <string name="cleaner_hub_apps">وسائط التطبيقات</string>
     <string name="cleaner_hub_files">ابحث عن مستهلكي المساحة</string>
     <string name="large_files_desc">ملفات كبيرة وقديمة تستحق المراجعة</string>
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">خوادم قريبة</string>
+    <string name="network_nearby_none">لم يُعثر على خوادم SMB في هذه الشبكة</string>
+    <string name="sync_title">نسخ المجلدات احتياطيًا</string>
+    <string name="sync_subtitle">انسخ مجلدات الهاتف إلى مشاركة شبكة</string>
+    <string name="sync_empty">لا توجد نسخ احتياطية بعد. انسخ مجلدًا من الهاتف إلى أحد خوادم الشبكة.</string>
+    <string name="sync_add">نسخة احتياطية جديدة</string>
+    <string name="sync_save">حفظ والنسخ الآن</string>
+    <string name="sync_field_name">الاسم</string>
+    <string name="sync_field_source">مجلد الهاتف</string>
+    <string name="sync_field_source_help">تُضمَّن المجلدات الفرعية</string>
+    <string name="sync_field_server">خادم الشبكة</string>
+    <string name="sync_field_remote">المجلد على الخادم</string>
+    <string name="sync_field_remote_help">يُنشأ إن لم يكن موجودًا. تُضاف الملفات أو تُحدَّث فقط ولا تُحذف أبدًا.</string>
+    <string name="sync_no_servers">أضف خادم شبكة أولًا</string>
+    <string name="sync_locked_hint">لا تظهر الخوادم التي تطلب كلمة المرور كل مرة، لأن النسخ يعمل في الخلفية.</string>
+    <string name="sync_interval">الجدولة</string>
+    <string name="sync_interval_manual">يدويًا فقط</string>
+    <string name="sync_interval_6h">كل 6 ساعات</string>
+    <string name="sync_interval_daily">يوميًا</string>
+    <string name="sync_interval_weekly">أسبوعيًا</string>
+    <string name="sync_wifi_only">عبر Wi-Fi فقط</string>
+    <string name="sync_run_now">انسخ الآن</string>
+    <string name="sync_delete">حذف النسخة الاحتياطية</string>
+    <string name="sync_delete_title">حذف %1$s؟</string>
+    <string name="sync_delete_body">تتوقف التشغيلات المجدولة. تبقى الملفات على الخادم.</string>
+    <string name="sync_never_run">لم يُشغَّل بعد</string>
+    <string name="sync_last_run">آخر تشغيل %1$s</string>
+    <string name="sync_error_source">لم يُعثر على مجلد الهاتف</string>
+    <string name="sync_error_server">تمت إزالة الخادم</string>
+    <string name="sync_error_locked">كلمة مرور الخادم غير محفوظة</string>
+    <string name="sync_error_other">فشل: %1$s</string>
+    <string name="sync_channel_name">نسخ المجلدات احتياطيًا</string>
+    <string name="sync_notification_title">جارٍ نسخ %1$s</string>
+    <string name="action_back_up">نسخ احتياطي إلى الشبكة</string>
+    <plurals name="sync_uploaded">
+        <item quantity="zero">أُرسل: %d</item>
+        <item quantity="one">أُرسل: %d</item>
+        <item quantity="two">أُرسل: %d</item>
+        <item quantity="few">أُرسل: %d</item>
+        <item quantity="many">أُرسل: %d</item>
+        <item quantity="other">أُرسل: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="zero">فشل: %d</item>
+        <item quantity="one">فشل: %d</item>
+        <item quantity="two">فشل: %d</item>
+        <item quantity="few">فشل: %d</item>
+        <item quantity="many">فشل: %d</item>
+        <item quantity="other">فشل: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="zero">اكتمل: %d</item>
+        <item quantity="one">اكتمل: %d</item>
+        <item quantity="two">اكتمل: %d</item>
+        <item quantity="few">اكتمل: %d</item>
+        <item quantity="many">اكتمل: %d</item>
+        <item quantity="other">اكتمل: %d</item>
+    </plurals>
 </resources>

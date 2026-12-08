@@ -842,4 +842,57 @@
     <string name="cleaner_hub_apps">Медиа приложений</string>
     <string name="cleaner_hub_files">Поиск пожирателей места</string>
     <string name="large_files_desc">Большие и старые файлы, которые стоит проверить</string>
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Серверы поблизости</string>
+    <string name="network_nearby_none">В этой сети не найдено серверов SMB</string>
+    <string name="sync_title">Резервное копирование папок</string>
+    <string name="sync_subtitle">Копирование папок телефона в сетевую папку</string>
+    <string name="sync_empty">Резервных копий пока нет. Скопируйте папку телефона на один из сетевых серверов.</string>
+    <string name="sync_add">Новая копия</string>
+    <string name="sync_save">Сохранить и начать</string>
+    <string name="sync_field_name">Название</string>
+    <string name="sync_field_source">Папка на телефоне</string>
+    <string name="sync_field_source_help">Вложенные папки включаются</string>
+    <string name="sync_field_server">Сетевой сервер</string>
+    <string name="sync_field_remote">Папка на сервере</string>
+    <string name="sync_field_remote_help">Создаётся при необходимости. Файлы только добавляются или обновляются, но не удаляются.</string>
+    <string name="sync_no_servers">Сначала добавьте сетевой сервер</string>
+    <string name="sync_locked_hint">Серверы, запрашивающие пароль каждый раз, не показаны: копирование идёт в фоне.</string>
+    <string name="sync_interval">Расписание</string>
+    <string name="sync_interval_manual">Только вручную</string>
+    <string name="sync_interval_6h">Каждые 6 часов</string>
+    <string name="sync_interval_daily">Ежедневно</string>
+    <string name="sync_interval_weekly">Еженедельно</string>
+    <string name="sync_wifi_only">Только по Wi-Fi</string>
+    <string name="sync_run_now">Скопировать сейчас</string>
+    <string name="sync_delete">Удалить копию</string>
+    <string name="sync_delete_title">Удалить %1$s?</string>
+    <string name="sync_delete_body">Запуски по расписанию прекратятся. Файлы на сервере останутся.</string>
+    <string name="sync_never_run">Ещё не запускалось</string>
+    <string name="sync_last_run">Последний запуск %1$s</string>
+    <string name="sync_error_source">Папка на телефоне не найдена</string>
+    <string name="sync_error_server">Сервер был удалён</string>
+    <string name="sync_error_locked">Пароль сервера не сохранён</string>
+    <string name="sync_error_other">Ошибка: %1$s</string>
+    <string name="sync_channel_name">Резервное копирование папок</string>
+    <string name="sync_notification_title">Копирование: %1$s</string>
+    <string name="action_back_up">Копировать в сеть</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Отправлено: %d</item>
+        <item quantity="few">Отправлено: %d</item>
+        <item quantity="many">Отправлено: %d</item>
+        <item quantity="other">Отправлено: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">Ошибок: %d</item>
+        <item quantity="few">Ошибок: %d</item>
+        <item quantity="many">Ошибок: %d</item>
+        <item quantity="other">Ошибок: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">Готово: %d</item>
+        <item quantity="few">Готово: %d</item>
+        <item quantity="many">Готово: %d</item>
+        <item quantity="other">Готово: %d</item>
+    </plurals>
 </resources>

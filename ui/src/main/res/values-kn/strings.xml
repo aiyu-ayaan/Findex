@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">ನಕಲಿಸಲಾಗಿದೆ. ಫೋಲ್ಡರ್ ತೆರೆದು ಅಂಟಿಸಿ ಒತ್ತಿ.</string>
     <string name="clipboard_cut_hint">ಕತ್ತರಿಸಲಾಗಿದೆ. ಫೋಲ್ಡರ್ ತೆರೆದು ಇಲ್ಲಿಗೆ ಸರಿಸಿ ಒತ್ತಿ.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">ಹತ್ತಿರದ ಸರ್ವರ್‌ಗಳು</string>
+    <string name="network_nearby_none">ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಯಾವುದೇ SMB ಸರ್ವರ್ ಸಿಗಲಿಲ್ಲ</string>
+    <string name="sync_title">ಫೋಲ್ಡರ್ ಬ್ಯಾಕಪ್</string>
+    <string name="sync_subtitle">ಫೋನ್ ಫೋಲ್ಡರ್‌ಗಳನ್ನು ನೆಟ್‌ವರ್ಕ್ ಶೇರ್‌ಗೆ ಕಾಪಿ ಮಾಡಿ</string>
+    <string name="sync_empty">ಇನ್ನೂ ಬ್ಯಾಕಪ್ ಇಲ್ಲ. ಫೋನ್ ಫೋಲ್ಡರ್ ಅನ್ನು ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್ ಸರ್ವರ್‌ಗೆ ಬ್ಯಾಕಪ್ ಮಾಡಿ.</string>
+    <string name="sync_add">ಹೊಸ ಬ್ಯಾಕಪ್</string>
+    <string name="sync_save">ಉಳಿಸಿ ಮತ್ತು ಈಗ ಬ್ಯಾಕಪ್ ಮಾಡಿ</string>
+    <string name="sync_field_name">ಹೆಸರು</string>
+    <string name="sync_field_source">ಫೋನ್ ಫೋಲ್ಡರ್</string>
+    <string name="sync_field_source_help">ಉಪ ಫೋಲ್ಡರ್‌ಗಳೂ ಸೇರಿವೆ</string>
+    <string name="sync_field_server">ನೆಟ್‌ವರ್ಕ್ ಸರ್ವರ್</string>
+    <string name="sync_field_remote">ಸರ್ವರ್‌ನಲ್ಲಿರುವ ಫೋಲ್ಡರ್</string>
+    <string name="sync_field_remote_help">ಇಲ್ಲದಿದ್ದರೆ ರಚಿಸಲಾಗುತ್ತದೆ. ಫೈಲ್‌ಗಳನ್ನು ಸೇರಿಸಲಾಗುತ್ತದೆ ಅಥವಾ ನವೀಕರಿಸಲಾಗುತ್ತದೆ, ಎಂದೂ ಅಳಿಸುವುದಿಲ್ಲ.</string>
+    <string name="sync_no_servers">ಮೊದಲು ನೆಟ್‌ವರ್ಕ್ ಸರ್ವರ್ ಸೇರಿಸಿ</string>
+    <string name="sync_locked_hint">ಪ್ರತಿ ಬಾರಿ ಪಾಸ್‌ವರ್ಡ್ ಕೇಳುವ ಸರ್ವರ್‌ಗಳು ಕಾಣಿಸುವುದಿಲ್ಲ: ಬ್ಯಾಕಪ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ನಡೆಯುತ್ತದೆ.</string>
+    <string name="sync_interval">ವೇಳಾಪಟ್ಟಿ</string>
+    <string name="sync_interval_manual">ಕೈಯಾರೆ ಮಾತ್ರ</string>
+    <string name="sync_interval_6h">ಪ್ರತಿ 6 ಗಂಟೆಗೆ</string>
+    <string name="sync_interval_daily">ಪ್ರತಿದಿನ</string>
+    <string name="sync_interval_weekly">ಪ್ರತಿ ವಾರ</string>
+    <string name="sync_wifi_only">Wi-Fi ನಲ್ಲಿ ಮಾತ್ರ</string>
+    <string name="sync_run_now">ಈಗ ಬ್ಯಾಕಪ್ ಮಾಡಿ</string>
+    <string name="sync_delete">ಬ್ಯಾಕಪ್ ಅಳಿಸಿ</string>
+    <string name="sync_delete_title">%1$s ಅಳಿಸಬೇಕೆ?</string>
+    <string name="sync_delete_body">ನಿಗದಿತ ರನ್‌ಗಳು ನಿಲ್ಲುತ್ತವೆ. ಸರ್ವರ್‌ನ ಫೈಲ್‌ಗಳು ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="sync_never_run">ಇನ್ನೂ ರನ್ ಆಗಿಲ್ಲ</string>
+    <string name="sync_last_run">ಕೊನೆಯ ರನ್ %1$s</string>
+    <string name="sync_error_source">ಫೋನ್ ಫೋಲ್ಡರ್ ಸಿಗಲಿಲ್ಲ</string>
+    <string name="sync_error_server">ಸರ್ವರ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ</string>
+    <string name="sync_error_locked">ಸರ್ವರ್ ಪಾಸ್‌ವರ್ಡ್ ಉಳಿಸಿಲ್ಲ</string>
+    <string name="sync_error_other">ವಿಫಲ: %1$s</string>
+    <string name="sync_channel_name">ಫೋಲ್ಡರ್ ಬ್ಯಾಕಪ್</string>
+    <string name="sync_notification_title">%1$s ಬ್ಯಾಕಪ್ ಆಗುತ್ತಿದೆ</string>
+    <string name="action_back_up">ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಬ್ಯಾಕಪ್</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">ಕಳುಹಿಸಲಾಗಿದೆ: %d</item>
+        <item quantity="other">ಕಳುಹಿಸಲಾಗಿದೆ: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">ವಿಫಲ: %d</item>
+        <item quantity="other">ವಿಫಲ: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">ಮುಗಿದಿದೆ: %d</item>
+        <item quantity="other">ಮುಗಿದಿದೆ: %d</item>
+    </plurals>
 </resources>

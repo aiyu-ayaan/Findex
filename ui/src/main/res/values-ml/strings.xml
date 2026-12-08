@@ -810,4 +810,51 @@
     <string name="clipboard_copied_hint">പകർത്തി. ഒരു ഫോൾഡർ തുറന്ന് ഒട്ടിക്കുക അമർത്തുക.</string>
     <string name="clipboard_cut_hint">മുറിച്ചു. ഒരു ഫോൾഡർ തുറന്ന് ഇവിടേക്ക് നീക്കുക അമർത്തുക.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">സമീപത്തുള്ള സെർവറുകൾ</string>
+    <string name="network_nearby_none">ഈ നെറ്റ്‌വർക്കിൽ SMB സെർവറുകൾ കണ്ടെത്തിയില്ല</string>
+    <string name="sync_title">ഫോൾഡർ ബാക്കപ്പ്</string>
+    <string name="sync_subtitle">ഫോൺ ഫോൾഡറുകൾ നെറ്റ്‌വർക്ക് ഷെയറിലേക്ക് പകർത്തുക</string>
+    <string name="sync_empty">ഇതുവരെ ബാക്കപ്പുകളില്ല. ഒരു ഫോൺ ഫോൾഡർ നിങ്ങളുടെ നെറ്റ്‌വർക്ക് സെർവറിലേക്ക് ബാക്കപ്പ് ചെയ്യുക.</string>
+    <string name="sync_add">പുതിയ ബാക്കപ്പ്</string>
+    <string name="sync_save">സേവ് ചെയ്ത് ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക</string>
+    <string name="sync_field_name">പേര്</string>
+    <string name="sync_field_source">ഫോൺ ഫോൾഡർ</string>
+    <string name="sync_field_source_help">ഉപഫോൾഡറുകളും ഉൾപ്പെടും</string>
+    <string name="sync_field_server">നെറ്റ്‌വർക്ക് സെർവർ</string>
+    <string name="sync_field_remote">സെർവറിലെ ഫോൾഡർ</string>
+    <string name="sync_field_remote_help">ഇല്ലെങ്കിൽ സൃഷ്ടിക്കും. ഫയലുകൾ ചേർക്കുകയോ പുതുക്കുകയോ മാത്രം ചെയ്യും, ഒരിക്കലും ഇല്ലാതാക്കില്ല.</string>
+    <string name="sync_no_servers">ആദ്യം ഒരു നെറ്റ്‌വർക്ക് സെർവർ ചേർക്കുക</string>
+    <string name="sync_locked_hint">ഓരോ തവണയും പാസ്‌വേഡ് ചോദിക്കുന്ന സെർവറുകൾ കാണിക്കില്ല: ബാക്കപ്പ് പശ്ചാത്തലത്തിൽ പ്രവർത്തിക്കുന്നു.</string>
+    <string name="sync_interval">ഷെഡ്യൂൾ</string>
+    <string name="sync_interval_manual">മാനുവൽ മാത്രം</string>
+    <string name="sync_interval_6h">ഓരോ 6 മണിക്കൂറിലും</string>
+    <string name="sync_interval_daily">ദിവസേന</string>
+    <string name="sync_interval_weekly">ആഴ്ചതോറും</string>
+    <string name="sync_wifi_only">Wi-Fi-യിൽ മാത്രം</string>
+    <string name="sync_run_now">ഇപ്പോൾ ബാക്കപ്പ് ചെയ്യുക</string>
+    <string name="sync_delete">ബാക്കപ്പ് ഇല്ലാതാക്കുക</string>
+    <string name="sync_delete_title">%1$s ഇല്ലാതാക്കണോ?</string>
+    <string name="sync_delete_body">ഷെഡ്യൂൾ ചെയ്ത റണ്ണുകൾ നിലയ്ക്കും. സെർവറിലെ ഫയലുകൾ നിലനിൽക്കും.</string>
+    <string name="sync_never_run">ഇതുവരെ പ്രവർത്തിച്ചിട്ടില്ല</string>
+    <string name="sync_last_run">അവസാന റൺ %1$s</string>
+    <string name="sync_error_source">ഫോൺ ഫോൾഡർ കണ്ടെത്തിയില്ല</string>
+    <string name="sync_error_server">സെർവർ നീക്കം ചെയ്തു</string>
+    <string name="sync_error_locked">സെർവർ പാസ്‌വേഡ് സേവ് ചെയ്തിട്ടില്ല</string>
+    <string name="sync_error_other">പരാജയപ്പെട്ടു: %1$s</string>
+    <string name="sync_channel_name">ഫോൾഡർ ബാക്കപ്പ്</string>
+    <string name="sync_notification_title">%1$s ബാക്കപ്പ് ചെയ്യുന്നു</string>
+    <string name="action_back_up">നെറ്റ്‌വർക്കിലേക്ക് ബാക്കപ്പ്</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">അയച്ചത്: %d</item>
+        <item quantity="other">അയച്ചത്: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">പരാജയം: %d</item>
+        <item quantity="other">പരാജയം: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">പൂർത്തിയായത്: %d</item>
+        <item quantity="other">പൂർത്തിയായത്: %d</item>
+    </plurals>
 </resources>

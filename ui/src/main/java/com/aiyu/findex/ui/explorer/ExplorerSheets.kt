@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Label
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.ContentCut
@@ -89,12 +90,12 @@ import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.formatDate
 import com.aiyu.findex.ui.util.formatSize
 
-enum class ItemAction { OPEN, OPEN_WITH, OPEN_IN_NEW_TAB, SHARE, SHOW_IN_FOLDER, RESTORE, COPY, CUT, RENAME, COMPRESS, EXTRACT, BOOKMARK, DETAILS, DELETE, TAGS, PIN_SHORTCUT, MOVE_TO_VAULT, COMPRESS_IMAGE, BATCH_RENAME }
+enum class ItemAction { OPEN, OPEN_WITH, OPEN_IN_NEW_TAB, SHARE, SHOW_IN_FOLDER, RESTORE, COPY, CUT, RENAME, COMPRESS, EXTRACT, BOOKMARK, DETAILS, DELETE, TAGS, PIN_SHORTCUT, MOVE_TO_VAULT, COMPRESS_IMAGE, BATCH_RENAME, BACK_UP }
 
 val ExplorerItemActions = ItemAction.entries.toSet() - ItemAction.SHOW_IN_FOLDER - ItemAction.RESTORE
 
 /** On an SMB share: no archives (they need local files), no recycle bin restore, no vault or image tools. */
-val NetworkItemActions = ExplorerItemActions - ItemAction.COMPRESS - ItemAction.EXTRACT - ItemAction.MOVE_TO_VAULT - ItemAction.COMPRESS_IMAGE
+val NetworkItemActions = ExplorerItemActions - ItemAction.COMPRESS - ItemAction.EXTRACT - ItemAction.MOVE_TO_VAULT - ItemAction.COMPRESS_IMAGE - ItemAction.BACK_UP
 
 /** Long-press-free per-item actions, opened from the row's overflow button. */
 @Composable
@@ -133,6 +134,7 @@ fun ItemActionSheet(
             else row(ItemAction.COMPRESS, Icons.Rounded.FolderZip, R.string.action_compress)
             row(ItemAction.BOOKMARK, Icons.Rounded.BookmarkBorder, R.string.action_bookmark)
             row(ItemAction.TAGS, Icons.AutoMirrored.Rounded.Label, R.string.action_tags)
+            if (item.isDirectory) row(ItemAction.BACK_UP, Icons.Rounded.Backup, R.string.action_back_up)
             if (item.isDirectory && LocalContext.current.canPinShortcuts()) row(ItemAction.PIN_SHORTCUT, Icons.Rounded.PushPin, R.string.action_pin_shortcut)
             if (!item.isDirectory && isImageExtension(item.extension)) row(ItemAction.COMPRESS_IMAGE, Icons.Rounded.PhotoSizeSelectLarge, R.string.action_compress_image)
             row(ItemAction.MOVE_TO_VAULT, Icons.Rounded.Lock, R.string.action_move_to_vault)

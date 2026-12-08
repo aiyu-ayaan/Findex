@@ -795,4 +795,48 @@
     <string name="clipboard_copied_hint">コピーしました。フォルダを開いて「貼り付け」をタップしてください。</string>
     <string name="clipboard_cut_hint">切り取りました。フォルダを開いて「ここに移動」をタップしてください。</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">近くのサーバー</string>
+    <string name="network_nearby_none">このネットワークに SMB サーバーが見つかりません</string>
+    <string name="sync_title">フォルダのバックアップ</string>
+    <string name="sync_subtitle">スマートフォンのフォルダをネットワーク共有にコピー</string>
+    <string name="sync_empty">バックアップはまだありません。スマートフォンのフォルダをネットワークサーバーにバックアップしましょう。</string>
+    <string name="sync_add">新しいバックアップ</string>
+    <string name="sync_save">保存して今すぐバックアップ</string>
+    <string name="sync_field_name">名前</string>
+    <string name="sync_field_source">スマートフォンのフォルダ</string>
+    <string name="sync_field_source_help">サブフォルダも含みます</string>
+    <string name="sync_field_server">ネットワークサーバー</string>
+    <string name="sync_field_remote">サーバー上のフォルダ</string>
+    <string name="sync_field_remote_help">なければ作成します。ファイルは追加・更新のみで、削除されません。</string>
+    <string name="sync_no_servers">先にネットワークサーバーを追加してください</string>
+    <string name="sync_locked_hint">毎回パスワードを求めるサーバーは表示されません（バックアップはバックグラウンドで実行されます）。</string>
+    <string name="sync_interval">スケジュール</string>
+    <string name="sync_interval_manual">手動のみ</string>
+    <string name="sync_interval_6h">6 時間ごと</string>
+    <string name="sync_interval_daily">毎日</string>
+    <string name="sync_interval_weekly">毎週</string>
+    <string name="sync_wifi_only">Wi-Fi 接続時のみ</string>
+    <string name="sync_run_now">今すぐバックアップ</string>
+    <string name="sync_delete">バックアップを削除</string>
+    <string name="sync_delete_title">%1$s を削除しますか？</string>
+    <string name="sync_delete_body">スケジュール実行は停止します。サーバー上のファイルは残ります。</string>
+    <string name="sync_never_run">未実行</string>
+    <string name="sync_last_run">前回 %1$s</string>
+    <string name="sync_error_source">スマートフォンのフォルダが見つかりません</string>
+    <string name="sync_error_server">サーバーが削除されました</string>
+    <string name="sync_error_locked">サーバーのパスワードが保存されていません</string>
+    <string name="sync_error_other">失敗: %1$s</string>
+    <string name="sync_channel_name">フォルダのバックアップ</string>
+    <string name="sync_notification_title">%1$s をバックアップ中</string>
+    <string name="action_back_up">ネットワークにバックアップ</string>
+    <plurals name="sync_uploaded">
+        <item quantity="other">送信: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="other">失敗: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="other">完了: %d</item>
+    </plurals>
 </resources>

@@ -136,8 +136,8 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 ### Network
 - [x] ~~Findex Link with the desktop app~~ (removed, #12): Computers tab, pairing (6-digit code, Keystore identity, pinned TLS), browse and stream the PC, Send to computer, phone server for the PC (`development/docs/ECOSYSTEM.md`)
 - [x] ~~Findex Link: pair by scanning the desktop's QR code (own CameraX scanner + ZXing core, `QrScannerDialog`, `LinkQr`)~~ (removed, #12)
-- [ ] Folder sync / backup to a share (one-way, scheduled via WorkManager) (#14)
-- [ ] Local network discovery of SMB hosts and servers (#13)
+- [x] Folder sync to an SMB share: two-way or one-way, conflict rules, mirrored deletes, filters, WorkManager schedule (#14)
+- [x] Local network discovery of SMB hosts and servers (#13)
 - [x] Share this phone: LAN HTTP server (NanoHTTPD) with 6-digit PIN, M3 web app (media sections, file explorer, preview, download, upload, rename, delete to Recycle Bin), live per-permission access, idle auto-stop (default 5 min), foreground service
 - [ ] WebDAV provider presets (Nextcloud, Box, pCloud)
 

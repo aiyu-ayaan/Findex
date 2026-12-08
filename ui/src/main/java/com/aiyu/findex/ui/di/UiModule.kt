@@ -50,6 +50,9 @@ class ResourceOperationStrings @Inject constructor(
     override val shareTitle: String get() = localized.getString(R.string.share_notification_title)
     override val shareStop: String get() = localized.getString(R.string.share_stop)
     override fun shareText(url: String, pin: String): String = localized.getString(R.string.share_notification_text, url, pin)
+    override val syncChannelName: String get() = localized.getString(R.string.sync_channel_name)
+    override fun syncTitle(name: String): String = localized.getString(R.string.sync_notification_title, name)
+    override fun syncProgress(done: Int): String = localized.resources.getQuantityString(R.plurals.sync_notification_progress, done, done)
 }
 
 fun operationTitleRes(operation: FileOperation): Int = when (operation) {

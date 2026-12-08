@@ -797,4 +797,48 @@
     <string name="clipboard_copied_hint">Đã sao chép. Mở một thư mục rồi nhấn Dán.</string>
     <string name="clipboard_cut_hint">Đã cắt. Mở một thư mục rồi nhấn Di chuyển tới đây.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Máy chủ lân cận</string>
+    <string name="network_nearby_none">Không tìm thấy máy chủ SMB nào trong mạng này</string>
+    <string name="sync_title">Sao lưu thư mục</string>
+    <string name="sync_subtitle">Sao chép thư mục điện thoại lên ổ mạng</string>
+    <string name="sync_empty">Chưa có bản sao lưu. Hãy sao lưu một thư mục điện thoại lên máy chủ mạng.</string>
+    <string name="sync_add">Bản sao lưu mới</string>
+    <string name="sync_save">Lưu và sao lưu ngay</string>
+    <string name="sync_field_name">Tên</string>
+    <string name="sync_field_source">Thư mục điện thoại</string>
+    <string name="sync_field_source_help">Bao gồm thư mục con</string>
+    <string name="sync_field_server">Máy chủ mạng</string>
+    <string name="sync_field_remote">Thư mục trên máy chủ</string>
+    <string name="sync_field_remote_help">Tự tạo nếu chưa có. Tệp chỉ được thêm hoặc cập nhật, không bao giờ bị xóa.</string>
+    <string name="sync_no_servers">Hãy thêm máy chủ mạng trước</string>
+    <string name="sync_locked_hint">Máy chủ hỏi mật khẩu mỗi lần sẽ không hiện: sao lưu chạy trong nền.</string>
+    <string name="sync_interval">Lịch</string>
+    <string name="sync_interval_manual">Chỉ thủ công</string>
+    <string name="sync_interval_6h">Mỗi 6 giờ</string>
+    <string name="sync_interval_daily">Hằng ngày</string>
+    <string name="sync_interval_weekly">Hằng tuần</string>
+    <string name="sync_wifi_only">Chỉ qua Wi-Fi</string>
+    <string name="sync_run_now">Sao lưu ngay</string>
+    <string name="sync_delete">Xóa bản sao lưu</string>
+    <string name="sync_delete_title">Xóa %1$s?</string>
+    <string name="sync_delete_body">Các lần chạy theo lịch sẽ dừng. Tệp trên máy chủ vẫn giữ nguyên.</string>
+    <string name="sync_never_run">Chưa chạy</string>
+    <string name="sync_last_run">Lần chạy cuối %1$s</string>
+    <string name="sync_error_source">Không tìm thấy thư mục điện thoại</string>
+    <string name="sync_error_server">Máy chủ đã bị xóa</string>
+    <string name="sync_error_locked">Chưa lưu mật khẩu máy chủ</string>
+    <string name="sync_error_other">Thất bại: %1$s</string>
+    <string name="sync_channel_name">Sao lưu thư mục</string>
+    <string name="sync_notification_title">Đang sao lưu %1$s</string>
+    <string name="action_back_up">Sao lưu lên mạng</string>
+    <plurals name="sync_uploaded">
+        <item quantity="other">Đã gửi: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="other">Thất bại: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="other">Đã xong: %d</item>
+    </plurals>
 </resources>

@@ -198,6 +198,83 @@ interface NetworkServerDao {
     suspend fun delete(id: Long)
 }
 
+/**
+ * Sync of local [sourceDir] with [remoteDir] (inner path) on network server [serverId].
+ * [direction] is a `SyncDirection` name, [conflict] a `ConflictPolicy` name (strings, so new values need no migration).
+ * [intervalHours] 0 means manual only. [lastError] is null after a run that could start.
+ */
+@Entity(tableName = "sync_jobs")
+data class SyncJobEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    val sourceDir: String,
+    val serverId: Long,
+    val remoteDir: String,
+    val direction: String = "TWO_WAY",
+    val conflict: String = "NEWER",
+    /** A file deleted on one side is deleted on the other (Recycle Bin on the phone, `.findex-deleted` on the server). */
+    val mirrorDeletes: Boolean = false,
+    val skipHidden: Boolean = true,
+    /** Comma-separated globs matched against the name or the relative path, e.g. `*.tmp` or `cache/` followed by two stars. */
+    val excludes: String = "",
+    val intervalHours: Int = 24,
+    val wifiOnly: Boolean = true,
+    val chargingOnly: Boolean = false,
+    val lastRunAt: Long = 0,
+    val lastUploaded: Int = 0,
+    val lastDownloaded: Int = 0,
+    val lastDeleted: Int = 0,
+    val lastConflicts: Int = 0,
+    val lastFailed: Int = 0,
+    val lastError: String? = null,
+    val createdAt: Long = System.currentTimeMillis()
+)
+
+/** State of one file of a job after its last successful sync; compared with both sides to find what changed. */
+@Entity(tableName = "sync_files", primaryKeys = ["jobId", "path"])
+data class SyncFileEntity(
+    val jobId: Long,
+    /** Relative to the job's folders, `/`-separated. */
+    val path: String,
+    val localSize: Long,
+    val localModified: Long,
+    val remoteSize: Long,
+    val remoteModified: Long
+)
+
+@Dao
+interface SyncJobDao {
+    @Query("SELECT * FROM sync_jobs ORDER BY createdAt ASC")
+    fun observeAll(): Flow<List<SyncJobEntity>>
+
+    @Query("SELECT * FROM sync_jobs")
+    suspend fun all(): List<SyncJobEntity>
+
+    @Query("SELECT * FROM sync_jobs WHERE id = :id")
+    suspend fun byId(id: Long): SyncJobEntity?
+
+    @Upsert
+    suspend fun upsert(job: SyncJobEntity): Long
+
+    @Query("DELETE FROM sync_jobs WHERE id = :id")
+    suspend fun delete(id: Long)
+
+    @Query("UPDATE sync_jobs SET lastRunAt = :at, lastUploaded = :up, lastDownloaded = :down, lastDeleted = :deleted, lastConflicts = :conflicts, lastFailed = :failed, lastError = :error WHERE id = :id")
+    suspend fun recordRun(id: Long, at: Long, up: Int, down: Int, deleted: Int, conflicts: Int, failed: Int, error: String?)
+
+    @Query("SELECT * FROM sync_files WHERE jobId = :jobId")
+    suspend fun files(jobId: Long): List<SyncFileEntity>
+
+    @Upsert
+    suspend fun upsertFile(file: SyncFileEntity)
+
+    @Query("DELETE FROM sync_files WHERE jobId = :jobId AND path = :path")
+    suspend fun deleteFile(jobId: Long, path: String)
+
+    @Query("DELETE FROM sync_files WHERE jobId = :jobId")
+    suspend fun deleteFiles(jobId: Long)
+}
+
 @Database(
     entities = [
         BookmarkEntity::class, RecentFileEntity::class, TrashEntity::class, OpenTabEntity::class, NetworkServerEntity::class,
@@ -208,8 +285,10 @@ interface NetworkServerDao {
         // v8
         ClipboardEntity::class,
         // v9 had LinkPeerEntity (Findex Link, removed in v10)
+        // v11
+        SyncJobEntity::class, SyncFileEntity::class
     ],
-    version = 10,
+    version = 11,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -220,7 +299,8 @@ interface NetworkServerDao {
         AutoMigration(from = 6, to = 7),
         AutoMigration(from = 7, to = 8),
         AutoMigration(from = 8, to = 9),
-        AutoMigration(from = 9, to = 10, spec = RemoveFindexLink::class)
+        AutoMigration(from = 9, to = 10, spec = RemoveFindexLink::class),
+        AutoMigration(from = 10, to = 11)
     ]
 )
 abstract class FindexDatabase : RoomDatabase() {
@@ -234,6 +314,7 @@ abstract class FindexDatabase : RoomDatabase() {
     abstract fun storageSnapshotDao(): StorageSnapshotDao
     abstract fun pathIndexDao(): PathIndexDao
     abstract fun clipboardDao(): ClipboardDao
+    abstract fun syncJobDao(): SyncJobDao
 }
 
 /** v10: Findex Link is gone; drop its peers and the paired computers saved as network servers. */

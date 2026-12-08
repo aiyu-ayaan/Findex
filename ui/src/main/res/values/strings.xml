@@ -817,4 +817,93 @@
     <string name="clipboard_copied_hint">Copied. Open a folder and tap Paste.</string>
     <string name="clipboard_cut_hint">Cut. Open a folder and tap Move here.</string>
 
+    <!-- Folder backup (one-way sync to a network share) -->
+    <string name="sync_title">Folder sync</string>
+    <string name="sync_subtitle">Keep phone folders in sync with a network share</string>
+    <string name="sync_empty">No syncs yet. Pair a phone folder with a folder on one of your network servers.</string>
+    <string name="sync_add">New sync</string>
+    <string name="sync_save">Save and sync now</string>
+    <string name="sync_field_name">Name</string>
+    <string name="sync_field_source">Phone folder</string>
+    <string name="sync_field_source_help">Subfolders are included</string>
+    <string name="sync_field_server">Network server</string>
+    <string name="sync_field_remote">Folder on the server</string>
+    <string name="sync_field_remote_help">Created if missing</string>
+    <string name="sync_no_servers">Add a network server first</string>
+    <string name="sync_locked_hint">Servers that ask for the password each time are not listed: a sync runs in the background.</string>
+    <string name="sync_interval">Schedule</string>
+    <string name="sync_interval_manual">Manual only</string>
+    <string name="sync_interval_6h">Every 6 hours</string>
+    <string name="sync_interval_daily">Daily</string>
+    <string name="sync_interval_weekly">Weekly</string>
+    <string name="sync_wifi_only">Only on Wi-Fi</string>
+    <string name="sync_run_now">Sync now</string>
+    <string name="sync_delete">Delete sync</string>
+    <string name="sync_delete_title">Delete %1$s?</string>
+    <string name="sync_delete_body">Scheduled runs stop. Files on the phone and on the server stay.</string>
+    <string name="sync_never_run">Not run yet</string>
+    <string name="sync_last_run">Last run %1$s</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">%d file sent</item>
+        <item quantity="other">%d files sent</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">%d failed</item>
+        <item quantity="other">%d failed</item>
+    </plurals>
+    <string name="sync_error_source">Phone folder not found</string>
+    <string name="sync_error_server">The server was removed</string>
+    <string name="sync_error_locked">The server password is not saved</string>
+    <string name="sync_error_other">Failed: %1$s</string>
+    <string name="sync_channel_name">Folder sync</string>
+    <string name="sync_notification_title">Syncing %1$s</string>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">%d file done</item>
+        <item quantity="other">%d files done</item>
+    </plurals>
+    <string name="sync_edit">Sync rules</string>
+    <string name="sync_rules_subtitle">What syncs, which way, and what wins</string>
+    <string name="sync_save_changes">Save rules</string>
+    <string name="sync_section_folders">Folders</string>
+    <string name="sync_section_direction">Direction</string>
+    <string name="sync_section_conflicts">When a file changed on both sides</string>
+    <string name="sync_section_files">Deletions and filters</string>
+    <string name="sync_dir_two_way">Two-way</string>
+    <string name="sync_dir_two_way_desc">New and changed files go both ways.</string>
+    <string name="sync_dir_upload">Phone → server</string>
+    <string name="sync_dir_upload_desc">Backup: the phone sends its files. Changes made on the server are not copied back.</string>
+    <string name="sync_dir_download">Server → phone</string>
+    <string name="sync_dir_download_desc">Mirror: the server sends its files. Changes made on the phone are not sent.</string>
+    <string name="sync_conflict_newer">Newer wins</string>
+    <string name="sync_conflict_newer_desc">The copy changed last replaces the other.</string>
+    <string name="sync_conflict_keep_both">Keep both</string>
+    <string name="sync_conflict_keep_both_desc">The server\'s copy is saved beside it as “name (server date)”.</string>
+    <string name="sync_conflict_phone">Phone wins</string>
+    <string name="sync_conflict_phone_desc">The phone\'s copy replaces the server\'s.</string>
+    <string name="sync_conflict_server">Server wins</string>
+    <string name="sync_conflict_server_desc">The server\'s copy replaces the phone\'s.</string>
+    <string name="sync_conflict_skip">Skip</string>
+    <string name="sync_conflict_skip_desc">Leave both alone and report the conflict.</string>
+    <string name="sync_mirror_deletes">Sync deletions</string>
+    <string name="sync_mirror_deletes_desc">A file deleted on one side is removed on the other: to the Recycle Bin on the phone, to .findex-deleted on the server. Off: it is copied back.</string>
+    <string name="sync_skip_hidden">Skip hidden files</string>
+    <string name="sync_skip_hidden_desc">Names starting with a dot, like .nomedia and .thumbnails</string>
+    <string name="sync_excludes">Exclude</string>
+    <string name="sync_excludes_help">Comma-separated: * matches within a folder, ** across folders</string>
+    <string name="sync_wifi_only_desc">Scheduled runs wait for an unmetered network</string>
+    <string name="sync_charging_only">Only while charging</string>
+    <string name="sync_charging_only_desc">Scheduled runs wait until the phone is plugged in</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d file received</item>
+        <item quantity="other">%d files received</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d deleted</item>
+        <item quantity="other">%d deleted</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d conflict</item>
+        <item quantity="other">%d conflicts</item>
+    </plurals>
+    <string name="action_back_up">Sync with network</string>
 </resources>

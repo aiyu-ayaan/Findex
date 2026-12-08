@@ -261,6 +261,34 @@ flowchart LR
 
 Findex Link (pairing with Findex for desktop, the Computers tab, `LinkServerService`) was removed in DB v10. `RemoveFindexLink` (an `AutoMigrationSpec`) drops `link_peers` and deletes `network_servers` rows with protocol `FINDEX`. The design lives in git history (`development/docs/ECOSYSTEM.md` before its removal).
 
+## 3d. Network discovery and folder sync
+
+```mermaid
+flowchart TD
+    subgraph UI[ui module]
+        Add[AddServerSheet<br/>Nearby servers chips] --> NVM[NetworkViewModel.nearby]
+        FS[FolderSyncScreen] --> FSVM[FolderSyncViewModel]
+        SR[SyncRulesScreen] --> SRVM[SyncRulesViewModel]
+        Exp[Explorer: Sync with network] --> SR
+    end
+    subgraph Core[core module]
+        NVM --> Disc[SmbDiscovery<br/>NSD _smb._tcp + port 445 sweep of the /24]
+        FSVM --> Sched[FolderSyncScheduler]
+        SRVM --> Sched
+        Sched -->|periodic + expedited one-time| WM[WorkManager]
+        WM --> Worker[FolderSyncWorker<br/>setForeground dataSync]
+        Worker --> Sync[FolderSync.run]
+        Sync -->|decide per path| Decide[FolderSync.decide<br/>direction, conflict, mirror, filters]
+        Sync --> Smb[SmbRepository session]
+        Sync -->|local deletes| Exec[FileOperationExecutor Trash]
+        Sync --> Dao[SyncJobDao<br/>sync_jobs + sync_files index]
+    end
+```
+
+- `sync_files` holds each file's size and modified time on both sides after the last run. A change is "since the index", so a delete on one side is told apart from a new file on the other.
+- Remote writes go to `name.findex-part`, then replace the target. Remote deletes move into `.findex-deleted/`; local deletes go to the Recycle Bin.
+- **Exception to the OperationManager rule:** scheduled sync runs in a WorkManager `CoroutineWorker`, not through `OperationManager` → `FileOperationForegroundService`. A background worker may not call `startForegroundService` on Android 12+, so the worker promotes itself with `setForeground` (type `dataSync`) instead.
+
 ## 4. Standalone Runner (`run.sh`)
 
 For developers without Android Studio installed, `run.sh` provides a complete headless CLI build-and-run workflow:

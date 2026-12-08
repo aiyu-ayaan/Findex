@@ -812,4 +812,51 @@
     <string name="cleaner_hub_apps">ایپ میڈیا</string>
     <string name="cleaner_hub_files">جگہ گھیرنے والی فائلیں تلاش کریں</string>
     <string name="large_files_desc">بڑی اور پرانی فائلیں جن پر نظر ڈالنا مفید ہے</string>
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">قریبی سرورز</string>
+    <string name="network_nearby_none">اس نیٹ ورک پر کوئی SMB سرور نہیں ملا</string>
+    <string name="sync_title">فولڈر بیک اپ</string>
+    <string name="sync_subtitle">فون کے فولڈرز نیٹ ورک شیئر پر کاپی کریں</string>
+    <string name="sync_empty">ابھی کوئی بیک اپ نہیں۔ فون کا کوئی فولڈر اپنے نیٹ ورک سرور پر بیک اپ کریں۔</string>
+    <string name="sync_add">نیا بیک اپ</string>
+    <string name="sync_save">محفوظ کریں اور ابھی بیک اپ لیں</string>
+    <string name="sync_field_name">نام</string>
+    <string name="sync_field_source">فون کا فولڈر</string>
+    <string name="sync_field_source_help">ذیلی فولڈر شامل ہیں</string>
+    <string name="sync_field_server">نیٹ ورک سرور</string>
+    <string name="sync_field_remote">سرور پر فولڈر</string>
+    <string name="sync_field_remote_help">نہ ہو تو بنا دیا جاتا ہے۔ فائلیں صرف شامل یا اپ ڈیٹ ہوتی ہیں، کبھی حذف نہیں ہوتیں۔</string>
+    <string name="sync_no_servers">پہلے نیٹ ورک سرور شامل کریں</string>
+    <string name="sync_locked_hint">ہر بار پاس ورڈ مانگنے والے سرور فہرست میں نہیں: بیک اپ پس منظر میں چلتا ہے۔</string>
+    <string name="sync_interval">شیڈول</string>
+    <string name="sync_interval_manual">صرف دستی</string>
+    <string name="sync_interval_6h">ہر 6 گھنٹے</string>
+    <string name="sync_interval_daily">روزانہ</string>
+    <string name="sync_interval_weekly">ہفتہ وار</string>
+    <string name="sync_wifi_only">صرف Wi-Fi پر</string>
+    <string name="sync_run_now">ابھی بیک اپ لیں</string>
+    <string name="sync_delete">بیک اپ حذف کریں</string>
+    <string name="sync_delete_title">%1$s حذف کریں؟</string>
+    <string name="sync_delete_body">شیڈول شدہ رن رک جائیں گے۔ سرور پر فائلیں رہیں گی۔</string>
+    <string name="sync_never_run">ابھی نہیں چلا</string>
+    <string name="sync_last_run">آخری رن %1$s</string>
+    <string name="sync_error_source">فون کا فولڈر نہیں ملا</string>
+    <string name="sync_error_server">سرور ہٹا دیا گیا</string>
+    <string name="sync_error_locked">سرور کا پاس ورڈ محفوظ نہیں</string>
+    <string name="sync_error_other">ناکام: %1$s</string>
+    <string name="sync_channel_name">فولڈر بیک اپ</string>
+    <string name="sync_notification_title">%1$s کا بیک اپ ہو رہا ہے</string>
+    <string name="action_back_up">نیٹ ورک پر بیک اپ</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">بھیجی گئیں: %d</item>
+        <item quantity="other">بھیجی گئیں: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">ناکام: %d</item>
+        <item quantity="other">ناکام: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">مکمل: %d</item>
+        <item quantity="other">مکمل: %d</item>
+    </plurals>
 </resources>

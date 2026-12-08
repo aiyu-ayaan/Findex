@@ -138,6 +138,7 @@ import com.aiyu.findex.ui.components.isImageExtension
 import com.aiyu.findex.ui.components.isMediaExtension
 import com.aiyu.findex.ui.navigation.BatchRenameRoute
 import com.aiyu.findex.ui.navigation.DualPaneRoute
+import com.aiyu.findex.ui.navigation.FolderSyncEditRoute
 import com.aiyu.findex.ui.navigation.ImageCompressRoute
 import com.aiyu.findex.ui.navigation.SelectionHandoff
 import com.aiyu.findex.ui.navigation.VaultRoute
@@ -561,6 +562,7 @@ fun ExplorerScreen(
                     ItemAction.BATCH_RENAME -> onFeatureRoute(BatchRenameRoute(SelectionHandoff.put(listOf(item.path))))
                     ItemAction.PIN_SHORTCUT -> say(if (context.pinFolderShortcut(item.path, item.name)) R.string.shortcut_pinned else R.string.shortcut_unsupported)
                     ItemAction.TAGS -> modal = ExplorerModal.Tags(listOf(item.path))
+                    ItemAction.BACK_UP -> onFeatureRoute(FolderSyncEditRoute(source = item.path))
                 }
             }
         )

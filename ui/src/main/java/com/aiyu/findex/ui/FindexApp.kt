@@ -62,6 +62,8 @@ import com.aiyu.findex.ui.navigation.ArchiveRoute
 import com.aiyu.findex.ui.navigation.DuplicatesRoute
 import com.aiyu.findex.ui.navigation.NetworkRoute
 import com.aiyu.findex.ui.navigation.ShareRoute
+import com.aiyu.findex.ui.navigation.FolderSyncRoute
+import com.aiyu.findex.ui.navigation.FolderSyncEditRoute
 import com.aiyu.findex.ui.share.ShareScreen
 import com.aiyu.findex.ui.network.NetworkScreen
 import com.aiyu.findex.core.network.SmbPath
@@ -355,6 +357,8 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     // A share opens as a normal explorer tab, so copy / paste works between it and the device.
     composable<NetworkRoute> { NetworkScreen(onBack = back, onOpenServer = { navController.openExplorer(SmbPath.of(it, "")) }) }
     composable<ShareRoute> { ShareScreen(onBack = back) }
+    composable<FolderSyncRoute> { com.aiyu.findex.ui.sync.FolderSyncScreen(onBack = back, onEdit = { navController.navigate(FolderSyncEditRoute(it ?: 0)) }) }
+    composable<FolderSyncEditRoute> { com.aiyu.findex.ui.sync.SyncRulesScreen(onBack = back) }
     composable<CategoryRoute> { CategoryScreen(onBack = back, onOpenFolder = openFolder, onOpenArchive = openArchive, onOpenFile = openFile) }
     composable<AnalyzerRoute> { AnalyzerScreen(onBack = back, onOpenFolder = openFolder) }
     composable<CleanerRoute> { CleanerScreen(onBack = back) }

@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">Copiado. Abre una carpeta y toca Pegar.</string>
     <string name="clipboard_cut_hint">Cortado. Abre una carpeta y toca Mover aquí.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Servidores cercanos</string>
+    <string name="network_nearby_none">No se encontraron servidores SMB en esta red</string>
+    <string name="sync_title">Copia de carpetas</string>
+    <string name="sync_subtitle">Copia carpetas del teléfono a una unidad de red</string>
+    <string name="sync_empty">Aún no hay copias. Copia una carpeta del teléfono a uno de tus servidores de red.</string>
+    <string name="sync_add">Nueva copia</string>
+    <string name="sync_save">Guardar y copiar ahora</string>
+    <string name="sync_field_name">Nombre</string>
+    <string name="sync_field_source">Carpeta del teléfono</string>
+    <string name="sync_field_source_help">Incluye subcarpetas</string>
+    <string name="sync_field_server">Servidor de red</string>
+    <string name="sync_field_remote">Carpeta en el servidor</string>
+    <string name="sync_field_remote_help">Se crea si no existe. Los archivos solo se añaden o actualizan, nunca se eliminan.</string>
+    <string name="sync_no_servers">Añade primero un servidor de red</string>
+    <string name="sync_locked_hint">No aparecen los servidores que piden la contraseña cada vez: la copia se ejecuta en segundo plano.</string>
+    <string name="sync_interval">Programación</string>
+    <string name="sync_interval_manual">Solo manual</string>
+    <string name="sync_interval_6h">Cada 6 horas</string>
+    <string name="sync_interval_daily">Diaria</string>
+    <string name="sync_interval_weekly">Semanal</string>
+    <string name="sync_wifi_only">Solo con Wi-Fi</string>
+    <string name="sync_run_now">Copiar ahora</string>
+    <string name="sync_delete">Eliminar copia</string>
+    <string name="sync_delete_title">¿Eliminar %1$s?</string>
+    <string name="sync_delete_body">Se detienen las ejecuciones programadas. Los archivos del servidor se conservan.</string>
+    <string name="sync_never_run">Aún no se ha ejecutado</string>
+    <string name="sync_last_run">Última vez %1$s</string>
+    <string name="sync_error_source">No se encontró la carpeta del teléfono</string>
+    <string name="sync_error_server">Se eliminó el servidor</string>
+    <string name="sync_error_locked">La contraseña del servidor no está guardada</string>
+    <string name="sync_error_other">Error: %1$s</string>
+    <string name="sync_channel_name">Copia de carpetas</string>
+    <string name="sync_notification_title">Copiando %1$s</string>
+    <string name="action_back_up">Copiar a la red</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Enviados: %d</item>
+        <item quantity="other">Enviados: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">Fallidos: %d</item>
+        <item quantity="other">Fallidos: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">Completados: %d</item>
+        <item quantity="other">Completados: %d</item>
+    </plurals>
 </resources>

@@ -810,4 +810,51 @@
     <string name="clipboard_copied_hint">ਕਾਪੀ ਹੋ ਗਿਆ। ਕੋਈ ਫੋਲਡਰ ਖੋਲ੍ਹੋ ਅਤੇ ਪੇਸਟ ਦਬਾਓ।</string>
     <string name="clipboard_cut_hint">ਕੱਟ ਹੋ ਗਿਆ। ਕੋਈ ਫੋਲਡਰ ਖੋਲ੍ਹੋ ਅਤੇ ਇੱਥੇ ਭੇਜੋ ਦਬਾਓ।</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">ਨੇੜਲੇ ਸਰਵਰ</string>
+    <string name="network_nearby_none">ਇਸ ਨੈੱਟਵਰਕ \'ਤੇ ਕੋਈ SMB ਸਰਵਰ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="sync_title">ਫੋਲਡਰ ਬੈਕਅੱਪ</string>
+    <string name="sync_subtitle">ਫ਼ੋਨ ਦੇ ਫੋਲਡਰ ਨੈੱਟਵਰਕ ਸ਼ੇਅਰ \'ਤੇ ਕਾਪੀ ਕਰੋ</string>
+    <string name="sync_empty">ਹਾਲੇ ਕੋਈ ਬੈਕਅੱਪ ਨਹੀਂ। ਫ਼ੋਨ ਦਾ ਕੋਈ ਫੋਲਡਰ ਆਪਣੇ ਨੈੱਟਵਰਕ ਸਰਵਰ \'ਤੇ ਬੈਕਅੱਪ ਕਰੋ।</string>
+    <string name="sync_add">ਨਵਾਂ ਬੈਕਅੱਪ</string>
+    <string name="sync_save">ਸੇਵ ਕਰੋ ਅਤੇ ਹੁਣੇ ਬੈਕਅੱਪ ਲਓ</string>
+    <string name="sync_field_name">ਨਾਮ</string>
+    <string name="sync_field_source">ਫ਼ੋਨ ਦਾ ਫੋਲਡਰ</string>
+    <string name="sync_field_source_help">ਸਬ-ਫੋਲਡਰ ਵੀ ਸ਼ਾਮਲ ਹਨ</string>
+    <string name="sync_field_server">ਨੈੱਟਵਰਕ ਸਰਵਰ</string>
+    <string name="sync_field_remote">ਸਰਵਰ \'ਤੇ ਫੋਲਡਰ</string>
+    <string name="sync_field_remote_help">ਨਾ ਹੋਵੇ ਤਾਂ ਬਣਾਇਆ ਜਾਂਦਾ ਹੈ। ਫ਼ਾਈਲਾਂ ਸਿਰਫ਼ ਜੋੜੀਆਂ ਜਾਂ ਅੱਪਡੇਟ ਹੁੰਦੀਆਂ ਹਨ, ਕਦੇ ਮਿਟਾਈਆਂ ਨਹੀਂ ਜਾਂਦੀਆਂ।</string>
+    <string name="sync_no_servers">ਪਹਿਲਾਂ ਨੈੱਟਵਰਕ ਸਰਵਰ ਜੋੜੋ</string>
+    <string name="sync_locked_hint">ਹਰ ਵਾਰ ਪਾਸਵਰਡ ਮੰਗਣ ਵਾਲੇ ਸਰਵਰ ਨਹੀਂ ਦਿਖਦੇ: ਬੈਕਅੱਪ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਚੱਲਦਾ ਹੈ।</string>
+    <string name="sync_interval">ਸਮਾਂ-ਸੂਚੀ</string>
+    <string name="sync_interval_manual">ਸਿਰਫ਼ ਹੱਥੀਂ</string>
+    <string name="sync_interval_6h">ਹਰ 6 ਘੰਟੇ</string>
+    <string name="sync_interval_daily">ਰੋਜ਼ਾਨਾ</string>
+    <string name="sync_interval_weekly">ਹਫ਼ਤਾਵਾਰੀ</string>
+    <string name="sync_wifi_only">ਸਿਰਫ਼ Wi-Fi \'ਤੇ</string>
+    <string name="sync_run_now">ਹੁਣੇ ਬੈਕਅੱਪ ਲਓ</string>
+    <string name="sync_delete">ਬੈਕਅੱਪ ਮਿਟਾਓ</string>
+    <string name="sync_delete_title">ਕੀ %1$s ਮਿਟਾਉਣਾ ਹੈ?</string>
+    <string name="sync_delete_body">ਨਿਯਤ ਰਨ ਰੁਕ ਜਾਣਗੇ। ਸਰਵਰ \'ਤੇ ਫ਼ਾਈਲਾਂ ਰਹਿਣਗੀਆਂ।</string>
+    <string name="sync_never_run">ਹਾਲੇ ਨਹੀਂ ਚੱਲਿਆ</string>
+    <string name="sync_last_run">ਆਖਰੀ ਰਨ %1$s</string>
+    <string name="sync_error_source">ਫ਼ੋਨ ਦਾ ਫੋਲਡਰ ਨਹੀਂ ਮਿਲਿਆ</string>
+    <string name="sync_error_server">ਸਰਵਰ ਹਟਾ ਦਿੱਤਾ ਗਿਆ</string>
+    <string name="sync_error_locked">ਸਰਵਰ ਦਾ ਪਾਸਵਰਡ ਸੇਵ ਨਹੀਂ</string>
+    <string name="sync_error_other">ਅਸਫਲ: %1$s</string>
+    <string name="sync_channel_name">ਫੋਲਡਰ ਬੈਕਅੱਪ</string>
+    <string name="sync_notification_title">%1$s ਦਾ ਬੈਕਅੱਪ ਹੋ ਰਿਹਾ ਹੈ</string>
+    <string name="action_back_up">ਨੈੱਟਵਰਕ \'ਤੇ ਬੈਕਅੱਪ</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">ਭੇਜੀਆਂ: %d</item>
+        <item quantity="other">ਭੇਜੀਆਂ: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">ਅਸਫਲ: %d</item>
+        <item quantity="other">ਅਸਫਲ: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">ਪੂਰੀਆਂ: %d</item>
+        <item quantity="other">ਪੂਰੀਆਂ: %d</item>
+    </plurals>
 </resources>

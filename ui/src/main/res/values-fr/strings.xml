@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">Copié. Ouvrez un dossier et appuyez sur Coller.</string>
     <string name="clipboard_cut_hint">Coupé. Ouvrez un dossier et appuyez sur Déplacer ici.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Serveurs à proximité</string>
+    <string name="network_nearby_none">Aucun serveur SMB trouvé sur ce réseau</string>
+    <string name="sync_title">Sauvegarde de dossiers</string>
+    <string name="sync_subtitle">Copier des dossiers du téléphone vers un partage réseau</string>
+    <string name="sync_empty">Aucune sauvegarde. Sauvegardez un dossier du téléphone sur l\'un de vos serveurs réseau.</string>
+    <string name="sync_add">Nouvelle sauvegarde</string>
+    <string name="sync_save">Enregistrer et sauvegarder</string>
+    <string name="sync_field_name">Nom</string>
+    <string name="sync_field_source">Dossier du téléphone</string>
+    <string name="sync_field_source_help">Les sous-dossiers sont inclus</string>
+    <string name="sync_field_server">Serveur réseau</string>
+    <string name="sync_field_remote">Dossier sur le serveur</string>
+    <string name="sync_field_remote_help">Créé s\'il manque. Les fichiers sont seulement ajoutés ou mis à jour, jamais supprimés.</string>
+    <string name="sync_no_servers">Ajoutez d\'abord un serveur réseau</string>
+    <string name="sync_locked_hint">Les serveurs qui demandent le mot de passe à chaque fois ne sont pas listés : la sauvegarde s\'exécute en arrière-plan.</string>
+    <string name="sync_interval">Planification</string>
+    <string name="sync_interval_manual">Manuelle uniquement</string>
+    <string name="sync_interval_6h">Toutes les 6 heures</string>
+    <string name="sync_interval_daily">Quotidienne</string>
+    <string name="sync_interval_weekly">Hebdomadaire</string>
+    <string name="sync_wifi_only">Wi-Fi uniquement</string>
+    <string name="sync_run_now">Sauvegarder maintenant</string>
+    <string name="sync_delete">Supprimer la sauvegarde</string>
+    <string name="sync_delete_title">Supprimer %1$s ?</string>
+    <string name="sync_delete_body">Les exécutions planifiées s\'arrêtent. Les fichiers sur le serveur restent.</string>
+    <string name="sync_never_run">Jamais exécutée</string>
+    <string name="sync_last_run">Dernière exécution %1$s</string>
+    <string name="sync_error_source">Dossier du téléphone introuvable</string>
+    <string name="sync_error_server">Le serveur a été supprimé</string>
+    <string name="sync_error_locked">Le mot de passe du serveur n\'est pas enregistré</string>
+    <string name="sync_error_other">Échec : %1$s</string>
+    <string name="sync_channel_name">Sauvegarde de dossiers</string>
+    <string name="sync_notification_title">Sauvegarde de %1$s</string>
+    <string name="action_back_up">Sauvegarder sur le réseau</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Envoyés : %d</item>
+        <item quantity="other">Envoyés : %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">Échecs : %d</item>
+        <item quantity="other">Échecs : %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">Terminés : %d</item>
+        <item quantity="other">Terminés : %d</item>
+    </plurals>
 </resources>

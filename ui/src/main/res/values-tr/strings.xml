@@ -812,4 +812,51 @@
     <string name="cleaner_hub_apps">Uygulama medyası</string>
     <string name="cleaner_hub_files">Yer kaplayanları bul</string>
     <string name="large_files_desc">Göz atmaya değer büyük ve eski dosyalar</string>
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">Yakındaki sunucular</string>
+    <string name="network_nearby_none">Bu ağda SMB sunucusu bulunamadı</string>
+    <string name="sync_title">Klasör yedekleme</string>
+    <string name="sync_subtitle">Telefon klasörlerini bir ağ paylaşımına kopyalayın</string>
+    <string name="sync_empty">Henüz yedek yok. Bir telefon klasörünü ağ sunucularınızdan birine yedekleyin.</string>
+    <string name="sync_add">Yeni yedek</string>
+    <string name="sync_save">Kaydet ve şimdi yedekle</string>
+    <string name="sync_field_name">Ad</string>
+    <string name="sync_field_source">Telefon klasörü</string>
+    <string name="sync_field_source_help">Alt klasörler dahildir</string>
+    <string name="sync_field_server">Ağ sunucusu</string>
+    <string name="sync_field_remote">Sunucudaki klasör</string>
+    <string name="sync_field_remote_help">Yoksa oluşturulur. Dosyalar yalnızca eklenir veya güncellenir, asla silinmez.</string>
+    <string name="sync_no_servers">Önce bir ağ sunucusu ekleyin</string>
+    <string name="sync_locked_hint">Her seferinde parola soran sunucular listelenmez: yedekleme arka planda çalışır.</string>
+    <string name="sync_interval">Zamanlama</string>
+    <string name="sync_interval_manual">Yalnızca elle</string>
+    <string name="sync_interval_6h">6 saatte bir</string>
+    <string name="sync_interval_daily">Günlük</string>
+    <string name="sync_interval_weekly">Haftalık</string>
+    <string name="sync_wifi_only">Yalnızca Wi-Fi\'da</string>
+    <string name="sync_run_now">Şimdi yedekle</string>
+    <string name="sync_delete">Yedeği sil</string>
+    <string name="sync_delete_title">%1$s silinsin mi?</string>
+    <string name="sync_delete_body">Zamanlanmış çalıştırmalar durur. Sunucudaki dosyalar kalır.</string>
+    <string name="sync_never_run">Henüz çalışmadı</string>
+    <string name="sync_last_run">Son çalışma %1$s</string>
+    <string name="sync_error_source">Telefon klasörü bulunamadı</string>
+    <string name="sync_error_server">Sunucu kaldırıldı</string>
+    <string name="sync_error_locked">Sunucu parolası kayıtlı değil</string>
+    <string name="sync_error_other">Başarısız: %1$s</string>
+    <string name="sync_channel_name">Klasör yedekleme</string>
+    <string name="sync_notification_title">%1$s yedekleniyor</string>
+    <string name="action_back_up">Ağa yedekle</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Gönderilen: %d</item>
+        <item quantity="other">Gönderilen: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">Başarısız: %d</item>
+        <item quantity="other">Başarısız: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">Tamamlanan: %d</item>
+        <item quantity="other">Tamamlanan: %d</item>
+    </plurals>
 </resources>

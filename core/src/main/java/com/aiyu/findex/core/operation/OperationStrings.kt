@@ -23,4 +23,9 @@ interface OperationStrings {
     val shareTitle: String
     val shareStop: String
     fun shareText(url: String, pin: String): String
+    val syncChannelName: String
+    /** "Backing up Camera". */
+    fun syncTitle(name: String): String
+    /** "12 files sent". */
+    fun syncProgress(done: Int): String
 }

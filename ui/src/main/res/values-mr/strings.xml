@@ -810,4 +810,51 @@
     <string name="clipboard_copied_hint">कॉपी केले. फोल्डर उघडा आणि पेस्ट दाबा.</string>
     <string name="clipboard_cut_hint">कट केले. फोल्डर उघडा आणि इथे हलवा दाबा.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">जवळचे सर्व्हर</string>
+    <string name="network_nearby_none">या नेटवर्कवर कोणताही SMB सर्व्हर सापडला नाही</string>
+    <string name="sync_title">फोल्डर बॅकअप</string>
+    <string name="sync_subtitle">फोनचे फोल्डर नेटवर्क शेअरवर कॉपी करा</string>
+    <string name="sync_empty">अजून कोणताही बॅकअप नाही. फोनचा एखादा फोल्डर तुमच्या नेटवर्क सर्व्हरवर बॅकअप करा.</string>
+    <string name="sync_add">नवीन बॅकअप</string>
+    <string name="sync_save">सेव्ह करा आणि आता बॅकअप घ्या</string>
+    <string name="sync_field_name">नाव</string>
+    <string name="sync_field_source">फोनचा फोल्डर</string>
+    <string name="sync_field_source_help">सबफोल्डरही समाविष्ट</string>
+    <string name="sync_field_server">नेटवर्क सर्व्हर</string>
+    <string name="sync_field_remote">सर्व्हरवरील फोल्डर</string>
+    <string name="sync_field_remote_help">नसल्यास तयार होतो. फाइल फक्त जोडल्या किंवा अपडेट होतात, कधीही हटवल्या जात नाहीत.</string>
+    <string name="sync_no_servers">आधी नेटवर्क सर्व्हर जोडा</string>
+    <string name="sync_locked_hint">प्रत्येक वेळी पासवर्ड विचारणारे सर्व्हर दिसत नाहीत: बॅकअप पार्श्वभूमीत चालतो.</string>
+    <string name="sync_interval">वेळापत्रक</string>
+    <string name="sync_interval_manual">फक्त मॅन्युअल</string>
+    <string name="sync_interval_6h">दर 6 तासांनी</string>
+    <string name="sync_interval_daily">दररोज</string>
+    <string name="sync_interval_weekly">दर आठवड्याला</string>
+    <string name="sync_wifi_only">फक्त Wi-Fi वर</string>
+    <string name="sync_run_now">आता बॅकअप घ्या</string>
+    <string name="sync_delete">बॅकअप हटवा</string>
+    <string name="sync_delete_title">%1$s हटवायचे?</string>
+    <string name="sync_delete_body">शेड्यूल केलेले रन थांबतील. सर्व्हरवरील फाइल राहतील.</string>
+    <string name="sync_never_run">अजून चालले नाही</string>
+    <string name="sync_last_run">शेवटचा रन %1$s</string>
+    <string name="sync_error_source">फोनचा फोल्डर सापडला नाही</string>
+    <string name="sync_error_server">सर्व्हर काढला गेला</string>
+    <string name="sync_error_locked">सर्व्हरचा पासवर्ड सेव्ह नाही</string>
+    <string name="sync_error_other">अयशस्वी: %1$s</string>
+    <string name="sync_channel_name">फोल्डर बॅकअप</string>
+    <string name="sync_notification_title">%1$s चा बॅकअप सुरू आहे</string>
+    <string name="action_back_up">नेटवर्कवर बॅकअप</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">पाठवल्या: %d</item>
+        <item quantity="other">पाठवल्या: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">अयशस्वी: %d</item>
+        <item quantity="other">अयशस्वी: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">पूर्ण: %d</item>
+        <item quantity="other">पूर्ण: %d</item>
+    </plurals>
 </resources>

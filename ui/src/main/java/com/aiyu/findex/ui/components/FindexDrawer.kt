@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.VerticalSplit
 import androidx.compose.material.icons.rounded.Delete
@@ -45,6 +46,7 @@ import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.navigation.AnalyzerRoute
 import com.aiyu.findex.ui.navigation.DualPaneRoute
 import com.aiyu.findex.ui.navigation.CleanerHubRoute
+import com.aiyu.findex.ui.navigation.FolderSyncRoute
 import com.aiyu.findex.ui.navigation.FavoritesRoute
 import com.aiyu.findex.ui.navigation.LargeFilesRoute
 import com.aiyu.findex.ui.navigation.RecentChangesRoute
@@ -70,6 +72,7 @@ private val mainEntries = listOf(
 private val moreEntries = listOf(
     DrawerEntry(R.string.nav_favorites, Icons.Rounded.Star, FavoritesRoute),
     DrawerEntry(R.string.nav_dual_pane, Icons.Rounded.VerticalSplit, DualPaneRoute()),
+    DrawerEntry(R.string.sync_title, Icons.Rounded.Backup, FolderSyncRoute),
     DrawerEntry(R.string.nav_large_files, Icons.Rounded.SdStorage, LargeFilesRoute),
     DrawerEntry(R.string.nav_recent_changes, Icons.Rounded.History, RecentChangesRoute),
     DrawerEntry(R.string.nav_vault, Icons.Rounded.Lock, VaultRoute()),

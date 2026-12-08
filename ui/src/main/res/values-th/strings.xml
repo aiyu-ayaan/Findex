@@ -797,4 +797,48 @@
     <string name="clipboard_copied_hint">คัดลอกแล้ว เปิดโฟลเดอร์แล้วแตะวาง</string>
     <string name="clipboard_cut_hint">ตัดแล้ว เปิดโฟลเดอร์แล้วแตะย้ายมาที่นี่</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">เซิร์ฟเวอร์ใกล้เคียง</string>
+    <string name="network_nearby_none">ไม่พบเซิร์ฟเวอร์ SMB ในเครือข่ายนี้</string>
+    <string name="sync_title">สำรองโฟลเดอร์</string>
+    <string name="sync_subtitle">คัดลอกโฟลเดอร์ในโทรศัพท์ไปยังที่แชร์บนเครือข่าย</string>
+    <string name="sync_empty">ยังไม่มีการสำรอง สำรองโฟลเดอร์ในโทรศัพท์ไปยังเซิร์ฟเวอร์เครือข่ายของคุณ</string>
+    <string name="sync_add">สำรองใหม่</string>
+    <string name="sync_save">บันทึกและสำรองเลย</string>
+    <string name="sync_field_name">ชื่อ</string>
+    <string name="sync_field_source">โฟลเดอร์ในโทรศัพท์</string>
+    <string name="sync_field_source_help">รวมโฟลเดอร์ย่อยด้วย</string>
+    <string name="sync_field_server">เซิร์ฟเวอร์เครือข่าย</string>
+    <string name="sync_field_remote">โฟลเดอร์บนเซิร์ฟเวอร์</string>
+    <string name="sync_field_remote_help">สร้างให้หากยังไม่มี ไฟล์จะถูกเพิ่มหรืออัปเดตเท่านั้น ไม่มีการลบ</string>
+    <string name="sync_no_servers">เพิ่มเซิร์ฟเวอร์เครือข่ายก่อน</string>
+    <string name="sync_locked_hint">ไม่แสดงเซิร์ฟเวอร์ที่ถามรหัสผ่านทุกครั้ง เพราะการสำรองทำงานในเบื้องหลัง</string>
+    <string name="sync_interval">กำหนดเวลา</string>
+    <string name="sync_interval_manual">ด้วยตนเองเท่านั้น</string>
+    <string name="sync_interval_6h">ทุก 6 ชั่วโมง</string>
+    <string name="sync_interval_daily">รายวัน</string>
+    <string name="sync_interval_weekly">รายสัปดาห์</string>
+    <string name="sync_wifi_only">เฉพาะ Wi-Fi</string>
+    <string name="sync_run_now">สำรองเลย</string>
+    <string name="sync_delete">ลบการสำรอง</string>
+    <string name="sync_delete_title">ลบ %1$s ไหม</string>
+    <string name="sync_delete_body">การทำงานตามกำหนดเวลาจะหยุด ไฟล์บนเซิร์ฟเวอร์ยังคงอยู่</string>
+    <string name="sync_never_run">ยังไม่เคยทำงาน</string>
+    <string name="sync_last_run">ทำงานล่าสุด %1$s</string>
+    <string name="sync_error_source">ไม่พบโฟลเดอร์ในโทรศัพท์</string>
+    <string name="sync_error_server">เซิร์ฟเวอร์ถูกนำออกแล้ว</string>
+    <string name="sync_error_locked">ไม่ได้บันทึกรหัสผ่านเซิร์ฟเวอร์</string>
+    <string name="sync_error_other">ล้มเหลว: %1$s</string>
+    <string name="sync_channel_name">สำรองโฟลเดอร์</string>
+    <string name="sync_notification_title">กำลังสำรอง %1$s</string>
+    <string name="action_back_up">สำรองไปยังเครือข่าย</string>
+    <plurals name="sync_uploaded">
+        <item quantity="other">ส่งแล้ว: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="other">ล้มเหลว: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="other">เสร็จแล้ว: %d</item>
+    </plurals>
 </resources>

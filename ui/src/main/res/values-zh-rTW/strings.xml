@@ -794,4 +794,48 @@
     <string name="clipboard_copied_hint">已複製。開啟資料夾並輕觸「貼上」。</string>
     <string name="clipboard_cut_hint">已剪下。開啟資料夾並輕觸「移到這裡」。</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">附近的伺服器</string>
+    <string name="network_nearby_none">此網路中找不到 SMB 伺服器</string>
+    <string name="sync_title">資料夾備份</string>
+    <string name="sync_subtitle">將手機資料夾複製到網路共用</string>
+    <string name="sync_empty">尚無備份。將手機資料夾備份到你的網路伺服器。</string>
+    <string name="sync_add">新增備份</string>
+    <string name="sync_save">儲存並立即備份</string>
+    <string name="sync_field_name">名稱</string>
+    <string name="sync_field_source">手機資料夾</string>
+    <string name="sync_field_source_help">包含子資料夾</string>
+    <string name="sync_field_server">網路伺服器</string>
+    <string name="sync_field_remote">伺服器上的資料夾</string>
+    <string name="sync_field_remote_help">不存在時自動建立。檔案只會新增或更新，絕不刪除。</string>
+    <string name="sync_no_servers">請先新增網路伺服器</string>
+    <string name="sync_locked_hint">每次都要求輸入密碼的伺服器不會列出：備份會在背景執行。</string>
+    <string name="sync_interval">排程</string>
+    <string name="sync_interval_manual">僅手動</string>
+    <string name="sync_interval_6h">每 6 小時</string>
+    <string name="sync_interval_daily">每天</string>
+    <string name="sync_interval_weekly">每週</string>
+    <string name="sync_wifi_only">僅限 Wi-Fi</string>
+    <string name="sync_run_now">立即備份</string>
+    <string name="sync_delete">刪除備份</string>
+    <string name="sync_delete_title">要刪除 %1$s 嗎？</string>
+    <string name="sync_delete_body">排程執行將停止。伺服器上的檔案會保留。</string>
+    <string name="sync_never_run">尚未執行</string>
+    <string name="sync_last_run">上次執行 %1$s</string>
+    <string name="sync_error_source">找不到手機資料夾</string>
+    <string name="sync_error_server">伺服器已移除</string>
+    <string name="sync_error_locked">未儲存伺服器密碼</string>
+    <string name="sync_error_other">失敗：%1$s</string>
+    <string name="sync_channel_name">資料夾備份</string>
+    <string name="sync_notification_title">正在備份 %1$s</string>
+    <string name="action_back_up">備份到網路</string>
+    <plurals name="sync_uploaded">
+        <item quantity="other">已傳送：%d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="other">失敗：%d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="other">已完成：%d</item>
+    </plurals>
 </resources>

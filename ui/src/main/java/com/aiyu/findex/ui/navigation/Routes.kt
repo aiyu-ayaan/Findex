@@ -20,6 +20,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class ArchiveRoute(val path: String)
 @Serializable object NetworkRoute
 @Serializable object ShareRoute
+@Serializable object FolderSyncRoute
+/** Rules page of a sync job: [jobId] 0 is a new job, prefilled with [source] when given. */
+@Serializable data class FolderSyncEditRoute(val jobId: Long = 0, val source: String? = null)
 @Serializable object AboutRoute
 @Serializable object AcknowledgementsRoute
 @Serializable object UpdatesRoute

@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">நகலெடுக்கப்பட்டது. ஒரு கோப்புறையைத் திறந்து ஒட்டு என்பதைத் தட்டவும்.</string>
     <string name="clipboard_cut_hint">வெட்டப்பட்டது. ஒரு கோப்புறையைத் திறந்து இங்கே நகர்த்து என்பதைத் தட்டவும்.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">அருகிலுள்ள சர்வர்கள்</string>
+    <string name="network_nearby_none">இந்த நெட்வொர்க்கில் SMB சர்வர் எதுவும் இல்லை</string>
+    <string name="sync_title">கோப்புறை காப்புப்பிரதி</string>
+    <string name="sync_subtitle">ஃபோன் கோப்புறைகளை நெட்வொர்க் பகிர்வுக்கு நகலெடுக்கவும்</string>
+    <string name="sync_empty">இன்னும் காப்புப்பிரதி இல்லை. ஃபோன் கோப்புறையை உங்கள் நெட்வொர்க் சர்வருக்குக் காப்புப்பிரதி எடுக்கவும்.</string>
+    <string name="sync_add">புதிய காப்புப்பிரதி</string>
+    <string name="sync_save">சேமித்து இப்போது காப்புப்பிரதி எடு</string>
+    <string name="sync_field_name">பெயர்</string>
+    <string name="sync_field_source">ஃபோன் கோப்புறை</string>
+    <string name="sync_field_source_help">துணைக் கோப்புறைகளும் சேர்க்கப்படும்</string>
+    <string name="sync_field_server">நெட்வொர்க் சர்வர்</string>
+    <string name="sync_field_remote">சர்வரில் உள்ள கோப்புறை</string>
+    <string name="sync_field_remote_help">இல்லையெனில் உருவாக்கப்படும். கோப்புகள் சேர்க்கப்படும் அல்லது புதுப்பிக்கப்படும், ஒருபோதும் நீக்கப்படாது.</string>
+    <string name="sync_no_servers">முதலில் ஒரு நெட்வொர்க் சர்வரைச் சேர்க்கவும்</string>
+    <string name="sync_locked_hint">ஒவ்வொரு முறையும் கடவுச்சொல் கேட்கும் சர்வர்கள் காட்டப்படாது: காப்புப்பிரதி பின்னணியில் இயங்கும்.</string>
+    <string name="sync_interval">அட்டவணை</string>
+    <string name="sync_interval_manual">கைமுறை மட்டும்</string>
+    <string name="sync_interval_6h">ஒவ்வொரு 6 மணி நேரமும்</string>
+    <string name="sync_interval_daily">தினமும்</string>
+    <string name="sync_interval_weekly">வாரந்தோறும்</string>
+    <string name="sync_wifi_only">Wi-Fi-இல் மட்டும்</string>
+    <string name="sync_run_now">இப்போது காப்புப்பிரதி எடு</string>
+    <string name="sync_delete">காப்புப்பிரதியை நீக்கு</string>
+    <string name="sync_delete_title">%1$s நீக்கவா?</string>
+    <string name="sync_delete_body">திட்டமிட்ட இயக்கங்கள் நிற்கும். சர்வரில் உள்ள கோப்புகள் இருக்கும்.</string>
+    <string name="sync_never_run">இன்னும் இயங்கவில்லை</string>
+    <string name="sync_last_run">கடைசி இயக்கம் %1$s</string>
+    <string name="sync_error_source">ஃபோன் கோப்புறை கிடைக்கவில்லை</string>
+    <string name="sync_error_server">சர்வர் அகற்றப்பட்டது</string>
+    <string name="sync_error_locked">சர்வர் கடவுச்சொல் சேமிக்கப்படவில்லை</string>
+    <string name="sync_error_other">தோல்வி: %1$s</string>
+    <string name="sync_channel_name">கோப்புறை காப்புப்பிரதி</string>
+    <string name="sync_notification_title">%1$s காப்புப்பிரதி எடுக்கப்படுகிறது</string>
+    <string name="action_back_up">நெட்வொர்க்கில் காப்புப்பிரதி</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">அனுப்பியவை: %d</item>
+        <item quantity="other">அனுப்பியவை: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">தோல்வி: %d</item>
+        <item quantity="other">தோல்வி: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">முடிந்தவை: %d</item>
+        <item quantity="other">முடிந்தவை: %d</item>
+    </plurals>
 </resources>

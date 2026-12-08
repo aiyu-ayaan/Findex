@@ -811,4 +811,51 @@
     <string name="clipboard_copied_hint">కాపీ చేయబడింది. ఫోల్డర్ తెరిచి అతికించు నొక్కండి.</string>
     <string name="clipboard_cut_hint">కట్ చేయబడింది. ఫోల్డర్ తెరిచి ఇక్కడికి తరలించు నొక్కండి.</string>
 
+    <!-- Folder backup and SMB discovery -->
+    <string name="network_nearby">సమీపంలోని సర్వర్‌లు</string>
+    <string name="network_nearby_none">ఈ నెట్‌వర్క్‌లో SMB సర్వర్‌లు కనబడలేదు</string>
+    <string name="sync_title">ఫోల్డర్ బ్యాకప్</string>
+    <string name="sync_subtitle">ఫోన్ ఫోల్డర్‌లను నెట్‌వర్క్ షేర్‌కు కాపీ చేయండి</string>
+    <string name="sync_empty">ఇంకా బ్యాకప్‌లు లేవు. ఫోన్ ఫోల్డర్‌ను మీ నెట్‌వర్క్ సర్వర్‌కు బ్యాకప్ చేయండి.</string>
+    <string name="sync_add">కొత్త బ్యాకప్</string>
+    <string name="sync_save">సేవ్ చేసి ఇప్పుడే బ్యాకప్ చేయండి</string>
+    <string name="sync_field_name">పేరు</string>
+    <string name="sync_field_source">ఫోన్ ఫోల్డర్</string>
+    <string name="sync_field_source_help">సబ్‌ఫోల్డర్‌లు కూడా చేరతాయి</string>
+    <string name="sync_field_server">నెట్‌వర్క్ సర్వర్</string>
+    <string name="sync_field_remote">సర్వర్‌లోని ఫోల్డర్</string>
+    <string name="sync_field_remote_help">లేకపోతే సృష్టించబడుతుంది. ఫైల్‌లు జోడించబడతాయి లేదా అప్‌డేట్ అవుతాయి, ఎప్పుడూ తొలగించబడవు.</string>
+    <string name="sync_no_servers">ముందుగా నెట్‌వర్క్ సర్వర్‌ను జోడించండి</string>
+    <string name="sync_locked_hint">ప్రతిసారీ పాస్‌వర్డ్ అడిగే సర్వర్‌లు చూపబడవు: బ్యాకప్ బ్యాక్‌గ్రౌండ్‌లో నడుస్తుంది.</string>
+    <string name="sync_interval">షెడ్యూల్</string>
+    <string name="sync_interval_manual">మాన్యువల్ మాత్రమే</string>
+    <string name="sync_interval_6h">ప్రతి 6 గంటలకు</string>
+    <string name="sync_interval_daily">రోజువారీ</string>
+    <string name="sync_interval_weekly">వారానికోసారి</string>
+    <string name="sync_wifi_only">Wi-Fiలో మాత్రమే</string>
+    <string name="sync_run_now">ఇప్పుడే బ్యాకప్ చేయండి</string>
+    <string name="sync_delete">బ్యాకప్ తొలగించండి</string>
+    <string name="sync_delete_title">%1$s తొలగించాలా?</string>
+    <string name="sync_delete_body">షెడ్యూల్ చేసిన రన్‌లు ఆగిపోతాయి. సర్వర్‌లోని ఫైల్‌లు అలాగే ఉంటాయి.</string>
+    <string name="sync_never_run">ఇంకా రన్ కాలేదు</string>
+    <string name="sync_last_run">చివరి రన్ %1$s</string>
+    <string name="sync_error_source">ఫోన్ ఫోల్డర్ కనబడలేదు</string>
+    <string name="sync_error_server">సర్వర్ తీసివేయబడింది</string>
+    <string name="sync_error_locked">సర్వర్ పాస్‌వర్డ్ సేవ్ కాలేదు</string>
+    <string name="sync_error_other">విఫలమైంది: %1$s</string>
+    <string name="sync_channel_name">ఫోల్డర్ బ్యాకప్</string>
+    <string name="sync_notification_title">%1$s బ్యాకప్ అవుతోంది</string>
+    <string name="action_back_up">నెట్‌వర్క్‌కు బ్యాకప్</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">పంపినవి: %d</item>
+        <item quantity="other">పంపినవి: %d</item>
+    </plurals>
+    <plurals name="sync_failed">
+        <item quantity="one">విఫలం: %d</item>
+        <item quantity="other">విఫలం: %d</item>
+    </plurals>
+    <plurals name="sync_notification_progress">
+        <item quantity="one">పూర్తయినవి: %d</item>
+        <item quantity="other">పూర్తయినవి: %d</item>
+    </plurals>
 </resources>
