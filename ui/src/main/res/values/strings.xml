@@ -696,6 +696,12 @@
     <string name="viewer_audio_repeat">Repeat</string>
     <string name="viewer_audio_shuffle">Shuffle</string>
     <string name="viewer_audio_queue">Queue</string>
+    <string name="viewer_audio_now_playing">Now playing</string>
+    <string name="cleaner_hub_title">Cleaner</string>
+    <string name="cleaner_hub_subtitle">Everything that frees up space, in one place</string>
+    <string name="cleaner_hub_apps">App media</string>
+    <string name="cleaner_hub_files">Find space hogs</string>
+    <string name="large_files_desc">Big and old files worth a second look</string>
     <string name="viewer_audio_error">Couldn\'t play this file</string>
     <string name="viewer_text_error">Couldn\'t read or save this file</string>
     <!-- END viewers -->

@@ -4,9 +4,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.media.MediaMetadataRetriever
 import android.media.MediaPlayer
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.SavedStateHandle
@@ -39,7 +42,11 @@ data class AudioUiState(
     val durationMs: Int = 0,
     val repeat: RepeatMode = RepeatMode.OFF,
     val shuffle: Boolean = false,
-    val error: Boolean = false
+    val error: Boolean = false,
+    /** Tags of [current]; null until read, or when the file has none. */
+    val title: String? = null,
+    val artist: String? = null,
+    val art: Bitmap? = null
 ) {
     val current: String? get() = queue.getOrNull(index)
 }
@@ -83,7 +90,8 @@ class AudioPlayerViewModel @Inject constructor(
     private fun play(index: Int) {
         val path = _state.value.queue.getOrNull(index) ?: return
         player?.release()
-        _state.update { it.copy(index = index, positionMs = 0, durationMs = 0, error = false) }
+        _state.update { it.copy(index = index, positionMs = 0, durationMs = 0, error = false, title = null, artist = null, art = null) }
+        loadTags(path)
         val mp = MediaPlayer()
         player = mp
         try {
@@ -100,6 +108,38 @@ class AudioPlayerViewModel @Inject constructor(
             _state.update { it.copy(error = true, playing = false) }
         }
     }
+
+    private var tagJob: Job? = null
+
+    private fun loadTags(path: String) {
+        tagJob?.cancel()
+        tagJob = viewModelScope.launch {
+            val tags = withContext(Dispatchers.IO) { readTags(path) }
+            _state.update { if (it.current == path) it.copy(title = tags.first, artist = tags.second, art = tags.third) else it }
+        }
+    }
+
+    /** Title, artist and cover art, decoded near screen size (thumbnails are only 256 px). */
+    private fun readTags(path: String): Triple<String?, String?, Bitmap?> = runCatching {
+        MediaMetadataRetriever().run {
+            try {
+                setDataSource(path)
+                val title = extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)?.takeIf { it.isNotBlank() }
+                val artist = (extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
+                    ?: extractMetadata(MediaMetadataRetriever.METADATA_KEY_ALBUMARTIST))?.takeIf { it.isNotBlank() }
+                val art = embeddedPicture?.let { bytes ->
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+                    var sample = 1
+                    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= ART_PX) sample *= 2
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
+                }
+                Triple(title, artist, art)
+            } finally {
+                runCatching { release() }
+            }
+        }
+    }.getOrDefault(Triple(null, null, null))
 
     private fun setPlaying(on: Boolean) {
         _state.update { it.copy(playing = on) }
@@ -154,5 +194,9 @@ class AudioPlayerViewModel @Inject constructor(
         runCatching { context.unregisterReceiver(noisy) }
         player?.release()
         audio.abandonAudioFocusRequest(focusRequest)
+    }
+
+    private companion object {
+        const val ART_PX = 1024
     }
 }

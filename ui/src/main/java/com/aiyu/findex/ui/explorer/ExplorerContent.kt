@@ -13,6 +13,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -370,6 +375,7 @@ private fun SelectionBadge(selected: Boolean) {
     )
 }
 
+/** Grid cell: a large edge-to-edge preview with the name under it, no card around it. */
 @Composable
 private fun FileCell(
     item: StorageItem,
@@ -380,56 +386,53 @@ private fun FileCell(
     focused: Boolean = false,
     tags: List<Tag> = emptyList()
 ) {
-    val container by animateColorAsState(
+    val highlight by animateColorAsState(
         when {
             selected -> MaterialTheme.colorScheme.primaryContainer
             focused -> MaterialTheme.colorScheme.secondaryContainer
-            else -> MaterialTheme.colorScheme.surfaceContainerLow
+            else -> Color.Transparent
         },
         MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "cellColor"
     )
-    val border = if (focused && !selected) {
-        BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.7f))
-    } else null
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = container,
-        border = border,
+    // Selected previews shrink a little inside their highlight, like Google Photos.
+    val inset by animateDpAsState(if (selected) Dimens.sm else 0.dp, MaterialTheme.motionScheme.fastSpatialSpec(), label = "cellInset")
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
+            .background(highlight)
+            .then(if (focused && !selected) Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.7f), MaterialTheme.shapes.large) else Modifier)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick, hapticFeedbackEnabled = false)
             .semantics { this.selected = selected }
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(Dimens.sm)) {
-            Box(contentAlignment = Alignment.Center) {
-                FileThumbnail(item.path, item.isDirectory, item.extension, size = 72.dp, lastModified = item.lastModified)
-                if (selected) {
-                    MorphingShapeIcon(
-                        icon = Icons.Rounded.Check,
-                        from = MaterialShapes.Circle,
-                        to = MaterialShapes.Cookie9Sided,
-                        morphed = true,
-                        container = MaterialTheme.colorScheme.primary,
-                        content = MaterialTheme.colorScheme.onPrimary,
-                        size = 32.dp,
-                        iconSize = 18.dp,
-                        modifier = Modifier.align(Alignment.TopEnd)
-                    )
-                }
+        BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1f).padding(inset), contentAlignment = Alignment.Center) {
+            FileThumbnail(item.path, item.isDirectory, item.extension, size = maxWidth, lastModified = item.lastModified)
+            if (selected) {
+                MorphingShapeIcon(
+                    icon = Icons.Rounded.Check,
+                    from = MaterialShapes.Circle,
+                    to = MaterialShapes.Cookie9Sided,
+                    morphed = true,
+                    container = MaterialTheme.colorScheme.primary,
+                    content = MaterialTheme.colorScheme.onPrimary,
+                    size = 32.dp,
+                    iconSize = 18.dp,
+                    modifier = Modifier.align(Alignment.TopEnd).padding(Dimens.xs)
+                )
             }
+        }
+        Text(
+            item.name,
+            style = MaterialTheme.typography.bodyMedium,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(start = Dimens.xs, end = Dimens.xs, top = Dimens.xs, bottom = if (tags.isEmpty()) Dimens.sm else 0.dp)
+        )
+        if (tags.isNotEmpty()) {
+            TagDots(tags)
             Spacer(Modifier.size(Dimens.sm))
-            Text(
-                item.name,
-                style = MaterialTheme.typography.bodyMedium,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center
-            )
-            if (tags.isNotEmpty()) {
-                Spacer(Modifier.size(Dimens.xs))
-                TagDots(tags)
-            }
         }
     }
 }

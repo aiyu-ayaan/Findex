@@ -15,17 +15,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.CleaningServices
-import androidx.compose.material.icons.rounded.PhotoCamera
-import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.VerticalSplit
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.CloudQueue
 import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.FileCopy
-import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Lock
@@ -48,12 +43,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.navigation.AnalyzerRoute
-import com.aiyu.findex.ui.navigation.AppCleanerRoute
-import com.aiyu.findex.ui.navigation.InstagramRoute
-import com.aiyu.findex.ui.navigation.TelegramRoute
 import com.aiyu.findex.ui.navigation.DualPaneRoute
-import com.aiyu.findex.ui.navigation.CleanerRoute
-import com.aiyu.findex.ui.navigation.DuplicatesRoute
+import com.aiyu.findex.ui.navigation.CleanerHubRoute
 import com.aiyu.findex.ui.navigation.FavoritesRoute
 import com.aiyu.findex.ui.navigation.LargeFilesRoute
 import com.aiyu.findex.ui.navigation.RecentChangesRoute
@@ -64,7 +55,6 @@ import com.aiyu.findex.ui.navigation.RecycleBinRoute
 import com.aiyu.findex.ui.navigation.SettingsRoute
 import com.aiyu.findex.ui.navigation.ShareRoute
 import com.aiyu.findex.ui.navigation.TabsRoute
-import com.aiyu.findex.ui.navigation.WhatsAppRoute
 import com.aiyu.findex.ui.theme.Dimens
 
 private data class DrawerEntry(val titleRes: Int, val icon: ImageVector, val route: Any)
@@ -72,12 +62,8 @@ private data class DrawerEntry(val titleRes: Int, val icon: ImageVector, val rou
 private val mainEntries = listOf(
     DrawerEntry(R.string.nav_home, Icons.Rounded.Home, HomeRoute),
     DrawerEntry(R.string.nav_storage_graph, Icons.Rounded.PieChart, AnalyzerRoute),
-    DrawerEntry(R.string.nav_storage_cleaner, Icons.Rounded.CleaningServices, CleanerRoute),
-    DrawerEntry(R.string.nav_app_cleaner, Icons.Rounded.Apps, AppCleanerRoute),
-    DrawerEntry(R.string.nav_whatsapp_cleaner, Icons.Rounded.Forum, WhatsAppRoute),
-    DrawerEntry(R.string.nav_telegram_cleaner, Icons.AutoMirrored.Rounded.Send, TelegramRoute),
-    DrawerEntry(R.string.nav_instagram_cleaner, Icons.Rounded.PhotoCamera, InstagramRoute),
-    DrawerEntry(R.string.nav_duplicates, Icons.Rounded.FileCopy, DuplicatesRoute),
+    // Every cleaner (junk, app media, duplicates, large files) lives on the hub.
+    DrawerEntry(R.string.cleaner_hub_title, Icons.Rounded.CleaningServices, CleanerHubRoute),
     DrawerEntry(R.string.nav_recycle_bin, Icons.Rounded.Delete, RecycleBinRoute),
 )
 
@@ -193,8 +179,7 @@ private data class RailEntry(val labelRes: Int, val icon: ImageVector, val route
 private val railEntries = listOf(
     RailEntry(R.string.nav_home, Icons.Rounded.Home, HomeRoute),
     RailEntry(R.string.rail_graph, Icons.Rounded.PieChart, AnalyzerRoute),
-    RailEntry(R.string.rail_cleaner, Icons.Rounded.CleaningServices, CleanerRoute),
-    RailEntry(R.string.rail_whatsapp, Icons.Rounded.Forum, WhatsAppRoute),
+    RailEntry(R.string.rail_cleaner, Icons.Rounded.CleaningServices, CleanerHubRoute),
     RailEntry(R.string.rail_bin, Icons.Rounded.Delete, RecycleBinRoute),
     RailEntry(R.string.nav_tabs, Icons.Rounded.Tab, TabsRoute),
     // Settings stays reachable from Home's top bar; the rail is capped at 7 items.

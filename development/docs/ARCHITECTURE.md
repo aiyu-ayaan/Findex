@@ -377,6 +377,7 @@ flowchart TD
 
 | Screen | ViewModel | Data |
 | :--- | :--- | :--- |
+| Cleaner hub (`CleanerHubRoute`) | none | Static cards linking every cleaner below; the drawer and rail open it instead of each cleaner |
 | Storage Analyzer | `AnalyzerViewModel` | `StorageRepository.getCategoryStats()` + `StorageScanner.largestFiles()` |
 | Storage Cleaner | `CleanerViewModel : CleanViewModel<JunkType>` | `StorageScanner.scanJunk()` → `FileOperation.Clean` via FGS |
 | WhatsApp Cleaner | `WhatsAppViewModel : CleanViewModel<WhatsAppMediaType>` | `StorageScanner.scanWhatsApp()` → `FileOperation.Clean` via FGS |

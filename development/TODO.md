@@ -163,7 +163,9 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 
 ### Polish
 - [x] Localization (27 languages in `ui/src/main/res/values*`, `AppLocale` per-app language picker in Settings, `localeConfig` enabled)
-- [ ] Unit tests for `FileOperationExecutor` and `OperationManager`
+- [x] Instrumented tests for `FileOperationExecutor` and `OperationManager` (`core/src/androidTest`, run with `./gradlew :core:connectedDebugAndroidTest`)
+- [x] Issue #10 feedback: full-screen music player (cover art, tags, queue sheet), edge-to-edge grid previews without cards, Cleaner hub page
+- [ ] Translate the new hub and player strings (`cleaner_hub_*`, `large_files_desc`, `viewer_audio_now_playing`) into the 26 locales
 
 ### Needs console setup (parked)
 - [ ] Cloud storage via OAuth (Drive, Dropbox, OneDrive); needs Google Cloud / Dropbox / Azure app registration and CI secrets

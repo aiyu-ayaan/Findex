@@ -71,6 +71,8 @@ import com.aiyu.findex.ui.search.SearchScreen
 import com.aiyu.findex.ui.navigation.AnalyzerRoute
 import com.aiyu.findex.ui.navigation.CategoryRoute
 import com.aiyu.findex.ui.navigation.CleanerRoute
+import com.aiyu.findex.ui.navigation.CleanerHubRoute
+import com.aiyu.findex.ui.tools.CleanerHubScreen
 import com.aiyu.findex.ui.navigation.ExplorerRoute
 import com.aiyu.findex.ui.navigation.LanguageRoute
 import com.aiyu.findex.ui.navigation.SettingsRoute
@@ -358,6 +360,7 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     composable<CategoryRoute> { CategoryScreen(onBack = back, onOpenFolder = openFolder, onOpenArchive = openArchive, onOpenFile = openFile) }
     composable<AnalyzerRoute> { AnalyzerScreen(onBack = back, onOpenFolder = openFolder) }
     composable<CleanerRoute> { CleanerScreen(onBack = back) }
+    composable<CleanerHubRoute> { CleanerHubScreen(onBack = back, onNavigate = { navController.navigate(it) }) }
     composable<WhatsAppRoute> { WhatsAppScreen(onBack = back) }
     composable<TelegramRoute> { TelegramScreen(onBack = back) }
     composable<InstagramRoute> { InstagramScreen(onBack = back) }
