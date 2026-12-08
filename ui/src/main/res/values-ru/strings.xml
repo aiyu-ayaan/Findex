@@ -895,4 +895,55 @@
         <item quantity="many">Готово: %d</item>
         <item quantity="other">Готово: %d</item>
     </plurals>
+    <string name="preview_archive_type">Архив %1$s</string>
+    <string name="sync_edit">Правила синхронизации</string>
+    <string name="sync_rules_subtitle">Что синхронизируется, в каком направлении и что важнее</string>
+    <string name="sync_save_changes">Сохранить правила</string>
+    <string name="sync_section_folders">Папки</string>
+    <string name="sync_section_direction">Направление</string>
+    <string name="sync_section_conflicts">Если файл изменён с обеих сторон</string>
+    <string name="sync_section_files">Удаление и фильтры</string>
+    <string name="sync_dir_two_way">Двусторонняя</string>
+    <string name="sync_dir_two_way_desc">Новые и изменённые файлы передаются в обе стороны.</string>
+    <string name="sync_dir_upload">Телефон → сервер</string>
+    <string name="sync_dir_upload_desc">Резервная копия: телефон отправляет файлы. Изменения на сервере не копируются обратно.</string>
+    <string name="sync_dir_download">Сервер → телефон</string>
+    <string name="sync_dir_download_desc">Зеркало: сервер отправляет файлы. Изменения на телефоне не отправляются.</string>
+    <string name="sync_conflict_newer">Новее побеждает</string>
+    <string name="sync_conflict_newer_desc">Копия, изменённая последней, заменяет другую.</string>
+    <string name="sync_conflict_keep_both">Сохранить оба</string>
+    <string name="sync_conflict_keep_both_desc">Копия с сервера сохраняется рядом как «имя (дата сервера)».</string>
+    <string name="sync_conflict_phone">Телефон побеждает</string>
+    <string name="sync_conflict_phone_desc">Копия с телефона заменяет копию на сервере.</string>
+    <string name="sync_conflict_server">Сервер побеждает</string>
+    <string name="sync_conflict_server_desc">Копия с сервера заменяет копию на телефоне.</string>
+    <string name="sync_conflict_skip">Пропустить</string>
+    <string name="sync_conflict_skip_desc">Оставить оба файла без изменений и сообщить о конфликте.</string>
+    <string name="sync_mirror_deletes">Синхронизировать удаления</string>
+    <string name="sync_mirror_deletes_desc">Файл, удалённый на одной стороне, удаляется на другой: в Корзину на телефоне, в .findex-deleted на сервере. Выкл.: копируется обратно.</string>
+    <string name="sync_skip_hidden">Пропускать скрытые файлы</string>
+    <string name="sync_skip_hidden_desc">Имена, начинающиеся с точки, например .nomedia и .thumbnails</string>
+    <string name="sync_excludes">Исключить</string>
+    <string name="sync_excludes_help">Через запятую: * действует внутри папки, ** между папками</string>
+    <string name="sync_wifi_only_desc">Запланированные запуски ждут безлимитную сеть</string>
+    <string name="sync_charging_only">Только при зарядке</string>
+    <string name="sync_charging_only_desc">Запланированные запуски ждут подключения телефона к зарядке</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">Получен %d файл</item>
+        <item quantity="few">Получено %d файла</item>
+        <item quantity="many">Получено %d файлов</item>
+        <item quantity="other">Получено %d файла</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">Удалён %d</item>
+        <item quantity="few">Удалено %d</item>
+        <item quantity="many">Удалено %d</item>
+        <item quantity="other">Удалено %d</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d конфликт</item>
+        <item quantity="few">%d конфликта</item>
+        <item quantity="many">%d конфликтов</item>
+        <item quantity="other">%d конфликта</item>
+    </plurals>
 </resources>

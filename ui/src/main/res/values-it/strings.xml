@@ -858,4 +858,49 @@
         <item quantity="one">Completati: %d</item>
         <item quantity="other">Completati: %d</item>
     </plurals>
+    <string name="preview_archive_type">Archivio %1$s</string>
+    <string name="sync_edit">Regole di sincronizzazione</string>
+    <string name="sync_rules_subtitle">Cosa sincronizzare, in che direzione e cosa prevale</string>
+    <string name="sync_save_changes">Salva regole</string>
+    <string name="sync_section_folders">Cartelle</string>
+    <string name="sync_section_direction">Direzione</string>
+    <string name="sync_section_conflicts">Quando un file è cambiato su entrambi i lati</string>
+    <string name="sync_section_files">Eliminazioni e filtri</string>
+    <string name="sync_dir_two_way">Bidirezionale</string>
+    <string name="sync_dir_two_way_desc">I file nuovi e modificati vanno in entrambe le direzioni.</string>
+    <string name="sync_dir_upload">Telefono → server</string>
+    <string name="sync_dir_upload_desc">Backup: il telefono invia i propri file. Le modifiche sul server non vengono ricopiate.</string>
+    <string name="sync_dir_download">Server → telefono</string>
+    <string name="sync_dir_download_desc">Mirror: il server invia i propri file. Le modifiche sul telefono non vengono inviate.</string>
+    <string name="sync_conflict_newer">Vince il più recente</string>
+    <string name="sync_conflict_newer_desc">La copia modificata per ultima sostituisce l\'altra.</string>
+    <string name="sync_conflict_keep_both">Mantieni entrambi</string>
+    <string name="sync_conflict_keep_both_desc">La copia del server viene salvata accanto come «nome (data server)».</string>
+    <string name="sync_conflict_phone">Vince il telefono</string>
+    <string name="sync_conflict_phone_desc">La copia del telefono sostituisce quella del server.</string>
+    <string name="sync_conflict_server">Vince il server</string>
+    <string name="sync_conflict_server_desc">La copia del server sostituisce quella del telefono.</string>
+    <string name="sync_conflict_skip">Salta</string>
+    <string name="sync_conflict_skip_desc">Lascia entrambi invariati e segnala il conflitto.</string>
+    <string name="sync_mirror_deletes">Sincronizza eliminazioni</string>
+    <string name="sync_mirror_deletes_desc">Un file eliminato da un lato viene rimosso dall\'altro: nel Cestino sul telefono, in .findex-deleted sul server. Disattivato: viene ricopiato.</string>
+    <string name="sync_skip_hidden">Salta file nascosti</string>
+    <string name="sync_skip_hidden_desc">Nomi che iniziano con un punto, come .nomedia e .thumbnails</string>
+    <string name="sync_excludes">Escludi</string>
+    <string name="sync_excludes_help">Separati da virgole: * corrisponde in una cartella, ** tra cartelle</string>
+    <string name="sync_wifi_only_desc">Le esecuzioni pianificate attendono una rete senza consumo a volume</string>
+    <string name="sync_charging_only">Solo durante la ricarica</string>
+    <string name="sync_charging_only_desc">Le esecuzioni pianificate attendono che il telefono sia collegato</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%d file ricevuto</item>
+        <item quantity="other">%d file ricevuti</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%d eliminato</item>
+        <item quantity="other">%d eliminati</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d conflitto</item>
+        <item quantity="other">%d conflitti</item>
+    </plurals>
 </resources>

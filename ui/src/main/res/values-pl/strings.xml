@@ -894,4 +894,55 @@
         <item quantity="many">Gotowe: %d</item>
         <item quantity="other">Gotowe: %d</item>
     </plurals>
+    <string name="preview_archive_type">Archiwum %1$s</string>
+    <string name="sync_edit">Reguły synchronizacji</string>
+    <string name="sync_rules_subtitle">Co jest synchronizowane, w którą stronę i co ma pierwszeństwo</string>
+    <string name="sync_save_changes">Zapisz reguły</string>
+    <string name="sync_section_folders">Foldery</string>
+    <string name="sync_section_direction">Kierunek</string>
+    <string name="sync_section_conflicts">Gdy plik zmienił się po obu stronach</string>
+    <string name="sync_section_files">Usuwanie i filtry</string>
+    <string name="sync_dir_two_way">Dwukierunkowa</string>
+    <string name="sync_dir_two_way_desc">Nowe i zmienione pliki trafiają w obie strony.</string>
+    <string name="sync_dir_upload">Telefon → serwer</string>
+    <string name="sync_dir_upload_desc">Kopia zapasowa: telefon wysyła swoje pliki. Zmiany na serwerze nie są kopiowane z powrotem.</string>
+    <string name="sync_dir_download">Serwer → telefon</string>
+    <string name="sync_dir_download_desc">Lustro: serwer wysyła swoje pliki. Zmiany na telefonie nie są wysyłane.</string>
+    <string name="sync_conflict_newer">Wygrywa nowszy</string>
+    <string name="sync_conflict_newer_desc">Później zmieniona kopia zastępuje drugą.</string>
+    <string name="sync_conflict_keep_both">Zachowaj oba</string>
+    <string name="sync_conflict_keep_both_desc">Kopia z serwera jest zapisywana obok jako „nazwa (data serwera)”.</string>
+    <string name="sync_conflict_phone">Wygrywa telefon</string>
+    <string name="sync_conflict_phone_desc">Kopia z telefonu zastępuje kopię na serwerze.</string>
+    <string name="sync_conflict_server">Wygrywa serwer</string>
+    <string name="sync_conflict_server_desc">Kopia z serwera zastępuje kopię na telefonie.</string>
+    <string name="sync_conflict_skip">Pomiń</string>
+    <string name="sync_conflict_skip_desc">Pozostaw oba pliki bez zmian i zgłoś konflikt.</string>
+    <string name="sync_mirror_deletes">Synchronizuj usunięcia</string>
+    <string name="sync_mirror_deletes_desc">Plik usunięty po jednej stronie jest usuwany po drugiej: do Kosza na telefonie, do .findex-deleted na serwerze. Wyłączone: jest kopiowany z powrotem.</string>
+    <string name="sync_skip_hidden">Pomiń ukryte pliki</string>
+    <string name="sync_skip_hidden_desc">Nazwy zaczynające się od kropki, np. .nomedia i .thumbnails</string>
+    <string name="sync_excludes">Wyklucz</string>
+    <string name="sync_excludes_help">Rozdzielone przecinkami: * pasuje w obrębie folderu, ** między folderami</string>
+    <string name="sync_wifi_only_desc">Zaplanowane zadania czekają na sieć bez limitu danych</string>
+    <string name="sync_charging_only">Tylko podczas ładowania</string>
+    <string name="sync_charging_only_desc">Zaplanowane zadania czekają na podłączenie telefonu do ładowarki</string>
+    <plurals name="sync_downloaded">
+        <item quantity="one">Odebrano %d plik</item>
+        <item quantity="few">Odebrano %d pliki</item>
+        <item quantity="many">Odebrano %d plików</item>
+        <item quantity="other">Odebrano %d pliku</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">Usunięto %d</item>
+        <item quantity="few">Usunięto %d</item>
+        <item quantity="many">Usunięto %d</item>
+        <item quantity="other">Usunięto %d</item>
+    </plurals>
+    <plurals name="sync_conflicts">
+        <item quantity="one">%d konflikt</item>
+        <item quantity="few">%d konflikty</item>
+        <item quantity="many">%d konfliktów</item>
+        <item quantity="other">%d konfliktu</item>
+    </plurals>
 </resources>
