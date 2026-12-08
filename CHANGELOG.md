@@ -1,3 +1,19 @@
+## v1.0.0 (2026-12-08)
+
+- ui(I18n) : Update 5 Middle Eastern and SE Asian locale translations
+- ui(I18n) : Update 4 East Asian locale translations
+- ui(I18n) : Update 10 South Asian locale translations
+- ui(I18n) : Update 7 European and LatAm locale translations
+- ui(I18n) : Extract hardcoded archive type preview string
+- docs(Site) : Add the GitHub Pages site, download button and fresh screenshots
+- build(Release) : Pin the pre-release to 1.0.0 bump in the self-check
+- feat(Sync) : Two-way folder sync with an SMB share
+- feat(Network) : Discover SMB servers on the local network
+- refactor(Link) : Remove Findex Link and the Computers tab
+- ui(I18n) : Add missing translations for all 26 locales
+- ui(Player) : Full-screen music player, card-free grid previews and Cleaner hub
+- test(Operation) : Add instrumented tests for FileOperationExecutor and OperationManager
+
 ## v0.0.1-alpha.7 (2026-12-07)
 
 - !alpha release(Explorer) : Ship the long-press selection and update dialog fixes
