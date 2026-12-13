@@ -262,6 +262,8 @@
     <string name="settings_theme_system">Système</string>
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_amoled">Noir pur (AMOLED)</string>
+    <string name="settings_amoled_desc">Fond noir lorsque l\'application est en mode sombre</string>
     <string name="settings_dynamic_color">Couleur dynamique</string>
     <string name="settings_dynamic_color_desc">Adapter les couleurs à votre fond d\'écran</string>
     <string name="settings_language">Langue</string>

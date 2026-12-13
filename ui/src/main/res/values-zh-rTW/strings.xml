@@ -253,6 +253,8 @@
     <string name="settings_theme_system">跟隨系統</string>
     <string name="settings_theme_light">淺色</string>
     <string name="settings_theme_dark">深色</string>
+    <string name="settings_amoled">純黑（AMOLED）</string>
+    <string name="settings_amoled_desc">應用程式使用深色主題時採用黑色背景</string>
     <string name="settings_dynamic_color">動態色彩</string>
     <string name="settings_dynamic_color_desc">依據您的桌布搭配色彩</string>
     <string name="settings_language">語言</string>

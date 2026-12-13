@@ -261,6 +261,8 @@
     <string name="settings_theme_system">ਸਿਸਟਮ</string>
     <string name="settings_theme_light">ਲਾਈਟ</string>
     <string name="settings_theme_dark">ਡਾਰਕ</string>
+    <string name="settings_amoled">ਪਿਓਰ ਬਲੈਕ (AMOLED)</string>
+    <string name="settings_amoled_desc">ਜਦੋਂ ਐਪ ਡਾਰਕ ਹੋਵੇ ਤਾਂ ਕਾਲਾ ਬੈਕਗ੍ਰਾਊਂਡ</string>
     <string name="settings_dynamic_color">ਡਾਇਨਾਮਿਕ ਰੰਗ</string>
     <string name="settings_dynamic_color_desc">ਆਪਣੇ ਵਾਲਪੇਪਰ ਨਾਲ ਰੰਗ ਮੇਲੋ</string>
     <string name="settings_language">ਭਾਸ਼ਾ</string>

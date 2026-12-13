@@ -254,6 +254,8 @@
     <string name="settings_theme_system">Sistem</string>
     <string name="settings_theme_light">Terang</string>
     <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_amoled">Hitam pekat (AMOLED)</string>
+    <string name="settings_amoled_desc">Latar belakang hitam saat aplikasi bertema gelap</string>
     <string name="settings_dynamic_color">Warna dinamis</string>
     <string name="settings_dynamic_color_desc">Sesuaikan warna dengan wallpaper Anda</string>
     <string name="settings_language">Bahasa</string>

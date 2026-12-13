@@ -294,6 +294,8 @@
     <string name="settings_theme_system">النظام</string>
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_dark">داكن</string>
+    <string name="settings_amoled">أسود خالص (AMOLED)</string>
+    <string name="settings_amoled_desc">خلفية سوداء عندما يكون التطبيق في الوضع الداكن</string>
     <string name="settings_dynamic_color">الألوان الديناميكية</string>
     <string name="settings_dynamic_color_desc">مطابقة الألوان مع خلفية الشاشة</string>
     <string name="settings_language">اللغة</string>

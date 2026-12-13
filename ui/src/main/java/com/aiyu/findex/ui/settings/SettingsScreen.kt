@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.SystemUpdate
@@ -43,6 +44,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -63,6 +65,7 @@ import com.aiyu.findex.ui.components.SectionHeader
 import com.aiyu.findex.ui.components.groupedShape
 import com.aiyu.findex.ui.components.SettingItem
 import com.aiyu.findex.ui.theme.Dimens
+import com.aiyu.findex.ui.theme.isDark
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn
@@ -76,6 +79,7 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
     val settings = repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
     fun setTheme(mode: ThemeMode) = viewModelScope.launch { repo.setThemeMode(mode) }
     fun setDynamic(on: Boolean) = viewModelScope.launch { repo.setDynamicColor(on) }
+    fun setAmoled(on: Boolean) = viewModelScope.launch { repo.setAmoled(on) }
     fun setHidden(on: Boolean) = viewModelScope.launch { repo.setShowHidden(on) }
     fun setStorageHistory(on: Boolean) = viewModelScope.launch { repo.setStorageHistory(on) }
     fun setGrid(on: Boolean) = viewModelScope.launch { repo.setGridView(on) }
@@ -94,7 +98,7 @@ fun SettingsScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val appearanceCount = if (dynamicSupported) 3 else 2
+    val appearanceCount = if (dynamicSupported) 4 else 3
     val currentLanguage = AppLocale.current(LocalContext.current)
 
     Scaffold(
@@ -146,9 +150,12 @@ fun SettingsScreen(
                     }
                 }
             }
+            item {
+                SwitchRow(Icons.Rounded.NightsStay, R.string.settings_amoled, R.string.settings_amoled_desc, settings.amoled, viewModel::setAmoled, groupedShape(1, appearanceCount), enabled = settings.themeMode.isDark())
+            }
             if (dynamicSupported) {
                 item {
-                    SwitchRow(Icons.Rounded.Palette, R.string.settings_dynamic_color, R.string.settings_dynamic_color_desc, settings.dynamicColor, viewModel::setDynamic, groupedShape(1, appearanceCount))
+                    SwitchRow(Icons.Rounded.Palette, R.string.settings_dynamic_color, R.string.settings_dynamic_color_desc, settings.dynamicColor, viewModel::setDynamic, groupedShape(2, appearanceCount))
                 }
             }
             item {
@@ -202,16 +209,19 @@ private fun SwitchRow(
     descRes: Int,
     checked: Boolean,
     onChange: (Boolean) -> Unit,
-    shape: androidx.compose.ui.graphics.Shape
+    shape: androidx.compose.ui.graphics.Shape,
+    enabled: Boolean = true
 ) {
+    // M3 disabled content opacity; the row's container stays solid so the group doesn't break up.
+    val content = Modifier.alpha(if (enabled) 1f else 0.38f)
     SettingItem(
-        headlineContent = { Text(stringResource(titleRes)) },
-        supportingContent = { Text(stringResource(descRes)) },
-        leadingContent = { Icon(icon, null) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
+        headlineContent = { Text(stringResource(titleRes), content) },
+        supportingContent = { Text(stringResource(descRes), content) },
+        leadingContent = { Icon(icon, null, content) },
+        trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         modifier = Modifier
             .clip(shape)
-            .toggleable(value = checked, role = Role.Switch, onValueChange = onChange)
+            .toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
     )
 }
 

@@ -254,6 +254,8 @@
     <string name="settings_theme_system">システム設定</string>
     <string name="settings_theme_light">ライト</string>
     <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_amoled">ピュアブラック（AMOLED）</string>
+    <string name="settings_amoled_desc">アプリがダークテーマのとき背景を黒にします</string>
     <string name="settings_dynamic_color">ダイナミックカラー</string>
     <string name="settings_dynamic_color_desc">壁紙に合わせて配色を変更します</string>
     <string name="settings_language">言語</string>

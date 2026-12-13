@@ -262,6 +262,8 @@
     <string name="settings_theme_system">सिस्टम</string>
     <string name="settings_theme_light">लाइट</string>
     <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_amoled">प्योर ब्लैक (AMOLED)</string>
+    <string name="settings_amoled_desc">ऐप डार्क होने पर काला बैकग्राउंड</string>
     <string name="settings_dynamic_color">डायनामिक रंग</string>
     <string name="settings_dynamic_color_desc">अपने वॉलपेपर से रंग मिलाएं</string>
     <string name="settings_language">भाषा</string>

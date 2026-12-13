@@ -256,6 +256,8 @@
     <string name="settings_theme_system">Hệ thống</string>
     <string name="settings_theme_light">Sáng</string>
     <string name="settings_theme_dark">Tối</string>
+    <string name="settings_amoled">Đen tuyền (AMOLED)</string>
+    <string name="settings_amoled_desc">Nền đen khi ứng dụng ở giao diện tối</string>
     <string name="settings_dynamic_color">Màu động</string>
     <string name="settings_dynamic_color_desc">Khớp màu sắc với hình nền của bạn</string>
     <string name="settings_language">Ngôn ngữ</string>

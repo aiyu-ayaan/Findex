@@ -264,6 +264,8 @@
     <string name="settings_theme_system">Sistem</string>
     <string name="settings_theme_light">Açık</string>
     <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_amoled">Saf siyah (AMOLED)</string>
+    <string name="settings_amoled_desc">Uygulama koyu temadayken siyah arka plan</string>
     <string name="settings_dynamic_color">Dinamik renk</string>
     <string name="settings_dynamic_color_desc">Renkleri duvar kağıdınızla eşleştirin</string>
     <string name="settings_language">Dil</string>

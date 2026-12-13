@@ -76,6 +76,7 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 
 ### M8 — Settings
 - [x] Theme mode, dynamic color, hidden files, default view
+- [x] Pure black (AMOLED) switch for dark theme
 
 ---
 

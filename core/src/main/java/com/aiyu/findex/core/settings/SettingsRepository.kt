@@ -29,6 +29,7 @@ class SettingsRepository @Inject constructor(
     private object Keys {
         val themeMode = stringPreferencesKey("theme_mode")
         val dynamicColor = booleanPreferencesKey("dynamic_color")
+        val amoled = booleanPreferencesKey("amoled")
         val showHidden = booleanPreferencesKey("show_hidden")
         val gridView = booleanPreferencesKey("grid_view")
         val sortBy = stringPreferencesKey("sort_by")
@@ -51,6 +52,7 @@ class SettingsRepository @Inject constructor(
         AppSettings(
             themeMode = p[Keys.themeMode].toEnum(ThemeMode.SYSTEM),
             dynamicColor = p[Keys.dynamicColor] ?: true,
+            amoled = p[Keys.amoled] ?: false,
             showHidden = p[Keys.showHidden] ?: false,
             gridView = p[Keys.gridView] ?: false,
             sort = SortSpec(p[Keys.sortBy].toEnum(SortBy.NAME), p[Keys.sortAscending] ?: true),
@@ -74,6 +76,7 @@ class SettingsRepository @Inject constructor(
 
     suspend fun setThemeMode(mode: ThemeMode) = edit { it[Keys.themeMode] = mode.name }
     suspend fun setDynamicColor(enabled: Boolean) = edit { it[Keys.dynamicColor] = enabled }
+    suspend fun setAmoled(enabled: Boolean) = edit { it[Keys.amoled] = enabled }
     suspend fun setShowHidden(enabled: Boolean) = edit { it[Keys.showHidden] = enabled }
     suspend fun setGridView(enabled: Boolean) = edit { it[Keys.gridView] = enabled }
     suspend fun setAutoUpdate(enabled: Boolean) = edit { it[Keys.autoUpdate] = enabled }

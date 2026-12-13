@@ -254,6 +254,8 @@
     <string name="settings_theme_system">시스템</string>
     <string name="settings_theme_light">라이트</string>
     <string name="settings_theme_dark">다크</string>
+    <string name="settings_amoled">퓨어 블랙(AMOLED)</string>
+    <string name="settings_amoled_desc">앱이 어두운 테마일 때 검은색 배경 사용</string>
     <string name="settings_dynamic_color">다이내믹 컬러</string>
     <string name="settings_dynamic_color_desc">배경화면에 맞춰 색상 적용</string>
     <string name="settings_language">언어</string>

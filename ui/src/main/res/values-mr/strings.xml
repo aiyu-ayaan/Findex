@@ -261,6 +261,8 @@
     <string name="settings_theme_system">सिस्टम</string>
     <string name="settings_theme_light">प्रकाश</string>
     <string name="settings_theme_dark">गडद</string>
+    <string name="settings_amoled">प्युअर ब्लॅक (AMOLED)</string>
+    <string name="settings_amoled_desc">अ‍ॅप डार्क असताना काळी पार्श्वभूमी</string>
     <string name="settings_dynamic_color">डायनॅमिक रंग</string>
     <string name="settings_dynamic_color_desc">तुमच्या वॉलपेपरशी रंग जुळवा</string>
     <string name="settings_language">भाषा</string>

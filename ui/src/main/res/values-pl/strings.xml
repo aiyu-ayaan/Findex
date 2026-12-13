@@ -277,6 +277,8 @@
     <string name="settings_theme_system">Systemowy</string>
     <string name="settings_theme_light">Jasny</string>
     <string name="settings_theme_dark">Ciemny</string>
+    <string name="settings_amoled">Czysta czerń (AMOLED)</string>
+    <string name="settings_amoled_desc">Czarne tło, gdy aplikacja jest w trybie ciemnym</string>
     <string name="settings_dynamic_color">Dynamiczne kolory</string>
     <string name="settings_dynamic_color_desc">Dopasuj kolory do tapety</string>
     <string name="settings_language">Język</string>

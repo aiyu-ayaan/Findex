@@ -9,7 +9,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -44,7 +43,6 @@ import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.OperationResult
-import com.aiyu.findex.core.model.ThemeMode
 import coil3.compose.setSingletonImageLoaderFactory
 import com.aiyu.findex.ui.components.FindexDrawerSheet
 import com.aiyu.findex.ui.components.findexImageLoader
@@ -101,6 +99,7 @@ import com.aiyu.findex.ui.tabs.TabsScreen
 import com.aiyu.findex.ui.trash.RecycleBinScreen
 import com.aiyu.findex.ui.onboarding.OnboardingScreen
 import com.aiyu.findex.ui.theme.FindexTheme
+import com.aiyu.findex.ui.theme.isDark
 import com.aiyu.findex.ui.update.UpdateDialog
 import com.aiyu.findex.ui.about.AboutScreen
 import com.aiyu.findex.ui.about.AcknowledgementsScreen
@@ -164,12 +163,7 @@ fun FindexApp(
     SideEffect(onReady)
     SideEffect { InAppViewers.enabled = current.builtInViewers }
 
-    val dark = when (current.themeMode) {
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-    }
-    FindexTheme(darkTheme = dark, dynamicColor = current.dynamicColor) {
+    FindexTheme(darkTheme = current.themeMode.isDark(), dynamicColor = current.dynamicColor, amoled = current.amoled) {
         val snackbarHostState = remember { SnackbarHostState() }
         val context = LocalContext.current
         LaunchedEffect(Unit) {

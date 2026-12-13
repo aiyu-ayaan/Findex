@@ -25,6 +25,8 @@ enum class SharePermission {
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = true,
+    /** Pure black backgrounds while the app is in dark theme. */
+    val amoled: Boolean = false,
     val showHidden: Boolean = false,
     val gridView: Boolean = false,
     val sort: SortSpec = SortSpec(),

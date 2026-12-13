@@ -262,6 +262,8 @@
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_dark">Dunkel</string>
+    <string name="settings_amoled">Reines Schwarz (AMOLED)</string>
+    <string name="settings_amoled_desc">Schwarzer Hintergrund, wenn die App dunkel ist</string>
     <string name="settings_dynamic_color">Dynamische Farben</string>
     <string name="settings_dynamic_color_desc">Farben an dein Hintergrundbild anpassen</string>
     <string name="settings_language">Sprache</string>
