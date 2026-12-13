@@ -36,7 +36,7 @@ Network storage and exotic archive formats come right after MVP (see "Post-MVP")
 
 | Decision | Choice | Why |
 |----------|--------|-----|
-| UI toolkit | Jetpack Compose + `material3:1.5.0-alpha26` | Only toolkit with M3 Expressive components (floating toolbar, shapes, wavy progress). |
+| UI toolkit | Jetpack Compose + `material3:1.5.0` | Only toolkit with M3 Expressive components (floating toolbar, shapes, wavy progress). |
 | Navigation | Navigation Compose 2.9 with `@Serializable` routes | Type-safe args, built-in predictive-back animation support. |
 | Storage access | `MANAGE_EXTERNAL_STORAGE` (All files access) + `java.io.File` | A file manager needs raw paths; SAF is too slow and fragmented for browsing. |
 | Long work | `FileOperationForegroundService` driven by `OperationManager` | CLAUDE.md rule: every long task is a foreground service. The service consumes a queue; UI observes one `StateFlow`. |
