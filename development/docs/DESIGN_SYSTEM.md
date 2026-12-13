@@ -37,6 +37,22 @@ flat, tonal, icon-forward style with a teal primary and an orange action accent.
 | `tertiaryContainer` | Cleaner / attention suggestions |
 | `errorContainer` | Delete confirmation, failures |
 
+### Pure black (AMOLED)
+
+An opt-in switch under Settings → Appearance, off by default and disabled while the app is light.
+`FindexTheme` applies it on top of the dynamic or brand dark scheme; accent colors don't change.
+
+| Role | AMOLED value |
+|------|--------------|
+| `background`, `surface`, `surfaceDim`, `surfaceContainerLowest` | Black |
+| `surfaceContainerLow` | the dark scheme's `surface` |
+| `surfaceContainer` | the dark scheme's `surfaceContainerLow` |
+| `surfaceContainerHigh` | the dark scheme's `surfaceContainer` |
+| `surfaceContainerHighest` | the dark scheme's `surfaceContainerHigh` |
+| `surfaceBright` | the dark scheme's `surfaceContainerHighest` |
+
+Screens keep using the roles as usual; none of them should check for AMOLED.
+
 ### Category tones
 
 Category icons need distinct hues that still follow the theme. Each category maps to a

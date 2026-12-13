@@ -262,6 +262,8 @@
     <string name="settings_theme_system">ಸಿಸ್ಟಮ್</string>
     <string name="settings_theme_light">ಲೈಟ್</string>
     <string name="settings_theme_dark">ಡಾರ್ಕ್</string>
+    <string name="settings_amoled">ಶುದ್ಧ ಕಪ್ಪು (AMOLED)</string>
+    <string name="settings_amoled_desc">ಆ್ಯಪ್ ಡಾರ್ಕ್ ಆಗಿರುವಾಗ ಕಪ್ಪು ಹಿನ್ನೆಲೆ</string>
     <string name="settings_dynamic_color">ಡೈನಾಮಿಕ್ ಬಣ್ಣ</string>
     <string name="settings_dynamic_color_desc">ನಿಮ್ಮ ವಾಲ್‌ಪೇಪರ್‌ಗೆ ಬಣ್ಣಗಳನ್ನು ಹೊಂದಿಸಿ</string>
     <string name="settings_language">ಭಾಷೆ</string>

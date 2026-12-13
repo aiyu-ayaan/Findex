@@ -262,6 +262,8 @@
     <string name="settings_theme_system">கணினி</string>
     <string name="settings_theme_light">ஒளி</string>
     <string name="settings_theme_dark">இருள்</string>
+    <string name="settings_amoled">தூய கருப்பு (AMOLED)</string>
+    <string name="settings_amoled_desc">ஆப்ஸ் இருண்ட தீமில் இருக்கும்போது கருப்புப் பின்னணி</string>
     <string name="settings_dynamic_color">மாறும் நிறம்</string>
     <string name="settings_dynamic_color_desc">உங்கள் வால்பேப்பருக்கு ஏற்ப நிறங்களைப் பொருத்து</string>
     <string name="settings_language">மொழி</string>

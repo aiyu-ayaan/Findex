@@ -73,7 +73,7 @@ graph TD
 | Store | Holds | Never holds |
 | :--- | :--- | :--- |
 | Room (SQLite) `findex.db` | Bookmarks, recent files, recycle bin entries, (post-MVP) network drives | Settings |
-| DataStore `settings` | Theme mode, dynamic color, hidden files, grid view, sort | Lists / records |
+| DataStore `settings` | Theme mode, dynamic color, pure black, hidden files, grid view, sort | Lists / records |
 
 ---
 

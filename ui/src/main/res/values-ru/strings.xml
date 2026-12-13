@@ -278,6 +278,8 @@
     <string name="settings_theme_system">Системная</string>
     <string name="settings_theme_light">Светлая</string>
     <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_amoled">Чистый чёрный (AMOLED)</string>
+    <string name="settings_amoled_desc">Чёрный фон, когда приложение в тёмной теме</string>
     <string name="settings_dynamic_color">Динамические цвета</string>
     <string name="settings_dynamic_color_desc">Подбирать цвета под обои</string>
     <string name="settings_language">Язык</string>

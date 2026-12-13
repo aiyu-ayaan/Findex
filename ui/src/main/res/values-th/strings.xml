@@ -256,6 +256,8 @@
     <string name="settings_theme_system">ตามระบบ</string>
     <string name="settings_theme_light">สว่าง</string>
     <string name="settings_theme_dark">มืด</string>
+    <string name="settings_amoled">สีดำสนิท (AMOLED)</string>
+    <string name="settings_amoled_desc">ใช้พื้นหลังสีดำเมื่อแอปเป็นธีมมืด</string>
     <string name="settings_dynamic_color">สีแบบไดนามิก</string>
     <string name="settings_dynamic_color_desc">ปรับสีให้เข้ากับวอลเปเปอร์ของคุณ</string>
     <string name="settings_language">ภาษา</string>

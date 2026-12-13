@@ -261,6 +261,8 @@
     <string name="settings_theme_system">സിസ്റ്റം</string>
     <string name="settings_theme_light">ലൈറ്റ്</string>
     <string name="settings_theme_dark">ഡാർക്ക്</string>
+    <string name="settings_amoled">പ്യുവർ ബ്ലാക്ക് (AMOLED)</string>
+    <string name="settings_amoled_desc">ആപ്പ് ഡാർക്ക് ആയിരിക്കുമ്പോൾ കറുത്ത പശ്ചാത്തലം</string>
     <string name="settings_dynamic_color">ഡൈനാമിക് നിറം</string>
     <string name="settings_dynamic_color_desc">നിങ്ങളുടെ വാൾപേപ്പറിനനുസരിച്ച് നിറങ്ങൾ ക്രമീകരിക്കുക</string>
     <string name="settings_language">ഭാഷ</string>

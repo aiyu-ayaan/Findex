@@ -264,6 +264,8 @@
     <string name="settings_theme_system">سسٹم</string>
     <string name="settings_theme_light">روشن</string>
     <string name="settings_theme_dark">تاریک</string>
+    <string name="settings_amoled">خالص سیاہ (AMOLED)</string>
+    <string name="settings_amoled_desc">ایپ ڈارک ہونے پر سیاہ پس منظر</string>
     <string name="settings_dynamic_color">ڈائنامک رنگ</string>
     <string name="settings_dynamic_color_desc">رنگوں کو اپنے وال پیپر سے ملائیں</string>
     <string name="settings_language">زبان</string>

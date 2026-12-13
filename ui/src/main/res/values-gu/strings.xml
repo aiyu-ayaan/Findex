@@ -262,6 +262,8 @@
     <string name="settings_theme_system">સિસ્ટમ</string>
     <string name="settings_theme_light">લાઇટ</string>
     <string name="settings_theme_dark">ડાર્ક</string>
+    <string name="settings_amoled">પ્યોર બ્લેક (AMOLED)</string>
+    <string name="settings_amoled_desc">ઍપ ડાર્ક હોય ત્યારે કાળું બૅકગ્રાઉન્ડ</string>
     <string name="settings_dynamic_color">ડાયનેમિક રંગ</string>
     <string name="settings_dynamic_color_desc">તમારા વૉલપેપર સાથે રંગો મેળવો</string>
     <string name="settings_language">ભાષા</string>

@@ -262,6 +262,8 @@
     <string name="settings_theme_system">సిస్టమ్</string>
     <string name="settings_theme_light">లైట్</string>
     <string name="settings_theme_dark">డార్క్</string>
+    <string name="settings_amoled">ప్యూర్ బ్లాక్ (AMOLED)</string>
+    <string name="settings_amoled_desc">యాప్ డార్క్‌గా ఉన్నప్పుడు నలుపు బ్యాక్‌గ్రౌండ్</string>
     <string name="settings_dynamic_color">డైనమిక్ రంగు</string>
     <string name="settings_dynamic_color_desc">మీ వాల్‌పేపర్‌కు రంగులను సరిపోల్చండి</string>
     <string name="settings_language">భాష</string>
