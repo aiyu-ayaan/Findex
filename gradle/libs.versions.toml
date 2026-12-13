@@ -8,8 +8,8 @@ composeBom = "2026.08.00"
 navigationCompose = "2.9.6"
 serialization = "1.11.0"
 coroutines = "1.10.2"
-# Expressive APIs (MaterialExpressiveTheme, MaterialShapes, expressive motions) in 1.5 alpha
-material3 = "1.5.0-alpha26"
+# Stable 1.5.0 ships Material 3 Expressive; pinned because the Compose BOM resolves an older material3
+material3 = "1.5.0"
 datastore = "1.1.7"
 splashscreen = "1.2.0"
 ksp = "2.3.12"
