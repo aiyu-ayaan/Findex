@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -47,19 +48,9 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
 
-/** One browsing tab, owned by [TabSession]. [root] is the storage volume the tab lives on; up-navigation stops there. */
-data class ExplorerTab(
-    val id: Long,
-    val root: String,
-    val rootName: String,
-    val path: String,
-    /** Folders this tab came from, oldest first; Back walks it before going up. */
-    val history: List<TabPlace> = emptyList()
-)
-
 data class ExplorerUiState(
-    val tabs: List<ExplorerTab> = emptyList(),
-    val activeTab: Int = 0,
+    /** Null until the start folder is resolved. */
+    val location: ExplorerLocation? = null,
     val items: List<StorageItem> = emptyList(),
     /** Folder that [items] belong to; the UI switches content only when this changes. */
     val itemsPath: String? = null,
@@ -78,12 +69,11 @@ data class ExplorerUiState(
     val focused: String? = null
 ) {
     val focusedItem: StorageItem? get() = focused?.let { f -> items.firstOrNull { it.path == f } }
-    /** The active tab browses an SMB share: no bin, archives or external share there. */
-    val isNetwork: Boolean get() = tab?.let { SmbPath.parse(it.root) != null } ?: false
-    val tab: ExplorerTab? get() = tabs.getOrNull(activeTab)
+    /** Browsing an SMB share: no bin, archives or external share there. */
+    val isNetwork: Boolean get() = location?.let { SmbPath.parse(it.root) != null } ?: false
     val inSelection: Boolean get() = selection.isNotEmpty()
-    val canGoUp: Boolean get() = tab?.let { it.path != it.root } ?: false
-    val canGoBack: Boolean get() = canGoUp || tab?.history?.any { it.path != tab?.path } == true
+    val canGoUp: Boolean get() = location?.let { it.path != it.root } ?: false
+    val canGoBack: Boolean get() = canGoUp || location?.history?.any { it.path != location.path } == true
     val selectedItems: List<StorageItem> get() = items.filter { it.path in selection }
 }
 
@@ -105,21 +95,16 @@ suspend fun loadFileDetails(item: StorageItem): FileDetails = withContext(Dispat
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class ExplorerViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val storageRepository: StorageRepository,
     private val libraryRepository: LibraryRepository,
     private val settingsRepository: SettingsRepository,
     private val clipboard: FileClipboard,
     private val operationManager: OperationManager,
-    private val tabSession: TabSession,
+    private val session: ExplorerSession,
     private val smbRepository: SmbRepository,
     private val tagRepository: TagRepository
 ) : ViewModel() {
-
-    private val startPath: String? = savedStateHandle.toRoute<ExplorerRoute>().path
-        // Applied once: after process death the tab may have moved on from it.
-        ?.takeIf { savedStateHandle.get<Boolean>(KEY_START_APPLIED) != true }
-        .also { savedStateHandle[KEY_START_APPLIED] = true }
 
     private val _uiState = MutableStateFlow(ExplorerUiState())
     val uiState: StateFlow<ExplorerUiState> = _uiState.asStateFlow()
@@ -137,7 +122,7 @@ class ExplorerViewModel @Inject constructor(
 
     private var loadJob: Job? = null
 
-    // Recently visited listings: going back or switching tabs renders instantly, then refreshes.
+    // Recently visited listings: going back renders instantly, then refreshes.
     private val listingCache = object : LinkedHashMap<String, List<StorageItem>>(32, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, List<StorageItem>>?) = size > 48
     }
@@ -146,24 +131,20 @@ class ExplorerViewModel @Inject constructor(
         viewModelScope.launch {
             val initialSettings = settingsRepository.settings.first()
             _uiState.update { it.copy(settings = initialSettings) }
-            // A path opens (or focuses) a tab; no path resumes the open tabs, starting fresh if there are none.
-            tabSession.awaitRestored()
+            // After process death the saved folder wins over the route's: the user may have moved on from it.
+            // No path at all keeps the current folder, or starts on internal storage.
+            val start = savedStateHandle.get<String>(KEY_PATH)?.takeIf { SmbPath.parse(it) != null || File(it).isDirectory }
+                ?: savedStateHandle.toRoute<ExplorerRoute>().path
             when {
-                startPath != null -> tabSession.open(startPath)
-                tabSession.state.value.tabs.isEmpty() -> tabSession.newTab(storageRepository.getStorageDrives().first().first().path)
+                start != null -> session.open(start)
+                session.location.value == null -> session.open(storageRepository.getStorageDrives().first().first().path)
             }
             launch {
-                tabSession.state.collect { tabs ->
-                    // Every tab was closed from the Tabs screen while this explorer sat underneath.
-                    if (tabs.tabs.isEmpty()) {
-                        tabSession.newTab(storageRepository.getStorageDrives().first().first().path)
-                        return@collect
-                    }
-                    val previous = _uiState.value.tab
-                    _uiState.update { it.copy(tabs = tabs.tabs, activeTab = tabs.active) }
-                    val now = tabs.tab
-                    if (now?.id != previous?.id) _uiState.update { it.copy(selection = emptySet()) }
-                    if (now?.id != previous?.id || now?.path != previous?.path) load()
+                session.location.filterNotNull().collect { now ->
+                    val moved = now.path != _uiState.value.location?.path
+                    savedStateHandle[KEY_PATH] = now.path
+                    _uiState.update { it.copy(location = now) }
+                    if (moved) load()
                 }
             }
             settingsRepository.settings.collect { settings ->
@@ -179,23 +160,23 @@ class ExplorerViewModel @Inject constructor(
         }
         viewModelScope.launch { tagRepository.tags().collect { t -> _uiState.update { it.copy(allTags = t) } } }
         viewModelScope.launch {
-            _uiState.map { it.tab?.path }.distinctUntilChanged()
+            _uiState.map { it.location?.path }.distinctUntilChanged()
                 .flatMapLatest { path -> if (path == null) kotlinx.coroutines.flow.flowOf(emptyMap()) else tagRepository.tagsInFolder(path) }
                 .collect { m -> _uiState.update { it.copy(tagsByPath = m) } }
         }
         viewModelScope.launch {
-            _uiState.map { it.tab?.path }.distinctUntilChanged()
+            _uiState.map { it.location?.path }.distinctUntilChanged()
                 .flatMapLatest { path -> libraryRepository.isBookmarked(path ?: "") }
                 .collect { b -> _uiState.update { it.copy(isBookmarked = b) } }
         }
     }
 
     fun load(showLoading: Boolean = true) {
-        val tab = _uiState.value.tab ?: return
+        val location = _uiState.value.location ?: return
         val settings = _uiState.value.settings
-        val key = "${tab.path}|${settings.showHidden}|${settings.sort}"
+        val key = "${location.path}|${settings.showHidden}|${settings.sort}"
         loadJob?.cancel()
-        listingCache[key]?.let { cached -> publish(tab.path, cached) }
+        listingCache[key]?.let { cached -> publish(location.path, cached) }
         loadJob = viewModelScope.launch {
             // Only show a spinner when the folder is slow; fast folders just appear.
             val spinner = if (showLoading && key !in listingCache) launch {
@@ -203,7 +184,7 @@ class ExplorerViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoading = true) }
             } else null
             val items = try {
-                storageRepository.getFilesInDirectory(tab.path, settings.showHidden).sortedBy(settings.sort)
+                storageRepository.getFilesInDirectory(location.path, settings.showHidden).sortedBy(settings.sort)
             } catch (e: NetworkException) {
                 spinner?.cancel()
                 _uiState.update { it.copy(isLoading = false) }
@@ -212,7 +193,7 @@ class ExplorerViewModel @Inject constructor(
             }
             spinner?.cancel()
             listingCache[key] = items
-            publish(tab.path, items)
+            publish(location.path, items)
         }
     }
 
@@ -228,53 +209,53 @@ class ExplorerViewModel @Inject constructor(
 
     private fun setPath(path: String, forward: Boolean, record: Boolean = true) {
         _uiState.update { it.copy(selection = emptySet(), forward = forward, focused = null) }
-        tabSession.setActivePath(path, record) // the session collector reloads
+        session.setPath(path, record) // the session collector reloads
     }
 
     fun openFolder(path: String) = setPath(path, forward = true)
 
-    // Scroll (first visible index, offset) per (tab id, folder); only folders still on the tab's path are kept.
-    private val scrollPositions = HashMap<Pair<Long, String>, Pair<Int, Int>>()
+    // Scroll (first visible index, offset) per folder; only folders still on the current path are kept.
+    private val scrollPositions = HashMap<String, Pair<Int, Int>>()
 
-    fun scrollFor(tabId: Long, path: String): Pair<Int, Int> {
-        pruneScroll(tabId)
-        return scrollPositions[tabId to path] ?: (0 to 0)
+    fun scrollFor(path: String): Pair<Int, Int> {
+        pruneScroll()
+        return scrollPositions[path] ?: (0 to 0)
     }
 
-    /** Saved only while [path] is the tab's folder or one of its parents, so a folder left by going up starts at the top next time. */
-    fun saveScroll(tabId: Long, path: String, index: Int, offset: Int) {
-        pruneScroll(tabId)
-        val current = _uiState.value.tabs.firstOrNull { it.id == tabId }?.path ?: return
-        if (current.isSameOrInside(path)) scrollPositions[tabId to path] = index to offset
+    /** Saved only while [path] is the current folder or one of its parents, so a folder left by going up starts at the top next time. */
+    fun saveScroll(path: String, index: Int, offset: Int) {
+        pruneScroll()
+        val current = _uiState.value.location?.path ?: return
+        if (current.isSameOrInside(path)) scrollPositions[path] = index to offset
     }
 
-    private fun pruneScroll(tabId: Long) {
-        val current = _uiState.value.tabs.firstOrNull { it.id == tabId }?.path
-        scrollPositions.keys.removeAll { (id, path) -> id == tabId && (current == null || !current.isSameOrInside(path)) }
+    private fun pruneScroll() {
+        val current = _uiState.value.location?.path
+        scrollPositions.keys.removeAll { current == null || !current.isSameOrInside(it) }
     }
 
     private fun String.isSameOrInside(folder: String) = this == folder || startsWith("$folder/")
 
     fun jumpTo(path: String) {
-        val current = _uiState.value.tab?.path ?: return
+        val current = _uiState.value.location?.path ?: return
         if (path != current) setPath(path, forward = path.length > current.length)
     }
 
     /** @return false when already at the volume root (the screen should pop). */
     fun goUp(): Boolean {
         val s = _uiState.value
-        val tab = s.tab ?: return false
+        val location = s.location ?: return false
         if (!s.canGoUp) return false
         // String parent works for both "/storage/…" and "smb://id/…" paths.
         // Not recorded: Back falls back to going up, and recording would bounce it into the child again.
-        setPath(tab.path.substringBeforeLast('/').takeIf { it.length >= tab.root.length } ?: tab.root, forward = false, record = false)
+        setPath(location.path.substringBeforeLast('/').takeIf { it.length >= location.root.length } ?: location.root, forward = false, record = false)
         return true
     }
 
-    /** Back in this tab: its own history first (ES File Explorer style), then up to the volume root. @return false to leave the screen. */
+    /** Back: the visited-folder history first, then up to the volume root. @return false to leave the screen. */
     fun back(): Boolean {
         _uiState.update { it.copy(selection = emptySet(), forward = false, focused = null) }
-        return tabSession.back() || goUp()
+        return session.back() || goUp()
     }
 
     fun onFileOpened(path: String) {
@@ -300,36 +281,9 @@ class ExplorerViewModel @Inject constructor(
 
     // endregion
 
-    // region Tabs
-
-    fun addTab() = tabSession.duplicateActive()
+    // region Selection
 
     fun focus(path: String?) = _uiState.update { it.copy(focused = path) }
-
-    /** Opens [path] in a new tab and switches to it; the tab strip shows where it went. */
-    fun openInNewTab(path: String) {
-        clearSelection()
-        viewModelScope.launch { tabSession.newTab(path) }
-    }
-
-    fun selectTab(index: Int) = tabSession.select(index)
-
-    /** Swipe on the listing (ES File Explorer style): [step] +1 is the next tab, -1 the previous one. */
-    fun swipeTab(step: Int) {
-        val target = _uiState.value.activeTab + step
-        if (target !in _uiState.value.tabs.indices) return
-        _uiState.update { it.copy(forward = step > 0, focused = null) }
-        tabSession.select(target)
-    }
-
-    /** The Explorer keeps its last tab; closing everything is done from the Tabs screen. */
-    fun closeTab(index: Int) {
-        if (_uiState.value.tabs.size > 1) tabSession.close(index)
-    }
-
-    // endregion
-
-    // region Selection
 
     fun toggleSelection(path: String) = _uiState.update { s ->
         s.copy(selection = if (path in s.selection) s.selection - path else s.selection + path)
@@ -358,8 +312,8 @@ class ExplorerViewModel @Inject constructor(
     }
 
     fun paste() {
-        val tab = _uiState.value.tab ?: return
-        clipboard.paste(tab.path)
+        val location = _uiState.value.location ?: return
+        clipboard.paste(location.path)
     }
 
     fun clearClipboard() = clipboard.clear()
@@ -370,9 +324,9 @@ class ExplorerViewModel @Inject constructor(
     }
 
     fun compress(paths: Collection<String>, archiveName: String, password: String?, format: ArchiveFormat) {
-        val tab = _uiState.value.tab ?: return
+        val location = _uiState.value.location ?: return
         val name = archiveName.trim().removeSuffix(".${format.extension}").ifEmpty { return }
-        val target = uniqueTarget(File(tab.path), "$name.${format.extension}")
+        val target = uniqueTarget(File(location.path), "$name.${format.extension}")
         operationManager.enqueue(FileOperation.Compress(paths.toList(), target.absolutePath, password, format))
         clearSelection()
     }
@@ -394,22 +348,31 @@ class ExplorerViewModel @Inject constructor(
     }
 
     fun createFolder(name: String) {
-        val tab = _uiState.value.tab ?: return
+        val location = _uiState.value.location ?: return
         viewModelScope.launch {
-            val created = storageRepository.createFolder(tab.path, name)
+            val created = storageRepository.createFolder(location.path, name)
             if (created == null) _messages.send(R.string.error_new_folder) else load(showLoading = false)
+        }
+    }
+
+    /** Creates an empty file in the current folder. */
+    fun createFile(name: String) {
+        val location = _uiState.value.location ?: return
+        viewModelScope.launch {
+            val created = storageRepository.createFile(location.path, name)
+            if (created == null) _messages.send(R.string.error_new_file) else load(showLoading = false)
         }
     }
 
     /** Toggles the current folder's bookmark. */
     fun toggleBookmark() {
-        val tab = _uiState.value.tab ?: return
-        toggleBookmark(tab.path, _uiState.value.isBookmarked)
+        val location = _uiState.value.location ?: return
+        toggleBookmark(location.path, _uiState.value.isBookmarked)
     }
 
     fun toggleBookmark(path: String, bookmarked: Boolean) {
         // A volume root is named after the drive ("Internal storage"), not its mount folder ("0").
-        val name = _uiState.value.tabs.firstOrNull { it.root == path }?.rootName ?: File(path).name
+        val name = _uiState.value.location?.takeIf { it.root == path }?.rootName ?: File(path).name
         viewModelScope.launch {
             libraryRepository.toggleBookmark(path, name, bookmarked)
             _messages.send(if (bookmarked) R.string.bookmark_removed else R.string.bookmark_added)
@@ -445,6 +408,6 @@ class ExplorerViewModel @Inject constructor(
     // endregion
 
     private companion object {
-        const val KEY_START_APPLIED = "start_applied"
+        const val KEY_PATH = "current_path"
     }
 }

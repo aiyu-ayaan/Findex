@@ -6,7 +6,6 @@ import com.aiyu.findex.core.db.ClipboardDao
 import com.aiyu.findex.core.db.BookmarkDao
 import com.aiyu.findex.core.db.FindexDatabase
 import com.aiyu.findex.core.db.NetworkServerDao
-import com.aiyu.findex.core.db.OpenTabDao
 import com.aiyu.findex.core.db.PathIndexDao
 import com.aiyu.findex.core.db.RecentFileDao
 import com.aiyu.findex.core.db.StorageSnapshotDao
@@ -47,9 +46,6 @@ abstract class CoreModule {
 
         @Provides
         fun provideTrashDao(db: FindexDatabase): TrashDao = db.trashDao()
-
-        @Provides
-        fun provideOpenTabDao(db: FindexDatabase): OpenTabDao = db.openTabDao()
 
         @Provides
         fun provideNetworkServerDao(db: FindexDatabase): NetworkServerDao = db.networkServerDao()

@@ -28,17 +28,7 @@
     <string name="nav_network_storage">નેટવર્ક સ્ટોરેજ</string>
     <string name="nav_settings">સેટિંગ્સ</string>
     <string name="nav_recycle_bin">રિસાયકલ બિન</string>
-    <string name="nav_tabs">ટેબ્સ</string>
     <string name="nav_search">શોધો</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d ખુલ્લો ટેબ</item>
-        <item quantity="other">%d ખુલ્લા ટેબ</item>
-    </plurals>
-    <string name="tabs_close_all">બધા ટેબ બંધ કરો</string>
-    <string name="tabs_empty_title">કોઈ ખુલ્લો ટેબ નથી</string>
-    <string name="tabs_empty_body">તમારી ફાઇલો બ્રાઉઝ કરવા માટે નવો ટેબ શરૂ કરો</string>
-    <string name="tabs_current">વર્તમાન ટેબ</string>
-    <string name="cd_close_tab">ટેબ %1$s બંધ કરો</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">તમારી ફાઇલો, સુંદર રીતે ગોઠવાયેલી</string>
@@ -122,9 +112,7 @@
     <string name="action_search">ફાઇલો શોધો</string>
     <string name="action_clean">હમણાં સાફ કરો</string>
     <string name="action_new_folder">નવું ફોલ્ડર</string>
-    <string name="action_new_tab">નવો ટેબ</string>
-    <string name="action_close_tab">ટેબ બંધ કરો</string>
-    <string name="action_open_in_new_tab">નવા ટેબમાં ખોલો</string>
+    <string name="action_new_file">નવી ફાઇલ</string>
     <string name="detail_empty_hint">અહીં પૂર્વાવલોકન અને વિગતો જોવા માટે ફાઇલ પસંદ કરો</string>
     <string name="cd_close_details">વિગતો બંધ કરો</string>
     <string name="rail_graph">ગ્રાફ</string>
@@ -164,6 +152,7 @@
     <string name="error_invalid_name">નામમાં “/” હોઈ શકે નહીં</string>
     <string name="error_rename">નામ બદલી શકાયું નહીં — નામ પહેલેથી અસ્તિત્વમાં હોઈ શકે છે</string>
     <string name="error_new_folder">ફોલ્ડર બનાવી શકાયું નહીં — નામ પહેલેથી અસ્તિત્વમાં હોઈ શકે છે</string>
+    <string name="error_new_file">ફાઇલ બનાવી શકાઈ નહીં — નામ પહેલેથી અસ્તિત્વમાં હોઈ શકે છે</string>
     <string name="sort_title">ક્રમબદ્ધ અને વ્યૂ</string>
     <string name="sort_name">નામ</string>
     <string name="sort_date">ફેરફારની તારીખ</string>
@@ -262,6 +251,8 @@
     <string name="settings_theme_system">સિસ્ટમ</string>
     <string name="settings_theme_light">લાઇટ</string>
     <string name="settings_theme_dark">ડાર્ક</string>
+    <string name="settings_amoled">પ્યોર બ્લેક (AMOLED)</string>
+    <string name="settings_amoled_desc">ઍપ ડાર્ક હોય ત્યારે કાળું બૅકગ્રાઉન્ડ</string>
     <string name="settings_dynamic_color">ડાયનેમિક રંગ</string>
     <string name="settings_dynamic_color_desc">તમારા વૉલપેપર સાથે રંગો મેળવો</string>
     <string name="settings_language">ભાષા</string>
@@ -323,7 +314,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d પસંદ કરેલ</string>
-    <string name="tabs_header">ટેબ્સ</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">ફાઇલ ક્રિયાઓ</string>
@@ -495,7 +485,6 @@
     <string name="network_error_denied">આ ખાતા માટે ઍક્સેસ નકારાઈ.</string>
     <string name="network_error_unknown">સર્વર સાથે વાત કરતી વખતે કંઈક ખોટું થયું.</string>
     <string name="rail_network">નેટવર્ક</string>
-    <string name="new_tab_title">અહીં નવો ટેબ ખોલો</string>
     <string name="error_network">નેટવર્ક શેર સુધી પહોંચી શકાયું નહીં</string>
     <string name="error_not_supported_network">નેટવર્ક શેર પર ઉપલબ્ધ નથી</string>
     <string name="network_opening_remote">%1$s ડાઉનલોડ થઈ રહ્યું છે…</string>

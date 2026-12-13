@@ -18,7 +18,7 @@ Network storage and exotic archive formats come right after MVP (see "Post-MVP")
 | M2 | Core engine | File listing (sort, hidden files), rename, new folder, delete, copy, move, ZIP compress (AES password) & extract, MediaStore category queries, operation queue + foreground service with live notification, clipboard, Room database (bookmarks, recents), settings (DataStore) | `core` |
 | M3 | App shell | Type-safe Navigation Compose, shared-axis transitions, predictive back, all-files-access onboarding, drawer routing | `ui`, `app` |
 | M4 | Home | Storage hero card with wavy progress, Device / Network tabs, category tiles in `MaterialShapes`, bookmarks and recent files rows, quick tools, active-operation banner | `ui` |
-| M5 | Explorer | Multi-tab browsing, breadcrumbs, list / grid, sort sheet, long-press + drag-to-select (Google Photos style), floating selection toolbar, item action sheet, rename / new folder / details / compress / extract / delete dialogs, cut-copy-paste across tabs | `ui` |
+| M5 | Explorer | Breadcrumbs, list / grid, sort sheet, long-press + drag-to-select (Google Photos style), floating selection toolbar, item action sheet, rename / new folder / new file / details / compress / extract / delete dialogs, cut-copy-paste between folders | `ui` |
 | M6 | Categories | Photos, Videos, Audio, Documents, Downloads, Archives, APKs via MediaStore with thumbnails | `core`, `ui` |
 | M7 | Tools | Storage Analyzer (category breakdown + largest files), Storage Cleaner (junk scan), WhatsApp Cleaner (per-media-type cleanup) | `core`, `ui` |
 | M8 | Settings | Theme mode, dynamic color, show hidden files, default view | `core`, `ui` |
@@ -28,7 +28,6 @@ Network storage and exotic archive formats come right after MVP (see "Post-MVP")
 - SMB / WebDAV / FTP network drives (Network tab stays hidden until a drive exists — the UI contract is already in place).
 - 7z / RAR / TAR formats (ZIP only, with AES-256 password).
 - Recycle bin, duplicate finder, cloud sync.
-- Tab session persistence across process death (tabs live in the ViewModel).
 
 ---
 
@@ -36,14 +35,14 @@ Network storage and exotic archive formats come right after MVP (see "Post-MVP")
 
 | Decision | Choice | Why |
 |----------|--------|-----|
-| UI toolkit | Jetpack Compose + `material3:1.5.0-alpha26` | Only toolkit with M3 Expressive components (floating toolbar, shapes, wavy progress). |
+| UI toolkit | Jetpack Compose + `material3:1.5.0` | Only toolkit with M3 Expressive components (floating toolbar, shapes, wavy progress). |
 | Navigation | Navigation Compose 2.9 with `@Serializable` routes | Type-safe args, built-in predictive-back animation support. |
 | Storage access | `MANAGE_EXTERNAL_STORAGE` (All files access) + `java.io.File` | A file manager needs raw paths; SAF is too slow and fragmented for browsing. |
 | Long work | `FileOperationForegroundService` driven by `OperationManager` | CLAUDE.md rule: every long task is a foreground service. The service consumes a queue; UI observes one `StateFlow`. |
 | Archives | `zip4j` | Small, pure-Java, supports AES password create + extract. |
 | Thumbnails | Coil 3 (+ video frames) | Async decode, memory cache; not worth hand-rolling. |
 | Persistence | **SQLite via Room** for app data (bookmarks, recent files, later network drives); **DataStore Preferences only for config** (theme, view, sort, hidden files) | Relational data needs queries and migrations; config is small key-value. |
-| Clipboard | In-memory singleton `FileClipboard` | Shared across tabs = multitasking copy/paste. |
+| Clipboard | In-memory singleton `FileClipboard` | Shared by every screen: copy in one folder, paste in another. |
 
 ---
 
@@ -79,7 +78,7 @@ flowchart LR
 2. Every user-visible string lives in `ui/src/main/res/values/strings.xml`.
 3. Light + dark + dynamic color checked; all text pairs use `onX`-on-`X` roles.
 4. Touch targets ≥ 48dp; every icon button has a content description.
-5. Back gesture is predictable (selection mode → clear selection; deep folder → parent; tab root → previous screen).
+5. Back gesture is predictable (selection mode → clear selection; previously visited folder, then parent; volume root → previous screen).
 6. TODO.md updated, commit in `scope(Change) : Message` format.
 
 ---
@@ -91,7 +90,7 @@ flowchart LR
 3. Recycle bin and undo for delete.
 4. Global search with indexing.
 5. Duplicate finder.
-6. Tab persistence, tablet two-pane explorer.
+6. Tablet two-pane explorer.
 
 ### Next (after Post-MVP)
 

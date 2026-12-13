@@ -28,19 +28,7 @@
     <string name="nav_network_storage">Сетевое хранилище</string>
     <string name="nav_settings">Настройки</string>
     <string name="nav_recycle_bin">Корзина</string>
-    <string name="nav_tabs">Вкладки</string>
     <string name="nav_search">Поиск</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d открытая вкладка</item>
-        <item quantity="few">%d открытые вкладки</item>
-        <item quantity="many">%d открытых вкладок</item>
-        <item quantity="other">%d открытых вкладок</item>
-    </plurals>
-    <string name="tabs_close_all">Закрыть все вкладки</string>
-    <string name="tabs_empty_title">Нет открытых вкладок</string>
-    <string name="tabs_empty_body">Откройте новую вкладку для просмотра файлов</string>
-    <string name="tabs_current">Текущая вкладка</string>
-    <string name="cd_close_tab">Закрыть вкладку %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Ваши файлы в идеальном порядке</string>
@@ -126,9 +114,7 @@
     <string name="action_search">Поиск файлов</string>
     <string name="action_clean">Очистить сейчас</string>
     <string name="action_new_folder">Новая папка</string>
-    <string name="action_new_tab">Новая вкладка</string>
-    <string name="action_close_tab">Закрыть вкладку</string>
-    <string name="action_open_in_new_tab">Открыть в новой вкладке</string>
+    <string name="action_new_file">Новый файл</string>
     <string name="detail_empty_hint">Выберите файл, чтобы увидеть предпросмотр и сведения</string>
     <string name="cd_close_details">Закрыть свойства</string>
     <string name="rail_graph">График</string>
@@ -168,6 +154,7 @@
     <string name="error_invalid_name">Имя не может содержать «/»</string>
     <string name="error_rename">Не удалось переименовать — возможно, такое имя уже существует</string>
     <string name="error_new_folder">Не удалось создать папку — возможно, такое имя уже существует</string>
+    <string name="error_new_file">Не удалось создать файл — возможно, такое имя уже существует</string>
     <string name="sort_title">Сортировка и вид</string>
     <string name="sort_name">Имя</string>
     <string name="sort_date">Дата изменения</string>
@@ -278,6 +265,8 @@
     <string name="settings_theme_system">Системная</string>
     <string name="settings_theme_light">Светлая</string>
     <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_amoled">Чистый чёрный (AMOLED)</string>
+    <string name="settings_amoled_desc">Чёрный фон, когда приложение в тёмной теме</string>
     <string name="settings_dynamic_color">Динамические цвета</string>
     <string name="settings_dynamic_color_desc">Подбирать цвета под обои</string>
     <string name="settings_language">Язык</string>
@@ -339,7 +328,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">Выбрано: %1$d</string>
-    <string name="tabs_header">Вкладки</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Файловые операции</string>
@@ -519,7 +507,6 @@
     <string name="network_error_denied">Доступ для этой учётной записи запрещён.</string>
     <string name="network_error_unknown">Произошла ошибка при обмене данными с сервером.</string>
     <string name="rail_network">Сеть</string>
-    <string name="new_tab_title">Открыть новую вкладку в</string>
     <string name="error_network">Не удалось подключиться к сетевому ресурсу</string>
     <string name="error_not_supported_network">Недоступно для сетевых ресурсов</string>
     <string name="network_opening_remote">Загрузка %1$s…</string>

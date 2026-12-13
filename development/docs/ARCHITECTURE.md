@@ -1,6 +1,6 @@
 # Findex Architecture
 
-Findex is a native Android file explorer built with Kotlin, Jetpack Compose, Material 3 Expressive design, and Hilt. It is designed to support rich file operations, storage analytics, clean-up tools (including WhatsApp media cleanup), multi-format archive creation and extraction (7z, RAR, ZIP), multitasking tabs, and network storage (e.g. Windows SMB).
+Findex is a native Android file explorer built with Kotlin, Jetpack Compose, Material 3 Expressive design, and Hilt. It is designed to support rich file operations, storage analytics, clean-up tools (including WhatsApp media cleanup), multi-format archive creation and extraction (7z, RAR, ZIP), and network storage (e.g. Windows SMB).
 
 ---
 
@@ -27,7 +27,7 @@ graph TD
     subgraph ":core"
         StorageRepo[StorageRepository<br/>File + MediaStore]
         LibraryRepo[LibraryRepository]
-        DB[(Room / SQLite<br/>bookmarks · recent_files · trash · open_tabs · clipboard)]
+        DB[(Room / SQLite<br/>bookmarks · recent_files · trash · clipboard)]
         Settings[(DataStore<br/>config only)]
         OpMgr[OperationManager]
         Clip[FileClipboard]
@@ -73,7 +73,7 @@ graph TD
 | Store | Holds | Never holds |
 | :--- | :--- | :--- |
 | Room (SQLite) `findex.db` | Bookmarks, recent files, recycle bin entries, (post-MVP) network drives | Settings |
-| DataStore `settings` | Theme mode, dynamic color, hidden files, grid view, sort | Lists / records |
+| DataStore `settings` | Theme mode, dynamic color, pure black, hidden files, grid view, sort | Lists / records |
 
 ---
 
@@ -177,12 +177,12 @@ classDiagram
 
 Saved network servers live in Room (`network_servers`, schema v5 with `protocol` and `port`). The password is sealed with AES-256-GCM using a key that never leaves the Android Keystore (`CredentialCipher`); the table only holds `iv + ciphertext`.
 
-Every network server opens as a **normal Explorer tab** (`smb://<server id>`), so the global tab strip, clipboard, thumbnails, seekable streaming, and file operations work uniformly across SMB, SFTP, FTP, and WebDAV/WebDAVS.
+Every network server opens in the **Explorer** like a local folder (`smb://<server id>`), so the clipboard, thumbnails, seekable streaming, and file operations work uniformly across SMB, SFTP, FTP, and WebDAV/WebDAVS.
 
 ```mermaid
 flowchart LR
-    Entry[Network screen / Home Network toggle /<br/>New tab sheet] -->|ExplorerRoute smb://id| Tab[Explorer tab]
-    Tab -->|list / rename / new folder| SR[StorageRepository]
+    Entry[Network screen / Home Network toggle] -->|ExplorerRoute smb://id| Tab[Explorer]
+    Tab -->|list / rename / new folder / new file| SR[StorageRepository]
     SR -->|smb:// paths| Smb[SmbRepository<br/>NetworkSession pool]
     SR -->|local paths| FS[(java.io.File)]
     Tab -->|copy · cut · paste · delete| OM[OperationManager → FGS]
@@ -209,7 +209,7 @@ flowchart LR
 - Delete on a network server is always permanent (`DeleteDialog(permanentOnly)`); there is no recycle bin on the network.
 - Compress, extract, archive browse and checksums need local files and are hidden on network shares; the executor also rejects them (`FailureReason.NOT_SUPPORTED`).
 - Network errors map to `FailureReason.NETWORK` / `NetworkError` messages instead of crashing a listing.
-- `TabSession` restores network tabs while the server is still saved; their title is the server's label.
+- A share's root in the breadcrumbs is titled with the server's label.
 - Opening or sharing a network file issues a seekable `content://<pkg>.smbprovider/<serverId>/<inner>?size=<bytes>` URI (`SmbContentProvider` + `StorageManager.openProxyFileDescriptor` backed by `SmbRandomAccessFile` with a 256 KB read-ahead window) so default external video/media players stream and seek directly over SMB, SFTP, FTP, and WebDAV without downloading the file first.
 - Home **Network** tab: each server is a `NetworkDriveCard` driven by `SmbRepository.probe(id)` → `NetworkStatus` (`Checking` / `Online(space)` / `Offline(error)`). `HomeViewModel` probes new servers and re-probes all on every tab visit; offline cards are disabled with a retry button. Capacity comes from `NetworkSession.space()` (SMB share info, SFTP `statvfs@openssh.com`; FTP and WebDAV report none).
 
@@ -308,14 +308,15 @@ For developers without Android Studio installed, `run.sh` provides a complete he
 ```mermaid
 flowchart TD
     Nav[ExplorerRoute path] --> VM[ExplorerViewModel]
-    VM -- tabs: ExplorerTab id/root/path --> State[ExplorerUiState]
+    VM <-->|open · setPath · back| Session[ExplorerSession<br/>ExplorerLocation: root / path / history]
+    Session --> State[ExplorerUiState]
     VM --> Load{load}
     Load -- cache hit --> Publish[publish items + itemsPath]
     Load -- always --> Repo[StorageRepository.getFilesInDirectory]
     Repo --> Cache[(LRU listing cache<br/>48 folders, key = path+hidden+sort)]
     Cache --> Publish
     Load -- slower than 200ms --> Spinner[isLoading = true]
-    Publish --> UI[AnimatedContent keyed on tab + itemsPath]
+    Publish --> UI[AnimatedContent keyed on itemsPath]
     UI --> ScrollMap[(LazyListState per path)]
     Ops[OperationManager.results] -- refresh without spinner --> Load
     Back[PredictiveBackHandler] -- progress --> Preview[scale / slide / fade preview]
@@ -324,7 +325,7 @@ flowchart TD
 
 - **Selection** lives in `ExplorerUiState.selection` (paths). Long-press + drag selects a range
   (`dragToSelect` in `ExplorerContent.kt`) with edge auto-scroll; tap toggles while selecting.
-- **Clipboard** is app-wide (`FileClipboard`), so copy in one tab and paste in another.
+- **Clipboard** is app-wide (`FileClipboard`), so copy in one folder and paste in another.
   It is saved to the `clipboard` table (Room v8, `AutoMigration(7, 8)`) on every change and restored on start,
   so a pending paste survives process death. Restore drops local paths that no longer exist; shared imports
   (`content://`) are never saved.
@@ -421,7 +422,7 @@ flowchart LR
     Ops -->|result| VM
 ```
 
-- Stacked in portrait, side by side when the window is wider than tall. Opened from the drawer or the explorer overflow (starts at the tab's folder).
+- Stacked in portrait, side by side when the window is wider than tall. Opened from the drawer or the explorer overflow (starts at the Explorer's folder).
 - Files match when sizes are equal and times are within 2 s. "Select missing" picks `ONLY_HERE` items, so copying them never hits a name clash (the executor would add ` (1)`).
 
 ### Duplicate finder
@@ -463,42 +464,25 @@ flowchart LR
 - `RecycleBinViewModel` drops rows whose file vanished outside the app.
 - Room schema v2 adds `trash` through `AutoMigration(1, 2)`.
 
-## 7b. Tab session persistence
+## 7b. Explorer location and back history
 
-`TabSession` (singleton) owns the open tabs. It restores them from the `open_tabs` table on creation and writes every change back, debounced by 300 ms.
-
-```mermaid
-flowchart LR
-    DB[(open_tabs<br/>position · root · rootName · path · isActive)] -->|1. restore on init| TS[TabSession]
-    TS -->|2. restored.complete| EVM[ExplorerViewModel<br/>awaitRestored then open / newTab]
-    TS -->|3. state changes, debounce 300ms<br/>replaceAll| DB
-    TS --> TabsUI[TabsScreen / drawer badge]
-```
-
-- Tabs whose volume is gone (SD card removed) are dropped; a tab whose folder was deleted falls back to its volume root.
-- `ExplorerViewModel` waits for `awaitRestored()` before deciding to open a fresh tab, so a cold start resumes the last session.
-- Room schema v3 adds `open_tabs` through `AutoMigration(2, 3)`.
-
-### Tab model (ES File Explorer style windows)
-
-Each tab is a window with its **own back history** (`ExplorerTab.history`, in memory, capped at 50). Only one Explorer destination sits on the nav back stack (`openExplorer` pops any older one, and the screens above it).
+`ExplorerSession` (singleton) holds the folder the Explorer shows and the folders visited before it (`ExplorerLocation.history`, in memory, capped at 50). Only one Explorer destination sits on the nav back stack (`openExplorer` pops any older one, and the screens above it), and the history survives that replacement.
 
 ```mermaid
 flowchart TD
     Out[Home / search / category / tools /<br/>network server] -->|openExplorer path<br/>popUpTo ExplorerRoute inclusive| EVM[ExplorerViewModel]
-    EVM -->|TabSession.open| Q{a tab already<br/>shows path?}
-    Q -->|yes| Focus[focus that tab]
-    Q -->|no| Visit[active tab visits path<br/>old folder pushed on its history]
-    In[tap folder / breadcrumb] -->|setActivePath record=true| Visit
-    Back[Back gesture / toolbar back] --> B1{tab history?}
+    EVM -->|ExplorerSession.open| Visit[visit path<br/>old folder pushed on the history]
+    In[tap folder / breadcrumb] -->|setPath record=true| Visit
+    Back[Back gesture / toolbar back] --> B1{history?}
     B1 -->|yes| Pop[stepBack: previous folder,<br/>volume restored]
     B1 -->|no| B2{below volume root?}
     B2 -->|yes| Up[goUp, not recorded]
     B2 -->|no| Leave[pop Explorer screen]
-    New[New tab / Open in new tab] --> NewTab[TabSession.newTab: fresh history]
 ```
 
-- The route's `path` is applied once (`SavedStateHandle` flag), so process death does not drag the tab back to it.
+- The current path is kept in `SavedStateHandle`, so process death returns to it. Nothing is stored in Room: a fresh start opens the folder that was picked.
+- A null route path (Save to Findex) keeps the current folder, or starts on internal storage.
+- Room schema v3 added `open_tabs` for multi-tab browsing; v12 drops it (`RemoveOpenTabs`, `AutoMigration(11, 12)`).
 
 ## 7c. Global search
 

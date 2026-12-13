@@ -16,7 +16,7 @@ import java.io.File
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/** App-wide cut/copy buffer, shared by every explorer tab. Saved in Room so it outlives the process. */
+/** App-wide cut/copy buffer, shared by every screen. Saved in Room so it outlives the process. */
 @Singleton
 class FileClipboard @Inject constructor(
     private val operationManager: OperationManager,

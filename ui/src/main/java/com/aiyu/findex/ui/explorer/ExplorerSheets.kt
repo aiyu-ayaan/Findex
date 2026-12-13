@@ -1,17 +1,22 @@
 package com.aiyu.findex.ui.explorer
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Label
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
@@ -29,14 +34,12 @@ import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.material.icons.rounded.Unarchive
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -46,10 +49,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -74,6 +80,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.selection.selectable
@@ -83,6 +90,7 @@ import com.aiyu.findex.core.model.ArchiveFormat
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.components.FileThumbnail
+import com.aiyu.findex.ui.components.groupedShape
 import com.aiyu.findex.ui.components.isImageExtension
 import com.aiyu.findex.ui.shortcuts.canPinShortcuts
 import androidx.compose.ui.platform.LocalContext
@@ -90,7 +98,7 @@ import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.formatDate
 import com.aiyu.findex.ui.util.formatSize
 
-enum class ItemAction { OPEN, OPEN_WITH, OPEN_IN_NEW_TAB, SHARE, SHOW_IN_FOLDER, RESTORE, COPY, CUT, RENAME, COMPRESS, EXTRACT, BOOKMARK, DETAILS, DELETE, TAGS, PIN_SHORTCUT, MOVE_TO_VAULT, COMPRESS_IMAGE, BATCH_RENAME, BACK_UP }
+enum class ItemAction { OPEN, OPEN_WITH, SHARE, SHOW_IN_FOLDER, RESTORE, COPY, CUT, RENAME, COMPRESS, EXTRACT, BOOKMARK, DETAILS, DELETE, TAGS, PIN_SHORTCUT, MOVE_TO_VAULT, COMPRESS_IMAGE, BATCH_RENAME, BACK_UP }
 
 val ExplorerItemActions = ItemAction.entries.toSet() - ItemAction.SHOW_IN_FOLDER - ItemAction.RESTORE
 
@@ -105,43 +113,145 @@ fun ItemActionSheet(
     onDismiss: () -> Unit,
     allowed: Set<ItemAction> = ExplorerItemActions
 ) {
-    @Composable
-    fun row(action: ItemAction, icon: ImageVector, labelRes: Int, tint: Color = MaterialTheme.colorScheme.onSurface) {
-        if (action in allowed) ActionRow(icon, labelRes, tint) { onAction(action) }
-    }
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.navigationBarsPadding().padding(bottom = Dimens.lg)) {
-            ListItem(
-                headlineContent = { Text(item.name, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium) },
-                supportingContent = { Text(if (item.isDirectory) formatDate(item.lastModified) else formatSize(item.size) + " · " + formatDate(item.lastModified)) },
-                leadingContent = { FileThumbnail(item.path, item.isDirectory, item.extension, size = 52.dp, lastModified = item.lastModified) },
-                colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            )
-            HorizontalDivider(Modifier.padding(horizontal = Dimens.xl, vertical = Dimens.sm))
-            if (item.isArchive) row(ItemAction.OPEN, Icons.Rounded.FolderZip, R.string.action_browse)
-            else if (!item.isDirectory) {
-                row(ItemAction.OPEN, Icons.AutoMirrored.Rounded.OpenInNew, R.string.action_open)
-                row(ItemAction.OPEN_WITH, Icons.AutoMirrored.Rounded.OpenInNew, R.string.action_open_in_another_app)
+    val canPin = item.isDirectory && LocalContext.current.canPinShortcuts()
+
+    // Frequent actions get the button row; short menus (recycle bin, search, archive) stay a plain list.
+    val frequent = listOfNotNull(
+        SheetAction(ItemAction.COPY, Icons.Rounded.ContentCopy, R.string.action_copy),
+        SheetAction(ItemAction.CUT, Icons.Rounded.ContentCut, R.string.action_cut),
+        SheetAction(ItemAction.RENAME, Icons.Rounded.DriveFileRenameOutline, R.string.action_rename),
+        SheetAction(ItemAction.SHARE, Icons.Rounded.Share, R.string.action_share).takeIf { !item.isDirectory }
+    ).filter { it.action in allowed }
+    val quick = if (frequent.size > 1) frequent else emptyList()
+
+    val opening = buildList {
+        if (item.isArchive) add(SheetAction(ItemAction.OPEN, Icons.Rounded.FolderZip, R.string.action_browse))
+        else if (!item.isDirectory) {
+            add(SheetAction(ItemAction.OPEN, Icons.AutoMirrored.Rounded.OpenInNew, R.string.action_open))
+            add(SheetAction(ItemAction.OPEN_WITH, Icons.AutoMirrored.Rounded.OpenInNew, R.string.action_open_in_another_app))
+        }
+        if (quick.isEmpty()) addAll(frequent)
+        add(SheetAction(ItemAction.SHOW_IN_FOLDER, Icons.Rounded.FolderOpen, R.string.action_show_in_folder))
+        add(SheetAction(ItemAction.RESTORE, Icons.Rounded.RestoreFromTrash, R.string.action_restore))
+    }.filter { it.action in allowed }
+
+    val tools = buildList {
+        if (item.isArchive) add(SheetAction(ItemAction.EXTRACT, Icons.Rounded.Unarchive, R.string.action_extract))
+        else add(SheetAction(ItemAction.COMPRESS, Icons.Rounded.FolderZip, R.string.action_compress))
+        if (!item.isDirectory && isImageExtension(item.extension)) add(SheetAction(ItemAction.COMPRESS_IMAGE, Icons.Rounded.PhotoSizeSelectLarge, R.string.action_compress_image))
+        add(SheetAction(ItemAction.BOOKMARK, Icons.Rounded.BookmarkBorder, R.string.action_bookmark))
+        add(SheetAction(ItemAction.TAGS, Icons.AutoMirrored.Rounded.Label, R.string.action_tags))
+        if (item.isDirectory) add(SheetAction(ItemAction.BACK_UP, Icons.Rounded.Backup, R.string.action_back_up))
+        if (canPin) add(SheetAction(ItemAction.PIN_SHORTCUT, Icons.Rounded.PushPin, R.string.action_pin_shortcut))
+        add(SheetAction(ItemAction.MOVE_TO_VAULT, Icons.Rounded.Lock, R.string.action_move_to_vault))
+    }.filter { it.action in allowed }
+
+    // Always opens fully: dragging from half to full left the rows unclickable.
+    val sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(Dimens.md),
+            modifier = Modifier
+                .verticalScroll(rememberScrollState())
+                .navigationBarsPadding()
+                .padding(horizontal = Dimens.gutter)
+                .padding(bottom = Dimens.lg)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FileThumbnail(item.path, item.isDirectory, item.extension, size = 52.dp, lastModified = item.lastModified)
+                Column(Modifier.weight(1f).padding(horizontal = Dimens.lg)) {
+                    Text(item.name, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        if (item.isDirectory) formatDate(item.lastModified) else formatSize(item.size) + " · " + formatDate(item.lastModified),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (ItemAction.DETAILS in allowed) {
+                    IconButton(onClick = { onAction(ItemAction.DETAILS) }) {
+                        Icon(Icons.Rounded.Info, contentDescription = stringResource(R.string.action_details))
+                    }
+                }
             }
-            if (item.isDirectory) row(ItemAction.OPEN_IN_NEW_TAB, Icons.Rounded.Tab, R.string.action_open_in_new_tab)
-            if (!item.isDirectory) row(ItemAction.SHARE, Icons.Rounded.Share, R.string.action_share)
-            row(ItemAction.SHOW_IN_FOLDER, Icons.Rounded.FolderOpen, R.string.action_show_in_folder)
-            row(ItemAction.RESTORE, Icons.Rounded.RestoreFromTrash, R.string.action_restore)
-            row(ItemAction.COPY, Icons.Rounded.ContentCopy, R.string.action_copy)
-            row(ItemAction.CUT, Icons.Rounded.ContentCut, R.string.action_cut)
-            row(ItemAction.RENAME, Icons.Rounded.DriveFileRenameOutline, R.string.action_rename)
-            if (item.isArchive) row(ItemAction.EXTRACT, Icons.Rounded.Unarchive, R.string.action_extract)
-            else row(ItemAction.COMPRESS, Icons.Rounded.FolderZip, R.string.action_compress)
-            row(ItemAction.BOOKMARK, Icons.Rounded.BookmarkBorder, R.string.action_bookmark)
-            row(ItemAction.TAGS, Icons.AutoMirrored.Rounded.Label, R.string.action_tags)
-            if (item.isDirectory) row(ItemAction.BACK_UP, Icons.Rounded.Backup, R.string.action_back_up)
-            if (item.isDirectory && LocalContext.current.canPinShortcuts()) row(ItemAction.PIN_SHORTCUT, Icons.Rounded.PushPin, R.string.action_pin_shortcut)
-            if (!item.isDirectory && isImageExtension(item.extension)) row(ItemAction.COMPRESS_IMAGE, Icons.Rounded.PhotoSizeSelectLarge, R.string.action_compress_image)
-            row(ItemAction.MOVE_TO_VAULT, Icons.Rounded.Lock, R.string.action_move_to_vault)
-            row(ItemAction.DETAILS, Icons.Rounded.Info, R.string.action_details)
-            HorizontalDivider(Modifier.padding(horizontal = Dimens.xl, vertical = Dimens.sm))
+            if (quick.isNotEmpty()) QuickActions(quick, onAction)
+            ActionGroup(opening, onAction)
+            ActionGroup(tools, onAction)
             // Destructive action separated and in the error color.
-            row(ItemAction.DELETE, Icons.Rounded.Delete, R.string.action_delete, tint = MaterialTheme.colorScheme.error)
+            if (ItemAction.DELETE in allowed) {
+                Surface(
+                    onClick = { onAction(ItemAction.DELETE) },
+                    shape = MaterialTheme.shapes.extraLarge,
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(Dimens.sm, Alignment.CenterHorizontally),
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.heightIn(min = Dimens.minTouch).padding(Dimens.md)
+                    ) {
+                        Icon(Icons.Rounded.Delete, contentDescription = null)
+                        Text(stringResource(R.string.action_delete), style = MaterialTheme.typography.labelLarge)
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class SheetAction(val action: ItemAction, val icon: ImageVector, val labelRes: Int)
+
+/** Equal-width tonal buttons for the most frequent actions. */
+@Composable
+private fun QuickActions(actions: List<SheetAction>, onAction: (ItemAction) -> Unit) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(Dimens.sm),
+        modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Max)
+    ) {
+        actions.forEach { entry ->
+            Surface(
+                onClick = { onAction(entry.action) },
+                shape = MaterialTheme.shapes.large,
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                modifier = Modifier.weight(1f).fillMaxHeight()
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(Dimens.xs),
+                    modifier = Modifier.padding(horizontal = Dimens.xs, vertical = Dimens.md)
+                ) {
+                    Icon(entry.icon, contentDescription = null)
+                    Text(stringResource(entry.labelRes), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+                }
+            }
+        }
+    }
+}
+
+/** A grouped list, shaped like the file rows. Draws nothing when empty. */
+@Composable
+private fun ActionGroup(actions: List<SheetAction>, onAction: (ItemAction) -> Unit) {
+    if (actions.isEmpty()) return
+    Column(verticalArrangement = Arrangement.spacedBy(Dimens.xxs)) {
+        actions.forEachIndexed { index, entry ->
+            Surface(
+                onClick = { onAction(entry.action) },
+                shape = groupedShape(index, actions.size),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.heightIn(min = Dimens.minTouch).padding(horizontal = Dimens.lg, vertical = Dimens.md)
+                ) {
+                    Icon(entry.icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(Dimens.lg))
+                    Text(stringResource(entry.labelRes), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
         }
     }
 }

@@ -171,7 +171,6 @@ fun SearchScreen(
                 onClear = viewModel::clearSelection,
                 onRoute = onOpenFile,
                 onOpenArchive = onOpenArchive,
-                onOpenFolder = onOpenFolder,
                 onChanged = viewModel::refresh,
                 modifier = Modifier
                     .align(Alignment.BottomCenter)

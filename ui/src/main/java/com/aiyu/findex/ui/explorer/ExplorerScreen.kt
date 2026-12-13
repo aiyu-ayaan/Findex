@@ -9,9 +9,6 @@ import com.aiyu.findex.ui.components.LocalContentWidth
 import com.aiyu.findex.ui.components.windowWidth
 import com.aiyu.findex.ui.components.ProvideContentWidth
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.BorderStroke
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.animateFloatAsState
@@ -46,6 +43,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.NoteAdd
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Bookmark
@@ -67,7 +65,6 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.SelectAll
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material.icons.rounded.VerticalSplit
 import androidx.compose.material3.DropdownMenu
@@ -82,10 +79,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SmallFloatingActionButton
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleFloatingActionButton
@@ -109,28 +104,21 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.selected
-import androidx.compose.foundation.border
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Surface
 import androidx.compose.material.icons.rounded.Unarchive
-import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.ui.LocalSnackbarHostState
 import com.aiyu.findex.core.network.SmbPath
 import com.aiyu.findex.ui.R
-import com.aiyu.findex.ui.tabs.NewTabSheet
 import com.aiyu.findex.ui.components.readableGutter
 import com.aiyu.findex.ui.components.OperationBanner
 import com.aiyu.findex.ui.components.ShapeIcon
@@ -167,13 +155,13 @@ private sealed interface ExplorerModal {
     data class MediaViewer(val initialPath: String) : ExplorerModal
     data class Tags(val paths: List<String>) : ExplorerModal
     data object NewFolder : ExplorerModal
+    data object NewFile : ExplorerModal
     data object Sort : ExplorerModal
 }
 
 @Composable
 fun ExplorerScreen(
     onBack: () -> Unit,
-    onOpenTabs: () -> Unit,
     onOpenArchive: (String) -> Unit,
     /** Opens a feature destination (vault, batch rename, image compress, …) through the NavHost. */
     onFeatureRoute: (Any) -> Unit,
@@ -200,9 +188,8 @@ fun ExplorerScreen(
         }
     }
     val downloading by viewModel.downloading.collectAsStateWithLifecycle()
-    var newTabSheet by rememberSaveable { mutableStateOf(false) }
 
-    // Back: close FAB menu → clear selection → this tab's history → parent folder (predictive) → leave screen (NavHost predictive pop).
+    // Back: close FAB menu → clear selection → folder history → parent folder (predictive) → leave screen (NavHost predictive pop).
     var backProgress by remember { mutableFloatStateOf(0f) }
     var backFromLeft by remember { mutableStateOf(true) }
     val goingUp = modal == null && !fabMenuOpen && !state.inSelection && state.canGoBack
@@ -225,7 +212,7 @@ fun ExplorerScreen(
     }
     val backScale by animateFloatAsState(1f - 0.08f * backProgress, MaterialTheme.motionScheme.fastSpatialSpec(), label = "backScale")
 
-    val tab = state.tab
+    val location = state.location
     // MD3 list-detail: with room for both panes, tapping a file shows it beside the list.
     val listDetail = (LocalContentWidth.current ?: windowWidth()) >= 720.dp
 
@@ -265,31 +252,21 @@ fun ExplorerScreen(
                         )
                     } else {
                         BrowseTopBar(
-                            title = tab?.let { if (it.path == it.root) it.rootName else File(it.path).name } ?: "",
+                            title = location?.let { if (it.path == it.root) it.rootName else File(it.path).name } ?: "",
                             isBookmarked = state.isBookmarked,
                             gridView = state.settings.gridView,
                             onBack = { if (!viewModel.back()) onBack() },
                             onBookmark = { viewModel.toggleBookmark() },
                             onToggleView = { viewModel.setGridView(!state.settings.gridView) },
                             onSort = { modal = ExplorerModal.Sort },
-                            onNewTab = { newTabSheet = true },
                             onNewFolder = { modal = ExplorerModal.NewFolder },
-                            tabCount = state.tabs.size,
-                            onOpenTabs = onOpenTabs,
-                            onDualPane = { onFeatureRoute(DualPaneRoute(tab?.path)) },
+                            onNewFile = { modal = ExplorerModal.NewFile },
+                            onDualPane = { onFeatureRoute(DualPaneRoute(location?.path)) },
                             scrollBehavior = scrollBehavior
                         )
                     }
                 }
-                if (state.tabs.size > 1) {
-                    TabStrip(
-                        tabs = state.tabs,
-                        active = state.activeTab,
-                        onSelect = viewModel::selectTab,
-                        onClose = viewModel::closeTab
-                    )
-                }
-                if (tab != null) Breadcrumbs(tab = tab, onJump = viewModel::jumpTo)
+                if (location != null) Breadcrumbs(location = location, onJump = viewModel::jumpTo)
             }
         },
         floatingActionButton = {
@@ -304,7 +281,7 @@ fun ExplorerScreen(
                     onPaste = viewModel::paste,
                     onClearClipboard = viewModel::clearClipboard,
                     onNewFolder = { fabMenuOpen = false; modal = ExplorerModal.NewFolder },
-                    onNewTab = { fabMenuOpen = false; newTabSheet = true }
+                    onNewFile = { fabMenuOpen = false; modal = ExplorerModal.NewFile }
                 )
             }
         }
@@ -331,27 +308,25 @@ fun ExplorerScreen(
             // Shared-axis X between folders: deeper slides in from the right, up from the left.
             AnimatedContent(
                 // Items travel with the target so the outgoing folder never lays out (and clamps its scroll) with the new folder's list.
-                targetState = Triple(tab?.id, state.itemsPath, state.items),
+                targetState = state.itemsPath to state.items,
                 transitionSpec = {
                     val dir = if (state.forward) 1 else -1
                     (slideInHorizontally(spatial) { it / 8 * dir } + fadeIn(effects)) togetherWith
                         (slideOutHorizontally(spatial) { -it / 8 * dir } + fadeOut(effects))
                 },
-                contentKey = { it.first to it.second },
+                contentKey = { it.first },
                 label = "folder",
-                modifier = Modifier
-                    .tabSwipe(enabled = { viewModel.uiState.value.let { it.tabs.size > 1 && !it.inSelection } }, onSwipe = viewModel::swipeTab)
-                    .graphicsLayer {
+                modifier = Modifier.graphicsLayer {
                     // Predictive back preview: the folder shrinks and slides toward the swipe direction.
                     scaleX = backScale
                     scaleY = backScale
                     translationX = (if (backFromLeft) 1 else -1) * backProgress * 32.dp.toPx()
                     alpha = 1f - 0.3f * backProgress
                 }
-            ) { (tabId, path, items) ->
-                val saved = remember(state.settings.gridView) { if (tabId != null && path != null) viewModel.scrollFor(tabId, path) else 0 to 0 }
+            ) { (path, items) ->
+                val saved = remember(state.settings.gridView) { if (path != null) viewModel.scrollFor(path) else 0 to 0 }
                 when {
-                    tabId == null || path == null -> Unit
+                    path == null -> Unit
                     items.isEmpty() -> Column(Modifier.fillMaxSize()) {
                         Box(Modifier.padding(horizontal = Dimens.gutter)) { header() }
                         EmptyFolder()
@@ -361,7 +336,7 @@ fun ExplorerScreen(
                         selection = state.selection,
                         state = rememberLazyGridState(saved.first, saved.second).also { grid ->
                             DisposableEffect(grid) {
-                                onDispose { viewModel.saveScroll(tabId, path, grid.firstVisibleItemIndex, grid.firstVisibleItemScrollOffset) }
+                                onDispose { viewModel.saveScroll(path, grid.firstVisibleItemIndex, grid.firstVisibleItemScrollOffset) }
                             }
                         },
                         contentPadding = listPadding,
@@ -376,7 +351,7 @@ fun ExplorerScreen(
                         selection = state.selection,
                         state = rememberLazyListState(saved.first, saved.second).also { list ->
                             DisposableEffect(list) {
-                                onDispose { viewModel.saveScroll(tabId, path, list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset) }
+                                onDispose { viewModel.saveScroll(path, list.firstVisibleItemIndex, list.firstVisibleItemScrollOffset) }
                             }
                         },
                         contentPadding = listPadding,
@@ -405,7 +380,7 @@ fun ExplorerScreen(
                     onPaste = viewModel::paste,
                     onClearClipboard = viewModel::clearClipboard,
                     onNewFolder = { fabMenuOpen = false; modal = ExplorerModal.NewFolder },
-                    onNewTab = { fabMenuOpen = false; newTabSheet = true },
+                    onNewFile = { fabMenuOpen = false; modal = ExplorerModal.NewFile },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .padding(bottom = Dimens.xl)
@@ -440,13 +415,12 @@ fun ExplorerScreen(
                 onCut = { viewModel.cutSelection() },
                 onDelete = { modal = ExplorerModal.Delete(state.selection.toList()) },
                 onCompress = {
-                    val name = state.selectedItems.singleOrNull()?.name?.substringBeforeLast('.') ?: File(tab?.path ?: "").name
+                    val name = state.selectedItems.singleOrNull()?.name?.substringBeforeLast('.') ?: File(location?.path ?: "").name
                     modal = ExplorerModal.Compress(state.selection.toList(), name.ifEmpty { "archive" })
                 },
                 onShare = { context.shareFiles(state.selectedItems.filter { !it.isDirectory }.map { it.path }) },
                 onRename = { state.selectedItems.singleOrNull()?.let { modal = ExplorerModal.Rename(it) } },
                 onDetails = { state.selectedItems.singleOrNull()?.let { modal = ExplorerModal.Details(it) } },
-                onOpenInNewTab = { state.selectedItems.singleOrNull()?.let { viewModel.openInNewTab(it.path) } },
                 onExtract = { state.selectedItems.singleOrNull()?.let { viewModel.clearSelection(); modal = ExplorerModal.Extract(it) } },
                 onBrowse = { state.selectedItems.singleOrNull()?.let { viewModel.clearSelection(); onOpenArchive(it.path) } },
                 selectionCount = state.selection.size,
@@ -481,7 +455,7 @@ fun ExplorerScreen(
             val focusedItem = state.focusedItem
             ExplorerDetailPane(
                 item = focusedItem,
-                folderName = tab?.let { if (it.path == it.root) it.rootName else File(it.path).name } ?: "",
+                folderName = location?.let { if (it.path == it.root) it.rootName else File(it.path).name } ?: "",
                 folderItemCount = state.items.size,
                 load = viewModel::details,
                 galleryItems = state.items,
@@ -518,10 +492,6 @@ fun ExplorerScreen(
       }
     }
 
-    if (newTabSheet) {
-        NewTabSheet(onPick = { newTabSheet = false; viewModel.openInNewTab(it) }, onDismiss = { newTabSheet = false })
-    }
-
     when (val m = modal) {
         null -> Unit
         is ExplorerModal.Actions -> ItemActionSheet(
@@ -547,7 +517,6 @@ fun ExplorerScreen(
                         context.openFileWithChooser(item.path, item.size)
                     }
                     ItemAction.SHOW_IN_FOLDER, ItemAction.RESTORE -> Unit
-                    ItemAction.OPEN_IN_NEW_TAB -> viewModel.openInNewTab(item.path)
                     ItemAction.SHARE -> context.shareFiles(listOf(item.path))
                     ItemAction.COPY -> viewModel.copySelection(listOf(item.path))
                     ItemAction.CUT -> viewModel.cutSelection(listOf(item.path))
@@ -590,6 +559,13 @@ fun ExplorerScreen(
             initial = "",
             confirmLabel = stringResource(R.string.action_create),
             onConfirm = { viewModel.createFolder(it); modal = null },
+            onDismiss = { modal = null }
+        )
+        ExplorerModal.NewFile -> NameDialog(
+            title = stringResource(R.string.action_new_file),
+            initial = "",
+            confirmLabel = stringResource(R.string.action_create),
+            onConfirm = { viewModel.createFile(it); modal = null },
             onDismiss = { modal = null }
         )
         is ExplorerModal.Compress -> CompressDialog(
@@ -635,10 +611,8 @@ private fun BrowseTopBar(
     onBookmark: () -> Unit,
     onToggleView: () -> Unit,
     onSort: () -> Unit,
-    onNewTab: () -> Unit,
     onNewFolder: () -> Unit,
-    tabCount: Int,
-    onOpenTabs: () -> Unit,
+    onNewFile: () -> Unit,
     onDualPane: () -> Unit,
     scrollBehavior: androidx.compose.material3.TopAppBarScrollBehavior
 ) {
@@ -651,7 +625,6 @@ private fun BrowseTopBar(
             }
         },
         actions = {
-            TabCountButton(tabCount, onOpenTabs)
             IconButton(onClick = onToggleView) {
                 Icon(
                     if (gridView) Icons.Rounded.ViewAgenda else Icons.Rounded.GridView,
@@ -679,9 +652,9 @@ private fun BrowseTopBar(
                         onClick = { menu = false; onNewFolder() }
                     )
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.action_new_tab)) },
-                        leadingIcon = { Icon(Icons.Rounded.Tab, null) },
-                        onClick = { menu = false; onNewTab() }
+                        text = { Text(stringResource(R.string.action_new_file)) },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Rounded.NoteAdd, null) },
+                        onClick = { menu = false; onNewFile() }
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.nav_dual_pane)) },
@@ -717,57 +690,12 @@ private fun SelectionTopBar(count: Int, onClose: () -> Unit, onSelectAll: () -> 
     )
 }
 
-/** Pill tabs: the active one is filled and outlined, a new tab slides in and is scrolled into view. */
 @Composable
-private fun TabStrip(tabs: List<ExplorerTab>, active: Int, onSelect: (Int) -> Unit, onClose: (Int) -> Unit) {
-    val listState = rememberLazyListState()
-    LaunchedEffect(active, tabs.size) { if (active in tabs.indices) listState.animateScrollToItem(active) }
-    val colors = MaterialTheme.colorScheme
-    LazyRow(
-        state = listState,
-        contentPadding = PaddingValues(horizontal = Dimens.gutter, vertical = Dimens.xs),
-        horizontalArrangement = Arrangement.spacedBy(Dimens.sm)
-    ) {
-        itemsIndexed(tabs, key = { _, tab -> tab.id }) { index, tab ->
-            val selected = index == active
-            val name = if (tab.path == tab.root) tab.rootName else File(tab.path).name
-            Surface(
-                onClick = { onSelect(index) },
-                shape = MaterialTheme.shapes.extraLarge,
-                color = if (selected) colors.secondaryContainer else colors.surfaceContainerHigh,
-                contentColor = if (selected) colors.onSecondaryContainer else colors.onSurfaceVariant,
-                border = if (selected) BorderStroke(1.5.dp, colors.primary) else null,
-                modifier = Modifier
-                    .animateItem()
-                    .heightIn(min = 40.dp)
-                    .semantics { this.selected = selected }
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = Dimens.md)) {
-                    Icon(Icons.Rounded.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(Dimens.sm))
-                    Text(
-                        name,
-                        style = if (selected) MaterialTheme.typography.labelLargeEmphasized else MaterialTheme.typography.labelLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 160.dp)
-                    )
-                    // Close sits inside the pill; the Tabs screen offers a full-size alternative.
-                    IconButton(onClick = { onClose(index) }, modifier = Modifier.size(40.dp)) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_close_tab, name), modifier = Modifier.size(16.dp))
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun Breadcrumbs(tab: ExplorerTab, onJump: (String) -> Unit) {
-    val crumbs = remember(tab.path, tab.root) {
-        val relative = tab.path.removePrefix(tab.root).trim('/')
+private fun Breadcrumbs(location: ExplorerLocation, onJump: (String) -> Unit) {
+    val crumbs = remember(location.path, location.root) {
+        val relative = location.path.removePrefix(location.root).trim('/')
         val parts = if (relative.isEmpty()) emptyList() else relative.split('/')
-        listOf(tab.rootName to tab.root) + parts.mapIndexed { i, name -> name to tab.root + "/" + parts.take(i + 1).joinToString("/") }
+        listOf(location.rootName to location.root) + parts.mapIndexed { i, name -> name to location.root + "/" + parts.take(i + 1).joinToString("/") }
     }
     val listState = rememberLazyListState()
     LaunchedEffect(crumbs.size) { listState.animateScrollToItem(crumbs.lastIndex) }
@@ -826,7 +754,7 @@ private fun ExplorerFab(
     onPaste: () -> Unit,
     onClearClipboard: () -> Unit,
     onNewFolder: () -> Unit,
-    onNewTab: () -> Unit,
+    onNewFile: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     if (clipboardCount > 0) {
@@ -880,9 +808,9 @@ private fun ExplorerFab(
             text = { Text(stringResource(R.string.action_new_folder)) }
         )
         FloatingActionButtonMenuItem(
-            onClick = onNewTab,
-            icon = { Icon(Icons.Rounded.Tab, null) },
-            text = { Text(stringResource(R.string.action_new_tab)) }
+            onClick = onNewFile,
+            icon = { Icon(Icons.AutoMirrored.Rounded.NoteAdd, null) },
+            text = { Text(stringResource(R.string.action_new_file)) }
         )
     }
 }
@@ -898,7 +826,6 @@ internal fun SelectionToolbar(
     onShare: () -> Unit,
     onRename: () -> Unit,
     onDetails: () -> Unit,
-    onOpenInNewTab: () -> Unit,
     onExtract: () -> Unit,
     onBrowse: () -> Unit,
     selectionCount: Int,
@@ -949,13 +876,6 @@ internal fun SelectionToolbar(
                         leadingIcon = { Icon(Icons.AutoMirrored.Rounded.Label, null) },
                         onClick = { more = false; onFeature(ItemAction.TAGS) }
                     )
-                    if (singleSelected?.isDirectory == true) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.action_open_in_new_tab)) },
-                            leadingIcon = { Icon(Icons.Rounded.Tab, null) },
-                            onClick = { more = false; onOpenInNewTab() }
-                        )
-                    }
                     if (singleSelected?.isArchive == true && !network) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_browse)) },
@@ -1006,43 +926,3 @@ internal fun SelectionToolbar(
         }
     }
 }
-
-/** Browser-style tab counter: a rounded square with the number of open tabs; opens the Tabs overview. */
-@Composable
-private fun TabCountButton(count: Int, onClick: () -> Unit) {
-    val label = pluralStringResource(R.plurals.tabs_open_count, count, count)
-    IconButton(onClick = onClick, modifier = Modifier.semantics { contentDescription = label }) {
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(22.dp)
-                .border(2.dp, LocalContentColor.current, MaterialTheme.shapes.extraSmall)
-        ) {
-            AnimatedContent(targetState = count.coerceAtMost(99), label = "tabCount") { c ->
-                Text(c.toString(), style = MaterialTheme.typography.labelMedium, maxLines = 1)
-            }
-        }
-    }
-}
-
-/**
- * Horizontal swipe on the listing switches tabs: left for the next, right for the previous. Runs in the Main
- * pass, after the rows and drag-to-select, so a long-press drag (which consumes) never turns into a tab switch.
- *
- * [enabled] is read per gesture: toggling the modifier itself when a selection starts would reset the
- * pointer-input chain mid-gesture and cut drag-to-select short.
- */
-private fun Modifier.tabSwipe(enabled: () -> Boolean, onSwipe: (Int) -> Unit): Modifier =
-    pointerInput(Unit) {
-        val threshold = 96.dp.toPx()
-        var total = 0f
-        detectHorizontalDragGestures(
-            onDragStart = { total = 0f },
-            onDragEnd = { if (enabled() && kotlin.math.abs(total) > threshold) onSwipe(if (total < 0) 1 else -1) },
-            onHorizontalDrag = { change, dx ->
-                if (!enabled()) return@detectHorizontalDragGestures
-                change.consume()
-                total += dx
-            }
-        )
-    }

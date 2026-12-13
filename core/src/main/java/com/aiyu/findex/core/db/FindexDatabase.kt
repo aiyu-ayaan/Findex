@@ -108,34 +108,6 @@ interface TrashDao {
     suspend fun deleteByTrashPaths(paths: List<String>) = paths.chunked(500).forEach { deleteByTrashPathsChunk(it) }
 }
 
-/** An explorer tab saved across process death; [position] is its slot in the tab strip. */
-@Entity(tableName = "open_tabs")
-data class OpenTabEntity(
-    @PrimaryKey val position: Int,
-    val root: String,
-    val rootName: String,
-    val path: String,
-    val isActive: Boolean
-)
-
-@Dao
-interface OpenTabDao {
-    @Query("SELECT * FROM open_tabs ORDER BY position ASC")
-    suspend fun all(): List<OpenTabEntity>
-
-    @Query("DELETE FROM open_tabs")
-    suspend fun clear()
-
-    @Insert
-    suspend fun insert(tabs: List<OpenTabEntity>)
-
-    @Transaction
-    suspend fun replaceAll(tabs: List<OpenTabEntity>) {
-        clear()
-        insert(tabs)
-    }
-}
-
 /** The cut/copy clipboard, one row per path, so a paste survives the process being killed. */
 @Entity(tableName = "clipboard")
 data class ClipboardEntity(
@@ -277,7 +249,7 @@ interface SyncJobDao {
 
 @Database(
     entities = [
-        BookmarkEntity::class, RecentFileEntity::class, TrashEntity::class, OpenTabEntity::class, NetworkServerEntity::class,
+        BookmarkEntity::class, RecentFileEntity::class, TrashEntity::class, NetworkServerEntity::class,
         // v7
         TagEntity::class, FileTagEntity::class,
         VaultMetaEntity::class, VaultItemEntity::class,
@@ -287,8 +259,9 @@ interface SyncJobDao {
         // v9 had LinkPeerEntity (Findex Link, removed in v10)
         // v11
         SyncJobEntity::class, SyncFileEntity::class
+        // v12 dropped open_tabs (multi-tab browsing, removed)
     ],
-    version = 11,
+    version = 12,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -300,14 +273,14 @@ interface SyncJobDao {
         AutoMigration(from = 7, to = 8),
         AutoMigration(from = 8, to = 9),
         AutoMigration(from = 9, to = 10, spec = RemoveFindexLink::class),
-        AutoMigration(from = 10, to = 11)
+        AutoMigration(from = 10, to = 11),
+        AutoMigration(from = 11, to = 12, spec = RemoveOpenTabs::class)
     ]
 )
 abstract class FindexDatabase : RoomDatabase() {
     abstract fun bookmarkDao(): BookmarkDao
     abstract fun recentFileDao(): RecentFileDao
     abstract fun trashDao(): TrashDao
-    abstract fun openTabDao(): OpenTabDao
     abstract fun networkServerDao(): NetworkServerDao
     abstract fun tagDao(): TagDao
     abstract fun vaultDao(): VaultDao
@@ -316,6 +289,10 @@ abstract class FindexDatabase : RoomDatabase() {
     abstract fun clipboardDao(): ClipboardDao
     abstract fun syncJobDao(): SyncJobDao
 }
+
+/** v12: multi-tab browsing is gone; drop the saved tabs. */
+@DeleteTable(tableName = "open_tabs")
+class RemoveOpenTabs : AutoMigrationSpec
 
 /** v10: Findex Link is gone; drop its peers and the paired computers saved as network servers. */
 @DeleteTable(tableName = "link_peers")

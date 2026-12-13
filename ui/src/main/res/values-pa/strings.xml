@@ -27,17 +27,7 @@
     <string name="nav_network_storage">ਨੈੱਟਵਰਕ ਸਟੋਰੇਜ</string>
     <string name="nav_settings">ਸੈਟਿੰਗਾਂ</string>
     <string name="nav_recycle_bin">ਰੀਸਾਈਕਲ ਬਿਨ</string>
-    <string name="nav_tabs">ਟੈਬਾਂ</string>
     <string name="nav_search">ਖੋਜੋ</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d ਖੁੱਲ੍ਹੀ ਟੈਬ</item>
-        <item quantity="other">%d ਖੁੱਲ੍ਹੀਆਂ ਟੈਬਾਂ</item>
-    </plurals>
-    <string name="tabs_close_all">ਸਾਰੀਆਂ ਟੈਬਾਂ ਬੰਦ ਕਰੋ</string>
-    <string name="tabs_empty_title">ਕੋਈ ਖੁੱਲ੍ਹੀ ਟੈਬ ਨਹੀਂ</string>
-    <string name="tabs_empty_body">ਆਪਣੀਆਂ ਫ਼ਾਈਲਾਂ ਬ੍ਰਾਊਜ਼ ਕਰਨ ਲਈ ਨਵੀਂ ਟੈਬ ਸ਼ੁਰੂ ਕਰੋ</string>
-    <string name="tabs_current">ਮੌਜੂਦਾ ਟੈਬ</string>
-    <string name="cd_close_tab">%1$s ਟੈਬ ਬੰਦ ਕਰੋ</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ, ਸੁੰਦਰ ਢੰਗ ਨਾਲ ਵਿਵਸਥਿਤ</string>
@@ -121,9 +111,7 @@
     <string name="action_search">ਫ਼ਾਈਲਾਂ ਖੋਜੋ</string>
     <string name="action_clean">ਹੁਣੇ ਸਾਫ਼ ਕਰੋ</string>
     <string name="action_new_folder">ਨਵਾਂ ਫ਼ੋਲਡਰ</string>
-    <string name="action_new_tab">ਨਵੀਂ ਟੈਬ</string>
-    <string name="action_close_tab">ਟੈਬ ਬੰਦ ਕਰੋ</string>
-    <string name="action_open_in_new_tab">ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੋਲ੍ਹੋ</string>
+    <string name="action_new_file">ਨਵੀਂ ਫ਼ਾਈਲ</string>
     <string name="detail_empty_hint">ਇੱਥੇ ਝਲਕ ਅਤੇ ਵੇਰਵੇ ਦੇਖਣ ਲਈ ਇੱਕ ਫ਼ਾਈਲ ਚੁਣੋ</string>
     <string name="cd_close_details">ਵੇਰਵੇ ਬੰਦ ਕਰੋ</string>
     <string name="rail_graph">ਗ੍ਰਾਫ਼</string>
@@ -163,6 +151,7 @@
     <string name="error_invalid_name">ਨਾਮਾਂ ਵਿੱਚ “/” ਨਹੀਂ ਹੋ ਸਕਦਾ</string>
     <string name="error_rename">ਨਾਮ ਨਹੀਂ ਬਦਲਿਆ ਜਾ ਸਕਿਆ — ਇਹ ਨਾਮ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੋ ਸਕਦਾ ਹੈ</string>
     <string name="error_new_folder">ਫ਼ੋਲਡਰ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਿਆ — ਇਹ ਨਾਮ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੋ ਸਕਦਾ ਹੈ</string>
+    <string name="error_new_file">ਫ਼ਾਈਲ ਨਹੀਂ ਬਣਾਈ ਜਾ ਸਕੀ — ਇਹ ਨਾਮ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੋ ਸਕਦਾ ਹੈ</string>
     <string name="sort_title">ਕ੍ਰਮਬੱਧ ਅਤੇ ਦ੍ਰਿਸ਼</string>
     <string name="sort_name">ਨਾਮ</string>
     <string name="sort_date">ਬਦਲਣ ਦੀ ਮਿਤੀ</string>
@@ -261,6 +250,8 @@
     <string name="settings_theme_system">ਸਿਸਟਮ</string>
     <string name="settings_theme_light">ਲਾਈਟ</string>
     <string name="settings_theme_dark">ਡਾਰਕ</string>
+    <string name="settings_amoled">ਪਿਓਰ ਬਲੈਕ (AMOLED)</string>
+    <string name="settings_amoled_desc">ਜਦੋਂ ਐਪ ਡਾਰਕ ਹੋਵੇ ਤਾਂ ਕਾਲਾ ਬੈਕਗ੍ਰਾਊਂਡ</string>
     <string name="settings_dynamic_color">ਡਾਇਨਾਮਿਕ ਰੰਗ</string>
     <string name="settings_dynamic_color_desc">ਆਪਣੇ ਵਾਲਪੇਪਰ ਨਾਲ ਰੰਗ ਮੇਲੋ</string>
     <string name="settings_language">ਭਾਸ਼ਾ</string>
@@ -322,7 +313,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d ਚੁਣੀਆਂ ਗਈਆਂ</string>
-    <string name="tabs_header">ਟੈਬਾਂ</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">ਫ਼ਾਈਲ ਕਾਰਵਾਈਆਂ</string>
@@ -494,7 +484,6 @@
     <string name="network_error_denied">ਇਸ ਖਾਤੇ ਲਈ ਪਹੁੰਚ ਤੋਂ ਇਨਕਾਰ ਕੀਤਾ ਗਿਆ।</string>
     <string name="network_error_unknown">ਸਰਵਰ ਨਾਲ ਗੱਲ ਕਰਦੇ ਸਮੇਂ ਕੁਝ ਗ਼ਲਤ ਹੋ ਗਿਆ।</string>
     <string name="rail_network">ਨੈੱਟਵਰਕ</string>
-    <string name="new_tab_title">ਇੱਥੇ ਨਵੀਂ ਟੈਬ ਖੋਲ੍ਹੋ</string>
     <string name="error_network">ਨੈੱਟਵਰਕ ਸ਼ੇਅਰ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਿਆ ਜਾ ਸਕਿਆ</string>
     <string name="error_not_supported_network">ਨੈੱਟਵਰਕ ਸ਼ੇਅਰਾਂ \'ਤੇ ਉਪਲਬਧ ਨਹੀਂ</string>
     <string name="network_opening_remote">%1$s ਡਾਊਨਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</string>

@@ -27,16 +27,7 @@
     <string name="nav_network_storage">网络存储</string>
     <string name="nav_settings">设置</string>
     <string name="nav_recycle_bin">回收站</string>
-    <string name="nav_tabs">标签页</string>
     <string name="nav_search">搜索</string>
-    <plurals name="tabs_open_count">
-        <item quantity="other">%d 个已打开的标签页</item>
-    </plurals>
-    <string name="tabs_close_all">关闭所有标签页</string>
-    <string name="tabs_empty_title">没有已打开的标签页</string>
-    <string name="tabs_empty_body">新建标签页以浏览您的文件</string>
-    <string name="tabs_current">当前标签页</string>
-    <string name="cd_close_tab">关闭标签页 %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">您的文件，井井有条</string>
@@ -119,9 +110,7 @@
     <string name="action_search">搜索文件</string>
     <string name="action_clean">立即清理</string>
     <string name="action_new_folder">新建文件夹</string>
-    <string name="action_new_tab">新建标签页</string>
-    <string name="action_close_tab">关闭标签页</string>
-    <string name="action_open_in_new_tab">在新标签页中打开</string>
+    <string name="action_new_file">新建文件</string>
     <string name="detail_empty_hint">选择一个文件即可在此处查看其预览和详情</string>
     <string name="cd_close_details">关闭详情</string>
     <string name="rail_graph">图表</string>
@@ -161,6 +150,7 @@
     <string name="error_invalid_name">名称不能包含“/”</string>
     <string name="error_rename">无法重命名 — 该名称可能已存在</string>
     <string name="error_new_folder">无法创建文件夹 — 该名称可能已存在</string>
+    <string name="error_new_file">无法创建文件 — 该名称可能已存在</string>
     <string name="sort_title">排序与视图</string>
     <string name="sort_name">名称</string>
     <string name="sort_date">修改日期</string>
@@ -253,6 +243,8 @@
     <string name="settings_theme_system">跟随系统</string>
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>
+    <string name="settings_amoled">纯黑（AMOLED）</string>
+    <string name="settings_amoled_desc">应用处于深色主题时使用黑色背景</string>
     <string name="settings_dynamic_color">动态取色</string>
     <string name="settings_dynamic_color_desc">根据您的壁纸匹配颜色</string>
     <string name="settings_language">语言</string>
@@ -314,7 +306,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">已选择 %1$d 项</string>
-    <string name="tabs_header">标签页</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">文件操作</string>
@@ -482,7 +473,6 @@
     <string name="network_error_denied">此账户访问被拒绝。</string>
     <string name="network_error_unknown">与服务器通信时出错。</string>
     <string name="rail_network">网络</string>
-    <string name="new_tab_title">打开新标签页于</string>
     <string name="error_network">无法访问网络共享</string>
     <string name="error_not_supported_network">在网络共享上不可用</string>
     <string name="network_opening_remote">正在下载 %1$s…</string>

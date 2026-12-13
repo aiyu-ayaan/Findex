@@ -24,3 +24,6 @@ Thumbs.db
 keystore.properties
 *.jks
 *.keystore
+
+# Release build outputs
+/app/release/

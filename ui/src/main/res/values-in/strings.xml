@@ -28,16 +28,7 @@
     <string name="nav_network_storage">Penyimpanan Jaringan</string>
     <string name="nav_settings">Pengaturan</string>
     <string name="nav_recycle_bin">Keranjang sampah</string>
-    <string name="nav_tabs">Tab</string>
     <string name="nav_search">Cari</string>
-    <plurals name="tabs_open_count">
-        <item quantity="other">%d tab terbuka</item>
-    </plurals>
-    <string name="tabs_close_all">Tutup semua tab</string>
-    <string name="tabs_empty_title">Tidak ada tab terbuka</string>
-    <string name="tabs_empty_body">Buka tab baru untuk menjelajahi file Anda</string>
-    <string name="tabs_current">Tab saat ini</string>
-    <string name="cd_close_tab">Tutup tab %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">File Anda, tertata dengan rapi</string>
@@ -120,9 +111,7 @@
     <string name="action_search">Cari file</string>
     <string name="action_clean">Bersihkan Sekarang</string>
     <string name="action_new_folder">Folder Baru</string>
-    <string name="action_new_tab">Tab Baru</string>
-    <string name="action_close_tab">Tutup Tab</string>
-    <string name="action_open_in_new_tab">Buka di tab baru</string>
+    <string name="action_new_file">File Baru</string>
     <string name="detail_empty_hint">Pilih file untuk melihat pratinjau dan detailnya di sini</string>
     <string name="cd_close_details">Tutup detail</string>
     <string name="rail_graph">Grafik</string>
@@ -162,6 +151,7 @@
     <string name="error_invalid_name">Nama tidak boleh berisi “/”</string>
     <string name="error_rename">Tidak dapat mengubah nama — nama mungkin sudah ada</string>
     <string name="error_new_folder">Tidak dapat membuat folder — nama mungkin sudah ada</string>
+    <string name="error_new_file">Tidak dapat membuat file — nama mungkin sudah ada</string>
     <string name="sort_title">Urutkan &amp; tampilkan</string>
     <string name="sort_name">Nama</string>
     <string name="sort_date">Tanggal diubah</string>
@@ -254,6 +244,8 @@
     <string name="settings_theme_system">Sistem</string>
     <string name="settings_theme_light">Terang</string>
     <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_amoled">Hitam pekat (AMOLED)</string>
+    <string name="settings_amoled_desc">Latar belakang hitam saat aplikasi bertema gelap</string>
     <string name="settings_dynamic_color">Warna dinamis</string>
     <string name="settings_dynamic_color_desc">Sesuaikan warna dengan wallpaper Anda</string>
     <string name="settings_language">Bahasa</string>
@@ -315,7 +307,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d dipilih</string>
-    <string name="tabs_header">Tab</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Operasi File</string>
@@ -483,7 +474,6 @@
     <string name="network_error_denied">Akses ditolak untuk akun ini.</string>
     <string name="network_error_unknown">Terjadi kesalahan saat berkomunikasi dengan server.</string>
     <string name="rail_network">Jaringan</string>
-    <string name="new_tab_title">Buka tab baru di</string>
     <string name="error_network">Tidak dapat menjangkau folder berbagi jaringan</string>
     <string name="error_not_supported_network">Tidak tersedia pada folder berbagi jaringan</string>
     <string name="network_opening_remote">Mengunduh %1$s…</string>

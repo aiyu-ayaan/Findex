@@ -111,8 +111,6 @@ fun SelectionActions(
     onClear: () -> Unit,
     onRoute: (Any) -> Unit,
     onOpenArchive: (String) -> Unit,
-    /** "Open in new tab" on a single folder: the Explorer opens (or focuses) a tab there. */
-    onOpenFolder: (String) -> Unit,
     onChanged: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: SelectionActionsViewModel = hiltViewModel()
@@ -141,7 +139,6 @@ fun SelectionActions(
         onShare = { context.shareFiles(selected.filter { !it.isDirectory }.map { it.path }) },
         onRename = { single?.let { modal = SelectionModal.Rename(it) } },
         onDetails = { single?.let { modal = SelectionModal.Details(it) } },
-        onOpenInNewTab = { single?.let { onClear(); onOpenFolder(it.path) } },
         onExtract = { single?.let { onClear(); modal = SelectionModal.Extract(it) } },
         onBrowse = { single?.let { onClear(); onOpenArchive(it.path) } },
         selectionCount = selected.size,

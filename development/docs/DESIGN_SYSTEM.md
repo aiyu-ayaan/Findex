@@ -32,10 +32,26 @@ flat, tonal, icon-forward style with a teal primary and an orange action accent.
 | `surfaceContainer` | Drawer, cards |
 | `surfaceContainerHigh` | Storage hero card, bottom sheets |
 | `surfaceContainerHighest` | Selected rows, search field |
-| `primaryContainer` / `onPrimaryContainer` | Selected item, active tab, hero icon |
+| `primaryContainer` / `onPrimaryContainer` | Selected item, hero icon |
 | `secondaryContainer` | Chips, tonal buttons, toolbar |
 | `tertiaryContainer` | Cleaner / attention suggestions |
 | `errorContainer` | Delete confirmation, failures |
+
+### Pure black (AMOLED)
+
+An opt-in switch under Settings → Appearance, off by default and disabled while the app is light.
+`FindexTheme` applies it on top of the dynamic or brand dark scheme; accent colors don't change.
+
+| Role | AMOLED value |
+|------|--------------|
+| `background`, `surface`, `surfaceDim`, `surfaceContainerLowest` | Black |
+| `surfaceContainerLow` | the dark scheme's `surface` |
+| `surfaceContainer` | the dark scheme's `surfaceContainerLow` |
+| `surfaceContainerHigh` | the dark scheme's `surfaceContainer` |
+| `surfaceContainerHighest` | the dark scheme's `surfaceContainerHigh` |
+| `surfaceBright` | the dark scheme's `surfaceContainerHighest` |
+
+Screens keep using the roles as usual; none of them should check for AMOLED.
 
 ### Category tones
 
@@ -110,9 +126,8 @@ corners (16dp) on the first/last row and small inner corners (4dp), with 2dp gap
 | Color / alpha | `defaultEffectsSpec()` (no overshoot) |
 | Forward navigation | Shared axis X: slide 10% + fade, enter from right |
 | Back / predictive back | Reverse shared axis; predictive back scales the outgoing screen to 0.9 with rounded corners while the gesture is in progress |
-| Folder change inside a tab | Shared axis X (deeper = from right, up = from left). Content switches only when the new listing is ready, so there is no empty flash |
+| Folder change in the Explorer | Shared axis X (deeper = from right, up = from left). Content switches only when the new listing is ready, so there is no empty flash |
 | Back to parent folder | `PredictiveBackHandler`: folder scales to 0.92, slides 32dp toward the swipe edge and fades 30% while dragging; commits on release |
-| Tab switch | Fade-through |
 | List first load | Staggered fade + rise, 30ms per item, max 10 items staggered |
 | Slow folder (> 200 ms) | `LoadingIndicator` overlay; faster loads show no spinner |
 | Sheets / dialogs | Platform defaults (slide up / scale-fade from center) |
@@ -140,7 +155,7 @@ Screen gutter 16dp on compact, 24dp on medium+. Content max width 840dp.
 | Onboarding | `MaterialShapes` morphing illustration, large filled `Button` |
 | Home | `LargeFlexibleTopAppBar`-style header, connected `ToggleButton` group (Device/Network, shown once a share is saved), hero `Card` + `LinearWavyProgressIndicator`, category grid, tonal suggestion cards |
 | Drawer | `PushDrawer` (Discord-style: screen slides aside as an `extraLarge` card over `surfaceContainerLow`), `NavigationDrawerItem` (full shape), `MenuIcon` two-line glyph that morphs with drawer progress |
-| Explorer | `TopAppBar` + breadcrumb `LazyRow`, `SecondaryScrollableTabRow` for tabs, grouped list rows / grid cells, `HorizontalFloatingToolbar` for selection, `FloatingActionButton` (new folder) / paste `ExtendedFloatingActionButton`, `ModalBottomSheet` for item actions and sort |
+| Explorer | `TopAppBar` + breadcrumb `LazyRow`, grouped list rows / grid cells, `HorizontalFloatingToolbar` for selection, `FloatingActionButtonMenu` (new folder / new file) / paste `ExtendedFloatingActionButton`, `ModalBottomSheet` for item actions and sort |
 | Dialogs | `AlertDialog` with `OutlinedTextField`, password field with visibility toggle |
 | Operations | Banner card with `LinearWavyProgressIndicator`, notification with progress |
 | Tools | Donut chart (Canvas), grouped lists with checkboxes, `ExtendedFloatingActionButton` clean action |

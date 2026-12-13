@@ -28,16 +28,7 @@
     <string name="nav_network_storage">พื้นที่เก็บข้อมูลเครือข่าย</string>
     <string name="nav_settings">การตั้งค่า</string>
     <string name="nav_recycle_bin">ถังรีไซเคิล</string>
-    <string name="nav_tabs">แท็บ</string>
     <string name="nav_search">ค้นหา</string>
-    <plurals name="tabs_open_count">
-        <item quantity="other">เปิดอยู่ %d แท็บ</item>
-    </plurals>
-    <string name="tabs_close_all">ปิดแท็บทั้งหมด</string>
-    <string name="tabs_empty_title">ไม่มีแท็บที่เปิดอยู่</string>
-    <string name="tabs_empty_body">เปิดแท็บใหม่เพื่อเรียกดูไฟล์ของคุณ</string>
-    <string name="tabs_current">แท็บปัจจุบัน</string>
-    <string name="cd_close_tab">ปิดแท็บ %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">ไฟล์ของคุณ จัดระเบียบอย่างสวยงาม</string>
@@ -120,9 +111,7 @@
     <string name="action_search">ค้นหาไฟล์</string>
     <string name="action_clean">ล้างทันที</string>
     <string name="action_new_folder">โฟลเดอร์ใหม่</string>
-    <string name="action_new_tab">แท็บใหม่</string>
-    <string name="action_close_tab">ปิดแท็บ</string>
-    <string name="action_open_in_new_tab">เปิดในแท็บใหม่</string>
+    <string name="action_new_file">ไฟล์ใหม่</string>
     <string name="detail_empty_hint">เลือกไฟล์เพื่อดูตัวอย่างและรายละเอียดที่นี่</string>
     <string name="cd_close_details">ปิดรายละเอียด</string>
     <string name="rail_graph">กราฟ</string>
@@ -163,6 +152,7 @@
     <string name="error_invalid_name">ชื่อต้องไม่มี “/”</string>
     <string name="error_rename">เปลี่ยนชื่อไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
     <string name="error_new_folder">สร้างโฟลเดอร์ไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
+    <string name="error_new_file">สร้างไฟล์ไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
     <string name="sort_title">เรียงลำดับและมุมมอง</string>
     <string name="sort_name">ชื่อ</string>
     <string name="sort_date">วันที่แก้ไข</string>
@@ -256,6 +246,8 @@
     <string name="settings_theme_system">ตามระบบ</string>
     <string name="settings_theme_light">สว่าง</string>
     <string name="settings_theme_dark">มืด</string>
+    <string name="settings_amoled">สีดำสนิท (AMOLED)</string>
+    <string name="settings_amoled_desc">ใช้พื้นหลังสีดำเมื่อแอปเป็นธีมมืด</string>
     <string name="settings_dynamic_color">สีแบบไดนามิก</string>
     <string name="settings_dynamic_color_desc">ปรับสีให้เข้ากับวอลเปเปอร์ของคุณ</string>
     <string name="settings_language">ภาษา</string>
@@ -317,7 +309,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">เลือกแล้ว %1$d รายการ</string>
-    <string name="tabs_header">แท็บ</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">การทำงานกับไฟล์</string>
@@ -485,7 +476,6 @@
     <string name="network_error_denied">การเข้าถึงถูกปฏิเสธสำหรับบัญชีนี้</string>
     <string name="network_error_unknown">เกิดข้อผิดพลาดในการสื่อสารกับเซิร์ฟเวอร์</string>
     <string name="rail_network">เครือข่าย</string>
-    <string name="new_tab_title">เปิดแท็บใหม่ใน</string>
     <string name="error_network">ไม่สามารถเข้าถึงโฟลเดอร์แชร์เครือข่ายได้</string>
     <string name="error_not_supported_network">ไม่พร้อมใช้งานบนโฟลเดอร์แชร์เครือข่าย</string>
     <string name="network_opening_remote">กำลังดาวน์โหลด %1$s…</string>

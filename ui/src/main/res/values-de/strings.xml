@@ -28,17 +28,7 @@
     <string name="nav_network_storage">Netzwerkspeicher</string>
     <string name="nav_settings">Einstellungen</string>
     <string name="nav_recycle_bin">Papierkorb</string>
-    <string name="nav_tabs">Tabs</string>
     <string name="nav_search">Suche</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d geöffneter Tab</item>
-        <item quantity="other">%d geöffnete Tabs</item>
-    </plurals>
-    <string name="tabs_close_all">Alle Tabs schließen</string>
-    <string name="tabs_empty_title">Keine geöffneten Tabs</string>
-    <string name="tabs_empty_body">Öffne einen neuen Tab, um deine Dateien zu durchsuchen</string>
-    <string name="tabs_current">Aktueller Tab</string>
-    <string name="cd_close_tab">Tab %1$s schließen</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Deine Dateien, schön organisiert</string>
@@ -122,9 +112,7 @@
     <string name="action_search">Dateien suchen</string>
     <string name="action_clean">Jetzt bereinigen</string>
     <string name="action_new_folder">Neuer Ordner</string>
-    <string name="action_new_tab">Neuer Tab</string>
-    <string name="action_close_tab">Tab schließen</string>
-    <string name="action_open_in_new_tab">In neuem Tab öffnen</string>
+    <string name="action_new_file">Neue Datei</string>
     <string name="detail_empty_hint">Wähle eine Datei aus, um Vorschau und Details hier anzuzeigen</string>
     <string name="cd_close_details">Details schließen</string>
     <string name="rail_graph">Diagramm</string>
@@ -164,6 +152,7 @@
     <string name="error_invalid_name">Namen dürfen kein „/“ enthalten</string>
     <string name="error_rename">Umbenennen fehlgeschlagen — der Name existiert möglicherweise bereits</string>
     <string name="error_new_folder">Ordner konnte nicht erstellt werden — der Name existiert möglicherweise bereits</string>
+    <string name="error_new_file">Datei konnte nicht erstellt werden — der Name existiert möglicherweise bereits</string>
     <string name="sort_title">Sortierung &amp; Ansicht</string>
     <string name="sort_name">Name</string>
     <string name="sort_date">Änderungsdatum</string>
@@ -262,6 +251,8 @@
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_dark">Dunkel</string>
+    <string name="settings_amoled">Reines Schwarz (AMOLED)</string>
+    <string name="settings_amoled_desc">Schwarzer Hintergrund, wenn die App dunkel ist</string>
     <string name="settings_dynamic_color">Dynamische Farben</string>
     <string name="settings_dynamic_color_desc">Farben an dein Hintergrundbild anpassen</string>
     <string name="settings_language">Sprache</string>
@@ -323,7 +314,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d ausgewählt</string>
-    <string name="tabs_header">Tabs</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Dateioperationen</string>
@@ -495,7 +485,6 @@
     <string name="network_error_denied">Zugriff für dieses Konto verweigert.</string>
     <string name="network_error_unknown">Bei der Kommunikation mit dem Server ist ein Fehler aufgetreten.</string>
     <string name="rail_network">Netzwerk</string>
-    <string name="new_tab_title">Neuen Tab öffnen in</string>
     <string name="error_network">Netzwerkfreigabe nicht erreichbar</string>
     <string name="error_not_supported_network">Auf Netzwerkfreigaben nicht verfügbar</string>
     <string name="network_opening_remote">%1$s wird heruntergeladen…</string>

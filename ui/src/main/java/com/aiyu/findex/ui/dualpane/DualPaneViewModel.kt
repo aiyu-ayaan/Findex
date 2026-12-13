@@ -102,7 +102,7 @@ class DualPaneViewModel @Inject constructor(
         }
     }
 
-    /** Same root rule as explorer tabs: the deepest storage volume holding [path], or the share. */
+    /** Same root rule as the Explorer: the deepest storage volume holding [path], or the share. */
     private suspend fun paneAt(path: String): Pane {
         SmbPath.parse(path)?.let { (id, _) ->
             return Pane(root = SmbPath.of(id, ""), rootName = smbRepository.server(id)?.label ?: path, path = path)

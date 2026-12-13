@@ -28,21 +28,7 @@
     <string name="nav_network_storage">التخزين الشبكي</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="nav_recycle_bin">سلة المحذوفات</string>
-    <string name="nav_tabs">علامات التبويب</string>
     <string name="nav_search">بحث</string>
-    <plurals name="tabs_open_count">
-        <item quantity="zero">%d علامة تبويب مفتوحة</item>
-        <item quantity="one">علامة تبويب واحدة مفتوحة (%d)</item>
-        <item quantity="two">علامتا تبويب مفتوحتان (%d)</item>
-        <item quantity="few">%d علامات تبويب مفتوحة</item>
-        <item quantity="many">%d علامة تبويب مفتوحة</item>
-        <item quantity="other">%d علامة تبويب مفتوحة</item>
-    </plurals>
-    <string name="tabs_close_all">إغلاق جميع علامات التبويب</string>
-    <string name="tabs_empty_title">لا توجد علامات تبويب مفتوحة</string>
-    <string name="tabs_empty_body">افتح علامة تبويب جديدة لتصفح ملفاتك</string>
-    <string name="tabs_current">علامة التبويب الحالية</string>
-    <string name="cd_close_tab">إغلاق علامة التبويب %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">ملفاتك، منظّمة بأناقة</string>
@@ -130,9 +116,7 @@
     <string name="action_search">البحث عن ملفات</string>
     <string name="action_clean">تنظيف الآن</string>
     <string name="action_new_folder">مجلد جديد</string>
-    <string name="action_new_tab">علامة تبويب جديدة</string>
-    <string name="action_close_tab">إغلاق علامة التبويب</string>
-    <string name="action_open_in_new_tab">فتح في علامة تبويب جديدة</string>
+    <string name="action_new_file">ملف جديد</string>
     <string name="detail_empty_hint">حدد ملفًا لعرض معاينته وتفاصيله هنا</string>
     <string name="cd_close_details">إغلاق التفاصيل</string>
     <string name="rail_graph">المخطط</string>
@@ -172,6 +156,7 @@
     <string name="error_invalid_name">لا يمكن أن تحتوي الأسماء على “/”</string>
     <string name="error_rename">تعذرت إعادة التسمية — قد يكون الاسم موجودًا بالفعل</string>
     <string name="error_new_folder">تعذر إنشاء المجلد — قد يكون الاسم موجودًا بالفعل</string>
+    <string name="error_new_file">تعذر إنشاء الملف — قد يكون الاسم موجودًا بالفعل</string>
     <string name="sort_title">الفرز والعرض</string>
     <string name="sort_name">الاسم</string>
     <string name="sort_date">تاريخ التعديل</string>
@@ -294,6 +279,8 @@
     <string name="settings_theme_system">النظام</string>
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_dark">داكن</string>
+    <string name="settings_amoled">أسود خالص (AMOLED)</string>
+    <string name="settings_amoled_desc">خلفية سوداء عندما يكون التطبيق في الوضع الداكن</string>
     <string name="settings_dynamic_color">الألوان الديناميكية</string>
     <string name="settings_dynamic_color_desc">مطابقة الألوان مع خلفية الشاشة</string>
     <string name="settings_language">اللغة</string>
@@ -355,7 +342,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">تم تحديد %1$d</string>
-    <string name="tabs_header">علامات التبويب</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">عمليات الملفات</string>
@@ -543,7 +529,6 @@
     <string name="network_error_denied">تم رفض الوصول لهذا الحساب.</string>
     <string name="network_error_unknown">حدث خطأ أثناء الاتصال بالخادم.</string>
     <string name="rail_network">الشبكة</string>
-    <string name="new_tab_title">فتح علامة تبويب جديدة في</string>
     <string name="error_network">تعذر الوصول إلى مشاركة الشبكة</string>
     <string name="error_not_supported_network">غير متاح على مشاركات الشبكة</string>
     <string name="network_opening_remote">جارٍ تنزيل %1$s…</string>

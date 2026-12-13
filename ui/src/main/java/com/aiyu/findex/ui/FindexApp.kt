@@ -9,7 +9,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -44,7 +43,6 @@ import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.OperationResult
-import com.aiyu.findex.core.model.ThemeMode
 import coil3.compose.setSingletonImageLoaderFactory
 import com.aiyu.findex.ui.components.FindexDrawerSheet
 import com.aiyu.findex.ui.components.findexImageLoader
@@ -96,11 +94,10 @@ import com.aiyu.findex.ui.navigation.DualPaneRoute
 import com.aiyu.findex.ui.navigation.HomeRoute
 import com.aiyu.findex.ui.navigation.OnboardingRoute
 import com.aiyu.findex.ui.navigation.RecycleBinRoute
-import com.aiyu.findex.ui.navigation.TabsRoute
-import com.aiyu.findex.ui.tabs.TabsScreen
 import com.aiyu.findex.ui.trash.RecycleBinScreen
 import com.aiyu.findex.ui.onboarding.OnboardingScreen
 import com.aiyu.findex.ui.theme.FindexTheme
+import com.aiyu.findex.ui.theme.isDark
 import com.aiyu.findex.ui.update.UpdateDialog
 import com.aiyu.findex.ui.about.AboutScreen
 import com.aiyu.findex.ui.about.AcknowledgementsScreen
@@ -164,12 +161,7 @@ fun FindexApp(
     SideEffect(onReady)
     SideEffect { InAppViewers.enabled = current.builtInViewers }
 
-    val dark = when (current.themeMode) {
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-    }
-    FindexTheme(darkTheme = dark, dynamicColor = current.dynamicColor) {
+    FindexTheme(darkTheme = current.themeMode.isDark(), dynamicColor = current.dynamicColor, amoled = current.amoled) {
         val snackbarHostState = remember { SnackbarHostState() }
         val context = LocalContext.current
         LaunchedEffect(Unit) {
@@ -199,7 +191,6 @@ fun FindexApp(
         }
         CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState) {
             Box(Modifier.fillMaxSize()) {
-                val tabCount by viewModel.tabCount.collectAsStateWithLifecycle()
                 val updateState by viewModel.updateState.collectAsStateWithLifecycle()
                 UpdateDialog(
                     state = updateState,
@@ -208,7 +199,7 @@ fun FindexApp(
                     onInstall = viewModel::installUpdate,
                     onDismiss = viewModel::dismissUpdate
                 )
-                FindexNavigation(onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
+                FindexNavigation(onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, externalIntents = externalIntents, onImport = viewModel::importShared)
                 SnackbarHost(
                     hostState = snackbarHostState,
                     modifier = Modifier
@@ -222,7 +213,7 @@ fun FindexApp(
 }
 
 @Composable
-private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
+private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -> Unit, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
     val navController = rememberNavController()
     val drawerState = rememberPushDrawerState()
     val scope = rememberCoroutineScope()
@@ -292,11 +283,10 @@ private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -
     PushDrawer(
         state = drawerState,
         permanent = permanentDrawer,
-        rail = if (useRail) ({ FindexNavRail(onNavigate = navigate, tabCount = tabCount, isCurrent = isCurrent) }) else null,
+        rail = if (useRail) ({ FindexNavRail(onNavigate = navigate, isCurrent = isCurrent) }) else null,
         gesturesEnabled = onHome || drawerState.isOpen,
         drawerContent = {
             FindexDrawerSheet(
-                tabCount = tabCount,
                 isCurrent = isCurrent,
                 onNavigate = navigate
             )
@@ -333,8 +323,8 @@ private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -
 }
 
 /**
- * One Explorer on the back stack, like ES File Explorer's single browser with windows: a folder opened from
- * Home, search or a tool replaces any Explorer (and the screens above it); the tab's own history handles Back.
+ * One Explorer on the back stack: a folder opened from Home, search or a tool replaces any Explorer (and the
+ * screens above it); the Explorer's own folder history handles Back.
  */
 private fun NavHostController.openExplorer(path: String?) =
     navigate(ExplorerRoute(path)) { popUpTo<ExplorerRoute> { inclusive = true } }
@@ -348,13 +338,12 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     composable<ExplorerRoute> {
         ExplorerScreen(
             onBack = back,
-            onOpenTabs = { navController.navigate(TabsRoute) { launchSingleTop = true } },
             onOpenArchive = openArchive,
             onFeatureRoute = openFile
         )
     }
     composable<ArchiveRoute> { ArchiveScreen(onBack = back) }
-    // A share opens as a normal explorer tab, so copy / paste works between it and the device.
+    // A share opens in the Explorer, so copy / paste works between it and the device.
     composable<NetworkRoute> { NetworkScreen(onBack = back, onOpenServer = { navController.openExplorer(SmbPath.of(it, "")) }) }
     composable<ShareRoute> { ShareScreen(onBack = back) }
     composable<FolderSyncRoute> { com.aiyu.findex.ui.sync.FolderSyncScreen(onBack = back, onEdit = { navController.navigate(FolderSyncEditRoute(it ?: 0)) }) }
@@ -400,14 +389,6 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     }
     composable<TaggedFilesRoute> { TaggedFilesScreen(onBack = back, onOpenFolder = openFolder, onOpenFile = openFile) }
     composable<RecentChangesRoute> { RecentChangesScreen(onBack = back, onOpenFolder = openFolder, onOpenFile = openFile) }
-    composable<TabsRoute> {
-        TabsScreen(onBack = back, onOpenExplorer = {
-            // Opened from an explorer: go back to it (it follows the shared session).
-            // Opened from the drawer: replace the overview so Back from the explorer returns Home.
-            if (navController.previousBackStackEntry?.destination?.hasRoute(ExplorerRoute::class) == true) navController.popBackStack()
-            else navController.navigate(ExplorerRoute()) { popUpTo<TabsRoute> { inclusive = true } }
-        })
-    }
 }
 
 private fun AnimatedContentTransitionScope<NavBackStackEntry>.sharedAxisEnter(

@@ -587,7 +587,7 @@ locks unless an operation `hold()` is open. Process death locks by definition.
 `ui/vault/VaultScreen.kt`: states Setup, Locked, Unlocked. Setup: password + confirm, strength
 meter, biometric switch, the "no recovery if you forget" warning that must be acknowledged. Locked:
 `MaterialShapes` lock illustration, password field, biometric button (auto-prompts once). Unlocked:
-grid with selection (same gestures), FAB "Add files" (opens the `NewTabSheet` location picker,
+grid with selection (same gestures), FAB "Add files" (opens a location picker,
 then Explorer in pick mode; the main path is the Explorer `MOVE_TO_VAULT` action), menu: change password, biometric,
 auto-lock, lock now. The window gets `FLAG_SECURE` while the route is shown (`DisposableEffect`).
 If `importToken` is set, unlock first, then confirm and enqueue `VaultImport`.
@@ -919,7 +919,7 @@ Actions on a selection: "Copy to right/left" enqueues one `FileOperation.Copy` p
 The executor never overwrites, so "Replace older" enqueues `Trash` (local) or `Delete` (network) of the
 older targets first, then the `Copy`. The FIFO queue keeps the order.
 
-UI `ui/compare/CompareScreen.kt`: pick the right folder via the `NewTabSheet` location picker when
+UI `ui/compare/CompareScreen.kt`: pick the right folder via a location picker when
 `right == null`; summary chips per status (filter), list with left/right sizes and dates.
 
 ### 10.2 Dual pane on phones

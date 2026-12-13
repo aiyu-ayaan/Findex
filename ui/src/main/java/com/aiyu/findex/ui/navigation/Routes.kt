@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable object OnboardingRoute
 @Serializable object HomeRoute
-/** [path] opens or focuses a tab there; null resumes the open tabs. */
+/** [path] is the folder to show; null keeps the current one. */
 @Serializable data class ExplorerRoute(val path: String? = null)
 @Serializable data class CategoryRoute(val category: String)
 @Serializable object AnalyzerRoute
@@ -13,7 +13,6 @@ import kotlinx.serialization.Serializable
 @Serializable object WhatsAppRoute
 @Serializable object SettingsRoute
 @Serializable object RecycleBinRoute
-@Serializable object TabsRoute
 @Serializable object SearchRoute
 @Serializable object DuplicatesRoute
 /** Browses the contents of the archive at [path] without extracting it. */

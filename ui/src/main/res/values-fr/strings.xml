@@ -28,17 +28,7 @@
     <string name="nav_network_storage">Stockage réseau</string>
     <string name="nav_settings">Paramètres</string>
     <string name="nav_recycle_bin">Corbeille</string>
-    <string name="nav_tabs">Onglets</string>
     <string name="nav_search">Rechercher</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d onglet ouvert</item>
-        <item quantity="other">%d onglets ouverts</item>
-    </plurals>
-    <string name="tabs_close_all">Fermer tous les onglets</string>
-    <string name="tabs_empty_title">Aucun onglet ouvert</string>
-    <string name="tabs_empty_body">Ouvrez un nouvel onglet pour parcourir vos fichiers</string>
-    <string name="tabs_current">Onglet actuel</string>
-    <string name="cd_close_tab">Fermer l\'onglet %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Vos fichiers, magnifiquement organisés</string>
@@ -122,9 +112,7 @@
     <string name="action_search">Rechercher des fichiers</string>
     <string name="action_clean">Nettoyer</string>
     <string name="action_new_folder">Nouveau dossier</string>
-    <string name="action_new_tab">Nouvel onglet</string>
-    <string name="action_close_tab">Fermer l\'onglet</string>
-    <string name="action_open_in_new_tab">Ouvrir dans un nouvel onglet</string>
+    <string name="action_new_file">Nouveau fichier</string>
     <string name="detail_empty_hint">Sélectionnez un fichier pour afficher son aperçu et ses détails ici</string>
     <string name="cd_close_details">Fermer les détails</string>
     <string name="rail_graph">Graphique</string>
@@ -164,6 +152,7 @@
     <string name="error_invalid_name">Les noms ne peuvent pas contenir « / »</string>
     <string name="error_rename">Impossible de renommer — le nom existe peut-être déjà</string>
     <string name="error_new_folder">Impossible de créer le dossier — le nom existe peut-être déjà</string>
+    <string name="error_new_file">Impossible de créer le fichier — le nom existe peut-être déjà</string>
     <string name="sort_title">Trier et afficher</string>
     <string name="sort_name">Nom</string>
     <string name="sort_date">Date de modification</string>
@@ -262,6 +251,8 @@
     <string name="settings_theme_system">Système</string>
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_amoled">Noir pur (AMOLED)</string>
+    <string name="settings_amoled_desc">Fond noir lorsque l\'application est en mode sombre</string>
     <string name="settings_dynamic_color">Couleur dynamique</string>
     <string name="settings_dynamic_color_desc">Adapter les couleurs à votre fond d\'écran</string>
     <string name="settings_language">Langue</string>
@@ -323,7 +314,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d sélectionnés</string>
-    <string name="tabs_header">Onglets</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Opérations sur les fichiers</string>
@@ -495,7 +485,6 @@
     <string name="network_error_denied">Accès refusé pour ce compte.</string>
     <string name="network_error_unknown">Une erreur s\'est produite lors de la communication avec le serveur.</string>
     <string name="rail_network">Réseau</string>
-    <string name="new_tab_title">Ouvrir un nouvel onglet dans</string>
     <string name="error_network">Impossible d\'atteindre le partage réseau</string>
     <string name="error_not_supported_network">Non disponible sur les partages réseau</string>
     <string name="network_opening_remote">Téléchargement de %1$s…</string>

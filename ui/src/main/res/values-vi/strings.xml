@@ -28,16 +28,7 @@
     <string name="nav_network_storage">Lưu trữ mạng</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="nav_recycle_bin">Thùng rác</string>
-    <string name="nav_tabs">Thẻ</string>
     <string name="nav_search">Tìm kiếm</string>
-    <plurals name="tabs_open_count">
-        <item quantity="other">%d thẻ đang mở</item>
-    </plurals>
-    <string name="tabs_close_all">Đóng tất cả thẻ</string>
-    <string name="tabs_empty_title">Không có thẻ nào đang mở</string>
-    <string name="tabs_empty_body">Mở thẻ mới để duyệt tệp của bạn</string>
-    <string name="tabs_current">Thẻ hiện tại</string>
-    <string name="cd_close_tab">Đóng thẻ %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Tệp của bạn, được sắp xếp gọn gàng</string>
@@ -120,9 +111,7 @@
     <string name="action_search">Tìm kiếm tệp</string>
     <string name="action_clean">Dọn ngay</string>
     <string name="action_new_folder">Thư mục mới</string>
-    <string name="action_new_tab">Thẻ mới</string>
-    <string name="action_close_tab">Đóng thẻ</string>
-    <string name="action_open_in_new_tab">Mở trong thẻ mới</string>
+    <string name="action_new_file">Tệp mới</string>
     <string name="detail_empty_hint">Chọn một tệp để xem trước và xem chi tiết tại đây</string>
     <string name="cd_close_details">Đóng chi tiết</string>
     <string name="rail_graph">Biểu đồ</string>
@@ -163,6 +152,7 @@
     <string name="error_invalid_name">Tên không được chứa “/”</string>
     <string name="error_rename">Không thể đổi tên — tên này có thể đã tồn tại</string>
     <string name="error_new_folder">Không thể tạo thư mục — tên này có thể đã tồn tại</string>
+    <string name="error_new_file">Không thể tạo tệp — tên này có thể đã tồn tại</string>
     <string name="sort_title">Sắp xếp &amp; hiển thị</string>
     <string name="sort_name">Tên</string>
     <string name="sort_date">Ngày sửa đổi</string>
@@ -256,6 +246,8 @@
     <string name="settings_theme_system">Hệ thống</string>
     <string name="settings_theme_light">Sáng</string>
     <string name="settings_theme_dark">Tối</string>
+    <string name="settings_amoled">Đen tuyền (AMOLED)</string>
+    <string name="settings_amoled_desc">Nền đen khi ứng dụng ở giao diện tối</string>
     <string name="settings_dynamic_color">Màu động</string>
     <string name="settings_dynamic_color_desc">Khớp màu sắc với hình nền của bạn</string>
     <string name="settings_language">Ngôn ngữ</string>
@@ -317,7 +309,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">Đã chọn %1$d</string>
-    <string name="tabs_header">Thẻ</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Thao tác tệp</string>
@@ -485,7 +476,6 @@
     <string name="network_error_denied">Quyền truy cập bị từ chối cho tài khoản này.</string>
     <string name="network_error_unknown">Đã xảy ra sự cố khi giao tiếp với máy chủ.</string>
     <string name="rail_network">Mạng</string>
-    <string name="new_tab_title">Mở thẻ mới trong</string>
     <string name="error_network">Không thể truy cập chia sẻ mạng</string>
     <string name="error_not_supported_network">Không khả dụng trên chia sẻ mạng</string>
     <string name="network_opening_remote">Đang tải xuống %1$s…</string>
