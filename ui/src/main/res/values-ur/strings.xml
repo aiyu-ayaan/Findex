@@ -28,17 +28,7 @@
     <string name="nav_network_storage">نیٹ ورک اسٹوریج</string>
     <string name="nav_settings">ترتیبات</string>
     <string name="nav_recycle_bin">ری سائیکل بن</string>
-    <string name="nav_tabs">ٹیبز</string>
     <string name="nav_search">تلاش کریں</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d کھلا ٹیب</item>
-        <item quantity="other">%d کھلے ٹیبز</item>
-    </plurals>
-    <string name="tabs_close_all">تمام ٹیبز بند کریں</string>
-    <string name="tabs_empty_title">کوئی کھلا ٹیب نہیں</string>
-    <string name="tabs_empty_body">اپنی فائلیں دیکھنے کے لیے نیا ٹیب شروع کریں</string>
-    <string name="tabs_current">موجودہ ٹیب</string>
-    <string name="cd_close_tab">ٹیب %1$s بند کریں</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">آپ کی فائلیں، خوبصورتی سے منظم</string>
@@ -122,9 +112,7 @@
     <string name="action_search">فائلیں تلاش کریں</string>
     <string name="action_clean">ابھی صاف کریں</string>
     <string name="action_new_folder">نیا فولڈر</string>
-    <string name="action_new_tab">نیا ٹیب</string>
-    <string name="action_close_tab">ٹیب بند کریں</string>
-    <string name="action_open_in_new_tab">نئے ٹیب میں کھولیں</string>
+    <string name="action_new_file">نئی فائل</string>
     <string name="detail_empty_hint">یہاں پیش نظارہ اور تفصیلات دیکھنے کے لیے کوئی فائل منتخب کریں</string>
     <string name="cd_close_details">تفصیلات بند کریں</string>
     <string name="rail_graph">گراف</string>
@@ -165,6 +153,7 @@
     <string name="error_invalid_name">ناموں میں “/” شامل نہیں ہو سکتا</string>
     <string name="error_rename">نام تبدیل نہیں ہو سکا — ہو سکتا ہے یہ نام پہلے سے موجود ہو</string>
     <string name="error_new_folder">فولڈر نہیں بن سکا — ہو سکتا ہے یہ نام پہلے سے موجود ہو</string>
+    <string name="error_new_file">فائل نہیں بن سکی — ہو سکتا ہے یہ نام پہلے سے موجود ہو</string>
     <string name="sort_title">ترتیب اور منظر</string>
     <string name="sort_name">نام</string>
     <string name="sort_date">ترمیم کی تاریخ</string>
@@ -327,7 +316,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d منتخب</string>
-    <string name="tabs_header">ٹیبز</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">فائل کی کارروائیاں</string>
@@ -499,7 +487,6 @@
     <string name="network_error_denied">اس اکاؤنٹ کے لیے رسائی مسترد کر دی گئی۔</string>
     <string name="network_error_unknown">سرور سے بات کرتے وقت کچھ غلط ہو گیا۔</string>
     <string name="rail_network">نیٹ ورک</string>
-    <string name="new_tab_title">نیا ٹیب کھولیں</string>
     <string name="error_network">نیٹ ورک شیئر تک رسائی نہیں ہو سکی</string>
     <string name="error_not_supported_network">نیٹ ورک شیئرز پر دستیاب نہیں</string>
     <string name="network_opening_remote">%1$s ڈاؤن لوڈ ہو رہا ہے…</string>

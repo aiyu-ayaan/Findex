@@ -28,17 +28,7 @@
     <string name="nav_network_storage">பிணையச் சேமிப்பகம்</string>
     <string name="nav_settings">அமைப்புகள்</string>
     <string name="nav_recycle_bin">மறுசுழற்சிக் கூடை</string>
-    <string name="nav_tabs">தாவல்கள்</string>
     <string name="nav_search">தேடல்</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d திறந்த தாவல்</item>
-        <item quantity="other">%d திறந்த தாவல்கள்</item>
-    </plurals>
-    <string name="tabs_close_all">அனைத்து தாவல்களையும் மூடு</string>
-    <string name="tabs_empty_title">திறந்த தாவல்கள் இல்லை</string>
-    <string name="tabs_empty_body">உங்கள் கோப்புகளை உலாவ புதிய தாவலைத் தொடங்குங்கள்</string>
-    <string name="tabs_current">தற்போதைய தாவல்</string>
-    <string name="cd_close_tab">%1$s தாவலை மூடு</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">உங்கள் கோப்புகள், அழகாக ஒழுங்கமைக்கப்பட்டுள்ளன</string>
@@ -122,9 +112,7 @@
     <string name="action_search">கோப்புகளைத் தேடு</string>
     <string name="action_clean">இப்போது சுத்தம் செய்</string>
     <string name="action_new_folder">புதிய கோப்புறை</string>
-    <string name="action_new_tab">புதிய தாவல்</string>
-    <string name="action_close_tab">தாவலை மூடு</string>
-    <string name="action_open_in_new_tab">புதிய தாவலில் திற</string>
+    <string name="action_new_file">புதிய கோப்பு</string>
     <string name="detail_empty_hint">முன்னோட்டத்தையும் விவரங்களையும் இங்கே காண ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="cd_close_details">விவரங்களை மூடு</string>
     <string name="rail_graph">வரைபடம்</string>
@@ -164,6 +152,7 @@
     <string name="error_invalid_name">பெயர்களில் “/” இருக்கக்கூடாது</string>
     <string name="error_rename">மறுபெயரிட முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
     <string name="error_new_folder">கோப்புறையை உருவாக்க முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
+    <string name="error_new_file">கோப்பை உருவாக்க முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
     <string name="sort_title">வரிசைப்படுத்து &amp; காட்சி</string>
     <string name="sort_name">பெயர்</string>
     <string name="sort_date">மாற்றப்பட்ட தேதி</string>
@@ -325,7 +314,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d தேர்ந்தெடுக்கப்பட்டது</string>
-    <string name="tabs_header">தாவல்கள்</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">கோப்பு செயல்பாடுகள்</string>
@@ -497,7 +485,6 @@
     <string name="network_error_denied">இந்தக் கணக்கிற்கு அணுகல் மறுக்கப்பட்டது.</string>
     <string name="network_error_unknown">சேவையகத்துடன் தொடர்புகொள்வதில் ஏதோ தவறு ஏற்பட்டது.</string>
     <string name="rail_network">பிணையம்</string>
-    <string name="new_tab_title">புதிய தாவலை இதில் திற</string>
     <string name="error_network">பிணையப் பகிர்வை அடைய முடியவில்லை</string>
     <string name="error_not_supported_network">பிணையப் பகிர்வுகளில் கிடைக்காது</string>
     <string name="network_opening_remote">%1$s பதிவிறக்கப்படுகிறது…</string>

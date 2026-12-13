@@ -196,7 +196,6 @@ fun CategoryScreen(
             onClear = viewModel::clearSelection,
             onRoute = onOpenFile,
             onOpenArchive = onOpenArchive,
-            onOpenFolder = onOpenFolder,
             onChanged = viewModel::load,
             modifier = Modifier
                 .align(Alignment.BottomCenter)

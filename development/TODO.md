@@ -36,7 +36,7 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 - [x] Rename, new folder, delete, copy, move with progress
 - [x] ZIP compress (AES password) & extract via zip4j
 - [x] `OperationManager` queue + foreground service notification progress + cancel
-- [x] `FileClipboard` shared across tabs
+- [x] App-wide `FileClipboard`
 - [x] MediaStore category queries
 - [x] Room (SQLite) database: `bookmarks`, `recent_files`
 - [x] Settings repository (DataStore — config only)
@@ -56,13 +56,14 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 - [x] Quick tools cards, active-operation banner
 
 ### M5 — Explorer
-- [x] Multi-tab browsing (add / close / switch)
+- [x] ~~Multi-tab browsing~~ (removed: one Explorer with folder back history; DB v12 drops `open_tabs`)
 - [x] Breadcrumbs, list / grid, sort sheet
 - [x] Long-press + drag-to-select range, tap toggle in selection mode
 - [x] Floating selection toolbar
 - [x] Item action bottom sheet
 - [x] Dialogs: rename, new folder, details, compress (format + password), extract, delete
-- [x] Cut / copy / paste across tabs
+- [x] Cut / copy / paste between folders
+- [x] New empty file from the Explorer's + menu and overflow (local and network shares)
 - [x] Predictive back: selection → parent folder (animated preview) → previous screen
 - [x] Listing cache + delayed spinner + per-folder scroll restore (instant back navigation)
 
@@ -98,17 +99,17 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 - [x] In-archive preview without full extraction (browse entries, open single files via cache)
 
 ### Network Storage
-- [x] Windows Network Share (SMB) client (smbj; shares open as Explorer tabs)
+- [x] Windows Network Share (SMB) client (smbj; shares open in the Explorer)
 - [x] WebDAV and FTP / SFTP (`WebDavSession`, `FtpSession` via Commons Net, `SftpSession` via JSch; Room schema v5 `protocol` + `port`)
 - [x] Credential manager (Keystore-encrypted passwords, add/remove shares)
-- [x] Copy / move / delete between device and shares (and share to share), New-tab location picker
+- [x] Copy / move / delete between device and shares (and share to share)
 - [x] SMB / SFTP / FTP / WebDAV image/video thumbnails (`ThumbFetcher` + `SmbRandomAccessFile`) and direct video streaming in default app (`SmbContentProvider` + `openProxyFileDescriptor`)
 
 ### Quality of life
 - [x] Recycle bin + undo delete (`.FindexTrash` per volume, 30-day purge, Undo snackbar)
 - [x] Global search with index (MediaStore `Files` index, Home search icon)
 - [x] Duplicate finder (size → 64 KB head hash → full SHA-256; one copy always kept)
-- [x] Tab session persistence (Room `open_tabs`, restored on cold start)
+- [x] ~~Tab session persistence~~ (removed with multi-tab browsing)
 - [x] Tablet two-pane explorer
 - [x] Universal content thumbnail previews (photos, video frames with play badge, audio album art, PDF page 1, APK app icons)
 - [x] Built-in image & video gallery viewer with image-only bottom thumbnail filmstrip, zoom/rotate, inline video playback, and "Open in another app" chooser
@@ -150,9 +151,8 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 - [x] Recent-changes view, storage growth history graph
 
 - [x] Open with Findex from other apps (archives, text, PDF, audio; `IncomingFiles`)
-- [x] Tabs as ES File Explorer windows: per-tab back history, one Explorer on the back stack
+- [x] One Explorer on the back stack with its own folder back history
 - [x] PDF dark pages, Open in another app in every viewer, Settings > Built-in viewers
-- [x] Swipe between tabs (ES style); drag-to-select keeps working
 - [x] Save to Findex (share sheet), launcher shortcuts, Share this phone tile, cleanup reminder, storage widget
 
 ### Cleaner

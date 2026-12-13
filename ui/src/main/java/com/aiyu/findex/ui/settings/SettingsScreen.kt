@@ -55,7 +55,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.aiyu.findex.core.model.AppSettings
 import com.aiyu.findex.core.model.ThemeMode
 import com.aiyu.findex.core.settings.AppLocale
 import com.aiyu.findex.core.settings.SettingsRepository
@@ -76,7 +75,7 @@ import javax.inject.Inject
 class SettingsViewModel @Inject constructor(private val repo: SettingsRepository, updates: UpdateRepository) : ViewModel() {
     val installedVersion = updates.installedName
 
-    val settings = repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
+    val settings = repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     fun setTheme(mode: ThemeMode) = viewModelScope.launch { repo.setThemeMode(mode) }
     fun setDynamic(on: Boolean) = viewModelScope.launch { repo.setDynamicColor(on) }
     fun setAmoled(on: Boolean) = viewModelScope.launch { repo.setAmoled(on) }
@@ -95,7 +94,7 @@ fun SettingsScreen(
     onOpenLanguage: () -> Unit,
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
-    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val loaded by viewModel.settings.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val appearanceCount = if (dynamicSupported) 4 else 3
@@ -111,6 +110,8 @@ fun SettingsScreen(
             )
         }
     ) { padding ->
+        // Nothing until the saved values arrive: drawing defaults first makes switches slide into place.
+        val settings = loaded ?: return@Scaffold
         LazyColumn(
             contentPadding = PaddingValues(
                 start = readableGutter(), end = readableGutter(),

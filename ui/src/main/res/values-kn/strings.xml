@@ -28,17 +28,7 @@
     <string name="nav_network_storage">ನೆಟ್‌ವರ್ಕ್ ಸಂಗ್ರಹಣೆ</string>
     <string name="nav_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
     <string name="nav_recycle_bin">ರಿಸೈಕಲ್ ಬಿನ್</string>
-    <string name="nav_tabs">ಟ್ಯಾಬ್‌ಗಳು</string>
     <string name="nav_search">ಹುಡುಕಿ</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d ತೆರೆದ ಟ್ಯಾಬ್</item>
-        <item quantity="other">%d ತೆರೆದ ಟ್ಯಾಬ್‌ಗಳು</item>
-    </plurals>
-    <string name="tabs_close_all">ಎಲ್ಲಾ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಮುಚ್ಚಿ</string>
-    <string name="tabs_empty_title">ತೆರೆದ ಟ್ಯಾಬ್‌ಗಳಿಲ್ಲ</string>
-    <string name="tabs_empty_body">ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಲು ಹೊಸ ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ</string>
-    <string name="tabs_current">ಪ್ರಸ್ತುತ ಟ್ಯಾಬ್</string>
-    <string name="cd_close_tab">%1$s ಟ್ಯಾಬ್ ಮುಚ್ಚಿ</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು, ಸುಂದರವಾಗಿ ಜೋಡಿಸಲಾಗಿದೆ</string>
@@ -122,9 +112,7 @@
     <string name="action_search">ಫೈಲ್‌ಗಳನ್ನು ಹುಡುಕಿ</string>
     <string name="action_clean">ಈಗ ಸ್ವಚ್ಛಗೊಳಿಸಿ</string>
     <string name="action_new_folder">ಹೊಸ ಫೋಲ್ಡರ್</string>
-    <string name="action_new_tab">ಹೊಸ ಟ್ಯಾಬ್</string>
-    <string name="action_close_tab">ಟ್ಯಾಬ್ ಮುಚ್ಚಿ</string>
-    <string name="action_open_in_new_tab">ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</string>
+    <string name="action_new_file">ಹೊಸ ಫೈಲ್</string>
     <string name="detail_empty_hint">ಇಲ್ಲಿ ಪೂರ್ವವೀಕ್ಷಣೆ ಮತ್ತು ವಿವರಗಳನ್ನು ನೋಡಲು ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="cd_close_details">ವಿವರಗಳನ್ನು ಮುಚ್ಚಿ</string>
     <string name="rail_graph">ಗ್ರಾಫ್</string>
@@ -164,6 +152,7 @@
     <string name="error_invalid_name">ಹೆಸರುಗಳಲ್ಲಿ “/” ಇರುವಂತಿಲ್ಲ</string>
     <string name="error_rename">ಮರುಹೆಸರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
     <string name="error_new_folder">ಫೋಲ್ಡರ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
+    <string name="error_new_file">ಫೈಲ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
     <string name="sort_title">ವಿಂಗಡಣೆ ಮತ್ತು ವೀಕ್ಷಣೆ</string>
     <string name="sort_name">ಹೆಸರು</string>
     <string name="sort_date">ಮಾರ್ಪಡಿಸಿದ ದಿನಾಂಕ</string>
@@ -325,7 +314,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d ಆಯ್ಕೆಯಾಗಿದೆ</string>
-    <string name="tabs_header">ಟ್ಯಾಬ್‌ಗಳು</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">ಫೈಲ್ ಕಾರ್ಯಾಚರಣೆಗಳು</string>
@@ -497,7 +485,6 @@
     <string name="network_error_denied">ಈ ಖಾತೆಗೆ ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ.</string>
     <string name="network_error_unknown">ಸರ್ವರ್‌ನೊಂದಿಗೆ ಸಂವಹನ ನಡೆಸುವಾಗ ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string name="rail_network">ನೆಟ್‌ವರ್ಕ್</string>
-    <string name="new_tab_title">ಹೊಸ ಟ್ಯಾಬ್ ತೆರೆಯಿರಿ</string>
     <string name="error_network">ನೆಟ್‌ವರ್ಕ್ ಹಂಚಿಕೆಯನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="error_not_supported_network">ನೆಟ್‌ವರ್ಕ್ ಹಂಚಿಕೆಗಳಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ</string>
     <string name="network_opening_remote">%1$s ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>

@@ -27,16 +27,7 @@
     <string name="nav_network_storage">網路儲存空間</string>
     <string name="nav_settings">設定</string>
     <string name="nav_recycle_bin">資源回收筒</string>
-    <string name="nav_tabs">分頁</string>
     <string name="nav_search">搜尋</string>
-    <plurals name="tabs_open_count">
-        <item quantity="other">%d 個已開啟的分頁</item>
-    </plurals>
-    <string name="tabs_close_all">關閉所有分頁</string>
-    <string name="tabs_empty_title">沒有已開啟的分頁</string>
-    <string name="tabs_empty_body">開啟新分頁以瀏覽您的檔案</string>
-    <string name="tabs_current">目前分頁</string>
-    <string name="cd_close_tab">關閉分頁 %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">您的檔案，井然有序</string>
@@ -119,9 +110,7 @@
     <string name="action_search">搜尋檔案</string>
     <string name="action_clean">立即清理</string>
     <string name="action_new_folder">新增資料夾</string>
-    <string name="action_new_tab">新增分頁</string>
-    <string name="action_close_tab">關閉分頁</string>
-    <string name="action_open_in_new_tab">在新分頁中開啟</string>
+    <string name="action_new_file">新增檔案</string>
     <string name="detail_empty_hint">選取檔案即可在此處檢視預覽與詳細資料</string>
     <string name="cd_close_details">關閉詳細資料</string>
     <string name="rail_graph">圖表</string>
@@ -161,6 +150,7 @@
     <string name="error_invalid_name">名稱不能包含「/」</string>
     <string name="error_rename">無法重新命名 — 該名稱可能已存在</string>
     <string name="error_new_folder">無法建立資料夾 — 該名稱可能已存在</string>
+    <string name="error_new_file">無法建立檔案 — 該名稱可能已存在</string>
     <string name="sort_title">排序與檢視</string>
     <string name="sort_name">名稱</string>
     <string name="sort_date">修改日期</string>
@@ -316,7 +306,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">已選取 %1$d 項</string>
-    <string name="tabs_header">分頁</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">檔案操作</string>
@@ -484,7 +473,6 @@
     <string name="network_error_denied">此帳戶存取遭拒。</string>
     <string name="network_error_unknown">與伺服器通訊時發生錯誤。</string>
     <string name="rail_network">網路</string>
-    <string name="new_tab_title">開啟新分頁於</string>
     <string name="error_network">無法存取網路共用</string>
     <string name="error_not_supported_network">在網路共用上無法使用</string>
     <string name="network_opening_remote">正在下載 %1$s…</string>

@@ -1,7 +1,5 @@
 package com.aiyu.findex.ui.components
 
-import androidx.compose.material3.Badge
-import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.foundation.layout.Column
@@ -29,7 +27,6 @@ import androidx.compose.material.icons.rounded.SdStorage
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.PieChart
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
@@ -56,7 +53,6 @@ import com.aiyu.findex.ui.navigation.HomeRoute
 import com.aiyu.findex.ui.navigation.RecycleBinRoute
 import com.aiyu.findex.ui.navigation.SettingsRoute
 import com.aiyu.findex.ui.navigation.ShareRoute
-import com.aiyu.findex.ui.navigation.TabsRoute
 import com.aiyu.findex.ui.theme.Dimens
 
 private data class DrawerEntry(val titleRes: Int, val icon: ImageVector, val route: Any)
@@ -81,7 +77,6 @@ private val moreEntries = listOf(
 @Composable
 fun FindexDrawerSheet(
     onNavigate: (Any) -> Unit,
-    tabCount: Int,
     isCurrent: (Any) -> Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -144,14 +139,6 @@ fun FindexDrawerSheet(
             HorizontalDivider(Modifier.padding(horizontal = Dimens.xxl, vertical = Dimens.sm))
 
             NavigationDrawerItem(
-                icon = { Icon(Icons.Rounded.Tab, contentDescription = null) },
-                label = { Text(stringResource(R.string.nav_tabs)) },
-                badge = { if (tabCount > 0) Text(tabCount.toString(), style = MaterialTheme.typography.labelLarge) },
-                selected = isCurrent(TabsRoute),
-                onClick = { onNavigate(TabsRoute) },
-                modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-            )
-            NavigationDrawerItem(
                 icon = { Icon(Icons.Rounded.CloudQueue, contentDescription = null) },
                 label = { Text(stringResource(R.string.nav_network_storage)) },
                 selected = isCurrent(NetworkRoute),
@@ -184,7 +171,6 @@ private val railEntries = listOf(
     RailEntry(R.string.rail_graph, Icons.Rounded.PieChart, AnalyzerRoute),
     RailEntry(R.string.rail_cleaner, Icons.Rounded.CleaningServices, CleanerHubRoute),
     RailEntry(R.string.rail_bin, Icons.Rounded.Delete, RecycleBinRoute),
-    RailEntry(R.string.nav_tabs, Icons.Rounded.Tab, TabsRoute),
     // Settings stays reachable from Home's top bar; the rail is capped at 7 items.
     RailEntry(R.string.rail_network, Icons.Rounded.CloudQueue, NetworkRoute),
 )
@@ -193,7 +179,6 @@ private val railEntries = listOf(
 @Composable
 fun FindexNavRail(
     onNavigate: (Any) -> Unit,
-    tabCount: Int,
     isCurrent: (Any) -> Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -216,13 +201,7 @@ fun FindexNavRail(
             NavigationRailItem(
                 selected = isCurrent(entry.route),
                 onClick = { onNavigate(entry.route) },
-                icon = {
-                    if (entry.route == TabsRoute && tabCount > 0) {
-                        BadgedBox(badge = { Badge { Text(tabCount.toString()) } }) { Icon(entry.icon, contentDescription = null) }
-                    } else {
-                        Icon(entry.icon, contentDescription = null)
-                    }
-                },
+                icon = { Icon(entry.icon, contentDescription = null) },
                 label = { Text(stringResource(entry.labelRes), maxLines = 1) }
             )
         }

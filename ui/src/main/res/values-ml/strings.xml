@@ -27,17 +27,7 @@
     <string name="nav_network_storage">നെറ്റ്‌വർക്ക് സ്റ്റോറേജ്</string>
     <string name="nav_settings">ക്രമീകരണങ്ങൾ</string>
     <string name="nav_recycle_bin">റീസൈക്കിൾ ബിൻ</string>
-    <string name="nav_tabs">ടാബുകൾ</string>
     <string name="nav_search">തിരയുക</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d തുറന്ന ടാബ്</item>
-        <item quantity="other">%d തുറന്ന ടാബുകൾ</item>
-    </plurals>
-    <string name="tabs_close_all">എല്ലാ ടാബുകളും അടയ്ക്കുക</string>
-    <string name="tabs_empty_title">തുറന്ന ടാബുകളൊന്നുമില്ല</string>
-    <string name="tabs_empty_body">നിങ്ങളുടെ ഫയലുകൾ ബ്രൗസ് ചെയ്യാൻ പുതിയ ടാബ് തുടങ്ങുക</string>
-    <string name="tabs_current">നിലവിലെ ടാബ്</string>
-    <string name="cd_close_tab">%1$s ടാബ് അടയ്ക്കുക</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">നിങ്ങളുടെ ഫയലുകൾ, മനോഹരമായി ക്രമീകരിച്ചിരിക്കുന്നു</string>
@@ -121,9 +111,7 @@
     <string name="action_search">ഫയലുകൾ തിരയുക</string>
     <string name="action_clean">ഇപ്പോൾ വൃത്തിയാക്കുക</string>
     <string name="action_new_folder">പുതിയ ഫോൾഡർ</string>
-    <string name="action_new_tab">പുതിയ ടാബ്</string>
-    <string name="action_close_tab">ടാബ് അടയ്ക്കുക</string>
-    <string name="action_open_in_new_tab">പുതിയ ടാബിൽ തുറക്കുക</string>
+    <string name="action_new_file">പുതിയ ഫയൽ</string>
     <string name="detail_empty_hint">പ്രിവ്യൂവും വിവരങ്ങളും കാണാൻ ഒരു ഫയൽ തിരഞ്ഞെടുക്കുക</string>
     <string name="cd_close_details">വിവരങ്ങൾ അടയ്ക്കുക</string>
     <string name="rail_graph">ഗ്രാഫ്</string>
@@ -163,6 +151,7 @@
     <string name="error_invalid_name">പേരുകളിൽ “/” അടങ്ങാൻ പാടില്ല</string>
     <string name="error_rename">പേര് മാറ്റാനായില്ല — ഈ പേര് ഇതിനകം നിലവിലുണ്ടാകാം</string>
     <string name="error_new_folder">ഫോൾഡർ സൃഷ്ടിക്കാനായില്ല — ഈ പേര് ഇതിനകം നിലവിലുണ്ടാകാം</string>
+    <string name="error_new_file">ഫയൽ സൃഷ്ടിക്കാനായില്ല — ഈ പേര് ഇതിനകം നിലവിലുണ്ടാകാം</string>
     <string name="sort_title">ക്രമീകരണവും കാഴ്ചയും</string>
     <string name="sort_name">പേര്</string>
     <string name="sort_date">മാറ്റം വരുത്തിയ തീയതി</string>
@@ -324,7 +313,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d തിരഞ്ഞെടുത്തു</string>
-    <string name="tabs_header">ടാബുകൾ</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">ഫയൽ പ്രവർത്തനങ്ങൾ</string>
@@ -496,7 +484,6 @@
     <string name="network_error_denied">ഈ അക്കൗണ്ടിന് ആക്സസ് നിഷേധിച്ചു.</string>
     <string name="network_error_unknown">സെർവറുമായി ആശയവിനിമയം നടത്തുമ്പോൾ എന്തോ പിശക് സംഭവിച്ചു.</string>
     <string name="rail_network">നെറ്റ്‌വർക്ക്</string>
-    <string name="new_tab_title">ഇവിടെ പുതിയ ടാബ് തുറക്കുക</string>
     <string name="error_network">നെറ്റ്‌വർക്ക് ഷെയറിലേക്ക് എത്താനായില്ല</string>
     <string name="error_not_supported_network">നെറ്റ്‌വർക്ക് ഷെയറുകളിൽ ലഭ്യമല്ല</string>
     <string name="network_opening_remote">%1$s ഡൗൺലോഡ് ചെയ്യുന്നു…</string>

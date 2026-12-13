@@ -34,7 +34,6 @@ import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.RestoreFromTrash
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Tab
 import androidx.compose.material.icons.rounded.Unarchive
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
@@ -99,7 +98,7 @@ import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.formatDate
 import com.aiyu.findex.ui.util.formatSize
 
-enum class ItemAction { OPEN, OPEN_WITH, OPEN_IN_NEW_TAB, SHARE, SHOW_IN_FOLDER, RESTORE, COPY, CUT, RENAME, COMPRESS, EXTRACT, BOOKMARK, DETAILS, DELETE, TAGS, PIN_SHORTCUT, MOVE_TO_VAULT, COMPRESS_IMAGE, BATCH_RENAME, BACK_UP }
+enum class ItemAction { OPEN, OPEN_WITH, SHARE, SHOW_IN_FOLDER, RESTORE, COPY, CUT, RENAME, COMPRESS, EXTRACT, BOOKMARK, DETAILS, DELETE, TAGS, PIN_SHORTCUT, MOVE_TO_VAULT, COMPRESS_IMAGE, BATCH_RENAME, BACK_UP }
 
 val ExplorerItemActions = ItemAction.entries.toSet() - ItemAction.SHOW_IN_FOLDER - ItemAction.RESTORE
 
@@ -131,7 +130,6 @@ fun ItemActionSheet(
             add(SheetAction(ItemAction.OPEN, Icons.AutoMirrored.Rounded.OpenInNew, R.string.action_open))
             add(SheetAction(ItemAction.OPEN_WITH, Icons.AutoMirrored.Rounded.OpenInNew, R.string.action_open_in_another_app))
         }
-        if (item.isDirectory) add(SheetAction(ItemAction.OPEN_IN_NEW_TAB, Icons.Rounded.Tab, R.string.action_open_in_new_tab))
         if (quick.isEmpty()) addAll(frequent)
         add(SheetAction(ItemAction.SHOW_IN_FOLDER, Icons.Rounded.FolderOpen, R.string.action_show_in_folder))
         add(SheetAction(ItemAction.RESTORE, Icons.Rounded.RestoreFromTrash, R.string.action_restore))

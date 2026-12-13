@@ -28,17 +28,7 @@
     <string name="nav_network_storage">Almacenamiento en red</string>
     <string name="nav_settings">Ajustes</string>
     <string name="nav_recycle_bin">Papelera de reciclaje</string>
-    <string name="nav_tabs">Pestañas</string>
     <string name="nav_search">Buscar</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d pestaña abierta</item>
-        <item quantity="other">%d pestañas abiertas</item>
-    </plurals>
-    <string name="tabs_close_all">Cerrar todas las pestañas</string>
-    <string name="tabs_empty_title">No hay pestañas abiertas</string>
-    <string name="tabs_empty_body">Abre una pestaña nueva para explorar tus archivos</string>
-    <string name="tabs_current">Pestaña actual</string>
-    <string name="cd_close_tab">Cerrar pestaña %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Tus archivos, bellamente organizados</string>
@@ -122,9 +112,7 @@
     <string name="action_search">Buscar archivos</string>
     <string name="action_clean">Limpiar ahora</string>
     <string name="action_new_folder">Nueva carpeta</string>
-    <string name="action_new_tab">Nueva pestaña</string>
-    <string name="action_close_tab">Cerrar pestaña</string>
-    <string name="action_open_in_new_tab">Abrir en nueva pestaña</string>
+    <string name="action_new_file">Nuevo archivo</string>
     <string name="detail_empty_hint">Selecciona un archivo para ver aquí su vista previa y detalles</string>
     <string name="cd_close_details">Cerrar detalles</string>
     <string name="rail_graph">Gráfico</string>
@@ -164,6 +152,7 @@
     <string name="error_invalid_name">Los nombres no pueden contener “/”</string>
     <string name="error_rename">No se pudo renombrar — es posible que el nombre ya exista</string>
     <string name="error_new_folder">No se pudo crear la carpeta — es posible que el nombre ya exista</string>
+    <string name="error_new_file">No se pudo crear el archivo — es posible que el nombre ya exista</string>
     <string name="sort_title">Orden y vista</string>
     <string name="sort_name">Nombre</string>
     <string name="sort_date">Fecha de modificación</string>
@@ -325,7 +314,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d seleccionados</string>
-    <string name="tabs_header">Pestañas</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Operaciones de archivos</string>
@@ -497,7 +485,6 @@
     <string name="network_error_denied">Acceso denegado para esta cuenta.</string>
     <string name="network_error_unknown">Algo salió mal al comunicarse con el servidor.</string>
     <string name="rail_network">Red</string>
-    <string name="new_tab_title">Abrir nueva pestaña en</string>
     <string name="error_network">No se pudo acceder al recurso compartido de red</string>
     <string name="error_not_supported_network">No disponible en recursos compartidos de red</string>
     <string name="network_opening_remote">Descargando %1$s…</string>

@@ -28,17 +28,7 @@
     <string name="nav_network_storage">Ağ Depolama</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="nav_recycle_bin">Geri dönüşüm kutusu</string>
-    <string name="nav_tabs">Sekmeler</string>
     <string name="nav_search">Ara</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d açık sekme</item>
-        <item quantity="other">%d açık sekme</item>
-    </plurals>
-    <string name="tabs_close_all">Tüm sekmeleri kapat</string>
-    <string name="tabs_empty_title">Açık sekme yok</string>
-    <string name="tabs_empty_body">Dosyalarınıza göz atmak için yeni bir sekme açın</string>
-    <string name="tabs_current">Geçerli sekme</string>
-    <string name="cd_close_tab">%1$s sekmesini kapat</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Dosyalarınız, harika bir düzende</string>
@@ -122,9 +112,7 @@
     <string name="action_search">Dosya ara</string>
     <string name="action_clean">Şimdi Temizle</string>
     <string name="action_new_folder">Yeni Klasör</string>
-    <string name="action_new_tab">Yeni Sekme</string>
-    <string name="action_close_tab">Sekmeyi Kapat</string>
-    <string name="action_open_in_new_tab">Yeni sekmede aç</string>
+    <string name="action_new_file">Yeni Dosya</string>
     <string name="detail_empty_hint">Önizlemesini ve ayrıntılarını burada görmek için bir dosya seçin</string>
     <string name="cd_close_details">Ayrıntıları kapat</string>
     <string name="rail_graph">Grafik</string>
@@ -165,6 +153,7 @@
     <string name="error_invalid_name">Adlar “/” içeremez</string>
     <string name="error_rename">Yeniden adlandırılamadı — bu ad zaten var olabilir</string>
     <string name="error_new_folder">Klasör oluşturulamadı — bu ad zaten var olabilir</string>
+    <string name="error_new_file">Dosya oluşturulamadı — bu ad zaten var olabilir</string>
     <string name="sort_title">Sırala ve görüntüle</string>
     <string name="sort_name">Ad</string>
     <string name="sort_date">Değiştirilme tarihi</string>
@@ -327,7 +316,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d seçildi</string>
-    <string name="tabs_header">Sekmeler</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Dosya İşlemleri</string>
@@ -499,7 +487,6 @@
     <string name="network_error_denied">Bu hesap için erişim reddedildi.</string>
     <string name="network_error_unknown">Sunucuyla iletişim kurulurken bir sorun oluştu.</string>
     <string name="rail_network">Ağ</string>
-    <string name="new_tab_title">Yeni sekme aç</string>
     <string name="error_network">Ağ paylaşımına ulaşılamadı</string>
     <string name="error_not_supported_network">Ağ paylaşımlarında kullanılamaz</string>
     <string name="network_opening_remote">%1$s indiriliyor…</string>

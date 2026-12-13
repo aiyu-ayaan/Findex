@@ -22,6 +22,13 @@ class MigrationTest {
         FrameworkSQLiteOpenHelperFactory()
     )
 
+    @Test fun v11ToV12DropsOpenTabs() {
+        helper.createDatabase(name, 11).close()
+        helper.runMigrationsAndValidate(name, 12, true).use { db ->
+            db.query("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'open_tabs'").use { assertEquals(0, it.count) }
+        }
+    }
+
     @Test fun v9ToV11DropsLinkKeepsShares() {
         helper.createDatabase(name, 9).use { db ->
             db.execSQL("INSERT INTO link_peers (id, name, platform, tokenInCipher, createdAt) VALUES ('ab', 'PC', 'windows', 'x', 1)")

@@ -9,7 +9,6 @@ import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.operation.FileClipboard
 import com.aiyu.findex.ui.reminder.CleanupReminderScheduler
 import com.aiyu.findex.core.repository.TrashRepository
-import com.aiyu.findex.ui.explorer.TabSession
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -37,7 +36,6 @@ class AppViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     operationManager: OperationManager,
     private val trashRepository: TrashRepository,
-    tabSession: TabSession,
     private val updates: UpdateRepository,
     private val updateCheckScheduler: UpdateCheckScheduler,
     private val storageHistoryScheduler: StorageHistoryScheduler,
@@ -46,8 +44,6 @@ class AppViewModel @Inject constructor(
     libraryRepository: LibraryRepository,
     @ApplicationContext context: Context
 ) : ViewModel() {
-    val tabCount: StateFlow<Int> = tabSession.state.map { it.tabs.size }.stateIn(viewModelScope, SharingStarted.Eagerly, 0)
-
     /** Null until DataStore has been read, so the first frame never flashes the wrong theme. */
     val settings: StateFlow<AppSettings?> = settingsRepository.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)

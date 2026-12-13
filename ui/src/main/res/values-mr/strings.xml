@@ -27,17 +27,7 @@
     <string name="nav_network_storage">नेटवर्क स्टोरेज</string>
     <string name="nav_settings">सेटिंग्ज</string>
     <string name="nav_recycle_bin">रिसायकल बिन</string>
-    <string name="nav_tabs">टॅब</string>
     <string name="nav_search">शोधा</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d उघडलेला टॅब</item>
-        <item quantity="other">%d उघडलेले टॅब</item>
-    </plurals>
-    <string name="tabs_close_all">सर्व टॅब बंद करा</string>
-    <string name="tabs_empty_title">कोणतेही उघडलेले टॅब नाहीत</string>
-    <string name="tabs_empty_body">तुमच्या फाइल्स ब्राउझ करण्यासाठी नवीन टॅब सुरू करा</string>
-    <string name="tabs_current">सध्याचा टॅब</string>
-    <string name="cd_close_tab">%1$s टॅब बंद करा</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">तुमच्या फाइल्स, सुंदरपणे व्यवस्थापित</string>
@@ -121,9 +111,7 @@
     <string name="action_search">फाइल्स शोधा</string>
     <string name="action_clean">आता स्वच्छ करा</string>
     <string name="action_new_folder">नवीन फोल्डर</string>
-    <string name="action_new_tab">नवीन टॅब</string>
-    <string name="action_close_tab">टॅब बंद करा</string>
-    <string name="action_open_in_new_tab">नवीन टॅबमध्ये उघडा</string>
+    <string name="action_new_file">नवीन फाइल</string>
     <string name="detail_empty_hint">पूर्वावलोकन आणि तपशील पाहण्यासाठी फाइल निवडा</string>
     <string name="cd_close_details">तपशील बंद करा</string>
     <string name="rail_graph">आलेख</string>
@@ -163,6 +151,7 @@
     <string name="error_invalid_name">नावांमध्ये “/” असू शकत नाही</string>
     <string name="error_rename">नाव बदलता आले नाही — हे नाव आधीच अस्तित्वात असू शकते</string>
     <string name="error_new_folder">फोल्डर तयार करता आले नाही — हे नाव आधीच अस्तित्वात असू शकते</string>
+    <string name="error_new_file">फाइल तयार करता आली नाही — हे नाव आधीच अस्तित्वात असू शकते</string>
     <string name="sort_title">क्रमवारी आणि दृश्य</string>
     <string name="sort_name">नाव</string>
     <string name="sort_date">बदललेली तारीख</string>
@@ -324,7 +313,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d निवडले</string>
-    <string name="tabs_header">टॅब</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">फाइल क्रिया</string>
@@ -496,7 +484,6 @@
     <string name="network_error_denied">या खात्यासाठी प्रवेश नाकारला.</string>
     <string name="network_error_unknown">सर्व्हरशी बोलताना काहीतरी चूक झाली.</string>
     <string name="rail_network">नेटवर्क</string>
-    <string name="new_tab_title">येथे नवीन टॅब उघडा</string>
     <string name="error_network">नेटवर्क शेअरपर्यंत पोहोचता आले नाही</string>
     <string name="error_not_supported_network">नेटवर्क शेअरवर उपलब्ध नाही</string>
     <string name="network_opening_remote">%1$s डाउनलोड होत आहे…</string>

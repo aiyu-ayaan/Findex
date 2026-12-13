@@ -17,7 +17,7 @@
   <a href="https://aiyu-ayaan.github.io/Findex/"><img src="https://img.shields.io/badge/Website-Findex-A9F0E5?style=for-the-badge&logoColor=065C54" alt="Findex website" height="40" /></a>
 </p>
 
-A modern, native Android file explorer built with **Jetpack Compose** and **Material 3 Expressive** design. Findex combines fluid motion, expressive shape morphing, multi-tab multitasking, deep storage analytics, an encrypted vault, network storage (SMB, WebDAV, FTP, SFTP), and powerful archive utilities into a fast, privacy-respecting file manager. It can also share your phone's files with a computer's browser over Wi-Fi.
+A modern, native Android file explorer built with **Jetpack Compose** and **Material 3 Expressive** design. Findex combines fluid motion, expressive shape morphing, deep storage analytics, an encrypted vault, network storage (SMB, WebDAV, FTP, SFTP), and powerful archive utilities into a fast, privacy-respecting file manager. It can also share your phone's files with a computer's browser over Wi-Fi.
 
 ---
 
@@ -67,7 +67,7 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 
 ### Explore & organize
 - **Explorer**: list/grid, sort, hidden files, thumbnails for images, video, PDF, APK and audio art, predictive back and shared-axis motion.
-- **Multi-tab multitasking**: open many folders at once, copy/cut/paste across tabs through one clipboard, tabs restored on cold start.
+- **One clipboard**: copy or cut in one folder, paste in another; a pending paste survives a restart.
 - **Dual pane**: two folders side by side (stacked on phones). Copy, move and delete across panes. **Folder compare** marks only-here, newer, older, different and same, and can select what the other pane is missing.
 - **Selection like Google Photos**: long-press, swipe to range-select, or tap items after the first. Floating toolbar for copy, cut, compress, delete, share.
 - **Global search** over the MediaStore index, **recent files**, **favorites and colored tags**, shortcuts, recent changes.
@@ -89,7 +89,7 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 - 16 KB page-size compliant native binaries for Android 15+.
 
 ### Network & sharing
-- **Network storage**: SMB, WebDAV, FTP, SFTP. Shares open as normal Explorer tabs, with live status, thumbnails and video streaming. Passwords are Keystore-encrypted, or session-only.
+- **Network storage**: SMB, WebDAV, FTP, SFTP. Shares open in the Explorer like any folder, with live status, thumbnails and video streaming. Passwords are Keystore-encrypted, or session-only.
 - **Nearby SMB servers**: the add-server sheet lists SMB servers found on your Wi-Fi (mDNS plus a port 445 scan of your subnet). Tap one to fill the form.
 - **Folder sync**: pair a phone folder with a folder on an SMB share. Two-way, phone → server or server → phone. Conflict rules: newer wins, phone wins, server wins, keep both, or skip. Optional mirrored deletions (phone files go to the Recycle Bin, server files to `.findex-deleted`), hidden-file and glob filters, and a schedule (manual, 6 h, daily, weekly) on Wi-Fi and while charging if you like. Runs through WorkManager; *Sync with network* on any folder starts one.
 - ~~**Computers (Findex Link)**: pair with Findex for desktop, browse each other, send files and text.~~ **❌ Removed**; see [Findex ecosystem](#-findex-ecosystem--removed).

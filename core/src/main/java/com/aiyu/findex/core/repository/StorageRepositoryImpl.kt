@@ -85,7 +85,7 @@ class StorageRepositoryImpl @Inject constructor(
 
     override suspend fun getFilesInDirectory(directoryPath: String, showHidden: Boolean): List<StorageItem> =
         withContext(Dispatchers.IO) {
-            // Network shares open in normal tabs; their listing comes from SMB. Throws NetworkException.
+            // Network shares open in the Explorer; their listing comes from SMB. Throws NetworkException.
             SmbPath.parse(directoryPath)?.let { (id, inner) ->
                 return@withContext smb.list(id, inner).filter { showHidden || !it.isHidden }
             }
@@ -215,6 +215,24 @@ class StorageRepositoryImpl @Inject constructor(
         val dir = File(parentPath, trimmed)
         if (dir.exists() || !dir.mkdir()) return@withContext null
         dir.toStorageItem()
+    }
+
+    override suspend fun createFile(parentPath: String, name: String): StorageItem? = withContext(Dispatchers.IO) {
+        val trimmed = name.trim()
+        if (!isValidName(trimmed)) return@withContext null
+        SmbPath.parse(parentPath)?.let { (id, inner) ->
+            val newInner = if (inner.isEmpty()) trimmed else "$inner/$trimmed"
+            return@withContext runCatching {
+                if (smb.stat(id, newInner) != null) return@runCatching null
+                smb.write(id, newInner) { }
+                smb.stat(id, newInner)
+            }.getOrNull()
+        }
+        val file = File(parentPath, trimmed)
+        // createNewFile returns false for a taken name and throws when the folder is not writable.
+        if (!runCatching { file.createNewFile() }.getOrDefault(false)) return@withContext null
+        scan(file)
+        file.toStorageItem()
     }
 
     private fun isValidName(name: String) =

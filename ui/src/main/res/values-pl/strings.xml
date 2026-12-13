@@ -27,19 +27,7 @@
     <string name="nav_network_storage">Pamięć sieciowa</string>
     <string name="nav_settings">Ustawienia</string>
     <string name="nav_recycle_bin">Kosz</string>
-    <string name="nav_tabs">Karty</string>
     <string name="nav_search">Szukaj</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d otwarta karta</item>
-        <item quantity="few">%d otwarte karty</item>
-        <item quantity="many">%d otwartych kart</item>
-        <item quantity="other">%d otwartych kart</item>
-    </plurals>
-    <string name="tabs_close_all">Zamknij wszystkie karty</string>
-    <string name="tabs_empty_title">Brak otwartych kart</string>
-    <string name="tabs_empty_body">Otwórz nową kartę, aby przeglądać pliki</string>
-    <string name="tabs_current">Bieżąca karta</string>
-    <string name="cd_close_tab">Zamknij kartę %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Twoje pliki, pięknie uporządkowane</string>
@@ -125,9 +113,7 @@
     <string name="action_search">Szukaj plików</string>
     <string name="action_clean">Wyczyść teraz</string>
     <string name="action_new_folder">Nowy folder</string>
-    <string name="action_new_tab">Nowa karta</string>
-    <string name="action_close_tab">Zamknij kartę</string>
-    <string name="action_open_in_new_tab">Otwórz w nowej karcie</string>
+    <string name="action_new_file">Nowy plik</string>
     <string name="detail_empty_hint">Wybierz plik, aby zobaczyć jego podgląd i szczegóły</string>
     <string name="cd_close_details">Zamknij szczegóły</string>
     <string name="rail_graph">Wykres</string>
@@ -167,6 +153,7 @@
     <string name="error_invalid_name">Nazwa nie może zawierać znaku „/”</string>
     <string name="error_rename">Nie udało się zmienić nazwy — taka nazwa może już istnieć</string>
     <string name="error_new_folder">Nie udało się utworzyć folderu — taka nazwa może już istnieć</string>
+    <string name="error_new_file">Nie udało się utworzyć pliku — taka nazwa może już istnieć</string>
     <string name="sort_title">Sortowanie i widok</string>
     <string name="sort_name">Nazwa</string>
     <string name="sort_date">Data modyfikacji</string>
@@ -340,7 +327,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">Wybrano: %1$d</string>
-    <string name="tabs_header">Karty</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Operacje na plikach</string>
@@ -520,7 +506,6 @@
     <string name="network_error_denied">Odmowa dostępu dla tego konta.</string>
     <string name="network_error_unknown">Wystąpił błąd podczas komunikacji z serwerem.</string>
     <string name="rail_network">Sieć</string>
-    <string name="new_tab_title">Otwórz nową kartę w</string>
     <string name="error_network">Nie udało się połączyć z udziałem sieciowym</string>
     <string name="error_not_supported_network">Niedostępne w udziałach sieciowych</string>
     <string name="network_opening_remote">Pobieranie %1$s…</string>

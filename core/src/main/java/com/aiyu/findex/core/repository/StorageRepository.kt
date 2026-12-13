@@ -21,6 +21,8 @@ interface StorageRepository {
     /** @return the renamed item, or null when the name is taken or invalid. */
     suspend fun rename(path: String, newName: String): StorageItem?
     suspend fun createFolder(parentPath: String, name: String): StorageItem?
+    /** An empty file; null when the name is invalid or taken. */
+    suspend fun createFile(parentPath: String, name: String): StorageItem?
 
     /** Absolute path of the public Downloads folder. */
     val downloadsPath: String

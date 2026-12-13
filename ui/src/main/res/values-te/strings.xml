@@ -28,17 +28,7 @@
     <string name="nav_network_storage">నెట్‌వర్క్ నిల్వ</string>
     <string name="nav_settings">సెట్టింగ్‌లు</string>
     <string name="nav_recycle_bin">రీసైకిల్ బిన్</string>
-    <string name="nav_tabs">ట్యాబ్‌లు</string>
     <string name="nav_search">శోధన</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d తెరిచిన ట్యాబ్</item>
-        <item quantity="other">%d తెరిచిన ట్యాబ్‌లు</item>
-    </plurals>
-    <string name="tabs_close_all">అన్ని ట్యాబ్‌లను మూసివేయండి</string>
-    <string name="tabs_empty_title">తెరిచిన ట్యాబ్‌లు లేవు</string>
-    <string name="tabs_empty_body">మీ ఫైళ్లను బ్రౌజ్ చేయడానికి కొత్త ట్యాబ్‌ను ప్రారంభించండి</string>
-    <string name="tabs_current">ప్రస్తుత ట్యాబ్</string>
-    <string name="cd_close_tab">%1$s ట్యాబ్‌ను మూసివేయండి</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">మీ ఫైళ్లు, అందంగా అమర్చబడ్డాయి</string>
@@ -122,9 +112,7 @@
     <string name="action_search">ఫైళ్లను శోధించండి</string>
     <string name="action_clean">ఇప్పుడే శుభ్రం చేయండి</string>
     <string name="action_new_folder">కొత్త ఫోల్డర్</string>
-    <string name="action_new_tab">కొత్త ట్యాబ్</string>
-    <string name="action_close_tab">ట్యాబ్‌ను మూసివేయండి</string>
-    <string name="action_open_in_new_tab">కొత్త ట్యాబ్‌లో తెరవండి</string>
+    <string name="action_new_file">కొత్త ఫైల్</string>
     <string name="detail_empty_hint">దాని ప్రివ్యూ మరియు వివరాలను ఇక్కడ చూడటానికి ఫైల్‌ను ఎంచుకోండి</string>
     <string name="cd_close_details">వివరాలను మూసివేయండి</string>
     <string name="rail_graph">గ్రాఫ్</string>
@@ -164,6 +152,7 @@
     <string name="error_invalid_name">పేర్లలో “/” ఉండకూడదు</string>
     <string name="error_rename">పేరు మార్చడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
     <string name="error_new_folder">ఫోల్డర్‌ను సృష్టించడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
+    <string name="error_new_file">ఫైల్‌ను సృష్టించడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
     <string name="sort_title">క్రమబద్ధీకరణ &amp; వీక్షణ</string>
     <string name="sort_name">పేరు</string>
     <string name="sort_date">సవరించిన తేదీ</string>
@@ -325,7 +314,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d ఎంచుకోబడింది</string>
-    <string name="tabs_header">ట్యాబ్‌లు</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">ఫైల్ కార్యకలాపాలు</string>
@@ -497,7 +485,6 @@
     <string name="network_error_denied">ఈ ఖాతాకు యాక్సెస్ నిరాకరించబడింది.</string>
     <string name="network_error_unknown">సర్వర్‌తో మాట్లాడటంలో ఏదో తప్పు జరిగింది.</string>
     <string name="rail_network">నెట్‌వర్క్</string>
-    <string name="new_tab_title">దీనిలో కొత్త ట్యాబ్‌ను తెరవండి</string>
     <string name="error_network">నెట్‌వర్క్ షేర్‌ను చేరుకోలేకపోయాము</string>
     <string name="error_not_supported_network">నెట్‌వర్క్ షేర్లలో అందుబాటులో లేదు</string>
     <string name="network_opening_remote">%1$s డౌన్‌లోడ్ అవుతోంది…</string>

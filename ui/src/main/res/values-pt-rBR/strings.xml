@@ -28,17 +28,7 @@
     <string name="nav_network_storage">Armazenamento em rede</string>
     <string name="nav_settings">Configurações</string>
     <string name="nav_recycle_bin">Lixeira</string>
-    <string name="nav_tabs">Abas</string>
     <string name="nav_search">Pesquisar</string>
-    <plurals name="tabs_open_count">
-        <item quantity="one">%d aba aberta</item>
-        <item quantity="other">%d abas abertas</item>
-    </plurals>
-    <string name="tabs_close_all">Fechar todas as abas</string>
-    <string name="tabs_empty_title">Nenhuma aba aberta</string>
-    <string name="tabs_empty_body">Abra uma nova aba para navegar pelos seus arquivos</string>
-    <string name="tabs_current">Aba atual</string>
-    <string name="cd_close_tab">Fechar aba %1$s</string>
 
     <!-- Onboarding -->
     <string name="onboarding_title">Seus arquivos, lindamente organizados</string>
@@ -122,9 +112,7 @@
     <string name="action_search">Pesquisar arquivos</string>
     <string name="action_clean">Limpar agora</string>
     <string name="action_new_folder">Nova pasta</string>
-    <string name="action_new_tab">Nova aba</string>
-    <string name="action_close_tab">Fechar aba</string>
-    <string name="action_open_in_new_tab">Abrir em nova aba</string>
+    <string name="action_new_file">Novo arquivo</string>
     <string name="detail_empty_hint">Selecione um arquivo para ver a pré-visualização e os detalhes aqui</string>
     <string name="cd_close_details">Fechar detalhes</string>
     <string name="rail_graph">Gráfico</string>
@@ -164,6 +152,7 @@
     <string name="error_invalid_name">Os nomes não podem conter “/”</string>
     <string name="error_rename">Não foi possível renomear — o nome já pode existir</string>
     <string name="error_new_folder">Não foi possível criar a pasta — o nome já pode existir</string>
+    <string name="error_new_file">Não foi possível criar o arquivo — o nome já pode existir</string>
     <string name="sort_title">Ordenar e visualizar</string>
     <string name="sort_name">Nome</string>
     <string name="sort_date">Data de modificação</string>
@@ -325,7 +314,6 @@
 
     <!-- Multitasking & Selection -->
     <string name="selected_count">%1$d selecionado(s)</string>
-    <string name="tabs_header">Abas</string>
 
     <!-- Notifications & Services -->
     <string name="notification_channel_name">Operações de arquivo</string>
@@ -497,7 +485,6 @@
     <string name="network_error_denied">Acesso negado para esta conta.</string>
     <string name="network_error_unknown">Algo deu errado ao falar com o servidor.</string>
     <string name="rail_network">Rede</string>
-    <string name="new_tab_title">Abrir nova aba em</string>
     <string name="error_network">Não foi possível acessar o compartilhamento de rede</string>
     <string name="error_not_supported_network">Não disponível em compartilhamentos de rede</string>
     <string name="network_opening_remote">Baixando %1$s…</string>
