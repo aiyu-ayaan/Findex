@@ -1,14 +1,18 @@
 package com.aiyu.findex.core.network
 
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.net.ServerSocket
+import java.net.Socket
 import kotlin.concurrent.thread
 
 class NetworkProtocolsTest {
@@ -227,6 +231,109 @@ class NetworkProtocolsTest {
         }
 
         assertEquals(listOf("PROPFIND", "MKCOL", "MOVE"), seenMethods)
+    }
+
+    @Test
+    fun `WebDavSession createFile asks the server not to overwrite`() {
+        val headers = mutableListOf<String>()
+        var request = ""
+        ServerSocket(0).use { server ->
+            thread {
+                server.accept().use { client ->
+                    val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                    request = reader.readLine().orEmpty()
+                    while (true) headers += reader.readLine()?.ifEmpty { null } ?: break
+                    client.getOutputStream().apply {
+                        write("HTTP/1.1 412 Precondition Failed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                        flush()
+                    }
+                }
+            }
+            val session = WebDavSession("127.0.0.1", server.localPort, https = false, basePath = "dav", username = "", password = "")
+            assertThrows(NetworkException::class.java) { runBlocking { session.createFile(".hidden") } }
+        }
+        assertEquals("PUT /dav/.hidden HTTP/1.1", request)
+        assertTrue(headers.any { it.equals("If-None-Match: *", ignoreCase = true) })
+    }
+
+    @Test
+    fun `FtpSession createFile keeps a file the listing hides`() {
+        val files = mutableMapOf("/.hidden" to "keep me")
+        withFtpServer(files, supportsSize = false) { port ->
+            val session = FtpSession.connect("127.0.0.1", port, "", "", "")
+            assertNull(session.stat(1L, ".hidden")) // no MLST and hidden from LIST
+            runBlocking {
+                session.createFile(".hidden")
+                session.createFile("new.txt")
+            }
+            session.close()
+        }
+        assertEquals(mapOf("/.hidden" to "keep me", "/new.txt" to ""), files)
+    }
+
+    @Test
+    fun `FtpSession createFile reports a hidden file when the server has SIZE`() {
+        val files = mutableMapOf("/.hidden" to "keep me")
+        withFtpServer(files, supportsSize = true) { port ->
+            val session = FtpSession.connect("127.0.0.1", port, "", "", "")
+            assertThrows(NetworkException::class.java) { runBlocking { session.createFile(".hidden") } }
+            session.close()
+        }
+        assertEquals(mapOf("/.hidden" to "keep me"), files)
+    }
+
+    /** Minimal FTP server: no MLST, and LIST leaves dotfiles out. STOR truncates and APPE appends, as RFC 959 says. */
+    private fun withFtpServer(files: MutableMap<String, String>, supportsSize: Boolean, block: (Int) -> Unit) {
+        ServerSocket(0).use { server ->
+            thread(isDaemon = true) {
+                while (true) {
+                    val client = try { server.accept() } catch (_: IOException) { break }
+                    thread(isDaemon = true) { client.use { serveFtp(it, files, supportsSize) } }
+                }
+            }
+            block(server.localPort)
+        }
+    }
+
+    private fun serveFtp(client: Socket, files: MutableMap<String, String>, supportsSize: Boolean) {
+        val reader = client.getInputStream().bufferedReader()
+        fun reply(line: String) = client.getOutputStream().run { write("$line\r\n".toByteArray()); flush() }
+        var data: ServerSocket? = null
+        reply("220 ready")
+        while (true) {
+            val line = reader.readLine() ?: return
+            val arg = line.substringAfter(' ', "")
+            when (line.substringBefore(' ').uppercase()) {
+                "USER" -> reply("331 password")
+                "PASS" -> reply("230 ok")
+                "TYPE" -> reply("200 ok")
+                "SYST" -> reply("215 UNIX Type: L8")
+                "PWD" -> reply("257 \"/\"")
+                "CWD" -> reply(if (arg == "/") "250 ok" else "550 no such directory")
+                "SIZE" -> reply(if (!supportsSize) "502 not implemented" else files[arg]?.let { "213 ${it.length}" } ?: "550 not found")
+                "PASV" -> {
+                    data = ServerSocket(0)
+                    reply("227 Entering Passive Mode (127,0,0,1,${data.localPort / 256},${data.localPort % 256})")
+                }
+                "LIST" -> {
+                    reply("150 opening")
+                    data!!.accept().use { out ->
+                        files.keys.map { it.removePrefix("/") }.filter { !it.startsWith(".") }.forEach {
+                            out.getOutputStream().write("-rw-r--r-- 1 u g 0 Jan 01 2026 $it\r\n".toByteArray())
+                        }
+                    }
+                    reply("226 done")
+                }
+                "STOR", "APPE" -> {
+                    reply("150 opening")
+                    val body = data!!.accept().use { it.getInputStream().readBytes().decodeToString() }
+                    files[arg] = if (line.startsWith("APPE")) files[arg].orEmpty() + body else body
+                    reply("226 done")
+                }
+                "QUIT" -> { reply("221 bye"); return }
+                else -> reply("502 not implemented")
+            }
+        }
     }
 
     @Test

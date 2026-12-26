@@ -123,6 +123,29 @@ internal class FtpSession private constructor(
         }
     }
 
+    /**
+     * FTP has no create-only upload and STOR empties an existing file, so this appends nothing (APPE):
+     * a missing file is created, one hidden from the listing keeps its content.
+     */
+    override suspend fun createFile(inner: String) {
+        val target = remotePath(inner)
+        val transferClient = openNewClient(host, port, username, password)
+        try {
+            // SIZE sees files that LIST hides; servers without it fall through to the append.
+            if (transferClient.getSize(target) != null) throw NetworkException(NetworkError.UNKNOWN)
+            val stream = transferClient.appendFileStream(target)
+                ?: throw mapFtpReply(transferClient.replyCode)
+            stream.close()
+            if (!transferClient.completePendingCommand()) {
+                throw mapFtpReply(transferClient.replyCode)
+            }
+        } catch (e: Exception) {
+            throw mapFtpException(e)
+        } finally {
+            disconnectQuietly(transferClient)
+        }
+    }
+
     override fun delete(inner: String, isDirectory: Boolean) = synchronized(lock) {
         try {
             val ftp = activeClient()

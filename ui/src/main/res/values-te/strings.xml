@@ -122,6 +122,7 @@
     <string name="action_search">ఫైళ్లను శోధించండి</string>
     <string name="action_clean">ఇప్పుడే శుభ్రం చేయండి</string>
     <string name="action_new_folder">కొత్త ఫోల్డర్</string>
+    <string name="action_new_file">కొత్త ఫైల్</string>
     <string name="action_new_tab">కొత్త ట్యాబ్</string>
     <string name="action_close_tab">ట్యాబ్‌ను మూసివేయండి</string>
     <string name="action_open_in_new_tab">కొత్త ట్యాబ్‌లో తెరవండి</string>
@@ -164,6 +165,7 @@
     <string name="error_invalid_name">పేర్లలో “/” ఉండకూడదు</string>
     <string name="error_rename">పేరు మార్చడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
     <string name="error_new_folder">ఫోల్డర్‌ను సృష్టించడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
+    <string name="error_new_file">ఫైల్‌ను సృష్టించడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
     <string name="sort_title">క్రమబద్ధీకరణ &amp; వీక్షణ</string>
     <string name="sort_name">పేరు</string>
     <string name="sort_date">సవరించిన తేదీ</string>

@@ -122,6 +122,7 @@
     <string name="action_search">फ़ाइलें खोजें</string>
     <string name="action_clean">अभी साफ़ करें</string>
     <string name="action_new_folder">नया फ़ोल्डर</string>
+    <string name="action_new_file">नई फ़ाइल</string>
     <string name="action_new_tab">नया टैब</string>
     <string name="action_close_tab">टैब बंद करें</string>
     <string name="action_open_in_new_tab">नए टैब में खोलें</string>
@@ -164,6 +165,7 @@
     <string name="error_invalid_name">नाम में “/” नहीं हो सकता</string>
     <string name="error_rename">नाम नहीं बदला जा सका — यह नाम पहले से मौजूद हो सकता है</string>
     <string name="error_new_folder">फ़ोल्डर नहीं बनाया जा सका — यह नाम पहले से मौजूद हो सकता है</string>
+    <string name="error_new_file">फ़ाइल नहीं बनाई जा सकी — यह नाम पहले से मौजूद हो सकता है</string>
     <string name="sort_title">क्रमबद्ध करें और देखें</string>
     <string name="sort_name">नाम</string>
     <string name="sort_date">संशोधन दिनांक</string>

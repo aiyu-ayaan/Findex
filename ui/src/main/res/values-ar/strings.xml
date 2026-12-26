@@ -130,6 +130,7 @@
     <string name="action_search">البحث عن ملفات</string>
     <string name="action_clean">تنظيف الآن</string>
     <string name="action_new_folder">مجلد جديد</string>
+    <string name="action_new_file">ملف جديد</string>
     <string name="action_new_tab">علامة تبويب جديدة</string>
     <string name="action_close_tab">إغلاق علامة التبويب</string>
     <string name="action_open_in_new_tab">فتح في علامة تبويب جديدة</string>
@@ -172,6 +173,7 @@
     <string name="error_invalid_name">لا يمكن أن تحتوي الأسماء على “/”</string>
     <string name="error_rename">تعذرت إعادة التسمية — قد يكون الاسم موجودًا بالفعل</string>
     <string name="error_new_folder">تعذر إنشاء المجلد — قد يكون الاسم موجودًا بالفعل</string>
+    <string name="error_new_file">تعذر إنشاء الملف — قد يكون الاسم موجودًا بالفعل</string>
     <string name="sort_title">الفرز والعرض</string>
     <string name="sort_name">الاسم</string>
     <string name="sort_date">تاريخ التعديل</string>

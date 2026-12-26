@@ -63,6 +63,7 @@ MVP scope and decisions: [`docs/MVP_PLAN.md`](docs/MVP_PLAN.md). Visual rules: [
 - [x] Item action bottom sheet
 - [x] Dialogs: rename, new folder, details, compress (format + password), extract, delete
 - [x] Cut / copy / paste across tabs
+- [x] New empty file from the Explorer's + menu and overflow (local and network shares, never overwrites)
 - [x] Predictive back: selection → parent folder (animated preview) → previous screen
 - [x] Listing cache + delayed spinner + per-folder scroll restore (instant back navigation)
 

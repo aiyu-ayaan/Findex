@@ -125,6 +125,7 @@
     <string name="action_search">Search files</string>
     <string name="action_clean">Clean Now</string>
     <string name="action_new_folder">New Folder</string>
+    <string name="action_new_file">New File</string>
     <string name="action_new_tab">New Tab</string>
     <string name="action_close_tab">Close Tab</string>
     <string name="action_open_in_new_tab">Open in new tab</string>
@@ -168,6 +169,7 @@
     <string name="error_invalid_name">Names can\'t contain “/”</string>
     <string name="error_rename">Couldn\'t rename — the name may already exist</string>
     <string name="error_new_folder">Couldn\'t create folder — the name may already exist</string>
+    <string name="error_new_file">Couldn\'t create file — the name may already exist</string>
     <string name="sort_title">Sort &amp; view</string>
     <string name="sort_name">Name</string>
     <string name="sort_date">Date modified</string>

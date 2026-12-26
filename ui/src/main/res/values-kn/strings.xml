@@ -122,6 +122,7 @@
     <string name="action_search">ಫೈಲ್‌ಗಳನ್ನು ಹುಡುಕಿ</string>
     <string name="action_clean">ಈಗ ಸ್ವಚ್ಛಗೊಳಿಸಿ</string>
     <string name="action_new_folder">ಹೊಸ ಫೋಲ್ಡರ್</string>
+    <string name="action_new_file">ಹೊಸ ಫೈಲ್</string>
     <string name="action_new_tab">ಹೊಸ ಟ್ಯಾಬ್</string>
     <string name="action_close_tab">ಟ್ಯಾಬ್ ಮುಚ್ಚಿ</string>
     <string name="action_open_in_new_tab">ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</string>
@@ -164,6 +165,7 @@
     <string name="error_invalid_name">ಹೆಸರುಗಳಲ್ಲಿ “/” ಇರುವಂತಿಲ್ಲ</string>
     <string name="error_rename">ಮರುಹೆಸರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
     <string name="error_new_folder">ಫೋಲ್ಡರ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
+    <string name="error_new_file">ಫೈಲ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
     <string name="sort_title">ವಿಂಗಡಣೆ ಮತ್ತು ವೀಕ್ಷಣೆ</string>
     <string name="sort_name">ಹೆಸರು</string>
     <string name="sort_date">ಮಾರ್ಪಡಿಸಿದ ದಿನಾಂಕ</string>

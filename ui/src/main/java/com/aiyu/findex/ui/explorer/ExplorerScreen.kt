@@ -46,6 +46,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.NoteAdd
 import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Bookmark
@@ -167,6 +168,7 @@ private sealed interface ExplorerModal {
     data class MediaViewer(val initialPath: String) : ExplorerModal
     data class Tags(val paths: List<String>) : ExplorerModal
     data object NewFolder : ExplorerModal
+    data object NewFile : ExplorerModal
     data object Sort : ExplorerModal
 }
 
@@ -274,6 +276,7 @@ fun ExplorerScreen(
                             onSort = { modal = ExplorerModal.Sort },
                             onNewTab = { newTabSheet = true },
                             onNewFolder = { modal = ExplorerModal.NewFolder },
+                            onNewFile = { modal = ExplorerModal.NewFile },
                             tabCount = state.tabs.size,
                             onOpenTabs = onOpenTabs,
                             onDualPane = { onFeatureRoute(DualPaneRoute(tab?.path)) },
@@ -304,6 +307,7 @@ fun ExplorerScreen(
                     onPaste = viewModel::paste,
                     onClearClipboard = viewModel::clearClipboard,
                     onNewFolder = { fabMenuOpen = false; modal = ExplorerModal.NewFolder },
+                    onNewFile = { fabMenuOpen = false; modal = ExplorerModal.NewFile },
                     onNewTab = { fabMenuOpen = false; newTabSheet = true }
                 )
             }
@@ -405,6 +409,7 @@ fun ExplorerScreen(
                     onPaste = viewModel::paste,
                     onClearClipboard = viewModel::clearClipboard,
                     onNewFolder = { fabMenuOpen = false; modal = ExplorerModal.NewFolder },
+                    onNewFile = { fabMenuOpen = false; modal = ExplorerModal.NewFile },
                     onNewTab = { fabMenuOpen = false; newTabSheet = true },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -592,6 +597,13 @@ fun ExplorerScreen(
             onConfirm = { viewModel.createFolder(it); modal = null },
             onDismiss = { modal = null }
         )
+        ExplorerModal.NewFile -> NameDialog(
+            title = stringResource(R.string.action_new_file),
+            initial = "",
+            confirmLabel = stringResource(R.string.action_create),
+            onConfirm = { viewModel.createFile(it); modal = null },
+            onDismiss = { modal = null }
+        )
         is ExplorerModal.Compress -> CompressDialog(
             defaultName = m.defaultName,
             onConfirm = { name, password, format -> viewModel.compress(m.paths, name, password, format); modal = null },
@@ -637,6 +649,7 @@ private fun BrowseTopBar(
     onSort: () -> Unit,
     onNewTab: () -> Unit,
     onNewFolder: () -> Unit,
+    onNewFile: () -> Unit,
     tabCount: Int,
     onOpenTabs: () -> Unit,
     onDualPane: () -> Unit,
@@ -677,6 +690,11 @@ private fun BrowseTopBar(
                         text = { Text(stringResource(R.string.action_new_folder)) },
                         leadingIcon = { Icon(Icons.Rounded.CreateNewFolder, null) },
                         onClick = { menu = false; onNewFolder() }
+                    )
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_new_file)) },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Rounded.NoteAdd, null) },
+                        onClick = { menu = false; onNewFile() }
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.action_new_tab)) },
@@ -826,6 +844,7 @@ private fun ExplorerFab(
     onPaste: () -> Unit,
     onClearClipboard: () -> Unit,
     onNewFolder: () -> Unit,
+    onNewFile: () -> Unit,
     onNewTab: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -878,6 +897,11 @@ private fun ExplorerFab(
             onClick = onNewFolder,
             icon = { Icon(Icons.Rounded.CreateNewFolder, null) },
             text = { Text(stringResource(R.string.action_new_folder)) }
+        )
+        FloatingActionButtonMenuItem(
+            onClick = onNewFile,
+            icon = { Icon(Icons.AutoMirrored.Rounded.NoteAdd, null) },
+            text = { Text(stringResource(R.string.action_new_file)) }
         )
         FloatingActionButtonMenuItem(
             onClick = onNewTab,
