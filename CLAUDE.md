@@ -20,6 +20,10 @@ App has 4 modules
 
 Note ui module have all the string.xml no core or app have string.xml, its because in future want to make application localalize, ui will hold all the strings.
 
+**Translations (strict): do not translate unless the owner asks for it in the current request.** Add or change
+strings in English only (`ui/src/main/res/values/strings.xml`), never in `values-*`. Add each new key to the
+Tasker task "Translate pending strings" so another agent can translate and close it.
+
 ## Design 
 
 - On Start it will use the `hilt` for dependencies injection. 
@@ -65,3 +69,14 @@ on one item and then click items individuall both will do the same  select proce
 - Long file work goes through `OperationManager` → `FileOperationForegroundService`. Never run copy/move/delete/zip on a ViewModel scope directly.
 - Commit at each milestone: `scope(Change) : Message`, e.g. `ui(Explorer) : Add drag-to-select`.
 - Build check: `./gradlew :app:assembleDebug`. Run on emulator: `./run.sh`.
+
+## Tasker
+
+Planning and development writing for this project live in Tasker, project "Findex" (`poxMH6JHDQpsY`).
+Read and change them there (`get_item`, `list_tasks`), not in the copies under `development/`, which may be stale.
+
+- Development documents: page `n7zCI6zfN2T0q`
+- TODO notes (text without checkboxes): page `nBF-lcjc4cf6f`
+- Status and now: page `na44vij4At2QU`
+- Decisions: page `nVetA-Pw3r9Iz`
+- Design book: the sections listed by `list_tasks` with `includeDocs`
