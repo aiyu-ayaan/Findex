@@ -63,6 +63,23 @@ class DocumentFormatsTest {
         assertFalse(doc.truncated)
     }
 
+    @Test fun xlsxGapsFollowRowNumbers() {
+        val rows = listOf(2, 3, 100, 101).joinToString("") { """<row r="$it"><c r="A$it"><v>$it</v></c></row>""" }
+        val table = OfficeDocuments.parse(office("xlsx",
+            "xl/workbook.xml" to """<workbook xmlns:r="r"><sheets><sheet name="S" r:id="a"/></sheets></workbook>""",
+            "xl/_rels/workbook.xml.rels" to """<Relationships><Relationship Id="a" Target="worksheets/sheet1.xml"/></Relationships>""",
+            "xl/worksheets/sheet1.xml" to "<worksheet><sheetData>$rows</sheetData></worksheet>"
+        )).blocks[1] as Table
+        assertEquals(listOf("2", "3", "", "", "", "100", "101"), table.rows.map { it.firstOrNull().orEmpty() })
+    }
+
+    @Test fun docxKeepsTextAroundTextBoxes() {
+        val blocks = OfficeDocuments.parse(word(
+            """<w:p><w:r><w:t>before</w:t></w:r><w:r><w:txbxContent><w:p><w:r><w:t>boxed</w:t></w:r></w:p></w:txbxContent></w:r><w:r><w:t>after</w:t></w:r></w:p>"""
+        )).blocks
+        assertEquals(listOf("before", "boxed", "after"), blocks.map { (it as Paragraph).text })
+    }
+
     @Test fun excelNumbersAndDates() {
         assertEquals("1900-01-01", OfficeDocuments.formatDate(1.0, false))
         assertEquals("1900-03-01", OfficeDocuments.formatDate(61.0, false))

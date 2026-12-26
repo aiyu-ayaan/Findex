@@ -149,7 +149,8 @@ object OfficeDocuments {
             when (name) {
                 "sp" -> slideTitle = false
                 "ph" -> slideTitle = a.getValue("type") in setOf("title", "ctrTitle")
-                "p" -> { spans = mutableListOf(); heading = if (slideTitle) 2 else 0; listLevel = -1 }
+                // A text box sits inside a paragraph: keep what that one already said.
+                "p" -> { if (spans.isNotEmpty()) endParagraph(); heading = if (slideTitle) 2 else 0; listLevel = -1 }
                 "pStyle" -> a.named("val")?.let { style ->
                     heading = HEADING_STYLE.find(style)?.groupValues?.get(1)?.toInt() ?: if (style == "Title") 1 else heading
                 }
@@ -301,6 +302,7 @@ object OfficeDocuments {
         var cut = false
         private var row = mutableListOf<String>()
         private var column = 0
+        private var lastRow = 0
         private var type: String? = null
         private var style = 0
         private var inValue = false
@@ -312,7 +314,8 @@ object OfficeDocuments {
                 "row" -> {
                     // Empty rows are left out of the file; keep a gap, but not one of a million rows.
                     val number = a.getValue("r")?.toIntOrNull() ?: (rows.size + 1)
-                    if (rows.isNotEmpty()) repeat((number - 1 - rows.size).coerceIn(0, 3)) { rows += emptyList<String>() }
+                    if (rows.isNotEmpty()) repeat((number - lastRow - 1).coerceIn(0, 3)) { rows += emptyList<String>() }
+                    lastRow = number
                     row = mutableListOf()
                     column = 0
                 }
