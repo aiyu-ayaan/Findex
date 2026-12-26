@@ -161,7 +161,7 @@
     <string name="error_invalid_name">名称不能包含“/”</string>
     <string name="error_rename">无法重命名 — 该名称可能已存在</string>
     <string name="error_new_folder">无法创建文件夹 — 该名称可能已存在</string>
-    <string name="sort_title">排序与视图</string>
+    <string name="sort_title">排序和筛选</string>
     <string name="sort_name">名称</string>
     <string name="sort_date">修改日期</string>
     <string name="sort_size">大小</string>
@@ -881,5 +881,41 @@
     </plurals>
     <plurals name="sync_conflicts">
         <item quantity="other">冲突：%d</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">最近的文件夹</string>
+    <string name="viewer_text_preview">阅读视图</string>
+    <string name="viewer_text_edit">编辑文本</string>
+    <string name="viewer_doc_slide">幻灯片 %1$d</string>
+    <string name="viewer_doc_note">仅显示文字和表格。如需查看图片和版式，请用其他应用打开。</string>
+    <string name="viewer_doc_empty">此文件中没有文字</string>
+    <string name="viewer_doc_error">无法打开此文档</string>
+    <string name="filter_title">筛选</string>
+    <string name="filter_clear">清除</string>
+    <string name="filter_extension">扩展名</string>
+    <string name="filter_active">筛选已开启：显示 %2$d 项中的 %1$d 项</string>
+    <string name="tool_review_files">检查文件</string>
+    <string name="filter_active_selected">已选择 %2$d 项中的 %1$d 项</string>
+    <string name="media_all">全部</string>
+    <string name="media_received">已接收</string>
+    <string name="media_sent">已发送</string>
+    <string name="video_seek">视频播放位置</string>
+    <string name="video_speed">播放速度</string>
+    <string name="video_back_10">后退 10 秒</string>
+    <string name="video_forward_10">前进 10 秒</string>
+    <string name="video_background">在后台继续播放声音</string>
+    <string name="playlists_title">播放列表</string>
+    <string name="playlists_empty">还没有播放列表</string>
+    <string name="playlist_new">新建播放列表</string>
+    <string name="playlist_create">创建</string>
+    <string name="playlist_add_to">添加到播放列表</string>
+    <string name="playlist_empty">此播放列表为空。可从播放器或文件菜单添加音频文件。</string>
+    <string name="playlist_missing">找不到文件</string>
+    <string name="playlist_remove">从播放列表中移除 %1$s</string>
+    <string name="playlist_delete_title">删除“%1$s”？</string>
+    <string name="playlist_delete_body">音频文件会保留在您的设备上。</string>
+    <plurals name="filter_last_days">
+        <item quantity="other">最近 %d 天</item>
     </plurals>
 </resources>

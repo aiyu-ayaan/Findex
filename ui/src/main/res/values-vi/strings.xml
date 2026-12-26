@@ -163,7 +163,7 @@
     <string name="error_invalid_name">Tên không được chứa “/”</string>
     <string name="error_rename">Không thể đổi tên — tên này có thể đã tồn tại</string>
     <string name="error_new_folder">Không thể tạo thư mục — tên này có thể đã tồn tại</string>
-    <string name="sort_title">Sắp xếp &amp; hiển thị</string>
+    <string name="sort_title">Sắp xếp và lọc</string>
     <string name="sort_name">Tên</string>
     <string name="sort_date">Ngày sửa đổi</string>
     <string name="sort_size">Kích thước</string>
@@ -884,5 +884,41 @@
     </plurals>
     <plurals name="sync_conflicts">
         <item quantity="other">%d xung đột</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Thư mục gần đây</string>
+    <string name="viewer_text_preview">Chế độ đọc</string>
+    <string name="viewer_text_edit">Sửa văn bản</string>
+    <string name="viewer_doc_slide">Trang chiếu %1$d</string>
+    <string name="viewer_doc_note">Chỉ có văn bản và bảng. Mở bằng ứng dụng khác để xem hình ảnh và bố cục.</string>
+    <string name="viewer_doc_empty">Tệp này không có văn bản</string>
+    <string name="viewer_doc_error">Không mở được tài liệu này</string>
+    <string name="filter_title">Bộ lọc</string>
+    <string name="filter_clear">Xóa</string>
+    <string name="filter_extension">Phần mở rộng</string>
+    <string name="filter_active">Đang lọc: hiển thị %1$d trên %2$d</string>
+    <string name="tool_review_files">Xem lại tệp</string>
+    <string name="filter_active_selected">Đã chọn %1$d trên %2$d</string>
+    <string name="media_all">Tất cả</string>
+    <string name="media_received">Đã nhận</string>
+    <string name="media_sent">Đã gửi</string>
+    <string name="video_seek">Vị trí trong video</string>
+    <string name="video_speed">Tốc độ phát</string>
+    <string name="video_back_10">Lùi 10 giây</string>
+    <string name="video_forward_10">Tiến 10 giây</string>
+    <string name="video_background">Tiếp tục phát âm thanh trong nền</string>
+    <string name="playlists_title">Danh sách phát</string>
+    <string name="playlists_empty">Chưa có danh sách phát</string>
+    <string name="playlist_new">Danh sách phát mới</string>
+    <string name="playlist_create">Tạo</string>
+    <string name="playlist_add_to">Thêm vào danh sách phát</string>
+    <string name="playlist_empty">Danh sách phát này trống. Thêm tệp âm thanh từ trình phát hoặc menu của tệp.</string>
+    <string name="playlist_missing">Không tìm thấy tệp</string>
+    <string name="playlist_remove">Xóa %1$s khỏi danh sách phát</string>
+    <string name="playlist_delete_title">Xóa “%1$s”?</string>
+    <string name="playlist_delete_body">Các tệp âm thanh vẫn còn trên thiết bị của bạn.</string>
+    <plurals name="filter_last_days">
+        <item quantity="other">%d ngày qua</item>
     </plurals>
 </resources>

@@ -164,7 +164,7 @@
     <string name="error_invalid_name">Os nomes não podem conter “/”</string>
     <string name="error_rename">Não foi possível renomear — o nome já pode existir</string>
     <string name="error_new_folder">Não foi possível criar a pasta — o nome já pode existir</string>
-    <string name="sort_title">Ordenar e visualizar</string>
+    <string name="sort_title">Ordenar e filtrar</string>
     <string name="sort_name">Nome</string>
     <string name="sort_date">Data de modificação</string>
     <string name="sort_size">Tamanho</string>
@@ -904,5 +904,43 @@
     <plurals name="sync_conflicts">
         <item quantity="one">%d conflito</item>
         <item quantity="other">%d conflitos</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Pastas recentes</string>
+    <string name="viewer_text_preview">Modo leitura</string>
+    <string name="viewer_text_edit">Editar texto</string>
+    <string name="viewer_doc_slide">Slide %1$d</string>
+    <string name="viewer_doc_note">Somente texto e tabelas. Abra em outro app para ver imagens e layout.</string>
+    <string name="viewer_doc_empty">Não há texto neste arquivo</string>
+    <string name="viewer_doc_error">Não foi possível abrir o documento</string>
+    <string name="filter_title">Filtro</string>
+    <string name="filter_clear">Limpar</string>
+    <string name="filter_extension">Extensão</string>
+    <string name="filter_active">Filtro ativo: exibindo %1$d de %2$d</string>
+    <string name="tool_review_files">Revisar arquivos</string>
+    <string name="filter_active_selected">%1$d de %2$d selecionados</string>
+    <string name="media_all">Todos</string>
+    <string name="media_received">Recebidos</string>
+    <string name="media_sent">Enviados</string>
+    <string name="video_seek">Posição no vídeo</string>
+    <string name="video_speed">Velocidade de reprodução</string>
+    <string name="video_back_10">Voltar 10 segundos</string>
+    <string name="video_forward_10">Avançar 10 segundos</string>
+    <string name="video_background">Continuar o som em segundo plano</string>
+    <string name="playlists_title">Playlists</string>
+    <string name="playlists_empty">Nenhuma playlist ainda</string>
+    <string name="playlist_new">Nova playlist</string>
+    <string name="playlist_create">Criar</string>
+    <string name="playlist_add_to">Adicionar à playlist</string>
+    <string name="playlist_empty">Esta playlist está vazia. Adicione áudios pelo player ou pelo menu de um arquivo.</string>
+    <string name="playlist_missing">Arquivo não encontrado</string>
+    <string name="playlist_remove">Remover %1$s da playlist</string>
+    <string name="playlist_delete_title">Excluir “%1$s”?</string>
+    <string name="playlist_delete_body">Os arquivos de áudio continuam no seu dispositivo.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">Último dia (%d)</item>
+        <item quantity="many">Últimos %d dias</item>
+        <item quantity="other">Últimos %d dias</item>
     </plurals>
 </resources>

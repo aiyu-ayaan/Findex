@@ -172,7 +172,7 @@
     <string name="error_invalid_name">لا يمكن أن تحتوي الأسماء على “/”</string>
     <string name="error_rename">تعذرت إعادة التسمية — قد يكون الاسم موجودًا بالفعل</string>
     <string name="error_new_folder">تعذر إنشاء المجلد — قد يكون الاسم موجودًا بالفعل</string>
-    <string name="sort_title">الفرز والعرض</string>
+    <string name="sort_title">الفرز والتصفية</string>
     <string name="sort_name">الاسم</string>
     <string name="sort_date">تاريخ التعديل</string>
     <string name="sort_size">الحجم</string>
@@ -991,5 +991,46 @@
         <item quantity="few">%d تعارضات</item>
         <item quantity="many">%d تعارضًا</item>
         <item quantity="other">%d تعارض</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">المجلدات الأخيرة</string>
+    <string name="viewer_text_preview">وضع القراءة</string>
+    <string name="viewer_text_edit">تعديل النص</string>
+    <string name="viewer_doc_slide">الشريحة %1$d</string>
+    <string name="viewer_doc_note">النص والجداول فقط. افتح الملف في تطبيق آخر لعرض الصور والتخطيط.</string>
+    <string name="viewer_doc_empty">لا يوجد نص في هذا الملف</string>
+    <string name="viewer_doc_error">تعذّر فتح هذا المستند</string>
+    <string name="filter_title">تصفية</string>
+    <string name="filter_clear">مسح</string>
+    <string name="filter_extension">الامتداد</string>
+    <string name="filter_active">التصفية مفعّلة: يظهر %1$d من %2$d</string>
+    <string name="tool_review_files">مراجعة الملفات</string>
+    <string name="filter_active_selected">تم تحديد %1$d من %2$d</string>
+    <string name="media_all">الكل</string>
+    <string name="media_received">المستلمة</string>
+    <string name="media_sent">المرسلة</string>
+    <string name="video_seek">الموضع في الفيديو</string>
+    <string name="video_speed">سرعة التشغيل</string>
+    <string name="video_back_10">الرجوع 10 ثوانٍ</string>
+    <string name="video_forward_10">التقديم 10 ثوانٍ</string>
+    <string name="video_background">مواصلة تشغيل الصوت في الخلفية</string>
+    <string name="playlists_title">قوائم التشغيل</string>
+    <string name="playlists_empty">لا توجد قوائم تشغيل بعد</string>
+    <string name="playlist_new">قائمة تشغيل جديدة</string>
+    <string name="playlist_create">إنشاء</string>
+    <string name="playlist_add_to">إضافة إلى قائمة التشغيل</string>
+    <string name="playlist_empty">قائمة التشغيل هذه فارغة. أضف ملفات صوتية من المشغّل أو من قائمة الملف.</string>
+    <string name="playlist_missing">لم يتم العثور على الملف</string>
+    <string name="playlist_remove">إزالة %1$s من قائمة التشغيل</string>
+    <string name="playlist_delete_title">هل تريد حذف \"%1$s\"؟</string>
+    <string name="playlist_delete_body">تبقى الملفات الصوتية على جهازك.</string>
+    <plurals name="filter_last_days">
+        <item quantity="zero">آخر %d يوم</item>
+        <item quantity="one">آخر يوم</item>
+        <item quantity="two">آخر يومين</item>
+        <item quantity="few">آخر %d أيام</item>
+        <item quantity="many">آخر %d يومًا</item>
+        <item quantity="other">آخر %d يوم</item>
     </plurals>
 </resources>

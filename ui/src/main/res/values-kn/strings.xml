@@ -164,7 +164,7 @@
     <string name="error_invalid_name">ಹೆಸರುಗಳಲ್ಲಿ “/” ಇರುವಂತಿಲ್ಲ</string>
     <string name="error_rename">ಮರುಹೆಸರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
     <string name="error_new_folder">ಫೋಲ್ಡರ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
-    <string name="sort_title">ವಿಂಗಡಣೆ ಮತ್ತು ವೀಕ್ಷಣೆ</string>
+    <string name="sort_title">ವಿಂಗಡಿಸಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಮಾಡಿ</string>
     <string name="sort_name">ಹೆಸರು</string>
     <string name="sort_date">ಮಾರ್ಪಡಿಸಿದ ದಿನಾಂಕ</string>
     <string name="sort_size">ಗಾತ್ರ</string>
@@ -904,5 +904,42 @@
     <plurals name="sync_conflicts">
         <item quantity="one">%d ಸಂಘರ್ಷ</item>
         <item quantity="other">%d ಸಂಘರ್ಷಗಳು</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">ಇತ್ತೀಚಿನ ಫೋಲ್ಡರ್‌ಗಳು</string>
+    <string name="viewer_text_preview">ಓದುವ ನೋಟ</string>
+    <string name="viewer_text_edit">ಪಠ್ಯ ಸಂಪಾದಿಸಿ</string>
+    <string name="viewer_doc_slide">ಸ್ಲೈಡ್ %1$d</string>
+    <string name="viewer_doc_note">ಪಠ್ಯ ಮತ್ತು ಕೋಷ್ಟಕಗಳು ಮಾತ್ರ. ಚಿತ್ರಗಳು ಮತ್ತು ವಿನ್ಯಾಸವನ್ನು ನೋಡಲು ಬೇರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</string>
+    <string name="viewer_doc_empty">ಈ ಫೈಲ್‌ನಲ್ಲಿ ಪಠ್ಯವಿಲ್ಲ</string>
+    <string name="viewer_doc_error">ಈ ಡಾಕ್ಯುಮೆಂಟ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="filter_title">ಫಿಲ್ಟರ್</string>
+    <string name="filter_clear">ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="filter_extension">ವಿಸ್ತರಣೆ</string>
+    <string name="filter_active">ಫಿಲ್ಟರ್ ಆನ್ ಆಗಿದೆ: %2$d ರಲ್ಲಿ %1$d ತೋರಿಸಲಾಗಿದೆ</string>
+    <string name="tool_review_files">ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+    <string name="filter_active_selected">%2$d ರಲ್ಲಿ %1$d ಆಯ್ಕೆಯಾಗಿದೆ</string>
+    <string name="media_all">ಎಲ್ಲಾ</string>
+    <string name="media_received">ಸ್ವೀಕರಿಸಿದವು</string>
+    <string name="media_sent">ಕಳುಹಿಸಿದವು</string>
+    <string name="video_seek">ವೀಡಿಯೊದಲ್ಲಿನ ಸ್ಥಾನ</string>
+    <string name="video_speed">ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ</string>
+    <string name="video_back_10">10 ಸೆಕೆಂಡು ಹಿಂದೆ</string>
+    <string name="video_forward_10">10 ಸೆಕೆಂಡು ಮುಂದೆ</string>
+    <string name="video_background">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಧ್ವನಿ ಪ್ಲೇ ಆಗುತ್ತಿರಲಿ</string>
+    <string name="playlists_title">ಪ್ಲೇಪಟ್ಟಿಗಳು</string>
+    <string name="playlists_empty">ಇನ್ನೂ ಪ್ಲೇಪಟ್ಟಿಗಳಿಲ್ಲ</string>
+    <string name="playlist_new">ಹೊಸ ಪ್ಲೇಪಟ್ಟಿ</string>
+    <string name="playlist_create">ರಚಿಸಿ</string>
+    <string name="playlist_add_to">ಪ್ಲೇಪಟ್ಟಿಗೆ ಸೇರಿಸಿ</string>
+    <string name="playlist_empty">ಈ ಪ್ಲೇಪಟ್ಟಿ ಖಾಲಿಯಾಗಿದೆ. ಪ್ಲೇಯರ್ ಅಥವಾ ಫೈಲ್‌ನ ಮೆನುವಿನಿಂದ ಆಡಿಯೊ ಫೈಲ್‌ಗಳನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="playlist_missing">ಫೈಲ್ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="playlist_remove">ಪ್ಲೇಪಟ್ಟಿಯಿಂದ %1$s ತೆಗೆದುಹಾಕಿ</string>
+    <string name="playlist_delete_title">“%1$s” ಅಳಿಸಬೇಕೇ?</string>
+    <string name="playlist_delete_body">ಆಡಿಯೊ ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿಯೇ ಇರುತ್ತವೆ.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">ಕಳೆದ %d ದಿನ</item>
+        <item quantity="other">ಕಳೆದ %d ದಿನಗಳು</item>
     </plurals>
 </resources>

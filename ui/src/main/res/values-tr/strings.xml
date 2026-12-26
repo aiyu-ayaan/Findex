@@ -165,7 +165,7 @@
     <string name="error_invalid_name">Adlar “/” içeremez</string>
     <string name="error_rename">Yeniden adlandırılamadı — bu ad zaten var olabilir</string>
     <string name="error_new_folder">Klasör oluşturulamadı — bu ad zaten var olabilir</string>
-    <string name="sort_title">Sırala ve görüntüle</string>
+    <string name="sort_title">Sırala ve filtrele</string>
     <string name="sort_name">Ad</string>
     <string name="sort_date">Değiştirilme tarihi</string>
     <string name="sort_size">Boyut</string>
@@ -905,5 +905,42 @@
     <plurals name="sync_conflicts">
         <item quantity="one">%d çakışma</item>
         <item quantity="other">%d çakışma</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Son klasörler</string>
+    <string name="viewer_text_preview">Okuma görünümü</string>
+    <string name="viewer_text_edit">Metni düzenle</string>
+    <string name="viewer_doc_slide">Slayt %1$d</string>
+    <string name="viewer_doc_note">Yalnızca metin ve tablolar. Görselleri ve düzeni görmek için başka bir uygulamada açın.</string>
+    <string name="viewer_doc_empty">Bu dosyada metin yok</string>
+    <string name="viewer_doc_error">Belge açılamadı</string>
+    <string name="filter_title">Filtre</string>
+    <string name="filter_clear">Temizle</string>
+    <string name="filter_extension">Uzantı</string>
+    <string name="filter_active">Filtre açık: %2$d öğeden %1$d tanesi gösteriliyor</string>
+    <string name="tool_review_files">Dosyaları incele</string>
+    <string name="filter_active_selected">%2$d öğeden %1$d tanesi seçildi</string>
+    <string name="media_all">Tümü</string>
+    <string name="media_received">Alınan</string>
+    <string name="media_sent">Gönderilen</string>
+    <string name="video_seek">Videodaki konum</string>
+    <string name="video_speed">Oynatma hızı</string>
+    <string name="video_back_10">10 saniye geri</string>
+    <string name="video_forward_10">10 saniye ileri</string>
+    <string name="video_background">Sesi arka planda çalmaya devam et</string>
+    <string name="playlists_title">Çalma listeleri</string>
+    <string name="playlists_empty">Henüz çalma listesi yok</string>
+    <string name="playlist_new">Yeni çalma listesi</string>
+    <string name="playlist_create">Oluştur</string>
+    <string name="playlist_add_to">Çalma listesine ekle</string>
+    <string name="playlist_empty">Bu çalma listesi boş. Oynatıcıdan veya bir dosyanın menüsünden ses dosyası ekleyin.</string>
+    <string name="playlist_missing">Dosya bulunamadı</string>
+    <string name="playlist_remove">%1$s ögesini çalma listesinden kaldır</string>
+    <string name="playlist_delete_title">“%1$s” silinsin mi?</string>
+    <string name="playlist_delete_body">Ses dosyaları cihazınızda kalır.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">Son gün</item>
+        <item quantity="other">Son %d gün</item>
     </plurals>
 </resources>

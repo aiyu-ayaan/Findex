@@ -168,7 +168,7 @@
     <string name="error_invalid_name">Имя не может содержать «/»</string>
     <string name="error_rename">Не удалось переименовать — возможно, такое имя уже существует</string>
     <string name="error_new_folder">Не удалось создать папку — возможно, такое имя уже существует</string>
-    <string name="sort_title">Сортировка и вид</string>
+    <string name="sort_title">Сортировка и фильтр</string>
     <string name="sort_name">Имя</string>
     <string name="sort_date">Дата изменения</string>
     <string name="sort_size">Размер</string>
@@ -947,5 +947,44 @@
         <item quantity="few">%d конфликта</item>
         <item quantity="many">%d конфликтов</item>
         <item quantity="other">%d конфликта</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Недавние папки</string>
+    <string name="viewer_text_preview">Режим чтения</string>
+    <string name="viewer_text_edit">Изменить текст</string>
+    <string name="viewer_doc_slide">Слайд %1$d</string>
+    <string name="viewer_doc_note">Только текст и таблицы. Чтобы увидеть изображения и оформление, откройте в другом приложении.</string>
+    <string name="viewer_doc_empty">В этом файле нет текста</string>
+    <string name="viewer_doc_error">Не удалось открыть документ</string>
+    <string name="filter_title">Фильтр</string>
+    <string name="filter_clear">Сбросить</string>
+    <string name="filter_extension">Расширение</string>
+    <string name="filter_active">Фильтр включён: показано %1$d из %2$d</string>
+    <string name="tool_review_files">Просмотреть файлы</string>
+    <string name="filter_active_selected">Выбрано %1$d из %2$d</string>
+    <string name="media_all">Все</string>
+    <string name="media_received">Полученные</string>
+    <string name="media_sent">Отправленные</string>
+    <string name="video_seek">Позиция в видео</string>
+    <string name="video_speed">Скорость воспроизведения</string>
+    <string name="video_back_10">Назад на 10 секунд</string>
+    <string name="video_forward_10">Вперёд на 10 секунд</string>
+    <string name="video_background">Воспроизводить звук в фоне</string>
+    <string name="playlists_title">Плейлисты</string>
+    <string name="playlists_empty">Плейлистов пока нет</string>
+    <string name="playlist_new">Новый плейлист</string>
+    <string name="playlist_create">Создать</string>
+    <string name="playlist_add_to">Добавить в плейлист</string>
+    <string name="playlist_empty">Этот плейлист пуст. Добавьте аудиофайлы из плеера или из меню файла.</string>
+    <string name="playlist_missing">Файл не найден</string>
+    <string name="playlist_remove">Убрать %1$s из плейлиста</string>
+    <string name="playlist_delete_title">Удалить «%1$s»?</string>
+    <string name="playlist_delete_body">Аудиофайлы останутся на устройстве.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">Последний %d день</item>
+        <item quantity="few">Последние %d дня</item>
+        <item quantity="many">Последние %d дней</item>
+        <item quantity="other">Последние %d дня</item>
     </plurals>
 </resources>

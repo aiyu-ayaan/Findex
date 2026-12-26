@@ -165,7 +165,7 @@
     <string name="error_invalid_name">ناموں میں “/” شامل نہیں ہو سکتا</string>
     <string name="error_rename">نام تبدیل نہیں ہو سکا — ہو سکتا ہے یہ نام پہلے سے موجود ہو</string>
     <string name="error_new_folder">فولڈر نہیں بن سکا — ہو سکتا ہے یہ نام پہلے سے موجود ہو</string>
-    <string name="sort_title">ترتیب اور منظر</string>
+    <string name="sort_title">ترتیب اور فلٹر</string>
     <string name="sort_name">نام</string>
     <string name="sort_date">ترمیم کی تاریخ</string>
     <string name="sort_size">سائز</string>
@@ -905,5 +905,42 @@
     <plurals name="sync_conflicts">
         <item quantity="one">%d تصادم</item>
         <item quantity="other">%d تصادم</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">حالیہ فولڈرز</string>
+    <string name="viewer_text_preview">پڑھنے کا منظر</string>
+    <string name="viewer_text_edit">متن میں ترمیم کریں</string>
+    <string name="viewer_doc_slide">سلائیڈ %1$d</string>
+    <string name="viewer_doc_note">صرف متن اور جدول۔ تصاویر اور لے آؤٹ دیکھنے کے لیے کسی اور ایپ میں کھولیں۔</string>
+    <string name="viewer_doc_empty">اس فائل میں کوئی متن نہیں ہے</string>
+    <string name="viewer_doc_error">یہ دستاویز نہیں کھل سکی</string>
+    <string name="filter_title">فلٹر</string>
+    <string name="filter_clear">صاف کریں</string>
+    <string name="filter_extension">ایکسٹینشن</string>
+    <string name="filter_active">فلٹر آن ہے: %2$d میں سے %1$d دکھائے گئے</string>
+    <string name="tool_review_files">فائلوں کا جائزہ لیں</string>
+    <string name="filter_active_selected">%2$d میں سے %1$d منتخب</string>
+    <string name="media_all">سبھی</string>
+    <string name="media_received">موصول شدہ</string>
+    <string name="media_sent">بھیجی گئی</string>
+    <string name="video_seek">ویڈیو میں مقام</string>
+    <string name="video_speed">چلانے کی رفتار</string>
+    <string name="video_back_10">10 سیکنڈ پیچھے</string>
+    <string name="video_forward_10">10 سیکنڈ آگے</string>
+    <string name="video_background">پس منظر میں آواز چلاتے رہیں</string>
+    <string name="playlists_title">پلے لسٹس</string>
+    <string name="playlists_empty">ابھی کوئی پلے لسٹ نہیں</string>
+    <string name="playlist_new">نئی پلے لسٹ</string>
+    <string name="playlist_create">بنائیں</string>
+    <string name="playlist_add_to">پلے لسٹ میں شامل کریں</string>
+    <string name="playlist_empty">یہ پلے لسٹ خالی ہے۔ پلیئر یا فائل کے مینو سے آڈیو فائلیں شامل کریں۔</string>
+    <string name="playlist_missing">فائل نہیں ملی</string>
+    <string name="playlist_remove">%1$s کو پلے لسٹ سے ہٹائیں</string>
+    <string name="playlist_delete_title">”%1$s“ حذف کریں؟</string>
+    <string name="playlist_delete_body">آڈیو فائلیں آپ کے آلے پر رہیں گی۔</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">پچھلا دن</item>
+        <item quantity="other">پچھلے %d دن</item>
     </plurals>
 </resources>

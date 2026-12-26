@@ -164,7 +164,7 @@
     <string name="error_invalid_name">పేర్లలో “/” ఉండకూడదు</string>
     <string name="error_rename">పేరు మార్చడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
     <string name="error_new_folder">ఫోల్డర్‌ను సృష్టించడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
-    <string name="sort_title">క్రమబద్ధీకరణ &amp; వీక్షణ</string>
+    <string name="sort_title">క్రమీకరణ &amp; ఫిల్టర్</string>
     <string name="sort_name">పేరు</string>
     <string name="sort_date">సవరించిన తేదీ</string>
     <string name="sort_size">పరిమాణం</string>
@@ -904,5 +904,42 @@
     <plurals name="sync_conflicts">
         <item quantity="one">%d వైరుధ్యం</item>
         <item quantity="other">%d వైరుధ్యాలు</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">ఇటీవలి ఫోల్డర్‌లు</string>
+    <string name="viewer_text_preview">పఠన వీక్షణ</string>
+    <string name="viewer_text_edit">వచనాన్ని సవరించండి</string>
+    <string name="viewer_doc_slide">స్లయిడ్ %1$d</string>
+    <string name="viewer_doc_note">వచనం, పట్టికలు మాత్రమే. చిత్రాలు, లేఅవుట్ చూడటానికి మరో యాప్‌లో తెరవండి.</string>
+    <string name="viewer_doc_empty">ఈ ఫైల్‌లో వచనం లేదు</string>
+    <string name="viewer_doc_error">ఈ పత్రాన్ని తెరవలేకపోయాం</string>
+    <string name="filter_title">ఫిల్టర్</string>
+    <string name="filter_clear">క్లియర్ చేయండి</string>
+    <string name="filter_extension">ఎక్స్‌టెన్షన్</string>
+    <string name="filter_active">ఫిల్టర్ ఆన్‌లో ఉంది: %2$dలో %1$d చూపబడ్డాయి</string>
+    <string name="tool_review_files">ఫైల్‌లను సమీక్షించండి</string>
+    <string name="filter_active_selected">%2$dలో %1$d ఎంచుకోబడ్డాయి</string>
+    <string name="media_all">అన్నీ</string>
+    <string name="media_received">స్వీకరించినవి</string>
+    <string name="media_sent">పంపినవి</string>
+    <string name="video_seek">వీడియోలో స్థానం</string>
+    <string name="video_speed">ప్లేబ్యాక్ వేగం</string>
+    <string name="video_back_10">10 సెకన్లు వెనుకకు</string>
+    <string name="video_forward_10">10 సెకన్లు ముందుకు</string>
+    <string name="video_background">బ్యాక్‌గ్రౌండ్‌లో ధ్వనిని ప్లే చేస్తూ ఉండండి</string>
+    <string name="playlists_title">ప్లేలిస్ట్‌లు</string>
+    <string name="playlists_empty">ఇంకా ప్లేలిస్ట్‌లు లేవు</string>
+    <string name="playlist_new">కొత్త ప్లేలిస్ట్</string>
+    <string name="playlist_create">సృష్టించండి</string>
+    <string name="playlist_add_to">ప్లేలిస్ట్‌కు జోడించండి</string>
+    <string name="playlist_empty">ఈ ప్లేలిస్ట్ ఖాళీగా ఉంది. ప్లేయర్ లేదా ఫైల్ మెనూ నుండి ఆడియో ఫైల్‌లను జోడించండి.</string>
+    <string name="playlist_missing">ఫైల్ కనబడలేదు</string>
+    <string name="playlist_remove">ప్లేలిస్ట్ నుండి %1$sను తీసివేయండి</string>
+    <string name="playlist_delete_title">“%1$s”ను తొలగించాలా?</string>
+    <string name="playlist_delete_body">ఆడియో ఫైల్‌లు మీ పరికరంలోనే ఉంటాయి.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">గత ఒక రోజు</item>
+        <item quantity="other">గత %d రోజులు</item>
     </plurals>
 </resources>

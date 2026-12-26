@@ -162,7 +162,7 @@
     <string name="error_invalid_name">Nama tidak boleh berisi “/”</string>
     <string name="error_rename">Tidak dapat mengubah nama — nama mungkin sudah ada</string>
     <string name="error_new_folder">Tidak dapat membuat folder — nama mungkin sudah ada</string>
-    <string name="sort_title">Urutkan &amp; tampilkan</string>
+    <string name="sort_title">Urutkan &amp; filter</string>
     <string name="sort_name">Nama</string>
     <string name="sort_date">Tanggal diubah</string>
     <string name="sort_size">Ukuran</string>
@@ -882,5 +882,41 @@
     </plurals>
     <plurals name="sync_conflicts">
         <item quantity="other">%d konflik</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Folder terbaru</string>
+    <string name="viewer_text_preview">Tampilan baca</string>
+    <string name="viewer_text_edit">Edit teks</string>
+    <string name="viewer_doc_slide">Slide %1$d</string>
+    <string name="viewer_doc_note">Hanya teks dan tabel. Buka di aplikasi lain untuk melihat gambar dan tata letak.</string>
+    <string name="viewer_doc_empty">Tidak ada teks dalam file ini</string>
+    <string name="viewer_doc_error">Tidak dapat membuka dokumen ini</string>
+    <string name="filter_title">Filter</string>
+    <string name="filter_clear">Hapus</string>
+    <string name="filter_extension">Ekstensi</string>
+    <string name="filter_active">Filter aktif: %1$d dari %2$d ditampilkan</string>
+    <string name="tool_review_files">Tinjau file</string>
+    <string name="filter_active_selected">%1$d dari %2$d dipilih</string>
+    <string name="media_all">Semua</string>
+    <string name="media_received">Diterima</string>
+    <string name="media_sent">Terkirim</string>
+    <string name="video_seek">Posisi dalam video</string>
+    <string name="video_speed">Kecepatan pemutaran</string>
+    <string name="video_back_10">Mundur 10 detik</string>
+    <string name="video_forward_10">Maju 10 detik</string>
+    <string name="video_background">Tetap putar suara di latar belakang</string>
+    <string name="playlists_title">Playlist</string>
+    <string name="playlists_empty">Belum ada playlist</string>
+    <string name="playlist_new">Playlist baru</string>
+    <string name="playlist_create">Buat</string>
+    <string name="playlist_add_to">Tambahkan ke playlist</string>
+    <string name="playlist_empty">Playlist ini kosong. Tambahkan file audio dari pemutar atau menu file.</string>
+    <string name="playlist_missing">File tidak ditemukan</string>
+    <string name="playlist_remove">Hapus %1$s dari playlist</string>
+    <string name="playlist_delete_title">Hapus “%1$s”?</string>
+    <string name="playlist_delete_body">File audio tetap ada di perangkat Anda.</string>
+    <plurals name="filter_last_days">
+        <item quantity="other">%d hari terakhir</item>
     </plurals>
 </resources>

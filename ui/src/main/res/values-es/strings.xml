@@ -164,7 +164,7 @@
     <string name="error_invalid_name">Los nombres no pueden contener “/”</string>
     <string name="error_rename">No se pudo renombrar — es posible que el nombre ya exista</string>
     <string name="error_new_folder">No se pudo crear la carpeta — es posible que el nombre ya exista</string>
-    <string name="sort_title">Orden y vista</string>
+    <string name="sort_title">Ordenar y filtrar</string>
     <string name="sort_name">Nombre</string>
     <string name="sort_date">Fecha de modificación</string>
     <string name="sort_size">Tamaño</string>
@@ -904,5 +904,43 @@
     <plurals name="sync_conflicts">
         <item quantity="one">%d conflicto</item>
         <item quantity="other">%d conflictos</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Carpetas recientes</string>
+    <string name="viewer_text_preview">Vista de lectura</string>
+    <string name="viewer_text_edit">Editar texto</string>
+    <string name="viewer_doc_slide">Diapositiva %1$d</string>
+    <string name="viewer_doc_note">Solo texto y tablas. Ábrelo en otra aplicación para ver las imágenes y el diseño.</string>
+    <string name="viewer_doc_empty">Este archivo no contiene texto</string>
+    <string name="viewer_doc_error">No se pudo abrir el documento</string>
+    <string name="filter_title">Filtro</string>
+    <string name="filter_clear">Borrar</string>
+    <string name="filter_extension">Extensión</string>
+    <string name="filter_active">Filtro activo: se muestran %1$d de %2$d</string>
+    <string name="tool_review_files">Revisar archivos</string>
+    <string name="filter_active_selected">%1$d de %2$d seleccionados</string>
+    <string name="media_all">Todo</string>
+    <string name="media_received">Recibidos</string>
+    <string name="media_sent">Enviados</string>
+    <string name="video_seek">Posición en el vídeo</string>
+    <string name="video_speed">Velocidad de reproducción</string>
+    <string name="video_back_10">Retroceder 10 segundos</string>
+    <string name="video_forward_10">Avanzar 10 segundos</string>
+    <string name="video_background">Seguir reproduciendo el sonido en segundo plano</string>
+    <string name="playlists_title">Listas de reproducción</string>
+    <string name="playlists_empty">Aún no hay listas de reproducción</string>
+    <string name="playlist_new">Nueva lista de reproducción</string>
+    <string name="playlist_create">Crear</string>
+    <string name="playlist_add_to">Añadir a lista de reproducción</string>
+    <string name="playlist_empty">Esta lista está vacía. Añade audios desde el reproductor o el menú de un archivo.</string>
+    <string name="playlist_missing">Archivo no encontrado</string>
+    <string name="playlist_remove">Quitar %1$s de la lista de reproducción</string>
+    <string name="playlist_delete_title">¿Eliminar «%1$s»?</string>
+    <string name="playlist_delete_body">Los archivos de audio se quedan en tu dispositivo.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">Último día</item>
+        <item quantity="many">Últimos %d días</item>
+        <item quantity="other">Últimos %d días</item>
     </plurals>
 </resources>

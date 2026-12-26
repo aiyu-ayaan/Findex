@@ -164,7 +164,7 @@
     <string name="error_invalid_name">பெயர்களில் “/” இருக்கக்கூடாது</string>
     <string name="error_rename">மறுபெயரிட முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
     <string name="error_new_folder">கோப்புறையை உருவாக்க முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
-    <string name="sort_title">வரிசைப்படுத்து &amp; காட்சி</string>
+    <string name="sort_title">வரிசைப்படுத்து &amp; வடிகட்டு</string>
     <string name="sort_name">பெயர்</string>
     <string name="sort_date">மாற்றப்பட்ட தேதி</string>
     <string name="sort_size">அளவு</string>
@@ -904,5 +904,42 @@
     <plurals name="sync_conflicts">
         <item quantity="one">%d முரண்பாடு</item>
         <item quantity="other">%d முரண்பாடுகள்</item>
+    </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">சமீபத்திய கோப்புறைகள்</string>
+    <string name="viewer_text_preview">வாசிப்புக் காட்சி</string>
+    <string name="viewer_text_edit">உரையைத் திருத்து</string>
+    <string name="viewer_doc_slide">ஸ்லைடு %1$d</string>
+    <string name="viewer_doc_note">உரையும் அட்டவணைகளும் மட்டும். படங்களையும் தளவமைப்பையும் பார்க்க வேறு ஆப்ஸில் திறக்கவும்.</string>
+    <string name="viewer_doc_empty">இந்தக் கோப்பில் உரை இல்லை</string>
+    <string name="viewer_doc_error">இந்த ஆவணத்தைத் திறக்க முடியவில்லை</string>
+    <string name="filter_title">வடிகட்டி</string>
+    <string name="filter_clear">அழி</string>
+    <string name="filter_extension">நீட்டிப்பு</string>
+    <string name="filter_active">வடிகட்டி இயக்கத்தில்: %2$d இல் %1$d காட்டப்படுகிறது</string>
+    <string name="tool_review_files">கோப்புகளைப் பார்வையிடு</string>
+    <string name="filter_active_selected">%2$d இல் %1$d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="media_all">அனைத்தும்</string>
+    <string name="media_received">பெற்றவை</string>
+    <string name="media_sent">அனுப்பியவை</string>
+    <string name="video_seek">வீடியோவில் உள்ள இடம்</string>
+    <string name="video_speed">இயக்க வேகம்</string>
+    <string name="video_back_10">10 வினாடிகள் பின்</string>
+    <string name="video_forward_10">10 வினாடிகள் முன்</string>
+    <string name="video_background">பின்னணியில் ஒலியைத் தொடர்ந்து இயக்கு</string>
+    <string name="playlists_title">பிளேலிஸ்ட்கள்</string>
+    <string name="playlists_empty">இன்னும் பிளேலிஸ்ட்கள் இல்லை</string>
+    <string name="playlist_new">புதிய பிளேலிஸ்ட்</string>
+    <string name="playlist_create">உருவாக்கு</string>
+    <string name="playlist_add_to">பிளேலிஸ்ட்டில் சேர்</string>
+    <string name="playlist_empty">இந்தப் பிளேலிஸ்ட் காலியாக உள்ளது. பிளேயர் அல்லது கோப்பின் மெனுவிலிருந்து ஆடியோ கோப்புகளைச் சேர்க்கவும்.</string>
+    <string name="playlist_missing">கோப்பு கிடைக்கவில்லை</string>
+    <string name="playlist_remove">பிளேலிஸ்ட்டிலிருந்து %1$s ஐ அகற்று</string>
+    <string name="playlist_delete_title">“%1$s” ஐ நீக்கவா?</string>
+    <string name="playlist_delete_body">ஆடியோ கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">கடந்த ஒரு நாள்</item>
+        <item quantity="other">கடந்த %d நாட்கள்</item>
     </plurals>
 </resources>
