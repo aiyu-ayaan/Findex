@@ -41,6 +41,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
+import com.aiyu.findex.core.analytics.Track
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.OperationResult
 import coil3.compose.setSingletonImageLoaderFactory
@@ -223,6 +224,10 @@ fun FindexApp(
 @Composable
 private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
     val navController = rememberNavController()
+    // Which screens are used. Dwell drops it without consent.
+    LaunchedEffect(navController) {
+        navController.currentBackStackEntryFlow.collect { entry -> entry.destination.route?.let(Track::screen) }
+    }
     val drawerState = rememberPushDrawerState()
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
