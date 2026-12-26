@@ -1,5 +1,6 @@
 package com.aiyu.findex.ui.about
 
+import androidx.core.content.pm.PackageInfoCompat
 import android.content.Intent
 import android.net.Uri
 import androidx.annotation.StringRes
@@ -86,7 +87,7 @@ fun AboutScreen(onBack: () -> Unit, onOpenAcknowledgements: () -> Unit) {
     val open = rememberOpenUrl()
     val info = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull() }
     val version = info?.versionName.orEmpty()
-    val build = info?.longVersionCode ?: 0L
+    val build = info?.let(PackageInfoCompat::getLongVersionCode) ?: 0L
 
     AboutScaffold(R.string.about_title, onBack) {
         item { SectionHeader(stringResource(R.string.about_section_app)) }

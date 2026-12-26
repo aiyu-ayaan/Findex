@@ -64,7 +64,7 @@ fun RecentChangesScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val today = androidx.compose.runtime.remember { LocalDate.now() }
-    val grouped = state.items.groupBy { LocalDate.ofInstant(java.time.Instant.ofEpochMilli(it.lastModified), ZoneId.systemDefault()) }.toSortedMap(compareByDescending { it })
+    val grouped = state.items.groupBy { java.time.Instant.ofEpochMilli(it.lastModified).atZone(ZoneId.systemDefault()).toLocalDate() }.toSortedMap(compareByDescending { it })
 
     Scaffold(
         topBar = {

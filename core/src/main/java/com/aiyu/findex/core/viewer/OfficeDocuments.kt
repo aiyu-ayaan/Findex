@@ -1,5 +1,6 @@
 package com.aiyu.findex.core.viewer
 
+import com.aiyu.findex.core.util.readUpTo
 import com.aiyu.findex.core.util.secureSaxFactory
 import org.xml.sax.Attributes
 import org.xml.sax.InputSource
@@ -35,7 +36,7 @@ object OfficeDocuments {
         if (LegacyOffice.isImage(id)) LegacyOffice.imageBytes(file, id, MAX_IMAGE_BYTES)
         else ZipFile(file).use { zip ->
             zip.getEntry(id)?.let { entry ->
-                zip.getInputStream(entry).use { it.readNBytes(MAX_IMAGE_BYTES + 1) }.takeIf { it.size <= MAX_IMAGE_BYTES }
+                zip.getInputStream(entry).use { it.readUpTo(MAX_IMAGE_BYTES + 1) }.takeIf { it.size <= MAX_IMAGE_BYTES }
             }
         }
     }.getOrNull()
@@ -65,7 +66,7 @@ object OfficeDocuments {
     }
 
     private fun isCompound(file: File) =
-        file.inputStream().use { it.readNBytes(CompoundFile.MAGIC.size) }.contentEquals(CompoundFile.MAGIC)
+        file.inputStream().use { it.readUpTo(CompoundFile.MAGIC.size) }.contentEquals(CompoundFile.MAGIC)
 
     // region XML
 
@@ -427,7 +428,7 @@ object OfficeDocuments {
         if (serial < 0 || serial > 2_958_466) return number(serial.toString())
         val seconds = Math.round((serial % 1) * 86_400)
         val days = serial.toLong()
-        if (days == 0L && !since1904) return LocalDate.EPOCH.atStartOfDay().plusSeconds(seconds).toLocalTime().toString()
+        if (days == 0L && !since1904) return LocalDate.ofEpochDay(0).atStartOfDay().plusSeconds(seconds).toLocalTime().toString()
         // Excel counts a 29 February 1900 that never was; from March 1900 on, this start day makes up for it.
         val start = if (since1904) LocalDate.of(1904, 1, 1) else if (days < 60) LocalDate.of(1899, 12, 31) else LocalDate.of(1899, 12, 30)
         val time: LocalDateTime = start.plusDays(days).atStartOfDay().plusSeconds(seconds)
