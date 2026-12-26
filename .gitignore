@@ -20,6 +20,9 @@ local.properties
 .DS_Store
 Thumbs.db
 
+# Dwell connect file (server address and app key); CI writes it from the DWELL_SERVICES_JSON secret
+dwell-services.json
+
 # Release signing
 keystore.properties
 *.jks

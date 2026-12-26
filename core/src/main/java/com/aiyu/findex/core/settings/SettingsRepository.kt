@@ -41,6 +41,7 @@ class SettingsRepository @Inject constructor(
         val dismissedUpdateVersion = stringPreferencesKey("dismissed_update_version")
         val storageHistory = booleanPreferencesKey("storage_history")
         val textWrap = booleanPreferencesKey("text_wrap")
+        val analytics = booleanPreferencesKey("analytics")
         val builtInViewers = booleanPreferencesKey("built_in_viewers")
         val cleanupReminder = booleanPreferencesKey("cleanup_reminder")
         val vaultAutoLockMinutes = intPreferencesKey("vault_auto_lock_minutes")
@@ -61,6 +62,7 @@ class SettingsRepository @Inject constructor(
             updateChannel = p[Keys.updateChannel]?.let { n -> UpdateChannel.entries.firstOrNull { it.name == n } },
             storageHistory = p[Keys.storageHistory] ?: true,
             textWrap = p[Keys.textWrap] ?: true,
+            analytics = p[Keys.analytics] ?: true,
             builtInViewers = p[Keys.builtInViewers] ?: true,
             cleanupReminder = p[Keys.cleanupReminder] ?: false,
             vaultAutoLockMinutes = p[Keys.vaultAutoLockMinutes] ?: 1,
@@ -87,6 +89,7 @@ class SettingsRepository @Inject constructor(
         if (version == null) it.remove(Keys.dismissedUpdateVersion) else it[Keys.dismissedUpdateVersion] = version
     }
     suspend fun setStorageHistory(enabled: Boolean) = edit { it[Keys.storageHistory] = enabled }
+    suspend fun setAnalytics(enabled: Boolean) = edit { it[Keys.analytics] = enabled }
     suspend fun setTextWrap(enabled: Boolean) = edit { it[Keys.textWrap] = enabled }
     suspend fun setBuiltInViewers(enabled: Boolean) = edit { it[Keys.builtInViewers] = enabled }
     suspend fun setCleanupReminder(enabled: Boolean) = edit { it[Keys.cleanupReminder] = enabled }

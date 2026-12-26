@@ -39,6 +39,8 @@ data class AppSettings(
     val cleanupReminder: Boolean = false,
     /** Daily storage snapshots for the growth graph. */
     val storageHistory: Boolean = true,
+    /** Usage statistics through Dwell; feedback is sent only when the user writes it. */
+    val analytics: Boolean = true,
     /** Open photos, videos, PDF, text and audio in Findex's own viewers; off uses the default app. */
     val builtInViewers: Boolean = true,
     /** Soft wrap in the text viewer. */

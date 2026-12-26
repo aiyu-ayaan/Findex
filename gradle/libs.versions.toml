@@ -34,7 +34,14 @@ profileinstaller = "1.4.1"
 uiautomator = "2.4.0"
 work = "2.10.1"
 
+# Usage statistics and feedback, sent to the developer's own server.
+dwell = "0.1.0-alpha.2"
+
 [libraries]
+dwell = { group = "io.github.aiyu-ayaan", name = "dwell", version.ref = "dwell" }
+dwell-feedback = { group = "io.github.aiyu-ayaan", name = "dwell-feedback", version.ref = "dwell" }
+# Dwell is built with Kotlin 2.5; Dagger reads metadata only up to the version of this library.
+kotlin-metadata-jvm = { group = "org.jetbrains.kotlin", name = "kotlin-metadata-jvm", version = "2.5.0" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
 androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
