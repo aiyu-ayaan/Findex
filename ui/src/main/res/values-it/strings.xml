@@ -945,7 +945,7 @@
     </plurals>
 
     <!-- Date added and app sizes -->
-    <string name="sort_date_added">Data di aggiunta</string>
+    <string name="sort_date_added">Data di scatto o aggiunta</string>
     <string name="analyzer_apps">App</string>
     <string name="analyzer_apps_access">Per vedere quanto spazio occupa ogni app, consenti a Findex l\'accesso ai dati di utilizzo.</string>
     <string name="analyzer_apps_allow">Consenti accesso</string>

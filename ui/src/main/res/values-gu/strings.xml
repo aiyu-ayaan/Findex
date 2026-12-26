@@ -944,7 +944,7 @@
     </plurals>
 
     <!-- Date added and app sizes -->
-    <string name="sort_date_added">ઉમેર્યાની તારીખ</string>
+    <string name="sort_date_added">લીધાની કે ઉમેર્યાની તારીખ</string>
     <string name="analyzer_apps">ઍપ</string>
     <string name="analyzer_apps_access">દરેક ઍપ કેટલી જગ્યા લે છે તે જોવા Findex ને વપરાશ ઍક્સેસ આપો.</string>
     <string name="analyzer_apps_allow">ઍક્સેસ આપો</string>

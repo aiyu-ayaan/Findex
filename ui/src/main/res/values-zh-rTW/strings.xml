@@ -920,7 +920,7 @@
     </plurals>
 
     <!-- Date added and app sizes -->
-    <string name="sort_date_added">新增日期</string>
+    <string name="sort_date_added">拍攝或新增日期</string>
     <string name="analyzer_apps">應用程式</string>
     <string name="analyzer_apps_access">如要查看每個應用程式占用的空間，請授予 Findex 使用情況存取權。</string>
     <string name="analyzer_apps_allow">授予存取權</string>

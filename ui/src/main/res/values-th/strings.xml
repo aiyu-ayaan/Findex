@@ -923,7 +923,7 @@
     </plurals>
 
     <!-- Date added and app sizes -->
-    <string name="sort_date_added">วันที่เพิ่ม</string>
+    <string name="sort_date_added">วันที่ถ่ายหรือเพิ่ม</string>
     <string name="analyzer_apps">แอป</string>
     <string name="analyzer_apps_access">หากต้องการดูว่าแต่ละแอปใช้พื้นที่เท่าใด ให้อนุญาต Findex เข้าถึงข้อมูลการใช้งาน</string>
     <string name="analyzer_apps_allow">อนุญาตการเข้าถึง</string>

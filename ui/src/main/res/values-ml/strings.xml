@@ -943,7 +943,7 @@
     </plurals>
 
     <!-- Date added and app sizes -->
-    <string name="sort_date_added">ചേർത്ത തീയതി</string>
+    <string name="sort_date_added">എടുത്ത അല്ലെങ്കിൽ ചേർത്ത തീയതി</string>
     <string name="analyzer_apps">ആപ്പുകൾ</string>
     <string name="analyzer_apps_access">ഓരോ ആപ്പും എത്ര ഇടം എടുക്കുന്നു എന്ന് കാണാൻ Findex-ന് ഉപയോഗ ആക്സസ് നൽകുക.</string>
     <string name="analyzer_apps_allow">ആക്സസ് നൽകുക</string>

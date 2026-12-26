@@ -944,7 +944,7 @@
     </plurals>
 
     <!-- Date added and app sizes -->
-    <string name="sort_date_added">যোগ করার তারিখ</string>
+    <string name="sort_date_added">তোলা বা যোগ করার তারিখ</string>
     <string name="analyzer_apps">অ্যাপ</string>
     <string name="analyzer_apps_access">প্রতিটি অ্যাপ কত জায়গা নেয় তা দেখতে Findex-কে ব্যবহারের অ্যাক্সেস দিন।</string>
     <string name="analyzer_apps_allow">অ্যাক্সেস দিন</string>

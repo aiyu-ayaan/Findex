@@ -19,7 +19,7 @@ data class StorageItem(
     val extension: String = "",
     val mimeType: String? = null,
     val itemCount: Int = 0,
-    /** When MediaStore first saw the file; 0 when it isn't indexed (network, hidden). Android keeps no creation date. */
+    /** When a photo or video was taken, else when MediaStore first saw the file; 0 when it isn't indexed. Android keeps no creation date. */
     val added: Long = 0L
 ) {
     val addedOrModified: Long get() = if (added > 0) added else lastModified
