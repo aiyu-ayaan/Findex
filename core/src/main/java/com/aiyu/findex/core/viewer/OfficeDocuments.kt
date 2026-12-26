@@ -19,7 +19,7 @@ import java.util.zip.ZipFile
  * shortcut: pictures in reading order and charts as tables, but no page layout or formulas; use a rendering engine when the preview must look like the original.
  */
 object OfficeDocuments {
-    val EXTENSIONS = setOf("docx", "xlsx", "pptx")
+    val EXTENSIONS = setOf("docx", "xlsx", "pptx", "doc", "xls", "ppt")
 
     private const val MAX_BLOCKS = 20_000
     private const val MAX_ROWS = 5_000
@@ -32,7 +32,8 @@ object OfficeDocuments {
 
     /** The bytes behind a [DocBlock.Image]; null when missing or too large to show. */
     fun imageBytes(file: File, id: String): ByteArray? = runCatching {
-        ZipFile(file).use { zip ->
+        if (LegacyOffice.isImage(id)) LegacyOffice.imageBytes(file, id, MAX_IMAGE_BYTES)
+        else ZipFile(file).use { zip ->
             zip.getEntry(id)?.let { entry ->
                 zip.getInputStream(entry).use { it.readNBytes(MAX_IMAGE_BYTES + 1) }.takeIf { it.size <= MAX_IMAGE_BYTES }
             }
@@ -44,8 +45,15 @@ object OfficeDocuments {
 
     @Throws(IOException::class)
     fun parse(file: File, extension: String = file.extension): ParsedDocument = try {
-        ZipFile(file).use { zip ->
-            when (extension.lowercase()) {
+        if (isCompound(file)) LegacyOffice.parse(file) else ZipFile(file).use { zip ->
+            // A name says little: an old extension is often on a new file.
+            val kind = when {
+                zip.getEntry("word/document.xml") != null -> "docx"
+                zip.getEntry("xl/workbook.xml") != null -> "xlsx"
+                zip.getEntry("ppt/presentation.xml") != null -> "pptx"
+                else -> extension.lowercase()
+            }
+            when (kind) {
                 "docx" -> text(zip, listOf("word/document.xml"), slides = false)
                 "pptx" -> text(zip, parts(zip, "ppt/presentation.xml", "sldId").map { it.second }, slides = true)
                 "xlsx" -> workbook(zip)
@@ -55,6 +63,9 @@ object OfficeDocuments {
     } catch (e: SAXException) {
         throw IOException(e)
     }
+
+    private fun isCompound(file: File) =
+        file.inputStream().use { it.readNBytes(CompoundFile.MAGIC.size) }.contentEquals(CompoundFile.MAGIC)
 
     // region XML
 
