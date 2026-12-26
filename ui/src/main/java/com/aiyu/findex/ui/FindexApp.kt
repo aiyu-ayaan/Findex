@@ -1,5 +1,14 @@
 package com.aiyu.findex.ui
 
+import io.github.aiyuayaan.dwell.FeedbackKind
+import io.github.aiyuayaan.dwell.feedback.DwellFeedbackDialog
+import io.github.aiyuayaan.dwell.feedback.FeedbackOptions
+import io.github.aiyuayaan.dwell.feedback.FeedbackTexts
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.aiyu.findex.ui.R
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -208,7 +217,14 @@ fun FindexApp(
                     onInstall = viewModel::installUpdate,
                     onDismiss = viewModel::dismissUpdate
                 )
-                FindexNavigation(onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
+                // Counted once for each launch, not again after a rotation.
+                var counted by rememberSaveable { mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    if (!counted && current.onboardingDone) viewModel.countOpen()
+                    counted = true
+                }
+                val askRating by viewModel.askRating.collectAsStateWithLifecycle()
+                FindexNavigation(askRating = askRating, onRatingAsked = viewModel::ratingAsked, onRated = viewModel::rated, onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
                 SnackbarHost(
                     hostState = snackbarHostState,
                     modifier = Modifier
@@ -222,7 +238,7 @@ fun FindexApp(
 }
 
 @Composable
-private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
+private fun FindexNavigation(askRating: Boolean, onRatingAsked: () -> Unit, onRated: () -> Unit, onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
     val navController = rememberNavController()
     // Which screens are used. Dwell drops it without consent.
     LaunchedEffect(navController) {
@@ -232,6 +248,15 @@ private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val onHome = backStackEntry?.destination?.hasRoute(HomeRoute::class) == true
+    // Only on Home, so it never lands on top of a file being viewed.
+    if (askRating && onHome) {
+        DwellFeedbackDialog(
+            onDismiss = onRatingAsked,
+            onSent = { draft -> if (draft.kind == FeedbackKind.RATING) onRated() },
+            options = FeedbackOptions(kind = FeedbackKind.RATING),
+            texts = FeedbackTexts.defaults().copy(title = stringResource(R.string.rate_title)),
+        )
+    }
     // Onboarding is the only place permissions are asked: storage is required, notifications once.
     val startDestination: Any = remember {
         val context = navController.context

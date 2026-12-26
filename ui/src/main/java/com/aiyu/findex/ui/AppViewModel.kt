@@ -1,5 +1,7 @@
 package com.aiyu.findex.ui
 
+import com.aiyu.findex.core.analytics.shouldAskRating
+import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aiyu.findex.core.history.StorageHistoryScheduler
@@ -90,6 +92,27 @@ class AppViewModel @Inject constructor(
                 .distinctUntilChanged()
                 .collect { enabled -> cleanupReminderScheduler.sync(enabled) }
         }
+    }
+
+    /** True on a launch where it is time to ask for a rating. */
+    private val _askRating = MutableStateFlow(false)
+    val askRating: StateFlow<Boolean> = _askRating
+
+    fun countOpen() {
+        viewModelScope.launch {
+            val now = System.currentTimeMillis()
+            settingsRepository.countOpen(now)
+            _askRating.value = settingsRepository.settings.first().shouldAskRating(now)
+        }
+    }
+
+    fun ratingAsked() {
+        _askRating.value = false
+        viewModelScope.launch { settingsRepository.ratingAsked(System.currentTimeMillis()) }
+    }
+
+    fun rated() {
+        viewModelScope.launch { settingsRepository.setRated() }
     }
 
     fun canInstall() = updates.canInstall()

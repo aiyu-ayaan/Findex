@@ -2,6 +2,7 @@ package com.aiyu.findex.core.settings
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -42,6 +43,10 @@ class SettingsRepository @Inject constructor(
         val storageHistory = booleanPreferencesKey("storage_history")
         val textWrap = booleanPreferencesKey("text_wrap")
         val analytics = booleanPreferencesKey("analytics")
+        val ratingSince = longPreferencesKey("rating_since")
+        val opens = intPreferencesKey("opens")
+        val ratingAsks = intPreferencesKey("rating_asks")
+        val rated = booleanPreferencesKey("rated")
         val builtInViewers = booleanPreferencesKey("built_in_viewers")
         val cleanupReminder = booleanPreferencesKey("cleanup_reminder")
         val vaultAutoLockMinutes = intPreferencesKey("vault_auto_lock_minutes")
@@ -63,6 +68,10 @@ class SettingsRepository @Inject constructor(
             storageHistory = p[Keys.storageHistory] ?: true,
             textWrap = p[Keys.textWrap] ?: true,
             analytics = p[Keys.analytics] ?: true,
+            ratingSince = p[Keys.ratingSince] ?: 0,
+            opens = p[Keys.opens] ?: 0,
+            ratingAsks = p[Keys.ratingAsks] ?: 0,
+            rated = p[Keys.rated] ?: false,
             builtInViewers = p[Keys.builtInViewers] ?: true,
             cleanupReminder = p[Keys.cleanupReminder] ?: false,
             vaultAutoLockMinutes = p[Keys.vaultAutoLockMinutes] ?: 1,
@@ -89,6 +98,17 @@ class SettingsRepository @Inject constructor(
         if (version == null) it.remove(Keys.dismissedUpdateVersion) else it[Keys.dismissedUpdateVersion] = version
     }
     suspend fun setStorageHistory(enabled: Boolean) = edit { it[Keys.storageHistory] = enabled }
+    suspend fun countOpen(now: Long) = edit {
+        if (it[Keys.ratingSince] == null) it[Keys.ratingSince] = now
+        it[Keys.opens] = (it[Keys.opens] ?: 0) + 1
+    }
+    /** The dialog was shown and closed: the wait for the next ask starts again. */
+    suspend fun ratingAsked(now: Long) = edit {
+        it[Keys.ratingAsks] = (it[Keys.ratingAsks] ?: 0) + 1
+        it[Keys.ratingSince] = now
+        it[Keys.opens] = 0
+    }
+    suspend fun setRated() = edit { it[Keys.rated] = true }
     suspend fun setAnalytics(enabled: Boolean) = edit { it[Keys.analytics] = enabled }
     suspend fun setTextWrap(enabled: Boolean) = edit { it[Keys.textWrap] = enabled }
     suspend fun setBuiltInViewers(enabled: Boolean) = edit { it[Keys.builtInViewers] = enabled }

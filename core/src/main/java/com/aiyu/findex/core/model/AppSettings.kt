@@ -41,6 +41,11 @@ data class AppSettings(
     val storageHistory: Boolean = true,
     /** Usage statistics through Dwell; feedback is sent only when the user writes it. */
     val analytics: Boolean = true,
+    /** When to ask for a rating: time and launches since the first open or the last ask. */
+    val ratingSince: Long = 0,
+    val opens: Int = 0,
+    val ratingAsks: Int = 0,
+    val rated: Boolean = false,
     /** Open photos, videos, PDF, text and audio in Findex's own viewers; off uses the default app. */
     val builtInViewers: Boolean = true,
     /** Soft wrap in the text viewer. */

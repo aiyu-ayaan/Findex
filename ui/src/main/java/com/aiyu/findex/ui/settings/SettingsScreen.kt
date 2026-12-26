@@ -5,6 +5,7 @@ import androidx.compose.material.icons.rounded.Feedback
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import io.github.aiyuayaan.dwell.FeedbackKind
 import io.github.aiyuayaan.dwell.feedback.DwellFeedbackDialog
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
@@ -91,6 +92,7 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
     fun setGrid(on: Boolean) = viewModelScope.launch { repo.setGridView(on) }
     fun setBuiltInViewers(on: Boolean) = viewModelScope.launch { repo.setBuiltInViewers(on) }
     fun setCleanupReminder(on: Boolean) = viewModelScope.launch { repo.setCleanupReminder(on) }
+    fun rated() = viewModelScope.launch { repo.setRated() }
     fun setAnalytics(on: Boolean) = viewModelScope.launch { repo.setAnalytics(on) }
 }
 
@@ -108,7 +110,13 @@ fun SettingsScreen(
     val appearanceCount = if (dynamicSupported) 4 else 3
     val currentLanguage = AppLocale.current(LocalContext.current)
     var feedback by rememberSaveable { mutableStateOf(false) }
-    if (feedback) DwellFeedbackDialog(onDismiss = { feedback = false })
+    if (feedback) {
+        DwellFeedbackDialog(
+            onDismiss = { feedback = false },
+            // A rating given here ends the asking.
+            onSent = { draft -> if (draft.kind == FeedbackKind.RATING) viewModel.rated() },
+        )
+    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
