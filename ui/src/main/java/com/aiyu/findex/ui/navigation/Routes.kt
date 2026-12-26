@@ -37,6 +37,8 @@ import kotlinx.serialization.Serializable
 @Serializable data class ImageCompressRoute(val token: String)
 @Serializable data class TextViewerRoute(val path: String)
 @Serializable data class PdfViewerRoute(val path: String)
+/** Word, Excel and PowerPoint files, read only. */
+@Serializable data class DocumentViewerRoute(val path: String)
 /** Plays [path] with its folder, or playlist [playlistId] when set, as the queue. Neither: shows what is already playing. */
 @Serializable data class AudioPlayerRoute(val path: String? = null, val playlistId: Long = 0)
 @Serializable object PlaylistsRoute

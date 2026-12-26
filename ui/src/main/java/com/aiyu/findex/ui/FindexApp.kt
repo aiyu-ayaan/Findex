@@ -117,6 +117,7 @@ import com.aiyu.findex.ui.navigation.FavoritesRoute
 import com.aiyu.findex.ui.navigation.ImageCompressRoute
 import com.aiyu.findex.ui.navigation.LargeFilesRoute
 import com.aiyu.findex.ui.navigation.LaunchRequests
+import com.aiyu.findex.ui.navigation.DocumentViewerRoute
 import com.aiyu.findex.ui.navigation.PdfViewerRoute
 import com.aiyu.findex.ui.navigation.PlaylistRoute
 import com.aiyu.findex.ui.navigation.PlaylistsRoute
@@ -391,6 +392,7 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     dialog<ImageCompressRoute> { ImageCompressDialog(onDismiss = back) }
     composable<TextViewerRoute> { TextViewerScreen(onBack = back) }
     composable<PdfViewerRoute> { PdfViewerScreen(onBack = back) }
+    composable<DocumentViewerRoute> { com.aiyu.findex.ui.viewer.DocumentViewerScreen(onBack = back) }
     composable<PlaylistsRoute> { PlaylistsScreen(onBack = back, onOpen = { navController.navigate(PlaylistRoute(it)) }) }
     composable<PlaylistRoute> { PlaylistScreen(onBack = back, onPlay = { id, path -> navController.navigate(AudioPlayerRoute(path, id)) }) }
     composable<AudioPlayerRoute> { AudioPlayerScreen(onBack = back) }
