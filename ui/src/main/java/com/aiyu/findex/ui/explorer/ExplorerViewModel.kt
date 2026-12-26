@@ -11,6 +11,7 @@ import com.aiyu.findex.core.model.ArchiveFormat
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.OperationResult
 import com.aiyu.findex.core.model.SortSpec
+import com.aiyu.findex.core.model.SortBy
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.core.model.sortedBy
 import com.aiyu.findex.core.operation.FileClipboard
@@ -209,7 +210,8 @@ class ExplorerViewModel @Inject constructor(
     fun load(showLoading: Boolean = true) {
         val tab = _uiState.value.tab ?: return
         val settings = _uiState.value.settings
-        val key = "${tab.path}|${settings.showHidden}|${settings.sort}"
+        val withAdded = _uiState.value.needsDateAdded
+        val key = "${tab.path}|${settings.showHidden}|${settings.sort}|$withAdded"
         loadJob?.cancel()
         listingCache[key]?.let { cached -> publish(tab.path, cached) }
         loadJob = viewModelScope.launch {
@@ -219,7 +221,7 @@ class ExplorerViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoading = true) }
             } else null
             val items = try {
-                storageRepository.getFilesInDirectory(tab.path, settings.showHidden).sortedBy(settings.sort)
+                storageRepository.getFilesInDirectory(tab.path, settings.showHidden, withAdded).sortedBy(settings.sort)
             } catch (e: NetworkException) {
                 spinner?.cancel()
                 _uiState.update { it.copy(isLoading = false) }
@@ -238,7 +240,14 @@ class ExplorerViewModel @Inject constructor(
         return copy(items = visible, selection = selection.keepVisible(visible))
     }
 
-    fun setFilter(filter: FileFilter) = _uiState.update { it.copy(filter = filter).refiltered() }
+    private val ExplorerUiState.needsDateAdded: Boolean get() = settings.sort.by == SortBy.ADDED || filter.addedWithinDays != null
+
+    fun setFilter(filter: FileFilter) {
+        val had = _uiState.value.needsDateAdded
+        _uiState.update { it.copy(filter = filter).refiltered() }
+        // The listing was read without dates added; read it again with them.
+        if (!had && _uiState.value.needsDateAdded) load(showLoading = false)
+    }
 
     private fun publish(path: String, items: List<StorageItem>) {
         _uiState.update { state ->

@@ -151,7 +151,8 @@ class AnalyzerViewModel @Inject constructor(
     fun refreshApps() {
         val access = appSizes.hasAccess()
         _uiState.update { it.copy(appAccess = access, appBytes = it.appBytes.takeIf { access }) }
-        if (!access || _uiState.value.appBytes != null || appJob?.isActive == true) return
+        // Scanned again each time: the user may just have cleared or removed an app. The old total stays meanwhile.
+        if (!access || appJob?.isActive == true) return
         appJob = viewModelScope.launch {
             val total = appSizes.scan().sumOf { it.bytes }
             _uiState.update { it.copy(appBytes = total) }

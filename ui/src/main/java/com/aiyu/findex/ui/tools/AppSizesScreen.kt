@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import coil3.compose.AsyncImage
@@ -41,17 +42,25 @@ import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.util.formatSize
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
-class AppSizesViewModel @Inject constructor(scanner: AppSizeScanner) : ViewModel() {
-    val apps: StateFlow<List<AppSize>?> = flow<List<AppSize>?> { emit(scanner.scan()) }
-        .stateIn(viewModelScope, SharingStarted.Lazily, null)
+class AppSizesViewModel @Inject constructor(private val scanner: AppSizeScanner) : ViewModel() {
+    private val _apps = MutableStateFlow<List<AppSize>?>(null)
+    val apps: StateFlow<List<AppSize>?> = _apps.asStateFlow()
+    private var job: Job? = null
+
+    /** On every return to the screen; the old list stays until the new one is ready. */
+    fun refresh() {
+        if (job?.isActive == true) return
+        job = viewModelScope.launch { _apps.value = scanner.scan() }
+    }
 }
 
 /** Apps by size; a tap opens the system page where one can be cleared or uninstalled. */
@@ -60,6 +69,10 @@ class AppSizesViewModel @Inject constructor(scanner: AppSizeScanner) : ViewModel
 fun AppSizesScreen(onBack: () -> Unit, viewModel: AppSizesViewModel = hiltViewModel()) {
     val apps by viewModel.apps.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    LifecycleResumeEffect(Unit) {
+        viewModel.refresh()
+        onPauseOrDispose {}
+    }
     Scaffold(
         topBar = {
             TopAppBar(

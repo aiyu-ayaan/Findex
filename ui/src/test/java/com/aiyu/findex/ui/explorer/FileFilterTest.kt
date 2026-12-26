@@ -34,4 +34,13 @@ class FileFilterTest {
     @Test fun commonExtensionsKeepPickedOnes() {
         assertEquals(listOf("pdf", "zip"), items.commonExtensions(picked = setOf("zip"), max = 1))
     }
+
+    @Test fun dateAddedFallsBackToModified() {
+        val day = 86_400_000L
+        val now = 100 * day
+        val old = StorageItem("/a", "a", lastModified = 1, added = now - day / 2)
+        val plain = StorageItem("/b", "b", lastModified = now - day / 2)
+        val stale = StorageItem("/c", "c", lastModified = now, added = 1)
+        assertEquals(listOf(old, plain), listOf(old, plain, stale).filteredBy(FileFilter(addedWithinDays = 1), keepFolders = false, now = now))
+    }
 }

@@ -83,14 +83,14 @@ class StorageRepositoryImpl @Inject constructor(
         emit(drives.sortedByDescending { it.isPrimary })
     }.flowOn(Dispatchers.IO)
 
-    override suspend fun getFilesInDirectory(directoryPath: String, showHidden: Boolean): List<StorageItem> =
+    override suspend fun getFilesInDirectory(directoryPath: String, showHidden: Boolean, withAdded: Boolean): List<StorageItem> =
         withContext(Dispatchers.IO) {
             // Network shares open in normal tabs; their listing comes from SMB. Throws NetworkException.
             SmbPath.parse(directoryPath)?.let { (id, inner) ->
                 return@withContext smb.list(id, inner).filter { showHidden || !it.isHidden }
             }
             val files = File(directoryPath).listFiles() ?: return@withContext emptyList()
-            val added = datesAdded(directoryPath, deep = false)
+            val added = if (withAdded) datesAdded(directoryPath, deep = false) else emptyMap()
             files.asSequence()
                 .filter { showHidden || !it.isHidden }
                 .map { it.toStorageItem().copy(added = added[it.absolutePath] ?: 0L) }
@@ -102,13 +102,14 @@ class StorageRepositoryImpl @Inject constructor(
         val prefix = directory.trimEnd('/').replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "/"
         val data = MediaStore.MediaColumns.DATA
         val dates = HashMap<String, Long>()
-        context.contentResolver.query(
+        // Only a nicety: a provider that refuses or fails leaves the modified date in its place.
+        runCatching { context.contentResolver.query(
             MediaStore.Files.getContentUri("external"),
             arrayOf(data, MediaStore.MediaColumns.DATE_ADDED),
             "$data LIKE ? ESCAPE '\\'" + if (deep) "" else " AND $data NOT LIKE ? ESCAPE '\\'",
             if (deep) arrayOf("$prefix%") else arrayOf("$prefix%", "$prefix%/%"),
             null
-        )?.use { c -> while (c.moveToNext()) c.getString(0)?.let { dates[it] = c.getLong(1) * 1000 } }
+        )?.use { c -> while (c.moveToNext()) c.getString(0)?.let { dates[it] = c.getLong(1) * 1000 } } }
         return dates
     }
 

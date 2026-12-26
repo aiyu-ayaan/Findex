@@ -8,7 +8,8 @@ import kotlinx.coroutines.flow.Flow
 
 interface StorageRepository {
     fun getStorageDrives(): Flow<List<StorageDrive>>
-    suspend fun getFilesInDirectory(directoryPath: String, showHidden: Boolean = false): List<StorageItem>
+    /** [withAdded] also fills "date added", at the cost of a MediaStore query. */
+    suspend fun getFilesInDirectory(directoryPath: String, showHidden: Boolean = false, withAdded: Boolean = false): List<StorageItem>
     suspend fun getItem(path: String): StorageItem?
 
     /** Files of a category from MediaStore, newest first. */
