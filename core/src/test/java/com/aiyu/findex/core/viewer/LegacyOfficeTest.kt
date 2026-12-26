@@ -51,6 +51,14 @@ class LegacyOfficeTest {
         assertEquals(listOf(1988, null), pictureSizes(file("media.ppt")))
     }
 
+    @Test fun aWrongPieceCountIsAnError() {
+        val bytes = file("doc.doc").readBytes()
+        // The piece table: tag 2, its length, then a first position of 0.
+        val at = (1024 until bytes.size - 9).first { bytes[it] == 2.toByte() && (bytes.i32(it + 1) - 4) % 12 == 0 && bytes.i32(it + 1) in 16..2000 && bytes.i32(it + 5) == 0 }
+        bytes[at + 4] = 0x70
+        assertThrows(IOException::class.java) { OfficeDocuments.parse(temp(bytes)) }
+    }
+
     @Test fun brokenFilesFailCleanly() {
         val whole = file("doc.doc").readBytes()
         assertThrows(IOException::class.java) { OfficeDocuments.parse(temp(whole.copyOf(700))) }

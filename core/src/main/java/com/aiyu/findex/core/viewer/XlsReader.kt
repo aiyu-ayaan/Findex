@@ -6,7 +6,8 @@ import java.nio.charset.Charset
 
 /** The BIFF records of an XLS workbook (MS-XLS). */
 internal class XlsReader(private val cfb: CompoundFile) {
-    private val data = cfb.read(if ("Workbook" in cfb) "Workbook" else "Book")
+    private val stream = if ("Workbook" in cfb) "Workbook" else "Book"
+    private val data = cfb.read(stream)
     private val ansi = Charset.forName("windows-1252")
 
     private class Record(val id: Int, val at: Int, val length: Int)
@@ -75,16 +76,33 @@ internal class XlsReader(private val cfb: CompoundFile) {
         return out
     }
 
-    /** The workbook's picture store, joined from the records it is cut into. */
-    fun drawing(): ByteArray {
-        val out = ByteArrayOutputStream()
+    /** The workbook's picture store is cut into records: where each part is. */
+    private fun drawingParts(): List<Record> {
+        val parts = mutableListOf<Record>()
         var inside = false
         for (r in records(0)) {
             if (r.id == EOF) break
             inside = r.id == DRAWING_GROUP || (inside && r.id == CONTINUE)
-            if (inside) out.write(data, r.at, r.length)
+            if (inside) parts += r
         }
-        return out.toByteArray()
+        return parts
+    }
+
+    private fun pictures(): List<DocBlock> {
+        val parts = drawingParts()
+        val joined = ByteArrayOutputStream().apply { parts.forEach { write(data, it.at, it.length) } }.toByteArray()
+        return OfficeArt.blips(joined).map { offset ->
+            val end = offset + 8L + joined.u32(offset + 4)
+            val pieces = mutableListOf<Pair<Int, Int>>()
+            var start = 0
+            for (part in parts) {
+                val from = maxOf(offset.toLong(), start.toLong())
+                val to = minOf(end, (start + part.length).toLong())
+                if (from < to) pieces += (part.at + (from - start).toInt()) to (to - from).toInt()
+                start += part.length
+            }
+            LegacyOffice.image(stream, pieces)
+        }
     }
 
     fun read(): ParsedDocument {
@@ -178,8 +196,7 @@ internal class XlsReader(private val cfb: CompoundFile) {
             }
             if (rows.isNotEmpty()) blocks += DocBlock.Table(rows)
         }
-        val pictures = drawing()
-        OfficeArt.blips(pictures).forEach { blocks += LegacyOffice.image(LegacyOffice.XLS_DRAWING, it.toLong()) }
+        blocks += pictures()
         return ParsedDocument(blocks, truncated)
     }
 

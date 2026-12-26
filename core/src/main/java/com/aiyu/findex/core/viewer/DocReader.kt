@@ -32,8 +32,9 @@ internal class DocReader(private val cfb: CompoundFile) {
 
         val pieces = pieces(table, part(33))
         val paragraphs = paragraphs(table, part(13))
-        val inline = inlinePictures()
-        var next = 0
+        val locations = pictureLocations(table, part(12))
+        // Pictures too large to hold are left out; the text still shows.
+        val data = if ("Data" in cfb && cfb.size("Data") <= CompoundFile.MAX_STREAM) cfb.read("Data") else ByteArray(0)
 
         val blocks = mutableListOf<DocBlock>()
         val text = StringBuilder()
@@ -94,7 +95,7 @@ internal class DocReader(private val cfb: CompoundFile) {
                         0x0B -> text.append('\n')
                         0x09 -> text.append('\t')
                         0x1E -> text.append('-')
-                        0x01 -> inline.getOrNull(next)?.let { picture(it); next++ }
+                        0x01 -> locations.find(offset)?.let { inlinePicture(data, it.value) }?.let(::picture)
                         else -> if (c.code >= 0x20) text.append(c)
                     }
                 }
@@ -102,8 +103,7 @@ internal class DocReader(private val cfb: CompoundFile) {
         }
         endParagraph(null, false)
         endTable()
-        // What no character stood for, then the pictures floating over the page.
-        blocks += inline.drop(next)
+        // Then the pictures floating over the page.
         val (from, size) = part(50)
         if (size > 0 && from >= 0 && from + size <= table.size) {
             OfficeArt.delayed(table, from, from + size).filter { it in 1 until word.size - 8 }
@@ -119,6 +119,8 @@ internal class DocReader(private val cfb: CompoundFile) {
         while (at + 3 <= end && table.u8(at) == 1) at += 3 + table.u16(at + 1)
         if (at + 5 > end || table.u8(at) != 2) throw IOException("no text table")
         val count = (table.i32(at + 1) - 4) / 12
+        // The number comes from the file: it must fit what is there before anything is made that large.
+        if (count < 0 || count > (end - at - 9) / 12) throw IOException("damaged text table")
         val positions = at + 5
         val descriptors = positions + (count + 1) * 4
         return List(count) { i ->
@@ -131,52 +133,82 @@ internal class DocReader(private val cfb: CompoundFile) {
         }
     }
 
-    /** Paragraph properties by place in the file: the only way to tell a table row's end from an empty cell. */
-    private fun paragraphs(table: ByteArray, plc: Pair<Int, Int>): List<Paragraph> {
+    private class Run(val from: Long, val to: Long, val value: Int)
+
+    /** Each run of a formatting page (FKP): its place in the file, and the entry that describes it. */
+    private fun runs(table: ByteArray, plc: Pair<Int, Int>, entrySize: Int, visit: (Long, Long, Int, Int) -> Unit) {
         val (from, size) = plc
-        if (size < 12 || from < 0 || from + size > table.size) return emptyList()
+        if (size < 12 || from < 0 || from + size > table.size) return
         val count = (size - 4) / 8
-        val found = mutableListOf<Paragraph>()
         for (i in 0 until count) {
             val page = (table.i32(from + (count + 1) * 4 + i * 4) and 0x3FFFFF) * 512L
             if (page < 0 || page + 512 > word.size) continue
             val base = page.toInt()
             val runs = word.u8(base + 511)
             for (run in 0 until runs) {
-                val entry = base + (runs + 1) * 4 + run * 13
-                if (entry + 13 > base + 511) break
-                var at = base + word.u8(entry) * 2
-                var style = 0
-                var inTable = false
-                var rowEnd = false
-                var list = 0
-                var level = 0
-                if (at > base) {
-                    var bytes = word.u8(at) * 2 - 1
-                    at += 1
-                    if (bytes < 0) { bytes = word.u8(at) * 2; at += 1 }
-                    val end = minOf(at + bytes, base + 511)
-                    if (at + 2 <= end) style = word.u16(at)
-                    at += 2
-                    while (at + 3 <= end) {
-                        val sprm = word.u16(at)
-                        at += 2
-                        when (sprm) {
-                            0x2416 -> inTable = word.u8(at) != 0
-                            0x2417 -> rowEnd = word.u8(at) != 0
-                            0x460B -> list = word.u16(at)
-                            0x260A -> level = word.u8(at).coerceAtMost(8)
-                        }
-                        at += when (sprm shr 13) {
-                            0, 1 -> 1
-                            2, 4, 5 -> 2
-                            3 -> 4
-                            7 -> 3
-                            else -> if (sprm == 0xD608) word.u16(at) + 1 else word.u8(at) + 1
-                        }
+                val entry = base + (runs + 1) * 4 + run * entrySize
+                if (entry >= base + 511) break
+                visit(word.u32(base + run * 4), word.u32(base + (run + 1) * 4), base, entry)
+            }
+        }
+    }
+
+    /** The properties in [from, to): each is a code and an operand whose size the code gives. */
+    private fun sprms(from: Int, to: Int, visit: (Int, Int) -> Unit) {
+        var at = from
+        while (at + 3 <= to) {
+            val sprm = word.u16(at)
+            at += 2
+            val size = when (sprm shr 13) {
+                0, 1 -> 1
+                2, 4, 5 -> 2
+                3 -> 4
+                7 -> 3
+                else -> if (sprm == 0xD608) word.u16(at) + 1 else word.u8(at) + 1
+            }
+            if (at + size > to) break
+            visit(sprm, at)
+            at += size
+        }
+    }
+
+    /** Paragraph properties by place in the file: the only way to tell a table row's end from an empty cell. */
+    private fun paragraphs(table: ByteArray, plc: Pair<Int, Int>): List<Paragraph> {
+        val found = mutableListOf<Paragraph>()
+        runs(table, plc, 13) { from, to, base, entry ->
+            var at = base + word.u8(entry) * 2
+            var style = 0
+            var inTable = false
+            var rowEnd = false
+            var list = 0
+            var level = 0
+            if (at > base) {
+                var bytes = word.u8(at) * 2 - 1
+                at += 1
+                if (bytes < 0) { bytes = word.u8(at) * 2; at += 1 }
+                val end = minOf(at + bytes, base + 511)
+                if (at + 2 <= end) style = word.u16(at)
+                sprms(at + 2, end) { sprm, operand ->
+                    when (sprm) {
+                        0x2416 -> inTable = word.u8(operand) != 0
+                        0x2417 -> rowEnd = word.u8(operand) != 0
+                        0x460B -> list = word.u16(operand)
+                        0x260A -> level = word.u8(operand).coerceAtMost(8)
                     }
                 }
-                found += Paragraph(word.u32(base + run * 4), word.u32(base + (run + 1) * 4), style, inTable, rowEnd, list, level)
+            }
+            found += Paragraph(from, to, style, inTable, rowEnd, list, level)
+        }
+        return found.sortedBy { it.from }
+    }
+
+    /** Where in the Data stream the picture of each picture character is. */
+    private fun pictureLocations(table: ByteArray, plc: Pair<Int, Int>): List<Run> {
+        val found = mutableListOf<Run>()
+        runs(table, plc, 1) { from, to, base, entry ->
+            val at = base + word.u8(entry) * 2
+            if (at > base) sprms(at + 1, minOf(at + 1 + word.u8(at), base + 511)) { sprm, operand ->
+                if (sprm == 0x6A03) found += Run(from, to, word.i32(operand))
             }
         }
         return found.sortedBy { it.from }
@@ -188,20 +220,20 @@ internal class DocReader(private val cfb: CompoundFile) {
         return getOrNull(i)?.takeIf { fc < it.to }
     }
 
-    /** The Data stream holds the pictures that sit in the text, one after the other. */
-    private fun inlinePictures(): List<DocBlock> {
-        if ("Data" !in cfb) return emptyList()
-        val data = cfb.read("Data")
-        val found = mutableListOf<DocBlock>()
-        var at = 0
-        while (at + 68 <= data.size) {
-            val length = data.i32(at)
-            val header = data.u16(at + 4)
-            if (length < header || header < 8 || length > data.size - at) break
-            OfficeArt.blips(data, at + header, at + length).firstOrNull()?.let { found += LegacyOffice.image("Data", it.toLong()) }
-            at += length
-        }
-        return found
+    @JvmName("findRun")
+    private fun List<Run>.find(fc: Long): Run? {
+        var i = binarySearch { it.from.compareTo(fc) }
+        if (i < 0) i = -i - 2
+        return getOrNull(i)?.takeIf { fc < it.to }
+    }
+
+    /** A drawn shape has a place in the Data stream too, but no picture there. */
+    private fun inlinePicture(data: ByteArray, at: Int): DocBlock? {
+        if (at < 0 || at + 8 > data.size) return null
+        val length = data.i32(at)
+        val header = data.u16(at + 4)
+        if (header < 8 || length < header || length > data.size - at) return null
+        return OfficeArt.blips(data, at + header, at + length).firstOrNull()?.let { LegacyOffice.image("Data", it.toLong()) }
     }
 
     private companion object {

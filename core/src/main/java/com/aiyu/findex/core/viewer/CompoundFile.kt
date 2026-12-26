@@ -28,6 +28,7 @@ internal class CompoundFile(file: File) : Closeable {
 
     /** Streams of the top level only: embedded objects keep streams with the same names further down. */
     private val entries = HashMap<String, Entry>()
+    private val chains = HashMap<Entry, List<Int>>()
 
     init {
         try {
@@ -87,7 +88,8 @@ internal class CompoundFile(file: File) : Closeable {
 
     private fun read(entry: Entry, offset: Long, wanted: Int): ByteArray {
         val unit = if (entry.mini) MINI else sector
-        val sectors = chain(entry.start, if (entry.mini) miniFat else fat)
+        // A picture cut into many slices asks for the same stream again and again.
+        val sectors = chains.getOrPut(entry) { chain(entry.start, if (entry.mini) miniFat else fat) }
         val total = if (entry.size < 0) sectors.size.toLong() * unit else minOf(entry.size, sectors.size.toLong() * unit)
         if (wanted == MAX_STREAM && total - offset > MAX_STREAM) throw IOException("document too large")
         val end = minOf(total, offset + wanted)

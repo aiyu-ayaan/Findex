@@ -54,8 +54,9 @@ internal class PptReader(private val cfb: CompoundFile) {
                 var type = 0
                 for (r in OfficeArt.records(data, child.start, child.end)) when (r.type) {
                     SLIDE_PERSIST -> slides += Slide(data.i32(r.start))
-                    TEXT_HEADER -> type = data.i32(r.start)
-                    CHARS, BYTES -> slides.lastOrNull()?.outline?.add(Text(type, text(r)))
+                    // One entry per header, with or without text: slides point at them by number.
+                    TEXT_HEADER -> { type = data.i32(r.start); slides.lastOrNull()?.outline?.add(Text(type, "")) }
+                    CHARS, BYTES -> slides.lastOrNull()?.outline?.let { if (it.isNotEmpty()) it[it.lastIndex] = Text(type, text(r)) }
                 }
             }
             if (child.type == DRAWING_GROUP) pictures = OfficeArt.delayed(data, child.start, child.end)

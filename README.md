@@ -99,7 +99,7 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 ### Privacy & viewers
 - **Encrypted Vault**: password and biometric unlock, encrypted at rest, locks when the app leaves the screen.
 - **Audio and video**: background playback with a media notification, resume where you stopped, playlists, video speed and 10-second skips.
-- **Built-in viewers**: image/video gallery, text/code, PDF, a reading view for Word, Excel and PowerPoint (DOC, DOCX, XLS, XLSX, PPT, PPTX; text, tables, pictures, charts as tables, no page layout), CSV and Markdown, plus a file hash calculator and media metadata inspector.
+- **Built-in viewers**: image/video gallery, text/code, PDF, a reading view for Word, Excel and PowerPoint (DOC, DOCX, XLS, XLSX, PPT, PPTX; text, tables and pictures, charts as tables in DOCX, XLSX and PPTX, no page layout), CSV and Markdown, plus a file hash calculator and media metadata inspector.
 
 ### Platform & design
 - **Material 3 Expressive**: dynamic color, shape morphing (`Cookie`, `Scallop`, `Clover`, `Pill`), wavy progress, push drawer with spring physics.

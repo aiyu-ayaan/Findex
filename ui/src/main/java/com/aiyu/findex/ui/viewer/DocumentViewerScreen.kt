@@ -208,7 +208,7 @@ private fun Picture(block: DocBlock.Image, image: (String) -> ByteArray?) {
         value = withContext(Dispatchers.IO) { image(block.id) }
         if (value == null) failed = true
     }
-    Box(Modifier.fillMaxWidth().padding(vertical = Dimens.sm).heightIn(min = Dimens.minTouch), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().padding(vertical = Dimens.sm).heightIn(min = if (bytes == null && !failed) 200.dp else Dimens.minTouch), contentAlignment = Alignment.Center) {
         if (failed) Icon(Icons.Rounded.BrokenImage, block.description, tint = MaterialTheme.colorScheme.outline)
         else bytes?.let {
             AsyncImage(it, block.description, Modifier.fillMaxWidth().heightIn(max = 480.dp), contentScale = ContentScale.Fit, onError = { failed = true })
