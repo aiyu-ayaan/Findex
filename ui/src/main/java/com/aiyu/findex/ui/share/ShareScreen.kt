@@ -60,7 +60,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.aiyu.findex.core.model.AppSettings
 import com.aiyu.findex.core.model.SharePermission
 import com.aiyu.findex.core.settings.SettingsRepository
 import com.aiyu.findex.core.share.ShareServerManager
@@ -84,13 +83,15 @@ class ShareViewModel @Inject constructor(
     private val repo: SettingsRepository
 ) : ViewModel() {
     val state = manager.state
-    val settings = repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
+    val settings = repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun start() = manager.start()
     fun stop() = manager.stop()
     fun setAccess(access: Set<SharePermission>) = viewModelScope.launch { repo.setShareAccess(access) }
-    fun toggle(permission: SharePermission, on: Boolean) =
-        setAccess(if (on) settings.value.shareAccess + permission else settings.value.shareAccess - permission)
+    fun toggle(permission: SharePermission, on: Boolean) {
+        val access = settings.value?.shareAccess ?: return
+        setAccess(if (on) access + permission else access - permission)
+    }
     fun setIdleMinutes(minutes: Int) = viewModelScope.launch { repo.setShareIdleMinutes(minutes) }
 }
 
@@ -118,7 +119,7 @@ private val idleChoices = listOf(1, 5, 15, 30, 0)
 @Composable
 fun ShareScreen(onBack: () -> Unit, viewModel: ShareViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val loaded by viewModel.settings.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
@@ -131,6 +132,8 @@ fun ShareScreen(onBack: () -> Unit, viewModel: ShareViewModel = hiltViewModel())
             )
         }
     ) { padding ->
+        // Nothing until the saved values arrive: drawing defaults first makes switches slide into place.
+        val settings = loaded ?: return@Scaffold
         LazyColumn(
             contentPadding = PaddingValues(
                 start = readableGutter(), end = readableGutter(),
