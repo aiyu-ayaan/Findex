@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.media3.exoplayer) // audio and video playback that survives leaving the screen
     implementation(libs.media3.session)
     implementation(libs.media3.ui.compose)
+    implementation(libs.dwell.feedback) // the ready-made feedback dialog
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)

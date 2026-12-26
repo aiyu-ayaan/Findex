@@ -959,4 +959,11 @@
     <string name="analyzer_apps_access">To see how much space each app takes, allow usage access for Findex.</string>
     <string name="analyzer_apps_allow">Allow usage access</string>
     <string name="analyzer_other_files">Other files</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Analytics &amp; feedback</string>
+    <string name="settings_analytics">Usage statistics</string>
+    <string name="settings_analytics_desc">Send which screens and features are used. Never file names or contents.</string>
+    <string name="settings_feedback">Send feedback</string>
+    <string name="settings_feedback_desc">Rate the app, share an idea or report a problem</string>
 </resources>
