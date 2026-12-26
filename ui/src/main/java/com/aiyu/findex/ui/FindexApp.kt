@@ -224,7 +224,7 @@ fun FindexApp(
                     counted = true
                 }
                 val askRating by viewModel.askRating.collectAsStateWithLifecycle()
-                FindexNavigation(askRating = askRating, onRatingAsked = viewModel::ratingAsked, onRated = viewModel::rated, onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
+                FindexNavigation(askRating = askRating, onRatingShown = viewModel::ratingShown, onRatingClosed = viewModel::ratingClosed, onRated = viewModel::rated, onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
                 SnackbarHost(
                     hostState = snackbarHostState,
                     modifier = Modifier
@@ -238,7 +238,7 @@ fun FindexApp(
 }
 
 @Composable
-private fun FindexNavigation(askRating: Boolean, onRatingAsked: () -> Unit, onRated: () -> Unit, onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
+private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRatingClosed: () -> Unit, onRated: () -> Unit, onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
     val navController = rememberNavController()
     // Which screens are used. Dwell drops it without consent.
     LaunchedEffect(navController) {
@@ -250,8 +250,9 @@ private fun FindexNavigation(askRating: Boolean, onRatingAsked: () -> Unit, onRa
     val onHome = backStackEntry?.destination?.hasRoute(HomeRoute::class) == true
     // Only on Home, so it never lands on top of a file being viewed.
     if (askRating && onHome) {
+        LaunchedEffect(Unit) { onRatingShown() }
         DwellFeedbackDialog(
-            onDismiss = onRatingAsked,
+            onDismiss = onRatingClosed,
             onSent = { draft -> if (draft.kind == FeedbackKind.RATING) onRated() },
             options = FeedbackOptions(kind = FeedbackKind.RATING),
             texts = FeedbackTexts.defaults().copy(title = stringResource(R.string.rate_title)),

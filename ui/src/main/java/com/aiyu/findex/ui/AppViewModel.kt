@@ -106,9 +106,17 @@ class AppViewModel @Inject constructor(
         }
     }
 
-    fun ratingAsked() {
-        _askRating.value = false
+    private var askRecorded = false
+
+    /** Counted as soon as it is on screen: closing the app with it open is an ask too. */
+    fun ratingShown() {
+        if (askRecorded) return
+        askRecorded = true
         viewModelScope.launch { settingsRepository.ratingAsked(System.currentTimeMillis()) }
+    }
+
+    fun ratingClosed() {
+        _askRating.value = false
     }
 
     fun rated() {

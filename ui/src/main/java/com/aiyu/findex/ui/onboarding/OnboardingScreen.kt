@@ -128,7 +128,7 @@ fun OnboardingScreen(onFinished: () -> Unit) {
         Column(verticalArrangement = Arrangement.spacedBy(Dimens.md), modifier = Modifier.widthIn(max = 420.dp)) {
             Feature(Icons.Rounded.Folder, R.string.onboarding_point_access)
             Feature(Icons.Rounded.Speed, R.string.onboarding_point_fast)
-            Feature(Icons.Rounded.Lock, R.string.onboarding_point_private)
+            Feature(Icons.Rounded.Lock, R.string.onboarding_point_files)
         }
 
         Spacer(Modifier.height(Dimens.xl))
