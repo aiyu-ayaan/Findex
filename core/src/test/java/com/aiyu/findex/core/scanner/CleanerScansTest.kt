@@ -25,6 +25,15 @@ class CleanerScansTest {
         assertEquals(listOf(root.resolve("Docs/zero.txt")), junk[JunkType.ZERO_BYTE_FILES])
     }
 
+    @Test fun folderSizesAddUpThroughSubFolders() = kotlinx.coroutines.runBlocking {
+        val root = tempRoot()
+        root.resolve("a/b").mkdirs()
+        root.resolve("a/x").writeText("12")
+        root.resolve("a/b/y").writeText("12345")
+        root.resolve("loose").writeText("1234567890")
+        assertEquals(listOf("a" to 7L, "b" to 5L), StorageScanner.folderSizes(root, 10).map { it.name to it.size })
+    }
+
     @Test fun appMediaGroupsByKind() {
         val root = tempRoot()
         root.resolve("Android/media/org.telegram.messenger/Telegram/Telegram Images").apply { mkdirs(); resolve("a.jpg").writeText("i"); resolve("g.gif").writeText("g") }

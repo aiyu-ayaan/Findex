@@ -941,4 +941,11 @@
         <item quantity="one">मागील दिवस</item>
         <item quantity="other">मागील %d दिवस</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">जोडल्याची तारीख</string>
+    <string name="analyzer_apps">अ‍ॅप्स</string>
+    <string name="analyzer_apps_access">प्रत्येक अ‍ॅप किती जागा घेते हे पाहण्यासाठी Findex ला वापर अ‍ॅक्सेस द्या.</string>
+    <string name="analyzer_apps_allow">अ‍ॅक्सेस द्या</string>
+    <string name="analyzer_other_files">इतर फाइल</string>
 </resources>

@@ -942,4 +942,11 @@
         <item quantity="one">గత ఒక రోజు</item>
         <item quantity="other">గత %d రోజులు</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">జోడించిన తేదీ</string>
+    <string name="analyzer_apps">యాప్‌లు</string>
+    <string name="analyzer_apps_access">ప్రతి యాప్ ఎంత స్థలం తీసుకుంటుందో చూడటానికి Findexకు వినియోగ యాక్సెస్ ఇవ్వండి.</string>
+    <string name="analyzer_apps_allow">యాక్సెస్ ఇవ్వండి</string>
+    <string name="analyzer_other_files">ఇతర ఫైల్‌లు</string>
 </resources>

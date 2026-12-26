@@ -1,5 +1,8 @@
 package com.aiyu.findex.ui.tools
 
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.ListItem
+import androidx.compose.ui.draw.clip
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +89,7 @@ fun LargeFilesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
                 subtitle = { Text(stringResource(R.string.bigfiles_hint_modified)) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
                 actions = {
-                    IconButton(onClick = viewModel::selectAll, enabled = state.items.isNotEmpty()) {
+                    IconButton(onClick = viewModel::selectAll, enabled = !state.showFolders && state.items.isNotEmpty()) {
                         Icon(Icons.Rounded.SelectAll, stringResource(R.string.action_select_all))
                     }
                     IconButton(onClick = viewModel::rescan, enabled = !state.isScanning) {
@@ -116,12 +119,32 @@ fun LargeFilesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
             ),
             modifier = Modifier.fillMaxSize()
         ) {
-            item(key = "filters") { Filters(state, viewModel) }
+            item(key = "mode") {
+                Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.padding(horizontal = readableGutter())) {
+                    FilterChip(!state.showFolders, { viewModel.setShowFolders(false) }, { Text(stringResource(R.string.favorites_files)) })
+                    FilterChip(state.showFolders, { viewModel.setShowFolders(true) }, { Text(stringResource(R.string.favorites_folders)) })
+                }
+            }
+            if (!state.showFolders) item(key = "filters") { Filters(state, viewModel) }
             when {
-                state.isScanning -> item(key = "loading") {
+                state.isScanning || (state.showFolders && state.folders == null) -> item(key = "loading") {
                     Row(Modifier.fillMaxWidth().padding(Dimens.xxl), horizontalArrangement = Arrangement.Center) {
                         LoadingIndicator(Modifier.size(72.dp))
                     }
+                }
+                state.showFolders -> items(state.folders.orEmpty(), key = { "dir:" + it.path }) { folder ->
+                    ListItem(
+                        headlineContent = { Text(folder.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
+                        supportingContent = {
+                            Column {
+                                Text(File(folder.path).parent.orEmpty(), maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                                Text(pluralStringResource(R.plurals.item_count, folder.itemCount, folder.itemCount))
+                            }
+                        },
+                        leadingContent = { FileThumbnail(folder.path, true, "") },
+                        trailingContent = { Text(formatSize(folder.size), style = MaterialTheme.typography.labelLarge) },
+                        modifier = Modifier.padding(horizontal = readableGutter()).clip(MaterialTheme.shapes.large).clickable { onOpenFolder(folder.path) }
+                    )
                 }
                 state.items.isEmpty() -> item(key = "empty") {
                     Text(

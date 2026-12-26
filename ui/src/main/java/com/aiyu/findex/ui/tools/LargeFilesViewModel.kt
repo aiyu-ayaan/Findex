@@ -24,7 +24,10 @@ data class LargeFilesUiState(
     val category: FileCategory? = null,
     val includeHidden: Boolean = false,
     val items: List<StorageItem> = emptyList(),
-    val selected: Set<String> = emptySet()
+    val selected: Set<String> = emptySet(),
+    val showFolders: Boolean = false,
+    /** Null until scanned; only scanned when asked for. */
+    val folders: List<StorageItem>? = null
 ) {
     val selectedBytes: Long get() = items.filter { it.path in selected }.sumOf { it.size }
 }
@@ -56,9 +59,22 @@ class LargeFilesViewModel @Inject constructor(
 
     fun rescan() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isScanning = true) }
+            _uiState.update { it.copy(isScanning = true, folders = null) }
             all = scanner.largestFiles(LIMIT)
             _uiState.update { refilter(it.copy(isScanning = false, selected = emptySet())) }
+            if (_uiState.value.showFolders) loadFolders()
+        }
+    }
+
+    fun setShowFolders(v: Boolean) {
+        _uiState.update { it.copy(showFolders = v, selected = emptySet()) }
+        if (v && _uiState.value.folders == null) loadFolders()
+    }
+
+    private fun loadFolders() {
+        viewModelScope.launch {
+            val folders = scanner.largestFolders()
+            _uiState.update { it.copy(folders = folders) }
         }
     }
 

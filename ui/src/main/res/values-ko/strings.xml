@@ -919,4 +919,11 @@
     <plurals name="filter_last_days">
         <item quantity="other">최근 %d일</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">추가한 날짜</string>
+    <string name="analyzer_apps">앱</string>
+    <string name="analyzer_apps_access">앱별 사용 공간을 보려면 Findex에 사용 정보 접근을 허용하세요.</string>
+    <string name="analyzer_apps_allow">접근 허용</string>
+    <string name="analyzer_other_files">기타 파일</string>
 </resources>

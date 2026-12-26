@@ -1033,4 +1033,11 @@
         <item quantity="many">آخر %d يومًا</item>
         <item quantity="other">آخر %d يوم</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">تاريخ الإضافة</string>
+    <string name="analyzer_apps">التطبيقات</string>
+    <string name="analyzer_apps_access">لمعرفة المساحة التي يشغلها كل تطبيق، اسمح لـ Findex بالوصول إلى بيانات الاستخدام.</string>
+    <string name="analyzer_apps_allow">السماح بالوصول</string>
+    <string name="analyzer_other_files">ملفات أخرى</string>
 </resources>

@@ -8,6 +8,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class ExplorerRoute(val path: String? = null)
 @Serializable data class CategoryRoute(val category: String)
 @Serializable object AnalyzerRoute
+@Serializable object AppSizesRoute
 @Serializable object CleanerRoute
 @Serializable object CleanerHubRoute
 @Serializable object WhatsAppRoute

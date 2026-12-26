@@ -23,6 +23,7 @@ data class FileFilter(
     val size: SizeRange? = null,
     /** Changed at most this many days ago. */
     val withinDays: Int? = null,
+    val addedWithinDays: Int? = null,
     val extensions: Set<String> = emptySet()
 ) {
     val isActive: Boolean get() = this != NONE
@@ -32,6 +33,7 @@ data class FileFilter(
             (category == null || categoryOf(item.extension) == category) &&
             (size == null || (item.size >= size.min && item.size < size.max)) &&
             (withinDays == null || item.lastModified >= now - withinDays * DAY_MS) &&
+            (addedWithinDays == null || item.addedOrModified >= now - addedWithinDays * DAY_MS) &&
             (extensions.isEmpty() || item.extension.lowercase() in extensions)
 
     companion object { val NONE = FileFilter() }

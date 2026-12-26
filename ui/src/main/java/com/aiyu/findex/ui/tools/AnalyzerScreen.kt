@@ -20,6 +20,12 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.MoreHoriz
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -76,16 +82,23 @@ fun AnalyzerScreen(
     onBack: () -> Unit,
     onOpenFolder: (String) -> Unit,
     onOpenCategory: (FileCategory) -> Unit,
+    onOpenApps: () -> Unit,
     viewModel: AnalyzerViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val drive = state.drive
+    val context = LocalContext.current
+    LifecycleResumeEffect(Unit) {
+        viewModel.refreshApps()
+        onPauseOrDispose {}
+    }
 
     val categories = FileCategory.entries.filter { it != FileCategory.DOWNLOADS }
     val slices = categories.mapNotNull { c ->
         state.stats[c]?.takeIf { it.bytes > 0 }?.let { Slice(stringResource(c.titleRes), it.bytes, c.tone.accent) }
-    } + Slice(stringResource(R.string.analyzer_other), state.otherBytes, MaterialTheme.colorScheme.secondary)
+    } + listOfNotNull(state.appBytes?.let { Slice(stringResource(R.string.analyzer_apps), it, MaterialTheme.colorScheme.tertiary) }) +
+        Slice(stringResource(otherLabel(state)), state.otherBytes, MaterialTheme.colorScheme.secondary)
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -149,17 +162,43 @@ fun AnalyzerScreen(
                         onClick = { onOpenCategory(c) }
                     )
                 }
+                state.appBytes?.let { appBytes ->
+                    item(key = "apps") {
+                        BreakdownRow(
+                            leading = {
+                                ShapeIcon(Icons.Rounded.Apps, MaterialShapes.Cookie6Sided, MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer, size = 40.dp, iconSize = 20.dp)
+                            },
+                            title = stringResource(R.string.analyzer_apps),
+                            bytes = appBytes,
+                            fraction = appBytes.toFloat() / drive.usedBytes.coerceAtLeast(1),
+                            color = MaterialTheme.colorScheme.tertiary,
+                            shape = MaterialTheme.shapes.extraSmall,
+                            onClick = onOpenApps
+                        )
+                    }
+                }
                 item(key = "other") {
                     BreakdownRow(
                         leading = {
-                            ShapeIcon(Icons.Rounded.Apps, MaterialShapes.Cookie4Sided, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant, size = 40.dp, iconSize = 20.dp)
+                            ShapeIcon(Icons.Rounded.MoreHoriz, MaterialShapes.Cookie4Sided, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant, size = 40.dp, iconSize = 20.dp)
                         },
-                        title = stringResource(R.string.analyzer_other),
+                        title = stringResource(otherLabel(state)),
                         bytes = state.otherBytes,
                         fraction = state.otherBytes.toFloat() / drive.usedBytes.coerceAtLeast(1),
                         color = MaterialTheme.colorScheme.secondary,
                         shape = groupedShape(rows.size, rows.size + 1)
                     )
+                }
+            }
+
+            if (drive != null && !state.appAccess) item(key = "appAccess") {
+                Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer), modifier = Modifier.fillMaxWidth().padding(top = Dimens.sm)) {
+                    Column(Modifier.padding(Dimens.lg)) {
+                        Text(stringResource(R.string.analyzer_apps_access), style = MaterialTheme.typography.bodyMedium)
+                        TextButton(onClick = { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }, modifier = Modifier.align(Alignment.End)) {
+                            Text(stringResource(R.string.analyzer_apps_allow))
+                        }
+                    }
                 }
             }
 
@@ -192,6 +231,9 @@ fun AnalyzerScreen(
         }
     }
 }
+
+/** Apps stay in "other" until their sizes are known. */
+private fun otherLabel(state: AnalyzerUiState) = if (state.appBytes == null) R.string.analyzer_other else R.string.analyzer_other_files
 
 @Composable
 private fun BreakdownRow(

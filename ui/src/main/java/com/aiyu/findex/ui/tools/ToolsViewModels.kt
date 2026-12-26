@@ -12,6 +12,7 @@ import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.repository.StorageRepository
 import com.aiyu.findex.core.scanner.AppJunkScanner
 import com.aiyu.findex.core.scanner.AppJunkType
+import com.aiyu.findex.core.scanner.AppSizeScanner
 import com.aiyu.findex.core.scanner.AppMediaType
 import com.aiyu.findex.core.scanner.DuplicateSet
 import com.aiyu.findex.core.scanner.JunkType
@@ -117,17 +118,22 @@ data class AnalyzerUiState(
     val drive: StorageDrive? = null,
     val stats: Map<FileCategory, CategoryStat> = emptyMap(),
     val largest: List<StorageItem> = emptyList(),
-    val isScanning: Boolean = true
+    val isScanning: Boolean = true,
+    val appAccess: Boolean = true,
+    /** Null while unknown: not scanned yet, or no access. */
+    val appBytes: Long? = null
 ) {
     val categorizedBytes: Long get() = stats.values.sumOf { it.bytes }
-    val otherBytes: Long get() = ((drive?.usedBytes ?: 0L) - categorizedBytes).coerceAtLeast(0L)
+    val otherBytes: Long get() = ((drive?.usedBytes ?: 0L) - categorizedBytes - (appBytes ?: 0L)).coerceAtLeast(0L)
 }
 
 @HiltViewModel
 class AnalyzerViewModel @Inject constructor(
     private val storageRepository: StorageRepository,
-    private val scanner: StorageScanner
+    private val scanner: StorageScanner,
+    private val appSizes: AppSizeScanner
 ) : ViewModel() {
+    private var appJob: Job? = null
     private val _uiState = MutableStateFlow(AnalyzerUiState())
     val uiState: StateFlow<AnalyzerUiState> = _uiState.asStateFlow()
 
@@ -138,6 +144,17 @@ class AnalyzerViewModel @Inject constructor(
             _uiState.update { it.copy(drive = drive, stats = stats) }
             val largest = scanner.largestFiles()
             _uiState.update { it.copy(largest = largest, isScanning = false) }
+        }
+    }
+
+    /** Also run on every return to the screen: access is granted in system settings. */
+    fun refreshApps() {
+        val access = appSizes.hasAccess()
+        _uiState.update { it.copy(appAccess = access, appBytes = it.appBytes.takeIf { access }) }
+        if (!access || _uiState.value.appBytes != null || appJob?.isActive == true) return
+        appJob = viewModelScope.launch {
+            val total = appSizes.scan().sumOf { it.bytes }
+            _uiState.update { it.copy(appBytes = total) }
         }
     }
 }

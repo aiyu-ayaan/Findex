@@ -308,7 +308,8 @@ fun SortSheet(
                 SortBy.NAME to R.string.sort_name,
                 SortBy.DATE to R.string.sort_date,
                 SortBy.SIZE to R.string.sort_size,
-                SortBy.TYPE to R.string.sort_type
+                SortBy.TYPE to R.string.sort_type,
+                SortBy.ADDED to R.string.sort_date_added
             )
             SortBy.entries.forEach { by ->
                 Row(
@@ -368,6 +369,9 @@ private fun FilterSection(filter: FileFilter, onFilter: (FileFilter) -> Unit, ex
     }
     ChipGroup(R.string.sort_size, SizeRange.entries, { it == filter.size }, { it.label() }) {
         onFilter(filter.copy(size = it.takeIf { r -> r != filter.size }))
+    }
+    ChipGroup(R.string.sort_date_added, FILTER_DAYS, { it == filter.addedWithinDays }, { pluralStringResource(R.plurals.filter_last_days, it, it) }) {
+        onFilter(filter.copy(addedWithinDays = it.takeIf { d -> d != filter.addedWithinDays }))
     }
     ChipGroup(R.string.sort_date, FILTER_DAYS, { it == filter.withinDays }, { pluralStringResource(R.plurals.filter_last_days, it, it) }) {
         onFilter(filter.copy(withinDays = it.takeIf { d -> d != filter.withinDays }))

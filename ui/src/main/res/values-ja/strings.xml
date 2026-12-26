@@ -919,4 +919,11 @@
     <plurals name="filter_last_days">
         <item quantity="other">過去 %d 日間</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">追加日</string>
+    <string name="analyzer_apps">アプリ</string>
+    <string name="analyzer_apps_access">各アプリの使用容量を表示するには、Findex に使用状況へのアクセスを許可してください。</string>
+    <string name="analyzer_apps_allow">アクセスを許可</string>
+    <string name="analyzer_other_files">その他のファイル</string>
 </resources>

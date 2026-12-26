@@ -942,4 +942,11 @@
         <item quantity="one">கடந்த ஒரு நாள்</item>
         <item quantity="other">கடந்த %d நாட்கள்</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">சேர்த்த தேதி</string>
+    <string name="analyzer_apps">ஆப்ஸ்</string>
+    <string name="analyzer_apps_access">ஒவ்வொரு ஆப்ஸும் எவ்வளவு இடம் எடுக்கிறது என்பதைப் பார்க்க Findex-க்குப் பயன்பாட்டு அணுகலை அனுமதிக்கவும்.</string>
+    <string name="analyzer_apps_allow">அணுகலை அனுமதி</string>
+    <string name="analyzer_other_files">பிற கோப்புகள்</string>
 </resources>

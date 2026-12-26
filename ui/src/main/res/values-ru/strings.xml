@@ -987,4 +987,11 @@
         <item quantity="many">Последние %d дней</item>
         <item quantity="other">Последние %d дня</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Дата добавления</string>
+    <string name="analyzer_apps">Приложения</string>
+    <string name="analyzer_apps_access">Чтобы увидеть, сколько места занимает каждое приложение, разрешите Findex доступ к данным об использовании.</string>
+    <string name="analyzer_apps_allow">Разрешить доступ</string>
+    <string name="analyzer_other_files">Другие файлы</string>
 </resources>

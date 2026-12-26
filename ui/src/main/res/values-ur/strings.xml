@@ -943,4 +943,11 @@
         <item quantity="one">پچھلا دن</item>
         <item quantity="other">پچھلے %d دن</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">شامل کرنے کی تاریخ</string>
+    <string name="analyzer_apps">ایپس</string>
+    <string name="analyzer_apps_access">ہر ایپ کتنی جگہ لیتی ہے یہ دیکھنے کے لیے Findex کو استعمال تک رسائی دیں۔</string>
+    <string name="analyzer_apps_allow">رسائی دیں</string>
+    <string name="analyzer_other_files">دیگر فائلیں</string>
 </resources>

@@ -66,7 +66,7 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 ## ✨ Features
 
 ### Explore & organize
-- **Explorer**: list/grid, sort and filter (type, size, date, extension), hidden files, thumbnails for images, video, PDF, APK and audio art, predictive back and shared-axis motion.
+- **Explorer**: list/grid, sort and filter (type, size, date modified, date added, extension), hidden files, thumbnails for images, video, PDF, APK and audio art, predictive back and shared-axis motion.
 - **Multi-tab multitasking**: open many folders at once, copy/cut/paste across tabs through one clipboard, tabs restored on cold start.
 - **Dual pane**: two folders side by side (stacked on phones). Copy, move and delete across panes. **Folder compare** marks only-here, newer, older, different and same, and can select what the other pane is missing.
 - **Selection like Google Photos**: long-press, swipe to range-select, or tap items after the first. Floating toolbar for copy, cut, compress, delete, share.
@@ -75,8 +75,8 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 - **Recycle Bin**: per-volume `.FindexTrash`, undo, 30-day purge.
 
 ### Storage tools
-- **Storage analyzer**: circular gauge, category breakdown (Photos, Videos, Audio, Documents, Apps, Archives), growth history.
-- **Large file finder** and **duplicate finder** (staged hashing, keep-one guard).
+- **Storage analyzer**: circular gauge, category breakdown (Photos, Videos, Audio, Documents, Archives; apps and size per app with usage access), growth history.
+- **Large file finder** (files and folders) and **duplicate finder** (staged hashing, keep-one guard).
 - **Storage Cleaner**: junk, obsolete APKs, cache artifacts, empty folder trees and empty files.
 - **App Cleaner**: leftover folders of uninstalled apps in `Android/media`, `data`, `obb`, plus reachable app caches.
 - **Social media cleaners**: WhatsApp, Telegram and Instagram media by type; WhatsApp also sent or received.

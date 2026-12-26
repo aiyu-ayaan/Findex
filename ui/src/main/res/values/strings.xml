@@ -952,4 +952,11 @@
     <string name="playlist_remove">Remove %1$s from the playlist</string>
     <string name="playlist_delete_title">Delete “%1$s”?</string>
     <string name="playlist_delete_body">The audio files stay on your device.</string>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Date added</string>
+    <string name="analyzer_apps">Apps</string>
+    <string name="analyzer_apps_access">To see how much space each app takes, allow usage access for Findex.</string>
+    <string name="analyzer_apps_allow">Allow usage access</string>
+    <string name="analyzer_other_files">Other files</string>
 </resources>

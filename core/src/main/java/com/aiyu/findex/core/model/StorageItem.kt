@@ -18,13 +18,16 @@ data class StorageItem(
     val isDirectory: Boolean = false,
     val extension: String = "",
     val mimeType: String? = null,
-    val itemCount: Int = 0
+    val itemCount: Int = 0,
+    /** When MediaStore first saw the file; 0 when it isn't indexed (network, hidden). Android keeps no creation date. */
+    val added: Long = 0L
 ) {
+    val addedOrModified: Long get() = if (added > 0) added else lastModified
     val isHidden: Boolean get() = name.startsWith(".")
     val isArchive: Boolean get() = !isDirectory && ArchiveFormat.of(name) != null
 }
 
-enum class SortBy { NAME, DATE, SIZE, TYPE }
+enum class SortBy { NAME, DATE, SIZE, TYPE, ADDED }
 
 data class SortSpec(val by: SortBy = SortBy.NAME, val ascending: Boolean = true)
 
@@ -33,6 +36,7 @@ fun List<StorageItem>.sortedBy(spec: SortSpec): List<StorageItem> {
     val byField: Comparator<StorageItem> = when (spec.by) {
         SortBy.NAME -> compareBy { it.name.lowercase() }
         SortBy.DATE -> compareBy { it.lastModified }
+        SortBy.ADDED -> compareBy { it.addedOrModified }
         SortBy.SIZE -> compareBy<StorageItem> { it.size }.thenBy { it.itemCount }
         SortBy.TYPE -> compareBy<StorageItem> { it.extension }.thenBy { it.name.lowercase() }
     }

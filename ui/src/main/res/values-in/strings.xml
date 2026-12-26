@@ -919,4 +919,11 @@
     <plurals name="filter_last_days">
         <item quantity="other">%d hari terakhir</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Tanggal ditambahkan</string>
+    <string name="analyzer_apps">Aplikasi</string>
+    <string name="analyzer_apps_access">Untuk melihat ruang yang dipakai tiap aplikasi, izinkan Findex mengakses data penggunaan.</string>
+    <string name="analyzer_apps_allow">Izinkan akses penggunaan</string>
+    <string name="analyzer_other_files">File lain</string>
 </resources>

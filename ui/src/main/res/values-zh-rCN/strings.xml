@@ -918,4 +918,11 @@
     <plurals name="filter_last_days">
         <item quantity="other">最近 %d 天</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">添加日期</string>
+    <string name="analyzer_apps">应用</string>
+    <string name="analyzer_apps_access">要查看每个应用占用的空间，请授予 Findex 使用情况访问权限。</string>
+    <string name="analyzer_apps_allow">授予访问权限</string>
+    <string name="analyzer_other_files">其他文件</string>
 </resources>

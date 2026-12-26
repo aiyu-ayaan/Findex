@@ -943,4 +943,11 @@
         <item quantity="many">%d derniers jours</item>
         <item quantity="other">%d derniers jours</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Date d\'ajout</string>
+    <string name="analyzer_apps">Applications</string>
+    <string name="analyzer_apps_access">Pour voir l\'espace occupé par chaque application, autorisez Findex à accéder aux données d\'utilisation.</string>
+    <string name="analyzer_apps_allow">Autoriser l\'accès</string>
+    <string name="analyzer_other_files">Autres fichiers</string>
 </resources>

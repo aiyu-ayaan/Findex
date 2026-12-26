@@ -921,4 +921,11 @@
     <plurals name="filter_last_days">
         <item quantity="other">%d ngày qua</item>
     </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Ngày thêm</string>
+    <string name="analyzer_apps">Ứng dụng</string>
+    <string name="analyzer_apps_access">Để xem mỗi ứng dụng chiếm bao nhiêu dung lượng, hãy cho Findex quyền truy cập dữ liệu sử dụng.</string>
+    <string name="analyzer_apps_allow">Cho phép truy cập</string>
+    <string name="analyzer_other_files">Tệp khác</string>
 </resources>
