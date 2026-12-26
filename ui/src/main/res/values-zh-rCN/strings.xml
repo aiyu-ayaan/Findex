@@ -934,4 +934,31 @@
     <string name="settings_feedback">发送反馈</string>
     <string name="settings_feedback_desc">评价应用、分享想法或报告问题</string>
     <string name="rate_title">您觉得 Findex 怎么样？</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">您希望看到什么功能？</string>
+    <string name="dwell_ask_other">您想告诉我们什么？</string>
+    <string name="dwell_ask_problem">出了什么问题？</string>
+    <string name="dwell_ask_rating">原因是什么？（选填）</string>
+    <string name="dwell_close">关闭</string>
+    <string name="dwell_failed">暂时无法发送反馈。您输入的内容仍在这里。</string>
+    <string name="dwell_idea">建议</string>
+    <string name="dwell_kinds">关于什么内容？</string>
+    <string name="dwell_letters_left">剩余字数：%1$d</string>
+    <string name="dwell_need_message">请先写几个字。</string>
+    <string name="dwell_need_score">请选择 1 到 5 的数字。</string>
+    <string name="dwell_on_its_way">您的反馈正在发送。如无网络连接，将稍后发送。</string>
+    <string name="dwell_other">其他</string>
+    <string name="dwell_personal">请勿填写姓名、电子邮件地址或密码。</string>
+    <string name="dwell_problem">问题</string>
+    <string name="dwell_rating">评分</string>
+    <string name="dwell_score">您觉得这个应用怎么样？</string>
+    <string name="dwell_score_high">非常喜欢</string>
+    <string name="dwell_score_low">一点也不喜欢</string>
+    <string name="dwell_score_of">%1$d 分（满分 5 分）</string>
+    <string name="dwell_score_optional">您觉得这个应用怎么样？（选填）</string>
+    <string name="dwell_send">发送</string>
+    <string name="dwell_thanks">谢谢</string>
+    <string name="dwell_title">发送反馈</string>
+    <string name="dwell_too_long">内容过长。需删除的字数：%1$d</string>
 </resources>

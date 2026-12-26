@@ -959,4 +959,31 @@
     <string name="settings_feedback">Envoyer un commentaire</string>
     <string name="settings_feedback_desc">Notez l\'application, partagez une idée ou signalez un problème</string>
     <string name="rate_title">Que pensez-vous de Findex ?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">Qu\'aimeriez-vous voir ?</string>
+    <string name="dwell_ask_other">Que voulez-vous nous dire ?</string>
+    <string name="dwell_ask_problem">Qu\'est-ce qui n\'a pas fonctionné ?</string>
+    <string name="dwell_ask_rating">Pourquoi ? (facultatif)</string>
+    <string name="dwell_close">Fermer</string>
+    <string name="dwell_failed">Impossible d\'envoyer l\'avis pour le moment. Votre texte est toujours là.</string>
+    <string name="dwell_idea">Idée</string>
+    <string name="dwell_kinds">De quoi s\'agit-il ?</string>
+    <string name="dwell_letters_left">Caractères restants : %1$d</string>
+    <string name="dwell_need_message">Écrivez d\'abord quelques mots.</string>
+    <string name="dwell_need_score">Choisissez un nombre de 1 à 5.</string>
+    <string name="dwell_on_its_way">Votre avis est en route. Sans connexion, il sera envoyé plus tard.</string>
+    <string name="dwell_other">Autre chose</string>
+    <string name="dwell_personal">N\'indiquez ni noms, ni adresses e-mail, ni mots de passe.</string>
+    <string name="dwell_problem">Problème</string>
+    <string name="dwell_rating">Note</string>
+    <string name="dwell_score">Que pensez-vous de l\'application ?</string>
+    <string name="dwell_score_high">Beaucoup</string>
+    <string name="dwell_score_low">Pas du tout</string>
+    <string name="dwell_score_of">%1$d sur 5</string>
+    <string name="dwell_score_optional">Que pensez-vous de l\'application ? (facultatif)</string>
+    <string name="dwell_send">Envoyer</string>
+    <string name="dwell_thanks">Merci</string>
+    <string name="dwell_title">Envoyer un avis</string>
+    <string name="dwell_too_long">Trop long. Caractères à supprimer : %1$d</string>
 </resources>

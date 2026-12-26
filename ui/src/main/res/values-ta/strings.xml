@@ -958,4 +958,31 @@
     <string name="settings_feedback">கருத்து அனுப்பு</string>
     <string name="settings_feedback_desc">ஆப்ஸை மதிப்பிடவும், யோசனையைப் பகிரவும் அல்லது சிக்கலைப் புகாரளிக்கவும்</string>
     <string name="rate_title">Findex உங்களுக்கு எப்படி உள்ளது?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">நீங்கள் எதைப் பார்க்க விரும்புகிறீர்கள்?</string>
+    <string name="dwell_ask_other">எங்களிடம் என்ன சொல்ல விரும்புகிறீர்கள்?</string>
+    <string name="dwell_ask_problem">என்ன தவறு நடந்தது?</string>
+    <string name="dwell_ask_rating">ஏன்? (விருப்பம்)</string>
+    <string name="dwell_close">மூடு</string>
+    <string name="dwell_failed">இப்போது கருத்தை அனுப்ப முடியவில்லை. நீங்கள் எழுதியது இங்கேயே உள்ளது.</string>
+    <string name="dwell_idea">யோசனை</string>
+    <string name="dwell_kinds">இது எதைப் பற்றியது?</string>
+    <string name="dwell_letters_left">மீதமுள்ள எழுத்துகள்: %1$d</string>
+    <string name="dwell_need_message">முதலில் சில சொற்களை எழுதுங்கள்.</string>
+    <string name="dwell_need_score">1 முதல் 5 வரை ஒரு எண்ணைத் தேர்ந்தெடுங்கள்.</string>
+    <string name="dwell_on_its_way">உங்கள் கருத்து அனுப்பப்படுகிறது. இணைப்பு இல்லையென்றால் பின்னர் அனுப்பப்படும்.</string>
+    <string name="dwell_other">வேறு ஏதாவது</string>
+    <string name="dwell_personal">பெயர்கள், மின்னஞ்சல் முகவரிகள், கடவுச்சொற்களை எழுத வேண்டாம்.</string>
+    <string name="dwell_problem">சிக்கல்</string>
+    <string name="dwell_rating">மதிப்பீடு</string>
+    <string name="dwell_score">ஆப்ஸ் உங்களுக்கு எப்படிப் பிடித்துள்ளது?</string>
+    <string name="dwell_score_high">மிகவும்</string>
+    <string name="dwell_score_low">சிறிதும் இல்லை</string>
+    <string name="dwell_score_of">5-இல் %1$d</string>
+    <string name="dwell_score_optional">ஆப்ஸ் உங்களுக்கு எப்படிப் பிடித்துள்ளது? (விருப்பம்)</string>
+    <string name="dwell_send">அனுப்பு</string>
+    <string name="dwell_thanks">நன்றி</string>
+    <string name="dwell_title">கருத்தை அனுப்பு</string>
+    <string name="dwell_too_long">மிக நீளமாக உள்ளது. நீக்க வேண்டிய எழுத்துகள்: %1$d</string>
 </resources>

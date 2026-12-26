@@ -1049,4 +1049,31 @@
     <string name="settings_feedback">إرسال ملاحظات</string>
     <string name="settings_feedback_desc">قيّم التطبيق أو شارك فكرة أو أبلغ عن مشكلة</string>
     <string name="rate_title">ما رأيك في Findex؟</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">ماذا تودّ أن ترى؟</string>
+    <string name="dwell_ask_other">ماذا تريد أن تخبرنا؟</string>
+    <string name="dwell_ask_problem">ما الذي حدث خطأ؟</string>
+    <string name="dwell_ask_rating">لماذا؟ (اختياري)</string>
+    <string name="dwell_close">إغلاق</string>
+    <string name="dwell_failed">يتعذّر إرسال الملاحظات الآن. نصّك ما زال هنا.</string>
+    <string name="dwell_idea">فكرة</string>
+    <string name="dwell_kinds">ما موضوعها؟</string>
+    <string name="dwell_letters_left">الأحرف المتبقية: %1$d</string>
+    <string name="dwell_need_message">اكتب بضع كلمات أولاً.</string>
+    <string name="dwell_need_score">اختر رقماً من 1 إلى 5.</string>
+    <string name="dwell_on_its_way">ملاحظاتك في طريقها. إذا لم يكن هناك اتصال فستُرسل لاحقاً.</string>
+    <string name="dwell_other">شيء آخر</string>
+    <string name="dwell_personal">لا تذكر أسماء أو عناوين بريد إلكتروني أو كلمات مرور.</string>
+    <string name="dwell_problem">مشكلة</string>
+    <string name="dwell_rating">تقييم</string>
+    <string name="dwell_score">ما رأيك في التطبيق؟</string>
+    <string name="dwell_score_high">يعجبني جداً</string>
+    <string name="dwell_score_low">لا يعجبني أبداً</string>
+    <string name="dwell_score_of">%1$d من 5</string>
+    <string name="dwell_score_optional">ما رأيك في التطبيق؟ (اختياري)</string>
+    <string name="dwell_send">إرسال</string>
+    <string name="dwell_thanks">شكراً لك</string>
+    <string name="dwell_title">إرسال ملاحظات</string>
+    <string name="dwell_too_long">النص طويل جداً. عدد الأحرف المطلوب حذفها: %1$d</string>
 </resources>

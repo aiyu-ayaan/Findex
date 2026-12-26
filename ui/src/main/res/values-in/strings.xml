@@ -935,4 +935,31 @@
     <string name="settings_feedback">Kirim masukan</string>
     <string name="settings_feedback_desc">Beri nilai aplikasi, bagikan ide, atau laporkan masalah</string>
     <string name="rate_title">Bagaimana pendapat Anda tentang Findex?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">Apa yang ingin Anda lihat?</string>
+    <string name="dwell_ask_other">Apa yang ingin Anda sampaikan?</string>
+    <string name="dwell_ask_problem">Apa yang salah?</string>
+    <string name="dwell_ask_rating">Mengapa? (opsional)</string>
+    <string name="dwell_close">Tutup</string>
+    <string name="dwell_failed">Masukan tidak dapat dikirim sekarang. Teks Anda masih di sini.</string>
+    <string name="dwell_idea">Ide</string>
+    <string name="dwell_kinds">Tentang apa?</string>
+    <string name="dwell_letters_left">Sisa huruf: %1$d</string>
+    <string name="dwell_need_message">Tulis beberapa kata dulu.</string>
+    <string name="dwell_need_score">Pilih angka 1 sampai 5.</string>
+    <string name="dwell_on_its_way">Masukan Anda sedang dikirim. Tanpa koneksi, akan dikirim nanti.</string>
+    <string name="dwell_other">Lainnya</string>
+    <string name="dwell_personal">Jangan cantumkan nama, alamat email, atau kata sandi.</string>
+    <string name="dwell_problem">Masalah</string>
+    <string name="dwell_rating">Penilaian</string>
+    <string name="dwell_score">Seberapa Anda menyukai aplikasi ini?</string>
+    <string name="dwell_score_high">Sangat suka</string>
+    <string name="dwell_score_low">Tidak sama sekali</string>
+    <string name="dwell_score_of">%1$d dari 5</string>
+    <string name="dwell_score_optional">Seberapa Anda menyukai aplikasi ini? (opsional)</string>
+    <string name="dwell_send">Kirim</string>
+    <string name="dwell_thanks">Terima kasih</string>
+    <string name="dwell_title">Kirim masukan</string>
+    <string name="dwell_too_long">Terlalu panjang. Huruf yang harus dihapus: %1$d</string>
 </resources>

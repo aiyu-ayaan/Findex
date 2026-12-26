@@ -958,4 +958,31 @@
     <string name="settings_feedback">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
     <string name="settings_feedback_desc">ಆ್ಯಪ್ ಅನ್ನು ರೇಟ್ ಮಾಡಿ, ಕಲ್ಪನೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ</string>
     <string name="rate_title">ನಿಮಗೆ Findex ಹೇಗೆ ಅನಿಸುತ್ತಿದೆ?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">ನೀವು ಏನನ್ನು ನೋಡಲು ಬಯಸುತ್ತೀರಿ?</string>
+    <string name="dwell_ask_other">ನೀವು ನಮಗೆ ಏನು ಹೇಳಲು ಬಯಸುತ್ತೀರಿ?</string>
+    <string name="dwell_ask_problem">ಏನು ತಪ್ಪಾಯಿತು?</string>
+    <string name="dwell_ask_rating">ಏಕೆ? (ಐಚ್ಛಿಕ)</string>
+    <string name="dwell_close">ಮುಚ್ಚಿ</string>
+    <string name="dwell_failed">ಈಗ ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಲಾಗುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಪಠ್ಯ ಇಲ್ಲೇ ಇದೆ.</string>
+    <string name="dwell_idea">ಐಡಿಯಾ</string>
+    <string name="dwell_kinds">ಇದು ಯಾವುದರ ಬಗ್ಗೆ?</string>
+    <string name="dwell_letters_left">ಉಳಿದ ಅಕ್ಷರಗಳು: %1$d</string>
+    <string name="dwell_need_message">ಮೊದಲು ಕೆಲವು ಪದಗಳನ್ನು ಬರೆಯಿರಿ.</string>
+    <string name="dwell_need_score">1 ರಿಂದ 5 ರವರೆಗಿನ ಸಂಖ್ಯೆಯನ್ನು ಆರಿಸಿ.</string>
+    <string name="dwell_on_its_way">ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ ದಾರಿಯಲ್ಲಿದೆ. ಸಂಪರ್ಕ ಇಲ್ಲದಿದ್ದರೆ ನಂತರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="dwell_other">ಬೇರೆ ಏನಾದರೂ</string>
+    <string name="dwell_personal">ಹೆಸರು, ಇಮೇಲ್ ವಿಳಾಸ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಬರೆಯಬೇಡಿ.</string>
+    <string name="dwell_problem">ಸಮಸ್ಯೆ</string>
+    <string name="dwell_rating">ರೇಟಿಂಗ್</string>
+    <string name="dwell_score">ಆ್ಯಪ್ ನಿಮಗೆ ಹೇಗನಿಸಿತು?</string>
+    <string name="dwell_score_high">ತುಂಬಾ ಇಷ್ಟ</string>
+    <string name="dwell_score_low">ಇಷ್ಟವಿಲ್ಲ</string>
+    <string name="dwell_score_of">5 ರಲ್ಲಿ %1$d</string>
+    <string name="dwell_score_optional">ಆ್ಯಪ್ ನಿಮಗೆ ಹೇಗನಿಸಿತು? (ಐಚ್ಛಿಕ)</string>
+    <string name="dwell_send">ಕಳುಹಿಸಿ</string>
+    <string name="dwell_thanks">ಧನ್ಯವಾದಗಳು</string>
+    <string name="dwell_title">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
+    <string name="dwell_too_long">ತುಂಬಾ ಉದ್ದವಾಗಿದೆ. ತೆಗೆಯಬೇಕಾದ ಅಕ್ಷರಗಳು: %1$d</string>
 </resources>

@@ -958,4 +958,31 @@
     <string name="settings_feedback">মতামত পাঠান</string>
     <string name="settings_feedback_desc">অ্যাপটি রেট করুন, কোনো ধারণা জানান বা সমস্যার রিপোর্ট করুন</string>
     <string name="rate_title">Findex আপনার কেমন লাগছে?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">আপনি কী দেখতে চান?</string>
+    <string name="dwell_ask_other">আপনি আমাদের কী জানাতে চান?</string>
+    <string name="dwell_ask_problem">কী সমস্যা হয়েছে?</string>
+    <string name="dwell_ask_rating">কেন? (ঐচ্ছিক)</string>
+    <string name="dwell_close">বন্ধ করুন</string>
+    <string name="dwell_failed">এখন মতামত পাঠানো যাচ্ছে না। আপনার লেখা এখানেই আছে।</string>
+    <string name="dwell_idea">আইডিয়া</string>
+    <string name="dwell_kinds">এটি কী বিষয়ে?</string>
+    <string name="dwell_letters_left">বাকি অক্ষর: %1$d</string>
+    <string name="dwell_need_message">আগে কিছু লিখুন।</string>
+    <string name="dwell_need_score">1 থেকে 5-এর মধ্যে একটি সংখ্যা বেছে নিন।</string>
+    <string name="dwell_on_its_way">আপনার মতামত পাঠানো হচ্ছে। সংযোগ না থাকলে পরে পাঠানো হবে।</string>
+    <string name="dwell_other">অন্য কিছু</string>
+    <string name="dwell_personal">নাম, ইমেল ঠিকানা বা পাসওয়ার্ড লিখবেন না।</string>
+    <string name="dwell_problem">সমস্যা</string>
+    <string name="dwell_rating">রেটিং</string>
+    <string name="dwell_score">অ্যাপটি আপনার কেমন লাগে?</string>
+    <string name="dwell_score_high">খুব ভালো</string>
+    <string name="dwell_score_low">একদম না</string>
+    <string name="dwell_score_of">5-এর মধ্যে %1$d</string>
+    <string name="dwell_score_optional">অ্যাপটি আপনার কেমন লাগে? (ঐচ্ছিক)</string>
+    <string name="dwell_send">পাঠান</string>
+    <string name="dwell_thanks">ধন্যবাদ</string>
+    <string name="dwell_title">মতামত পাঠান</string>
+    <string name="dwell_too_long">খুব বড়। যত অক্ষর মুছতে হবে: %1$d</string>
 </resources>

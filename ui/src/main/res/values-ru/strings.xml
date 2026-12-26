@@ -1003,4 +1003,31 @@
     <string name="settings_feedback">Отправить отзыв</string>
     <string name="settings_feedback_desc">Оцените приложение, поделитесь идеей или сообщите о проблеме</string>
     <string name="rate_title">Как вам Findex?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">Что бы вы хотели увидеть?</string>
+    <string name="dwell_ask_other">Что вы хотите нам сказать?</string>
+    <string name="dwell_ask_problem">Что пошло не так?</string>
+    <string name="dwell_ask_rating">Почему? (необязательно)</string>
+    <string name="dwell_close">Закрыть</string>
+    <string name="dwell_failed">Сейчас отправить отзыв нельзя. Ваш текст сохранён.</string>
+    <string name="dwell_idea">Идея</string>
+    <string name="dwell_kinds">О чём это?</string>
+    <string name="dwell_letters_left">Осталось символов: %1$d</string>
+    <string name="dwell_need_message">Сначала напишите несколько слов.</string>
+    <string name="dwell_need_score">Выберите число от 1 до 5.</string>
+    <string name="dwell_on_its_way">Ваш отзыв отправляется. Без подключения он уйдёт позже.</string>
+    <string name="dwell_other">Другое</string>
+    <string name="dwell_personal">Не указывайте имена, адреса эл. почты и пароли.</string>
+    <string name="dwell_problem">Проблема</string>
+    <string name="dwell_rating">Оценка</string>
+    <string name="dwell_score">Как вам приложение?</string>
+    <string name="dwell_score_high">Очень нравится</string>
+    <string name="dwell_score_low">Совсем нет</string>
+    <string name="dwell_score_of">%1$d из 5</string>
+    <string name="dwell_score_optional">Как вам приложение? (необязательно)</string>
+    <string name="dwell_send">Отправить</string>
+    <string name="dwell_thanks">Спасибо</string>
+    <string name="dwell_title">Отправить отзыв</string>
+    <string name="dwell_too_long">Слишком длинно. Нужно удалить символов: %1$d</string>
 </resources>

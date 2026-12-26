@@ -935,4 +935,31 @@
     <string name="settings_feedback">피드백 보내기</string>
     <string name="settings_feedback_desc">앱 평가, 아이디어 공유 또는 문제 신고</string>
     <string name="rate_title">Findex가 마음에 드시나요?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">어떤 기능이 있으면 좋을까요?</string>
+    <string name="dwell_ask_other">어떤 말씀을 하고 싶으신가요?</string>
+    <string name="dwell_ask_problem">무엇이 잘못되었나요?</string>
+    <string name="dwell_ask_rating">이유가 무엇인가요? (선택)</string>
+    <string name="dwell_close">닫기</string>
+    <string name="dwell_failed">지금은 의견을 보낼 수 없습니다. 작성한 내용은 그대로 있습니다.</string>
+    <string name="dwell_idea">아이디어</string>
+    <string name="dwell_kinds">무엇에 관한 내용인가요?</string>
+    <string name="dwell_letters_left">남은 글자 수: %1$d</string>
+    <string name="dwell_need_message">먼저 내용을 입력하세요.</string>
+    <string name="dwell_need_score">1에서 5 사이의 숫자를 선택하세요.</string>
+    <string name="dwell_on_its_way">의견을 보내는 중입니다. 연결이 없으면 나중에 전송됩니다.</string>
+    <string name="dwell_other">기타</string>
+    <string name="dwell_personal">이름, 이메일 주소, 비밀번호는 적지 마세요.</string>
+    <string name="dwell_problem">문제</string>
+    <string name="dwell_rating">평가</string>
+    <string name="dwell_score">앱이 마음에 드시나요?</string>
+    <string name="dwell_score_high">아주 좋음</string>
+    <string name="dwell_score_low">전혀 아님</string>
+    <string name="dwell_score_of">5점 중 %1$d점</string>
+    <string name="dwell_score_optional">앱이 마음에 드시나요? (선택)</string>
+    <string name="dwell_send">보내기</string>
+    <string name="dwell_thanks">감사합니다</string>
+    <string name="dwell_title">의견 보내기</string>
+    <string name="dwell_too_long">너무 깁니다. 삭제할 글자 수: %1$d</string>
 </resources>

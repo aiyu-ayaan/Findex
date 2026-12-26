@@ -957,4 +957,31 @@
     <string name="settings_feedback">ഫീഡ്‌ബാക്ക് അയയ്ക്കുക</string>
     <string name="settings_feedback_desc">ആപ്പ് റേറ്റ് ചെയ്യുക, ആശയം പങ്കിടുക അല്ലെങ്കിൽ പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="rate_title">Findex നിങ്ങൾക്ക് എത്രത്തോളം ഇഷ്ടപ്പെട്ടു?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">നിങ്ങൾ എന്താണ് കാണാൻ ആഗ്രഹിക്കുന്നത്?</string>
+    <string name="dwell_ask_other">നിങ്ങൾക്ക് ഞങ്ങളോട് എന്താണ് പറയാനുള്ളത്?</string>
+    <string name="dwell_ask_problem">എന്താണ് കുഴപ്പം സംഭവിച്ചത്?</string>
+    <string name="dwell_ask_rating">എന്തുകൊണ്ട്? (ഓപ്ഷണൽ)</string>
+    <string name="dwell_close">അടയ്ക്കുക</string>
+    <string name="dwell_failed">ഇപ്പോൾ അഭിപ്രായം അയയ്ക്കാനാവില്ല. നിങ്ങൾ എഴുതിയത് ഇവിടെത്തന്നെയുണ്ട്.</string>
+    <string name="dwell_idea">ആശയം</string>
+    <string name="dwell_kinds">ഇത് എന്തിനെക്കുറിച്ചാണ്?</string>
+    <string name="dwell_letters_left">ബാക്കി അക്ഷരങ്ങൾ: %1$d</string>
+    <string name="dwell_need_message">ആദ്യം കുറച്ച് വാക്കുകൾ എഴുതുക.</string>
+    <string name="dwell_need_score">1 മുതൽ 5 വരെയുള്ള ഒരു സംഖ്യ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="dwell_on_its_way">നിങ്ങളുടെ അഭിപ്രായം അയയ്ക്കുന്നു. കണക്ഷൻ ഇല്ലെങ്കിൽ പിന്നീട് അയയ്ക്കും.</string>
+    <string name="dwell_other">മറ്റെന്തെങ്കിലും</string>
+    <string name="dwell_personal">പേരുകളോ ഇമെയിൽ വിലാസങ്ങളോ പാസ്‌വേഡുകളോ ചേർക്കരുത്.</string>
+    <string name="dwell_problem">പ്രശ്നം</string>
+    <string name="dwell_rating">റേറ്റിംഗ്</string>
+    <string name="dwell_score">ആപ്പ് നിങ്ങൾക്ക് എത്രത്തോളം ഇഷ്ടമായി?</string>
+    <string name="dwell_score_high">വളരെയധികം</string>
+    <string name="dwell_score_low">ഒട്ടും ഇല്ല</string>
+    <string name="dwell_score_of">5-ൽ %1$d</string>
+    <string name="dwell_score_optional">ആപ്പ് നിങ്ങൾക്ക് എത്രത്തോളം ഇഷ്ടമായി? (ഓപ്ഷണൽ)</string>
+    <string name="dwell_send">അയയ്ക്കുക</string>
+    <string name="dwell_thanks">നന്ദി</string>
+    <string name="dwell_title">അഭിപ്രായം അയയ്ക്കുക</string>
+    <string name="dwell_too_long">വളരെ നീളം കൂടി. നീക്കേണ്ട അക്ഷരങ്ങൾ: %1$d</string>
 </resources>

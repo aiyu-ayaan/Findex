@@ -959,4 +959,31 @@
     <string name="settings_feedback">تاثرات بھیجیں</string>
     <string name="settings_feedback_desc">ایپ کی درجہ بندی کریں، کوئی خیال شیئر کریں یا مسئلے کی اطلاع دیں</string>
     <string name="rate_title">آپ کو Findex کیسا لگا؟</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">آپ کیا دیکھنا چاہیں گے؟</string>
+    <string name="dwell_ask_other">آپ ہمیں کیا بتانا چاہتے ہیں؟</string>
+    <string name="dwell_ask_problem">کیا خرابی ہوئی؟</string>
+    <string name="dwell_ask_rating">کیوں؟ (اختیاری)</string>
+    <string name="dwell_close">بند کریں</string>
+    <string name="dwell_failed">ابھی رائے نہیں بھیجی جا سکتی۔ آپ کا متن یہیں موجود ہے۔</string>
+    <string name="dwell_idea">خیال</string>
+    <string name="dwell_kinds">یہ کس بارے میں ہے؟</string>
+    <string name="dwell_letters_left">باقی حروف: %1$d</string>
+    <string name="dwell_need_message">پہلے چند الفاظ لکھیں۔</string>
+    <string name="dwell_need_score">1 سے 5 تک کوئی عدد منتخب کریں۔</string>
+    <string name="dwell_on_its_way">آپ کی رائے بھیجی جا رہی ہے۔ کنکشن نہ ہو تو بعد میں بھیجی جائے گی۔</string>
+    <string name="dwell_other">کچھ اور</string>
+    <string name="dwell_personal">نام، ای میل پتے یا پاس ورڈ نہ لکھیں۔</string>
+    <string name="dwell_problem">مسئلہ</string>
+    <string name="dwell_rating">درجہ بندی</string>
+    <string name="dwell_score">آپ کو ایپ کیسی لگی؟</string>
+    <string name="dwell_score_high">بہت پسند</string>
+    <string name="dwell_score_low">بالکل نہیں</string>
+    <string name="dwell_score_of">5 میں سے %1$d</string>
+    <string name="dwell_score_optional">آپ کو ایپ کیسی لگی؟ (اختیاری)</string>
+    <string name="dwell_send">بھیجیں</string>
+    <string name="dwell_thanks">شکریہ</string>
+    <string name="dwell_title">رائے بھیجیں</string>
+    <string name="dwell_too_long">بہت لمبا ہے۔ ہٹانے والے حروف: %1$d</string>
 </resources>

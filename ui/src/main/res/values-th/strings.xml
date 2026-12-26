@@ -937,4 +937,31 @@
     <string name="settings_feedback">ส่งข้อเสนอแนะ</string>
     <string name="settings_feedback_desc">ให้คะแนนแอป แบ่งปันไอเดีย หรือแจ้งปัญหา</string>
     <string name="rate_title">คุณชอบ Findex แค่ไหน?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">คุณอยากเห็นอะไร</string>
+    <string name="dwell_ask_other">คุณอยากบอกอะไรกับเรา</string>
+    <string name="dwell_ask_problem">เกิดปัญหาอะไรขึ้น</string>
+    <string name="dwell_ask_rating">เพราะอะไร (ไม่บังคับ)</string>
+    <string name="dwell_close">ปิด</string>
+    <string name="dwell_failed">ส่งความคิดเห็นไม่ได้ในตอนนี้ ข้อความของคุณยังอยู่ที่นี่</string>
+    <string name="dwell_idea">ไอเดีย</string>
+    <string name="dwell_kinds">เกี่ยวกับเรื่องอะไร</string>
+    <string name="dwell_letters_left">ตัวอักษรที่เหลือ: %1$d</string>
+    <string name="dwell_need_message">พิมพ์ข้อความก่อน</string>
+    <string name="dwell_need_score">เลือกตัวเลข 1 ถึง 5</string>
+    <string name="dwell_on_its_way">กำลังส่งความคิดเห็นของคุณ หากไม่มีการเชื่อมต่อจะส่งภายหลัง</string>
+    <string name="dwell_other">เรื่องอื่น</string>
+    <string name="dwell_personal">อย่าใส่ชื่อ อีเมล หรือรหัสผ่าน</string>
+    <string name="dwell_problem">ปัญหา</string>
+    <string name="dwell_rating">ให้คะแนน</string>
+    <string name="dwell_score">คุณชอบแอปนี้แค่ไหน</string>
+    <string name="dwell_score_high">ชอบมาก</string>
+    <string name="dwell_score_low">ไม่ชอบเลย</string>
+    <string name="dwell_score_of">%1$d จาก 5</string>
+    <string name="dwell_score_optional">คุณชอบแอปนี้แค่ไหน (ไม่บังคับ)</string>
+    <string name="dwell_send">ส่ง</string>
+    <string name="dwell_thanks">ขอบคุณ</string>
+    <string name="dwell_title">ส่งความคิดเห็น</string>
+    <string name="dwell_too_long">ยาวเกินไป ตัวอักษรที่ต้องลบ: %1$d</string>
 </resources>

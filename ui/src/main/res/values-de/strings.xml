@@ -958,4 +958,31 @@
     <string name="settings_feedback">Feedback senden</string>
     <string name="settings_feedback_desc">App bewerten, eine Idee teilen oder ein Problem melden</string>
     <string name="rate_title">Wie gefällt dir Findex?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">Was würdest du gern sehen?</string>
+    <string name="dwell_ask_other">Was möchtest du uns sagen?</string>
+    <string name="dwell_ask_problem">Was ist schiefgelaufen?</string>
+    <string name="dwell_ask_rating">Warum? (optional)</string>
+    <string name="dwell_close">Schließen</string>
+    <string name="dwell_failed">Feedback kann gerade nicht gesendet werden. Dein Text ist noch hier.</string>
+    <string name="dwell_idea">Idee</string>
+    <string name="dwell_kinds">Worum geht es?</string>
+    <string name="dwell_letters_left">Verbleibende Zeichen: %1$d</string>
+    <string name="dwell_need_message">Schreib zuerst ein paar Worte.</string>
+    <string name="dwell_need_score">Wähle eine Zahl von 1 bis 5.</string>
+    <string name="dwell_on_its_way">Dein Feedback ist unterwegs. Ohne Verbindung wird es später gesendet.</string>
+    <string name="dwell_other">Etwas anderes</string>
+    <string name="dwell_personal">Keine Namen, E-Mail-Adressen oder Passwörter angeben.</string>
+    <string name="dwell_problem">Problem</string>
+    <string name="dwell_rating">Bewertung</string>
+    <string name="dwell_score">Wie gefällt dir die App?</string>
+    <string name="dwell_score_high">Sehr gut</string>
+    <string name="dwell_score_low">Gar nicht</string>
+    <string name="dwell_score_of">%1$d von 5</string>
+    <string name="dwell_score_optional">Wie gefällt dir die App? (optional)</string>
+    <string name="dwell_send">Senden</string>
+    <string name="dwell_thanks">Danke</string>
+    <string name="dwell_title">Feedback senden</string>
+    <string name="dwell_too_long">Zu lang. Zu entfernende Zeichen: %1$d</string>
 </resources>
