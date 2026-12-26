@@ -16,7 +16,7 @@ import java.util.zip.ZipFile
 
 /**
  * Text and tables of DOCX, XLSX and PPTX files, read straight from their zipped XML.
- * shortcut: no images, charts, page layout or formulas; use a rendering engine when the preview must look like the original.
+ * shortcut: pictures in reading order and charts as tables, but no page layout or formulas; use a rendering engine when the preview must look like the original.
  */
 object OfficeDocuments {
     val EXTENSIONS = setOf("docx", "xlsx", "pptx")
@@ -27,6 +27,17 @@ object OfficeDocuments {
     private const val MAX_CHARS = 8_000_000L
     /** One part of a document, unpacked. A small zip can unpack to gigabytes. */
     private const val MAX_PART_BYTES = 128L * 1024 * 1024
+    private const val MAX_IMAGE_BYTES = 24 * 1024 * 1024
+    private const val MAX_POINTS = 2_000
+
+    /** The bytes behind a [DocBlock.Image]; null when missing or too large to show. */
+    fun imageBytes(file: File, id: String): ByteArray? = runCatching {
+        ZipFile(file).use { zip ->
+            zip.getEntry(id)?.let { entry ->
+                zip.getInputStream(entry).use { it.readNBytes(MAX_IMAGE_BYTES + 1) }.takeIf { it.size <= MAX_IMAGE_BYTES }
+            }
+        }
+    }.getOrNull()
 
     /** Ends the parsing early, keeping what was read. */
     private class EnoughException : SAXException("enough")
@@ -84,25 +95,110 @@ object OfficeDocuments {
 
     /** The slides or sheets that [index] lists as [element], in order: name to path inside the zip. */
     private fun parts(zip: ZipFile, index: String, element: String): List<Pair<String, String>> {
-        val folder = index.substringBeforeLast('/')
-        val targets = HashMap<String, String>()
-        zip.read("$folder/_rels/${index.substringAfterLast('/')}.rels", object : Handler() {
-            override fun start(name: String, a: Attributes) {
-                if (name != "Relationship") return
-                val target = a.getValue("Target") ?: return
-                targets[a.getValue("Id") ?: return] = if (target.startsWith("/")) target.drop(1) else "$folder/$target"
-            }
-        }, required = true)
+        val targets = rels(zip, index, required = true)
         val found = mutableListOf<Pair<String, String>>()
         zip.read(index, object : Handler() {
             override fun start(name: String, a: Attributes) {
                 if (name != element) return
                 // <p:sldId id="256" r:id="rId2">: the prefixed one is the reference.
                 val ref = (0 until a.length).firstOrNull { a.getQName(it).endsWith(":id") }?.let(a::getValue)
-                targets[ref]?.let { found += a.getValue("name").orEmpty() to it }
+                targets[ref]?.let { found += a.getValue("name").orEmpty() to it.path }
             }
         }, required = true)
         return found
+    }
+
+    private class Rel(val type: String, val path: String)
+
+    /** What [part] links to inside the zip, by id. Links to the outside are left out: nothing is ever fetched. */
+    private fun rels(zip: ZipFile, part: String, required: Boolean = false): Map<String, Rel> {
+        val folder = part.substringBeforeLast('/', "")
+        val targets = HashMap<String, Rel>()
+        zip.read("$folder/_rels/${part.substringAfterLast('/')}.rels", object : Handler() {
+            override fun start(name: String, a: Attributes) {
+                if (name != "Relationship" || a.getValue("TargetMode") == "External") return
+                val target = a.getValue("Target") ?: return
+                val full = if (target.startsWith("/")) target else "$folder/$target"
+                val steps = ArrayList<String>()
+                for (step in full.split('/')) when (step) {
+                    "", "." -> Unit
+                    ".." -> steps.removeLastOrNull()
+                    else -> steps.add(step)
+                }
+                targets[a.getValue("Id") ?: return] = Rel(a.getValue("Type").orEmpty(), steps.joinToString("/"))
+            }
+        }, required = required)
+        return targets
+    }
+
+    // endregion
+
+    // region Charts: shown as a table of the numbers the file keeps for them
+
+    private fun chart(zip: ZipFile, path: String): List<DocBlock> {
+        val handler = ChartHandler().also { zip.read(path, it) }
+        val series = handler.series.filter { it.values.isNotEmpty() }
+        if (series.isEmpty()) return emptyList()
+        val points = series.flatMapTo(sortedSetOf()) { it.values.keys + it.categories.keys }
+        val header = listOf("") + series.map { it.name }
+        val rows = points.map { i -> listOf(series.firstNotNullOfOrNull { it.categories[i] } ?: "${i + 1}") + series.map { it.values[i].orEmpty() } }
+        val title = handler.title.toString().trim()
+        return listOfNotNull(title.takeIf { it.isNotEmpty() }?.let { DocBlock.Paragraph(listOf(DocSpan(it, bold = true))) }) +
+            DocBlock.Table(listOf(header) + rows, header = true)
+    }
+
+    private class Series {
+        var name = ""
+        val categories = HashMap<Int, String>()
+        val values = HashMap<Int, String>()
+    }
+
+    private class ChartHandler : Handler() {
+        val series = mutableListOf<Series>()
+        val title = StringBuilder()
+        private var current: Series? = null
+        private var axis: String? = null
+        private var point = 0
+        private var inTitle = false
+        private var capture = false
+        private var inFormat = false
+        private var dates = false
+        private val text = StringBuilder()
+
+        override fun start(name: String, a: Attributes) {
+            when (name) {
+                "ser" -> current = Series().also(series::add)
+                "title" -> inTitle = series.isEmpty() && title.isEmpty()
+                "tx", "cat", "val", "xVal", "yVal" -> { axis = name; dates = false; point = 0 }
+                "pt" -> point = a.getValue("idx")?.toIntOrNull() ?: 0
+                "v" -> { capture = true; text.clear() }
+                "formatCode" -> { inFormat = true; text.clear() }
+                "t" -> if (inTitle) { capture = true; text.clear() }
+            }
+        }
+
+        override fun characters(ch: CharArray, start: Int, length: Int) { if ((capture || inFormat) && text.length < 1_000) text.append(ch, start, length) }
+
+        override fun end(name: String) {
+            when (name) {
+                "formatCode" -> { inFormat = false; dates = isDateFormat(text.toString()) }
+                "t" -> if (inTitle && capture) { capture = false; title.append(text) }
+                "title" -> inTitle = false
+                "v" -> {
+                    capture = false
+                    val s = current ?: return
+                    if (point !in 0 until MAX_POINTS) return
+                    val raw = text.toString()
+                    val shown = if (dates) raw.toDoubleOrNull()?.let { formatDate(it, false) } ?: raw else number(raw)
+                    when (axis) {
+                        "tx" -> s.name = raw
+                        "cat", "xVal" -> s.categories[point] = shown
+                        "val", "yVal" -> s.values[point] = shown
+                    }
+                }
+                "ser" -> current = null
+            }
+        }
     }
 
     // endregion
@@ -113,14 +209,37 @@ object OfficeDocuments {
         val blocks = mutableListOf<DocBlock>()
         paths.forEachIndexed { index, path ->
             if (slides) blocks += DocBlock.Section(slide = index + 1)
-            if (!zip.read(path, TextHandler(blocks), required = !slides)) return ParsedDocument(blocks, truncated = true)
+            val handler = TextHandler(blocks, zip, rels(zip, path))
+            if (!zip.read(path, handler, required = !slides)) return ParsedDocument(blocks, truncated = true)
         }
         return ParsedDocument(blocks)
     }
 
     private val HEADING_STYLE = Regex("""(?i)^heading\s?([1-6])$""")
 
-    private class TextHandler(private val blocks: MutableList<DocBlock>) : Handler() {
+    private class TextHandler(
+        private val blocks: MutableList<DocBlock>,
+        private val zip: ZipFile,
+        private val links: Map<String, Rel>
+    ) : Handler() {
+        private var description: String? = null
+        private var bullet = false
+        /** Pictures of a table cell; a cell holds only text, so they follow the table. */
+        private val afterTable = mutableListOf<DocBlock>()
+
+        private fun place(found: List<DocBlock>) {
+            if (tables > 0) { afterTable += found; return }
+            // The text before the picture comes before it.
+            if (spans.isNotEmpty()) endParagraph()
+            blocks += found
+        }
+
+        private fun picture(id: String?) {
+            val part = links[id]?.path ?: return
+            place(listOf(DocBlock.Image(part, description)))
+            description = null
+        }
+
         private var spans = mutableListOf<DocSpan>()
         private var heading = 0
         private var listLevel = -1
@@ -148,6 +267,11 @@ object OfficeDocuments {
             if (fallback > 0) return
             when (name) {
                 "sp" -> slideTitle = false
+                "docPr", "cNvPr" -> description = a.getValue("descr")?.takeIf { it.isNotBlank() }
+                "buBlip" -> bullet = true
+                "blip" -> if (!bullet) picture(a.named("embed"))
+                "imagedata" -> picture(a.named("id"))
+                "chart" -> links[a.named("id")]?.let { place(chart(zip, it.path)) }
                 "ph" -> slideTitle = a.getValue("type") in setOf("title", "ctrTitle")
                 // A text box sits inside a paragraph: keep what that one already said.
                 "p" -> { if (spans.isNotEmpty()) endParagraph(); heading = if (slideTitle) 2 else 0; listLevel = -1 }
@@ -198,12 +322,15 @@ object OfficeDocuments {
                 "tc" -> if (tables == 1) row += cell.joinToString("\n").trim()
                 "tr" -> if (tables == 1) { rows += row; if (rows.size >= MAX_ROWS) { endTable(); throw EnoughException() } }
                 "tbl" -> if (--tables == 0) endTable()
+                "buBlip" -> bullet = false
             }
             if (blocks.size >= MAX_BLOCKS || chars > MAX_CHARS) throw EnoughException()
         }
 
         private fun endTable() {
             if (rows.any { r -> r.any { it.isNotEmpty() } }) blocks += DocBlock.Table(rows)
+            blocks += afterTable
+            afterTable.clear()
         }
 
         private fun endParagraph() {
@@ -238,6 +365,10 @@ object OfficeDocuments {
             val sheet = SheetHandler(shared, dates, since1904)
             if (!zip.read(path, sheet) || sheet.cut) truncated = true
             if (sheet.rows.isNotEmpty()) blocks += DocBlock.Table(sheet.rows)
+            // Pictures, charts and text boxes float above the cells; they follow the table.
+            rels(zip, path).values.filter { it.type.endsWith("/drawing") }.forEach { drawing ->
+                if (!zip.read(drawing.path, TextHandler(blocks, zip, rels(zip, drawing.path)))) truncated = true
+            }
         }
         return ParsedDocument(blocks, truncated)
     }

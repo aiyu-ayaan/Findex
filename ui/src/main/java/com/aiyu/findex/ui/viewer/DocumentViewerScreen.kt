@@ -1,5 +1,13 @@
 package com.aiyu.findex.ui.viewer
 
+import androidx.compose.material.icons.rounded.BrokenImage
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -126,7 +134,7 @@ fun DocumentViewerScreen(onBack: () -> Unit, viewModel: DocumentViewerViewModel 
                             Modifier.padding(Dimens.lg, Dimens.sm), style = MaterialTheme.typography.labelLarge
                         )
                     }
-                    DocumentBlocks(doc.blocks)
+                    DocumentBlocks(doc.blocks, image = { OfficeDocuments.imageBytes(File(viewModel.path), it) })
                 }
             }
         }
@@ -155,7 +163,12 @@ private fun layoutOf(table: DocBlock.Table): TableLayout {
 
 /** The reading view shared by office documents, CSV and Markdown. */
 @Composable
-fun DocumentBlocks(blocks: List<DocBlock>, modifier: Modifier = Modifier) {
+fun DocumentBlocks(
+    blocks: List<DocBlock>,
+    modifier: Modifier = Modifier,
+    /** Reads a picture's bytes; called off the main thread. */
+    image: (String) -> ByteArray? = { null }
+) {
     val lines = remember(blocks) {
         blocks.flatMap { block ->
             if (block is DocBlock.Table) layoutOf(block).let { layout -> block.rows.indices.map { Line(block, it, layout) } } else listOf(Line(block))
@@ -180,8 +193,25 @@ fun DocumentBlocks(blocks: List<DocBlock>, modifier: Modifier = Modifier) {
                         modifier = Modifier.padding(top = Dimens.lg, bottom = Dimens.sm).semantics { heading() }
                     )
                     DocBlock.Rule -> HorizontalDivider(Modifier.padding(vertical = Dimens.md))
+                    is DocBlock.Image -> Picture(block, image)
                 }
             }
+        }
+    }
+}
+
+/** A broken-picture mark stands in for what Android can't decode, such as EMF and WMF drawings. */
+@Composable
+private fun Picture(block: DocBlock.Image, image: (String) -> ByteArray?) {
+    var failed by remember(block) { mutableStateOf(false) }
+    val bytes by produceState<ByteArray?>(null, block) {
+        value = withContext(Dispatchers.IO) { image(block.id) }
+        if (value == null) failed = true
+    }
+    Box(Modifier.fillMaxWidth().padding(vertical = Dimens.sm).heightIn(min = Dimens.minTouch), contentAlignment = Alignment.Center) {
+        if (failed) Icon(Icons.Rounded.BrokenImage, block.description, tint = MaterialTheme.colorScheme.outline)
+        else bytes?.let {
+            AsyncImage(it, block.description, Modifier.fillMaxWidth().heightIn(max = 480.dp), contentScale = ContentScale.Fit, onError = { failed = true })
         }
     }
 }

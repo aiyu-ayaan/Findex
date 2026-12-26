@@ -21,6 +21,9 @@ sealed interface DocBlock {
     data class Section(val sheet: String? = null, val slide: Int = 0) : DocBlock
 
     data object Rule : DocBlock
+
+    /** A picture inside the document; [id] is what [OfficeDocuments.imageBytes] takes. */
+    data class Image(val id: String, val description: String? = null) : DocBlock
 }
 
 data class DocSpan(val text: String, val bold: Boolean = false, val italic: Boolean = false, val code: Boolean = false, val link: String? = null)

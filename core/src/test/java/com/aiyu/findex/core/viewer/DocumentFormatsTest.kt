@@ -109,6 +109,27 @@ class DocumentFormatsTest {
         assertThrows(IOException::class.java) { OfficeDocuments.parse(office("docx", "word/document.xml" to "<a><b>")) }
     }
 
+    @Test fun picturesAndChartsFollowTheText() {
+        val doc = OfficeDocuments.parse(office("docx",
+            "word/document.xml" to """<w:document xmlns:w="w" xmlns:a="a" xmlns:r="r" xmlns:c="c" xmlns:wp="wp"><w:body>
+                <w:p><w:r><w:t>before</w:t></w:r><w:r><wp:docPr descr="cat"/><a:blip r:embed="p"/></w:r><w:r><a:blip r:embed="web"/></w:r></w:p>
+                <w:p><w:r><c:chart r:id="g"/></w:r></w:p></w:body></w:document>""",
+            "word/_rels/document.xml.rels" to """<Relationships><Relationship Id="p" Target="../word/media/a.png"/>
+                <Relationship Id="web" TargetMode="External" Target="http://example.org/x.png"/><Relationship Id="g" Target="charts/c.xml"/></Relationships>""",
+            "word/media/a.png" to "PNG",
+            "word/charts/c.xml" to """<c:chartSpace xmlns:c="c"><c:ser><c:tx><c:v>Cost</c:v></c:tx>
+                <c:cat><c:strCache><c:pt idx="0"><c:v>Jan</c:v></c:pt><c:pt idx="1"><c:v>Feb</c:v></c:pt></c:strCache></c:cat>
+                <c:val><c:numCache><c:formatCode>General</c:formatCode><c:pt idx="1"><c:v>2.0</c:v></c:pt></c:numCache></c:val></c:ser></c:chartSpace>"""
+        ))
+        assertEquals(
+            listOf(
+                Paragraph(listOf(DocSpan("before"))),
+                DocBlock.Image("word/media/a.png", "cat"),
+                Table(listOf(listOf("", "Cost"), listOf("Jan", ""), listOf("Feb", "2")), header = true)
+            ), doc.blocks
+        )
+    }
+
     @Test fun csvQuotesAndSeparators() {
         val rows = (PlainFormats.csv("a;b\r\n\"x;\"\"1\"\"\ny\";2\n\n3;").blocks.single() as Table).rows
         assertEquals(listOf(listOf("a", "b"), listOf("x;\"1\"\ny", "2"), listOf("3", "")), rows)

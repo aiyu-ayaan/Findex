@@ -712,7 +712,7 @@
     <string name="viewer_text_preview">Reading view</string>
     <string name="viewer_text_edit">Edit text</string>
     <string name="viewer_doc_slide">Slide %1$d</string>
-    <string name="viewer_doc_note">Text and tables only. Open in another app to see images and layout.</string>
+    <string name="viewer_doc_note">Reading view without page layout. Open in another app to see the original.</string>
     <string name="viewer_doc_empty">There is no text in this file</string>
     <string name="viewer_doc_error">Couldn\'t open this document</string>
     <string name="viewer_text_error">Couldn\'t read or save this file</string>
