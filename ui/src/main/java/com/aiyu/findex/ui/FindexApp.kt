@@ -246,6 +246,10 @@ private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -
             val context = navController.context
             externalIntents.filterNotNull().collect { intent ->
                 externalIntents.value = null
+                if (intent.action == LaunchRequests.ACTION_OPEN_PLAYER) {
+                    if (navController.currentDestination?.hasRoute(AudioPlayerRoute::class) != true) navController.navigate(AudioPlayerRoute())
+                    return@collect
+                }
                 // Pinned folder shortcuts.
                 intent.getStringExtra(LaunchRequests.EXTRA_FOLDER_PATH)?.let { path ->
                     navController.navigate(ExplorerRoute(path)) { launchSingleTop = true; popUpTo<HomeRoute>() }

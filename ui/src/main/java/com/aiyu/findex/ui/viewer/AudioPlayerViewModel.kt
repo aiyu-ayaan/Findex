@@ -1,24 +1,22 @@
 package com.aiyu.findex.ui.viewer
 
-import android.content.BroadcastReceiver
 import android.content.Context
-import android.content.Intent
-import android.content.IntentFilter
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.media.AudioAttributes
-import android.media.AudioFocusRequest
-import android.media.AudioManager
 import android.media.MediaMetadataRetriever
-import android.media.MediaPlayer
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.media3.common.C
+import androidx.media3.common.Player
+import androidx.media3.session.MediaController
 import androidx.navigation.toRoute
 import com.aiyu.findex.ui.navigation.AudioPlayerRoute
+import com.aiyu.findex.ui.playback.connectPlayback
+import com.aiyu.findex.ui.playback.playbackItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -51,62 +49,90 @@ data class AudioUiState(
     val current: String? get() = queue.getOrNull(index)
 }
 
-/** Platform MediaPlayer. Playback ends when the screen leaves (no service); background playback would justify Media3. */
+/** Remote control of [com.aiyu.findex.ui.playback.PlaybackService]: playback goes on after the screen is gone. */
 @HiltViewModel
 class AudioPlayerViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     @ApplicationContext private val context: Context
 ) : ViewModel() {
-    val route: AudioPlayerRoute = savedStateHandle.toRoute<AudioPlayerRoute>()
+    private val route: AudioPlayerRoute = savedStateHandle.toRoute<AudioPlayerRoute>()
 
     private val _state = MutableStateFlow(AudioUiState())
     val state: StateFlow<AudioUiState> = _state.asStateFlow()
 
-    private var player: MediaPlayer? = null
-    private var ticker: Job? = null
-    private val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-    private val focusRequest = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-        .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-        .setOnAudioFocusChangeListener { change ->
-            if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) pause()
-        }.build()
-    private val noisy = object : BroadcastReceiver() {
-        override fun onReceive(c: Context?, i: Intent?) = pause()
+    private var controller: MediaController? = null
+    private val listener = object : Player.Listener {
+        override fun onEvents(player: Player, events: Player.Events) = sync(player, queueChanged = events.contains(Player.EVENT_TIMELINE_CHANGED))
     }
 
     init {
-        ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
         viewModelScope.launch {
-            val queue = withContext(Dispatchers.IO) {
-                val start = File(route.path)
-                (start.parentFile?.listFiles { f -> f.isFile && f.extension.lowercase() in InAppViewers.AUDIO }?.sortedBy { it.name.lowercase() }?.map { it.path })
-                    ?.takeIf { route.path in it } ?: listOf(route.path)
+            val c = try {
+                context.connectPlayback()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.update { it.copy(error = true) }
+                return@launch
             }
-            _state.update { it.copy(queue = queue, index = queue.indexOf(route.path)) }
-            play(_state.value.index)
+            controller = c
+            c.addListener(listener)
+            open(c)
+            sync(c, queueChanged = true)
+            while (isActive) {
+                if (c.isPlaying) _state.update { it.copy(positionMs = c.currentPosition.toInt()) }
+                delay(300)
+            }
         }
     }
 
-    private fun play(index: Int) {
-        val path = _state.value.queue.getOrNull(index) ?: return
-        player?.release()
-        _state.update { it.copy(index = index, positionMs = 0, durationMs = 0, error = false, title = null, artist = null, art = null) }
-        loadTags(path)
-        val mp = MediaPlayer()
-        player = mp
-        try {
-            mp.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-            mp.setDataSource(path)
-            mp.setOnPreparedListener { p ->
-                _state.update { it.copy(durationMs = p.duration) }
-                if (audio.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) { p.start(); setPlaying(true) }
-            }
-            mp.setOnCompletionListener { onCompleted() }
-            mp.setOnErrorListener { _, _, _ -> _state.update { it.copy(error = true, playing = false) }; true }
-            mp.prepareAsync()
-        } catch (e: Exception) {
-            _state.update { it.copy(error = true, playing = false) }
+    /** Plays the route's file with its folder as the queue. A file that is already loaded just goes on. */
+    private suspend fun open(c: MediaController) {
+        val path = route.path ?: return // opened from the notification: show what is playing
+        // Restored after a configuration or process change: the user may have moved on from the route's file.
+        val opened = savedStateHandle.get<Boolean>(KEY_OPENED) == true
+        savedStateHandle[KEY_OPENED] = true
+        if (opened && c.mediaItemCount > 0) return
+        if (c.currentMediaItem?.mediaId == path && c.playerError == null) {
+            c.play()
+            return
         }
+        val queue = withContext(Dispatchers.IO) {
+            File(path).parentFile?.listFiles { f -> f.isFile && f.extension.lowercase() in InAppViewers.AUDIO }
+                ?.sortedBy { it.name.lowercase() }?.map { it.path }
+                ?.takeIf { path in it } ?: listOf(path)
+        }
+        c.setPlaybackSpeed(1f) // a video may have changed it
+        c.setMediaItems(queue.map { context.playbackItem(it) }, queue.indexOf(path), C.TIME_UNSET)
+        c.prepare()
+        c.play()
+    }
+
+    private fun sync(p: Player, queueChanged: Boolean) {
+        val before = _state.value
+        val queue = if (queueChanged) List(p.mediaItemCount) { p.getMediaItemAt(it).mediaId } else before.queue
+        val index = p.currentMediaItemIndex
+        val moved = queue.getOrNull(index) != before.current
+        _state.update {
+            it.copy(
+                queue = queue,
+                index = index,
+                playing = p.playWhenReady && (p.playbackState == Player.STATE_READY || p.playbackState == Player.STATE_BUFFERING),
+                positionMs = p.currentPosition.toInt(),
+                durationMs = p.duration.takeIf { d -> d != C.TIME_UNSET }?.toInt() ?: 0,
+                repeat = when (p.repeatMode) {
+                    Player.REPEAT_MODE_ALL -> RepeatMode.ALL
+                    Player.REPEAT_MODE_ONE -> RepeatMode.ONE
+                    else -> RepeatMode.OFF
+                },
+                shuffle = p.shuffleModeEnabled,
+                error = p.playerError != null,
+                title = if (moved) null else it.title,
+                artist = if (moved) null else it.artist,
+                art = if (moved) null else it.art
+            )
+        }
+        if (moved) queue.getOrNull(index)?.let(::loadTags)
     }
 
     private var tagJob: Job? = null
@@ -141,62 +167,51 @@ class AudioPlayerViewModel @Inject constructor(
         }
     }.getOrDefault(Triple(null, null, null))
 
-    private fun setPlaying(on: Boolean) {
-        _state.update { it.copy(playing = on) }
-        ticker?.cancel()
-        if (on) ticker = viewModelScope.launch {
-            while (isActive) {
-                player?.let { p -> runCatching { _state.update { s -> s.copy(positionMs = p.currentPosition) } } }
-                delay(300)
-            }
-        }
+    /** Runs [action] and starts playing; a failed or ended player needs `prepare` first. */
+    private fun playAfter(action: (MediaController) -> Unit) {
+        val c = controller ?: return
+        action(c)
+        if (c.playbackState == Player.STATE_IDLE) c.prepare()
+        c.play()
     }
 
-    private fun onCompleted() {
-        val s = _state.value
-        when {
-            s.repeat == RepeatMode.ONE -> play(s.index)
-            s.shuffle && s.queue.size > 1 -> play(randomOther(s))
-            s.index + 1 < s.queue.size -> play(s.index + 1)
-            s.repeat == RepeatMode.ALL -> play(0)
-            else -> { setPlaying(false); audio.abandonAudioFocusRequest(focusRequest) }
-        }
+    fun toggle() {
+        if (_state.value.playing) controller?.pause()
+        else playAfter { if (it.playbackState == Player.STATE_ENDED) it.seekToDefaultPosition() }
     }
 
-    private fun randomOther(s: AudioUiState) = (s.queue.indices - s.index).random()
-
-    fun toggle() { if (_state.value.playing) pause() else resume() }
-    private fun resume() {
-        val p = player ?: return
-        if (!_state.value.error && audio.requestAudioFocus(focusRequest) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED) { runCatching { p.start() }; setPlaying(true) }
-    }
-    fun pause() { runCatching { player?.pause() }; if (_state.value.playing) setPlaying(false) }
-
-    fun next() {
-        val s = _state.value
-        if (s.queue.isEmpty()) return
-        play(if (s.shuffle && s.queue.size > 1) randomOther(s) else (s.index + 1) % s.queue.size)
-    }
+    fun next() = playAfter { if (it.hasNextMediaItem()) it.seekToNextMediaItem() else it.seekToDefaultPosition(0) }
 
     /** Restarts the track when more than 3 s in, like most players. */
-    fun previous() {
-        val s = _state.value
-        if (s.positionMs > 3000) seek(0) else play((s.index - 1 + s.queue.size) % s.queue.size)
+    fun previous() = playAfter { it.seekToPrevious() }
+    fun playAt(index: Int) = playAfter { it.seekToDefaultPosition(index) }
+
+    fun seek(ms: Int) {
+        controller?.seekTo(ms.toLong())
+        _state.update { it.copy(positionMs = ms) }
     }
 
-    fun seek(ms: Int) { runCatching { player?.seekTo(ms) }; _state.update { it.copy(positionMs = ms) } }
-    fun playAt(index: Int) = play(index)
-    fun cycleRepeat() = _state.update { it.copy(repeat = RepeatMode.entries[(it.repeat.ordinal + 1) % 3]) }
-    fun toggleShuffle() = _state.update { it.copy(shuffle = !it.shuffle) }
+    fun cycleRepeat() {
+        controller?.repeatMode = when (_state.value.repeat) {
+            RepeatMode.OFF -> Player.REPEAT_MODE_ALL
+            RepeatMode.ALL -> Player.REPEAT_MODE_ONE
+            RepeatMode.ONE -> Player.REPEAT_MODE_OFF
+        }
+    }
+
+    fun toggleShuffle() {
+        controller?.let { it.shuffleModeEnabled = !it.shuffleModeEnabled }
+    }
 
     override fun onCleared() {
-        ticker?.cancel()
-        runCatching { context.unregisterReceiver(noisy) }
-        player?.release()
-        audio.abandonAudioFocusRequest(focusRequest)
+        controller?.run {
+            removeListener(listener)
+            release()
+        }
     }
 
     private companion object {
         const val ART_PX = 1024
+        const val KEY_OPENED = "opened"
     }
 }

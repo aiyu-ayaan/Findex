@@ -60,6 +60,9 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
+    implementation(libs.media3.exoplayer) // audio and video playback that survives leaving the screen
+    implementation(libs.media3.session)
+    implementation(libs.media3.ui.compose)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)

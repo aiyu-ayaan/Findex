@@ -37,7 +37,8 @@ import kotlinx.serialization.Serializable
 @Serializable data class ImageCompressRoute(val token: String)
 @Serializable data class TextViewerRoute(val path: String)
 @Serializable data class PdfViewerRoute(val path: String)
-@Serializable data class AudioPlayerRoute(val path: String)
+/** Plays [path] with its folder as the queue; null shows what is already playing. */
+@Serializable data class AudioPlayerRoute(val path: String? = null)
 @Serializable object FavoritesRoute
 @Serializable data class TaggedFilesRoute(val tagId: Long)
 @Serializable object RecentChangesRoute

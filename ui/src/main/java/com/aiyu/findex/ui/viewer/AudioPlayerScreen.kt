@@ -87,7 +87,7 @@ fun AudioPlayerScreen(onBack: () -> Unit, viewModel: AudioPlayerViewModel = hilt
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
                 actions = {
                     val context = LocalContext.current
-                    IconButton(onClick = { context.openFileWithChooser(s.current ?: viewModel.route.path) }) {
+                    IconButton(onClick = { s.current?.let { context.openFileWithChooser(it) } }, enabled = s.current != null) {
                         Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_in_another_app))
                     }
                 }
