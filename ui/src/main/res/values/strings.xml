@@ -85,6 +85,7 @@
     <string name="section_categories">Categories</string>
     <string name="section_bookmarks">Bookmarks</string>
     <string name="section_recents">Recent files</string>
+    <string name="section_recent_folders">Recent folders</string>
     <string name="cd_open_drawer">Open navigation drawer</string>
     <string name="cd_browse_drive">Browse storage</string>
     <plurals name="item_count">

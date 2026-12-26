@@ -36,7 +36,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -192,6 +194,16 @@ class ExplorerViewModel @Inject constructor(
                 .flatMapLatest { path -> libraryRepository.isBookmarked(path ?: "") }
                 .collect { b -> _uiState.update { it.copy(isBookmarked = b) } }
         }
+        viewModelScope.launch {
+            _uiState.map { it.tab }.distinctUntilChangedBy { it?.path }.collectLatest { tab -> tab?.let { recordRecentFolder(it) } }
+        }
+    }
+
+    /** Folders only passed through on the way to another one don't count as recent. */
+    private suspend fun recordRecentFolder(tab: ExplorerTab) {
+        if (SmbPath.parse(tab.path) != null || tab.path == tab.root) return
+        delay(RECENT_AFTER_MS)
+        libraryRepository.recordFolder(File(tab.path))
     }
 
     fun load(showLoading: Boolean = true) {
@@ -456,5 +468,6 @@ class ExplorerViewModel @Inject constructor(
 
     private companion object {
         const val KEY_START_APPLIED = "start_applied"
+        const val RECENT_AFTER_MS = 1_500L
     }
 }

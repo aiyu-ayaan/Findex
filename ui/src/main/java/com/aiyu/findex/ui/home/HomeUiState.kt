@@ -17,6 +17,7 @@ data class HomeUiState(
     val networkStatus: Map<Long, NetworkStatus> = emptyMap(),
     val categoryStats: Map<FileCategory, CategoryStat> = emptyMap(),
     val bookmarks: List<Bookmark> = emptyList(),
+    val recentFolders: List<Bookmark> = emptyList(),
     val recents: List<RecentFile> = emptyList(),
     val activeOperation: ActiveOperation? = null,
     /** [TAB_DEVICE] or [TAB_NETWORK]. */

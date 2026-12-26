@@ -13,6 +13,11 @@ import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.repository.LibraryRepository
 import com.aiyu.findex.core.repository.StorageRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,7 +42,8 @@ class HomeViewModel @Inject constructor(
     init {
         refresh()
         viewModelScope.launch { libraryRepository.bookmarks.collect { b -> _uiState.update { it.copy(bookmarks = b) } } }
-        viewModelScope.launch { libraryRepository.recentFiles(6).collect { r -> _uiState.update { it.copy(recents = r) } } }
+        viewModelScope.launch { afterChanges { libraryRepository.recentFolders(8) }.collect { f -> _uiState.update { it.copy(recentFolders = f) } } }
+        viewModelScope.launch { afterChanges { libraryRepository.recentFiles(6) }.collect { r -> _uiState.update { it.copy(recents = r) } } }
         viewModelScope.launch {
             smbRepository.servers.collect { all ->
                 val shares = all
@@ -56,6 +62,11 @@ class HomeViewModel @Inject constructor(
             operationManager.results.collect { if (it is OperationResult.Success) refresh() }
         }
     }
+
+    /** Read again after every finished operation: it may have deleted what is listed. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun <T> afterChanges(source: () -> Flow<T>): Flow<T> =
+        operationManager.results.map { }.onStart { emit(Unit) }.flatMapLatest { source() }
 
     fun refresh() {
         viewModelScope.launch {

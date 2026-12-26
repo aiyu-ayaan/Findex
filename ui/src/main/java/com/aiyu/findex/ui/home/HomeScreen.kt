@@ -102,6 +102,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aiyu.findex.core.model.CategoryStat
 import com.aiyu.findex.core.model.DriveType
 import com.aiyu.findex.core.model.FileCategory
+import com.aiyu.findex.core.model.RecentFile
 import com.aiyu.findex.core.model.StorageDrive
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.components.readableGutter
@@ -338,22 +339,26 @@ fun HomeScreen(
                 )
             }
 
+            if (uiState.recentFolders.isNotEmpty()) {
+                item(key = "recentFoldersHeader") { SectionHeader(stringResource(R.string.section_recent_folders)) }
+                item(key = "recentFolders") {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimens.sm)) {
+                        items(uiState.recentFolders, key = { it.path }) { folder ->
+                            BookmarkChip(folder.name, onClick = { onNavigate(ExplorerRoute(folder.path)) })
+                        }
+                    }
+                }
+            }
+
             if (uiState.recents.isNotEmpty()) {
                 item(key = "recentsHeader") { SectionHeader(stringResource(R.string.section_recents)) }
                 item(key = "recents") {
-                    Column(verticalArrangement = Arrangement.spacedBy(Dimens.xxs)) {
-                        uiState.recents.forEachIndexed { index, recent ->
-                            val ext = recent.name.substringAfterLast('.', "")
-                            ListItem(
-                                headlineContent = { Text(recent.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                                supportingContent = { Text(formatSize(recent.size)) },
-                                leadingContent = {
-                                    FileThumbnail(recent.path, isDirectory = false, extension = ext)
-                                },
-                                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                                modifier = Modifier
-                                    .clip(groupedShape(index, uiState.recents.size))
-                                    .clickable {
+                    Column(verticalArrangement = Arrangement.spacedBy(Dimens.sm)) {
+                        uiState.recents.chunked(RECENT_COLUMNS).forEach { row ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm)) {
+                                row.forEach { recent ->
+                                    RecentFileTile(recent, Modifier.weight(1f)) {
+                                        val ext = recent.name.substringAfterLast('.', "")
                                         viewModel.onRecentOpened(recent.path)
                                         if (com.aiyu.findex.ui.viewer.InAppViewers.opensMedia(ext)) {
                                             recentViewerPath = recent.path
@@ -363,7 +368,9 @@ fun HomeScreen(
                                                 ?: context.openFile(recent.path, recent.size)
                                         }
                                     }
-                            )
+                                }
+                                repeat(RECENT_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
                         }
                     }
                 }
@@ -695,6 +702,28 @@ private fun CategoryTile(category: FileCategory, stat: CategoryStat?, onClick: (
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Text(
+                stat?.let { formatSize(it.bytes) }.orEmpty(),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
+private const val RECENT_COLUMNS = 3
+
+@Composable
+private fun RecentFileTile(recent: RecentFile, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    Surface(onClick = onClick, shape = MaterialTheme.shapes.largeIncreased, color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = modifier) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Dimens.xs),
+            modifier = Modifier.padding(Dimens.md)
+        ) {
+            FileThumbnail(recent.path, isDirectory = false, extension = recent.name.substringAfterLast('.', ""), size = 72.dp)
+            Text(recent.name, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            Text(formatSize(recent.size), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
