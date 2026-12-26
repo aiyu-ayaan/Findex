@@ -29,16 +29,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-data class CleanUiState<T>(
-    val isScanning: Boolean = true,
-    val groups: List<ScanGroup<T>> = emptyList(),
-    val selected: Set<T> = emptySet()
-) {
-    val selectedBytes: Long get() = groups.filter { it.type in selected }.sumOf { it.bytes }
-    val selectedPaths: List<String> get() = groups.filter { it.type in selected }.flatMap { g -> g.files.map { it.path } }
-}
-
-/** Scan → pick groups → clean through the foreground service → rescan. */
+/** Scan → pick groups or single files → clean through the foreground service → rescan. */
 abstract class CleanViewModel<T>(
     private val operationManager: OperationManager
 ) : ViewModel() {
@@ -56,13 +47,13 @@ abstract class CleanViewModel<T>(
         viewModelScope.launch {
             _uiState.update { it.copy(isScanning = true) }
             val groups = scan()
-            _uiState.update { CleanUiState(isScanning = false, groups = groups, selected = defaultSelected(groups)) }
+            _uiState.update { CleanUiState(isScanning = false, groups = groups, selected = defaultSelected(groups).let { types ->
+                groups.filter { it.type in types }.flatMapTo(HashSet()) { g -> g.files.map { it.path } }
+            }) }
         }
     }
 
-    fun toggle(type: T) = _uiState.update { s ->
-        s.copy(selected = if (type in s.selected) s.selected - type else s.selected + type)
-    }
+    fun toggle(paths: Collection<String>) = _uiState.update { it.toggled(paths) }
 
     fun clean() {
         val paths = _uiState.value.selectedPaths

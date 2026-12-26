@@ -72,9 +72,10 @@ private fun ageLabel(days: Int?): Int = when (days) {
 }
 
 @Composable
-fun LargeFilesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, viewModel: LargeFilesViewModel = hiltViewModel()) {
+fun LargeFilesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenFile: (Any) -> Unit, viewModel: LargeFilesViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val preview = rememberFilePreview(onOpenFile)
     var confirm by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -99,7 +100,8 @@ fun LargeFilesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, viewMod
             AnimatedVisibility(visible = !state.isScanning && state.selected.isNotEmpty()) {
                 ExtendedFloatingActionButton(
                     onClick = { confirm = true },
-                    icon = { Icon(Icons.Rounded.Delete, null) },
+                    // The FAB hides its text from accessibility.
+                    icon = { Icon(Icons.Rounded.Delete, pluralStringResource(R.plurals.bigfiles_selected, state.selected.size, state.selected.size, formatSize(state.selectedBytes))) },
                     text = {
                         Text(pluralStringResource(R.plurals.bigfiles_selected, state.selected.size, state.selected.size, formatSize(state.selectedBytes)))
                     }
@@ -131,10 +133,13 @@ fun LargeFilesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, viewMod
                     )
                 }
                 else -> items(state.items, key = { it.path }) { item ->
-                    FileRow(
+                    PickFileRow(
                         item = item,
                         checked = item.path in state.selected,
+                        supporting = "${formatSize(item.size)} · ${formatDate(item.lastModified)}",
                         onToggle = { viewModel.toggle(item.path) },
+                        onPreview = { preview.open(item) },
+                        modifier = Modifier.padding(horizontal = readableGutter()),
                         onOpenFolder = { File(item.path).parent?.let(onOpenFolder) }
                     )
                 }
@@ -142,6 +147,7 @@ fun LargeFilesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, viewMod
         }
     }
 
+    preview.Viewer(state.items)
     if (confirm) {
         DeleteDialog(
             count = state.selected.size,
@@ -186,32 +192,4 @@ private fun ChipRow(content: @Composable () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(Dimens.sm),
         modifier = Modifier.horizontalScroll(rememberScrollState())
     ) { content() }
-}
-
-@Composable
-private fun FileRow(item: StorageItem, checked: Boolean, onToggle: () -> Unit, onOpenFolder: () -> Unit) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 64.dp)
-            .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() })
-            .padding(start = readableGutter(), end = Dimens.sm)
-    ) {
-        Checkbox(checked = checked, onCheckedChange = null)
-        Spacer(Modifier.width(Dimens.md))
-        FileThumbnail(item.path, false, item.extension, lastModified = item.lastModified)
-        Spacer(Modifier.width(Dimens.md))
-        Column(Modifier.weight(1f)) {
-            Text(item.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-            Text(
-                "${formatSize(item.size)} · ${formatDate(item.lastModified)}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        IconButton(onClick = onOpenFolder) {
-            Icon(Icons.Rounded.FolderOpen, contentDescription = stringResource(R.string.action_show_in_folder))
-        }
-    }
 }

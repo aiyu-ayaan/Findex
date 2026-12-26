@@ -363,12 +363,12 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     composable<FolderSyncEditRoute> { com.aiyu.findex.ui.sync.SyncRulesScreen(onBack = back) }
     composable<CategoryRoute> { CategoryScreen(onBack = back, onOpenFolder = openFolder, onOpenArchive = openArchive, onOpenFile = openFile) }
     composable<AnalyzerRoute> { AnalyzerScreen(onBack = back, onOpenFolder = openFolder) }
-    composable<CleanerRoute> { CleanerScreen(onBack = back) }
+    composable<CleanerRoute> { CleanerScreen(onBack = back, onOpenFile = openFile) }
     composable<CleanerHubRoute> { CleanerHubScreen(onBack = back, onNavigate = { navController.navigate(it) }) }
-    composable<WhatsAppRoute> { WhatsAppScreen(onBack = back) }
-    composable<TelegramRoute> { TelegramScreen(onBack = back) }
-    composable<InstagramRoute> { InstagramScreen(onBack = back) }
-    composable<AppCleanerRoute> { AppCleanerScreen(onBack = back) }
+    composable<WhatsAppRoute> { WhatsAppScreen(onBack = back, onOpenFile = openFile) }
+    composable<TelegramRoute> { TelegramScreen(onBack = back, onOpenFile = openFile) }
+    composable<InstagramRoute> { InstagramScreen(onBack = back, onOpenFile = openFile) }
+    composable<AppCleanerRoute> { AppCleanerScreen(onBack = back, onOpenFile = openFile) }
     composable<DualPaneRoute> { DualPaneScreen(onBack = back) }
     composable<SettingsRoute> {
         SettingsScreen(
@@ -383,11 +383,11 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     composable<AboutRoute> { AboutScreen(onBack = back, onOpenAcknowledgements = { navController.navigate(AcknowledgementsRoute) }) }
     composable<AcknowledgementsRoute> { AcknowledgementsScreen(onBack = back) }
     composable<RecycleBinRoute> { RecycleBinScreen(onBack = back) }
-    composable<DuplicatesRoute> { DuplicatesScreen(onBack = back, onOpenFolder = openFolder) }
+    composable<DuplicatesRoute> { DuplicatesScreen(onBack = back, onOpenFolder = openFolder, onOpenFile = openFile) }
     composable<SearchRoute> { SearchScreen(onBack = back, onOpenFolder = openFolder, onOpenArchive = openArchive, onOpenFile = openFile) }
     composable<BatchRenameRoute> { BatchRenameScreen(onBack = back) }
     composable<VaultRoute> { VaultScreen(onBack = back) }
-    composable<LargeFilesRoute> { LargeFilesScreen(onBack = back, onOpenFolder = openFolder) }
+    composable<LargeFilesRoute> { LargeFilesScreen(onBack = back, onOpenFolder = openFolder, onOpenFile = openFile) }
     dialog<ImageCompressRoute> { ImageCompressDialog(onDismiss = back) }
     composable<TextViewerRoute> { TextViewerScreen(onBack = back) }
     composable<PdfViewerRoute> { PdfViewerScreen(onBack = back) }

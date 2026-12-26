@@ -18,7 +18,7 @@ enum class JunkType { EMPTY_FOLDERS, ZERO_BYTE_FILES, THUMBNAILS, TEMP_FILES, AP
 
 enum class WhatsAppMediaType { IMAGES, VIDEOS, AUDIO, VOICE_NOTES, DOCUMENTS, STICKERS, GIFS, BACKUPS }
 
-enum class AppMediaType { IMAGES, VIDEOS, AUDIO, DOCUMENTS }
+enum class AppMediaType { IMAGES, GIFS, VIDEOS, AUDIO, DOCUMENTS }
 
 /** Apps whose shared media folders are cleaned like WhatsApp's; [folders] are relative to primary storage. */
 enum class MediaApp(val folders: List<String>) {
@@ -125,6 +125,7 @@ class StorageScanner @Inject constructor() {
                 .sortedBy { it.first.ordinal }
 
         internal fun appMediaTypeOf(extension: String): AppMediaType = when (extension.lowercase()) {
+            "gif" -> AppMediaType.GIFS
             in IMAGE_EXTENSIONS -> AppMediaType.IMAGES
             in VIDEO_EXTENSIONS -> AppMediaType.VIDEOS
             in AUDIO_EXTENSIONS -> AppMediaType.AUDIO

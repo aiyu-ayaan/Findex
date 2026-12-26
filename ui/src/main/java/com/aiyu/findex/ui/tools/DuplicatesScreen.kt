@@ -1,5 +1,6 @@
 package com.aiyu.findex.ui.tools
 
+import androidx.compose.foundation.clickable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -67,9 +68,10 @@ import com.aiyu.findex.ui.util.formatSize
 import java.io.File
 
 @Composable
-fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, viewModel: DuplicatesViewModel = hiltViewModel()) {
+fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenFile: (Any) -> Unit, viewModel: DuplicatesViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val preview = rememberFilePreview(onOpenFile)
     var confirm by remember { mutableStateOf(false) }
     val selectedSize = formatSize(state.selectedBytes)
 
@@ -92,7 +94,8 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, viewMod
             AnimatedVisibility(visible = !state.isScanning && state.selected.isNotEmpty()) {
                 ExtendedFloatingActionButton(
                     onClick = { confirm = true },
-                    icon = { Icon(Icons.Rounded.Delete, null) },
+                    // The FAB hides its text from accessibility.
+                    icon = { Icon(Icons.Rounded.Delete, stringResource(R.string.dup_delete_button, selectedSize)) },
                     text = { Text(stringResource(R.string.dup_delete_button, selectedSize)) }
                 )
             }
@@ -159,13 +162,15 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, viewMod
                         set = set,
                         selected = state.selected,
                         onToggle = { viewModel.toggle(set, it) },
-                        onOpenFolder = onOpenFolder
+                        onOpenFolder = onOpenFolder,
+                        onPreview = { preview.open(set.files.first()) }
                     )
                 }
             }
         }
     }
 
+    preview.Viewer(state.sets.map { it.files.first() })
     if (confirm) {
         DeleteDialog(
             count = state.selected.size,
@@ -180,7 +185,8 @@ private fun DuplicateSetCard(
     set: DuplicateSet,
     selected: Set<String>,
     onToggle: (String) -> Unit,
-    onOpenFolder: (String) -> Unit
+    onOpenFolder: (String) -> Unit,
+    onPreview: () -> Unit
 ) {
     val first = set.files.first()
     val keptCount = set.files.count { it.path !in selected }
@@ -192,7 +198,10 @@ private fun DuplicateSetCard(
         Column {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = Dimens.lg, end = Dimens.lg, top = Dimens.md, bottom = Dimens.sm)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onPreview)
+                    .padding(start = Dimens.lg, end = Dimens.lg, top = Dimens.md, bottom = Dimens.sm)
             ) {
                 FileThumbnail(first.path, false, first.extension, lastModified = first.lastModified)
                 Spacer(Modifier.width(Dimens.md))

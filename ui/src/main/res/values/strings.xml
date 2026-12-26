@@ -920,6 +920,13 @@
         <item quantity="other">Last %d days</item>
     </plurals>
 
+    <!-- Reviewing files in the cleaners -->
+    <string name="tool_review_files">Review files</string>
+    <string name="filter_active_selected">%1$d of %2$d selected</string>
+    <string name="media_all">All</string>
+    <string name="media_received">Received</string>
+    <string name="media_sent">Sent</string>
+
     <!-- Video player -->
     <string name="video_seek">Position in the video</string>
     <string name="video_speed">Playback speed</string>

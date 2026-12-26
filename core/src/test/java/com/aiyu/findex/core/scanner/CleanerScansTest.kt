@@ -27,13 +27,13 @@ class CleanerScansTest {
 
     @Test fun appMediaGroupsByKind() {
         val root = tempRoot()
-        root.resolve("Android/media/org.telegram.messenger/Telegram/Telegram Images").apply { mkdirs(); resolve("a.jpg").writeText("i") }
+        root.resolve("Android/media/org.telegram.messenger/Telegram/Telegram Images").apply { mkdirs(); resolve("a.jpg").writeText("i"); resolve("g.gif").writeText("g") }
         root.resolve("Android/media/org.telegram.messenger/Telegram/Telegram Video").apply { mkdirs(); resolve("b.mp4").writeText("v"); resolve(".nomedia").createNewFile() }
         root.resolve("Telegram/Telegram Documents").apply { mkdirs(); resolve("c.pdf").writeText("d") }
 
         val groups = StorageScanner.appMediaFiles(root, MediaApp.TELEGRAM).associate { (type, files) -> type to files.map { it.name } }
 
-        assertEquals(mapOf(AppMediaType.IMAGES to listOf("a.jpg"), AppMediaType.VIDEOS to listOf("b.mp4"), AppMediaType.DOCUMENTS to listOf("c.pdf")), groups)
+        assertEquals(mapOf(AppMediaType.IMAGES to listOf("a.jpg"), AppMediaType.GIFS to listOf("g.gif"), AppMediaType.VIDEOS to listOf("b.mp4"), AppMediaType.DOCUMENTS to listOf("c.pdf")), groups)
     }
 
     @Test fun leftoversOnlyForUninstalledPackages() {
