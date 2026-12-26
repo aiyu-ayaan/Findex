@@ -47,7 +47,7 @@
     <string name="onboarding_body">Findex needs access to all files to browse, copy, compress and clean your storage.</string>
     <string name="onboarding_point_access">Browse every folder, SD card and USB drive</string>
     <string name="onboarding_point_fast">Copy, move and zip in the background</string>
-    <string name="onboarding_point_private">Everything stays on your device</string>
+    <string name="onboarding_point_private">Your files stay on your device</string>
     <string name="onboarding_permissions">Permissions</string>
     <string name="onboarding_storage_title">All files access</string>
     <string name="onboarding_storage_body">Required to browse and manage your files</string>

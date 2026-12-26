@@ -97,6 +97,7 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 - **Share this phone**: local web server with address and random 6-digit PIN. Browse, preview, download, upload, rename and delete from a computer's browser. Access presets (View / Download / Full) apply live. Stops itself after an idle timeout. Plain HTTP: trusted networks only.
 
 ### Privacy & viewers
+- **Usage statistics and feedback**: Findex has no ads. It sends which screens and features are used to [Dwell](https://github.com/aiyu-ayaan/Dwell) on the developer's own server, under a random ID, with the app version and an approximate city that the server works out from the connection. File names, paths, contents and server addresses are never sent. It is on by default; turn it off in **Settings → Analytics & feedback**. Feedback you write there goes to the same server, also with statistics off, and the app still asks that server for remote settings under a random install ID.
 - **Encrypted Vault**: password and biometric unlock, encrypted at rest, locks when the app leaves the screen.
 - **Audio and video**: background playback with a media notification, resume where you stopped, playlists, video speed and 10-second skips.
 - **Built-in viewers**: image/video gallery, text/code, PDF, a reading view for Word, Excel and PowerPoint (DOC, DOCX, XLS, XLSX, PPT, PPTX; text, tables and pictures, charts as tables, no page layout), CSV and Markdown, plus a file hash calculator and media metadata inspector.
