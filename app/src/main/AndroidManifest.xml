@@ -87,15 +87,6 @@
                 android:value="false" />
         </service>
 
-        <service
-            android:name="com.aiyu.findex.ui.playback.PlaybackService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback">
-            <intent-filter>
-                <action android:name="androidx.media3.session.MediaSessionService" />
-            </intent-filter>
-        </service>
-
         <receiver
             android:name="com.aiyu.findex.ui.widget.StorageWidget"
             android:exported="false"
