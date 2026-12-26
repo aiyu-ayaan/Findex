@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Label
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.ContentCopy
@@ -98,13 +99,14 @@ import androidx.compose.ui.platform.LocalContext
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.formatDate
 import com.aiyu.findex.ui.util.formatSize
+import com.aiyu.findex.ui.viewer.isLocalAudio
 
-enum class ItemAction { OPEN, OPEN_WITH, OPEN_IN_NEW_TAB, SHARE, SHOW_IN_FOLDER, RESTORE, COPY, CUT, RENAME, COMPRESS, EXTRACT, BOOKMARK, DETAILS, DELETE, TAGS, PIN_SHORTCUT, MOVE_TO_VAULT, COMPRESS_IMAGE, BATCH_RENAME, BACK_UP }
+enum class ItemAction { OPEN, OPEN_WITH, OPEN_IN_NEW_TAB, SHARE, SHOW_IN_FOLDER, RESTORE, COPY, CUT, RENAME, COMPRESS, EXTRACT, BOOKMARK, DETAILS, DELETE, TAGS, PIN_SHORTCUT, MOVE_TO_VAULT, COMPRESS_IMAGE, BATCH_RENAME, BACK_UP, ADD_TO_PLAYLIST }
 
 val ExplorerItemActions = ItemAction.entries.toSet() - ItemAction.SHOW_IN_FOLDER - ItemAction.RESTORE
 
 /** On an SMB share: no archives (they need local files), no recycle bin restore, no vault or image tools. */
-val NetworkItemActions = ExplorerItemActions - ItemAction.COMPRESS - ItemAction.EXTRACT - ItemAction.MOVE_TO_VAULT - ItemAction.COMPRESS_IMAGE - ItemAction.BACK_UP
+val NetworkItemActions = ExplorerItemActions - ItemAction.COMPRESS - ItemAction.EXTRACT - ItemAction.MOVE_TO_VAULT - ItemAction.COMPRESS_IMAGE - ItemAction.BACK_UP - ItemAction.ADD_TO_PLAYLIST
 
 /** Long-press-free per-item actions, opened from the row's overflow button. */
 @Composable
@@ -145,6 +147,7 @@ fun ItemActionSheet(
         add(SheetAction(ItemAction.TAGS, Icons.AutoMirrored.Rounded.Label, R.string.action_tags))
         if (item.isDirectory) add(SheetAction(ItemAction.BACK_UP, Icons.Rounded.Backup, R.string.action_back_up))
         if (canPin) add(SheetAction(ItemAction.PIN_SHORTCUT, Icons.Rounded.PushPin, R.string.action_pin_shortcut))
+        if (item.isLocalAudio) add(SheetAction(ItemAction.ADD_TO_PLAYLIST, Icons.AutoMirrored.Rounded.PlaylistAdd, R.string.playlist_add_to))
         add(SheetAction(ItemAction.MOVE_TO_VAULT, Icons.Rounded.Lock, R.string.action_move_to_vault))
     }.filter { it.action in allowed }
 

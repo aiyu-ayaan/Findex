@@ -1,6 +1,7 @@
 package com.aiyu.findex.ui.viewer
 
 import com.aiyu.findex.core.model.StorageItem
+import com.aiyu.findex.core.network.SmbPath
 import com.aiyu.findex.ui.components.isMediaExtension
 import com.aiyu.findex.ui.navigation.AudioPlayerRoute
 import com.aiyu.findex.ui.navigation.PdfViewerRoute
@@ -38,3 +39,6 @@ object InAppViewers {
         }
     }
 }
+
+/** Can go into a playlist and the built-in player. */
+val StorageItem.isLocalAudio: Boolean get() = !isDirectory && extension.lowercase() in InAppViewers.AUDIO && SmbPath.parse(path) == null

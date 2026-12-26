@@ -62,6 +62,7 @@ import androidx.compose.material.icons.rounded.FolderOff
 import androidx.compose.material.icons.rounded.FolderOpen
 import androidx.compose.material.icons.rounded.FolderZip
 import androidx.compose.material.icons.automirrored.rounded.Label
+import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MoreVert
@@ -149,7 +150,9 @@ import androidx.compose.runtime.produceState
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
+import com.aiyu.findex.ui.playlist.AddToPlaylistSheet
 import com.aiyu.findex.ui.theme.Dimens
+import com.aiyu.findex.ui.viewer.isLocalAudio
 import com.aiyu.findex.ui.util.openFile
 import com.aiyu.findex.ui.util.openFileWithChooser
 import com.aiyu.findex.ui.util.shareFiles
@@ -166,6 +169,7 @@ private sealed interface ExplorerModal {
     data class Details(val item: StorageItem) : ExplorerModal
     data class MediaViewer(val initialPath: String) : ExplorerModal
     data class Tags(val paths: List<String>) : ExplorerModal
+    data class AddToPlaylist(val paths: List<String>) : ExplorerModal
     data object NewFolder : ExplorerModal
     data object Sort : ExplorerModal
 }
@@ -452,7 +456,9 @@ fun ExplorerScreen(
                 selectionCount = state.selection.size,
                 canShare = state.selectedItems.any { !it.isDirectory },
                 allImages = state.selectedItems.isNotEmpty() && state.selectedItems.all { !it.isDirectory && isImageExtension(it.extension) },
+                allAudio = state.selectedItems.isNotEmpty() && state.selectedItems.all { it.isLocalAudio },
                 onFeature = { action ->
+                    if (action == ItemAction.ADD_TO_PLAYLIST) { modal = ExplorerModal.AddToPlaylist(state.selection.toList()); return@SelectionToolbar }
                     if (action == ItemAction.TAGS) { modal = ExplorerModal.Tags(state.selection.toList()); return@SelectionToolbar }
                     val token = SelectionHandoff.put(state.selection.toList())
                     viewModel.clearSelection()
@@ -561,11 +567,13 @@ fun ExplorerScreen(
                     ItemAction.COMPRESS_IMAGE -> onFeatureRoute(ImageCompressRoute(SelectionHandoff.put(listOf(item.path))))
                     ItemAction.BATCH_RENAME -> onFeatureRoute(BatchRenameRoute(SelectionHandoff.put(listOf(item.path))))
                     ItemAction.PIN_SHORTCUT -> say(if (context.pinFolderShortcut(item.path, item.name)) R.string.shortcut_pinned else R.string.shortcut_unsupported)
+                    ItemAction.ADD_TO_PLAYLIST -> modal = ExplorerModal.AddToPlaylist(listOf(item.path))
                     ItemAction.TAGS -> modal = ExplorerModal.Tags(listOf(item.path))
                     ItemAction.BACK_UP -> onFeatureRoute(FolderSyncEditRoute(source = item.path))
                 }
             }
         )
+        is ExplorerModal.AddToPlaylist -> AddToPlaylistSheet(m.paths, onDismiss = { viewModel.clearSelection(); modal = null })
         is ExplorerModal.Tags -> {
             val initial by produceState<Set<Long>?>(null, m.paths) { value = viewModel.commonTagIds(m.paths) }
             initial?.let { start ->
@@ -903,6 +911,7 @@ internal fun SelectionToolbar(
     onBrowse: () -> Unit,
     selectionCount: Int,
     allImages: Boolean,
+    allAudio: Boolean,
     canShare: Boolean,
     /** [ItemAction.BATCH_RENAME], [ItemAction.MOVE_TO_VAULT] or [ItemAction.COMPRESS_IMAGE] on the whole selection. */
     onFeature: (ItemAction) -> Unit,
@@ -979,6 +988,13 @@ internal fun SelectionToolbar(
                             text = { Text(stringResource(R.string.action_batch_rename)) },
                             leadingIcon = { Icon(Icons.Rounded.EditNote, null) },
                             onClick = { more = false; onFeature(ItemAction.BATCH_RENAME) }
+                        )
+                    }
+                    if (allAudio) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.playlist_add_to)) },
+                            leadingIcon = { Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, null) },
+                            onClick = { more = false; onFeature(ItemAction.ADD_TO_PLAYLIST) }
                         )
                     }
                     if (!network && allImages) {

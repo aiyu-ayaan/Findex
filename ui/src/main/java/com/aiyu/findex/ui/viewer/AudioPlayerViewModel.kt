@@ -12,6 +12,7 @@ import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.navigation.toRoute
 import com.aiyu.findex.core.repository.PlaybackRepository
+import com.aiyu.findex.core.repository.PlaylistRepository
 import com.aiyu.findex.ui.navigation.AudioPlayerRoute
 import com.aiyu.findex.ui.playback.connectPlayback
 import com.aiyu.findex.ui.playback.playbackItem
@@ -24,6 +25,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -55,7 +57,8 @@ data class AudioUiState(
 class AudioPlayerViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     @ApplicationContext private val context: Context,
-    private val positions: PlaybackRepository
+    private val positions: PlaybackRepository,
+    private val playlists: PlaylistRepository
 ) : ViewModel() {
     private val route: AudioPlayerRoute = savedStateHandle.toRoute<AudioPlayerRoute>()
 
@@ -88,26 +91,29 @@ class AudioPlayerViewModel @Inject constructor(
         }
     }
 
-    /** Plays the route's file with its folder as the queue. A file that is already loaded just goes on. */
+    /** Plays what the route names. A track that is already playing goes on, also when only the queue around it changes. */
     private suspend fun open(c: MediaController) {
-        val path = route.path ?: return // opened from the notification: show what is playing
+        if (route.path == null && route.playlistId == 0L) return // opened from the notification: show what is playing
         // Restored after a configuration or process change: the user may have moved on from the route's file.
         val opened = savedStateHandle.get<Boolean>(KEY_OPENED) == true
         savedStateHandle[KEY_OPENED] = true
         if (opened && c.mediaItemCount > 0) return
-        if (c.currentMediaItem?.mediaId == path && c.playerError == null) {
-            c.play()
-            return
+        val queue = if (route.playlistId != 0L) playlists.tracks(route.playlistId).first().filter { it.exists }.map { it.path } else folderOf(route.path!!)
+        val path = route.path ?: queue.firstOrNull() ?: return
+        val same = c.currentMediaItem?.mediaId == path && c.playerError == null
+        if (!same || List(c.mediaItemCount) { c.getMediaItemAt(it).mediaId } != queue) {
+            val start = if (same) c.currentPosition else positions.startPosition(path)
+            c.setPlaybackSpeed(1f) // a video may have changed it
+            c.setMediaItems(queue.map { context.playbackItem(it) }, queue.indexOf(path).coerceAtLeast(0), start)
         }
-        val queue = withContext(Dispatchers.IO) {
-            File(path).parentFile?.listFiles { f -> f.isFile && f.extension.lowercase() in InAppViewers.AUDIO }
-                ?.sortedBy { it.name.lowercase() }?.map { it.path }
-                ?.takeIf { path in it } ?: listOf(path)
-        }
-        c.setPlaybackSpeed(1f) // a video may have changed it
-        c.setMediaItems(queue.map { context.playbackItem(it) }, queue.indexOf(path), positions.startPosition(path))
         c.prepare()
         c.play()
+    }
+
+    private suspend fun folderOf(path: String): List<String> = withContext(Dispatchers.IO) {
+        File(path).parentFile?.listFiles { f -> f.isFile && f.extension.lowercase() in InAppViewers.AUDIO }
+            ?.sortedBy { it.name.lowercase() }?.map { it.path }
+            ?.takeIf { path in it } ?: listOf(path)
     }
 
     private fun sync(p: Player, queueChanged: Boolean) {

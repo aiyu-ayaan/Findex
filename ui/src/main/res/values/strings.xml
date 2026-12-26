@@ -909,4 +909,16 @@
         <item quantity="other">%d conflicts</item>
     </plurals>
     <string name="action_back_up">Sync with network</string>
+
+    <!-- Playlists -->
+    <string name="playlists_title">Playlists</string>
+    <string name="playlists_empty">No playlists yet</string>
+    <string name="playlist_new">New playlist</string>
+    <string name="playlist_create">Create</string>
+    <string name="playlist_add_to">Add to playlist</string>
+    <string name="playlist_empty">This playlist is empty. Add audio files from the player or a file\'s menu.</string>
+    <string name="playlist_missing">File not found</string>
+    <string name="playlist_remove">Remove %1$s from the playlist</string>
+    <string name="playlist_delete_title">Delete “%1$s”?</string>
+    <string name="playlist_delete_body">The audio files stay on your device.</string>
 </resources>
