@@ -15,13 +15,25 @@ import androidx.media3.session.MediaSessionService
 import com.aiyu.findex.ui.navigation.LaunchRequests
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.aiyu.findex.core.repository.PlaybackRepository
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.io.File
+import javax.inject.Inject
 
 /** The app's only player. Screens drive it through a `MediaController`, so playback outlives them; Media3 posts the media notification. */
 @OptIn(UnstableApi::class)
 @AndroidEntryPoint
 class PlaybackService : MediaSessionService() {
+    @Inject lateinit var positions: PlaybackRepository
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var session: MediaSession? = null
 
     override fun onCreate() {
@@ -37,6 +49,13 @@ class PlaybackService : MediaSessionService() {
             .setSeekForwardIncrementMs(SKIP_MS)
             .build()
         player.addListener(TitleFallback(player))
+        player.addListener(PositionSaver(player))
+        scope.launch {
+            while (isActive) {
+                delay(SAVE_EVERY_MS)
+                if (player.isPlaying) save(player)
+            }
+        }
         session = MediaSession.Builder(this, player)
             .setCallback(Callback())
             .apply { playerIntent()?.let(::setSessionActivity) }
@@ -46,6 +65,7 @@ class PlaybackService : MediaSessionService() {
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
 
     override fun onDestroy() {
+        scope.cancel() // at most SAVE_EVERY_MS of progress is lost
         session?.run {
             player.release()
             release()
@@ -88,7 +108,31 @@ class PlaybackService : MediaSessionService() {
         }
     }
 
+    private fun save(player: Player) {
+        val path = player.currentMediaItem?.mediaId ?: return
+        save(path, player.currentPosition, player.duration)
+    }
+
+    private fun save(path: String, positionMs: Long, durationMs: Long) {
+        scope.launch { positions.save(path, positionMs, durationMs) }
+    }
+
+    /** Saves where a file is left: on pause, at its end, and when another file takes over. */
+    private inner class PositionSaver(private val player: Player) : Player.Listener {
+        override fun onIsPlayingChanged(isPlaying: Boolean) {
+            if (!isPlaying && player.playbackState != Player.STATE_IDLE) save(player)
+        }
+
+        override fun onPositionDiscontinuity(old: Player.PositionInfo, new: Player.PositionInfo, reason: Int) {
+            val left = old.mediaItem?.mediaId ?: return
+            if (left == new.mediaItem?.mediaId) return
+            if (reason == Player.DISCONTINUITY_REASON_AUTO_TRANSITION) save(left, 0, 0) // played to the end
+            else save(left, old.positionMs, C.TIME_UNSET)
+        }
+    }
+
     private companion object {
+        const val SAVE_EVERY_MS = 5_000L
         const val SKIP_MS = 10_000L
     }
 }

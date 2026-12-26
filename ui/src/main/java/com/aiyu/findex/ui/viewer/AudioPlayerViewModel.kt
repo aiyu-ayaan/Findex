@@ -11,6 +11,7 @@ import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.navigation.toRoute
+import com.aiyu.findex.core.repository.PlaybackRepository
 import com.aiyu.findex.ui.navigation.AudioPlayerRoute
 import com.aiyu.findex.ui.playback.connectPlayback
 import com.aiyu.findex.ui.playback.playbackItem
@@ -53,7 +54,8 @@ data class AudioUiState(
 @HiltViewModel
 class AudioPlayerViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val positions: PlaybackRepository
 ) : ViewModel() {
     private val route: AudioPlayerRoute = savedStateHandle.toRoute<AudioPlayerRoute>()
 
@@ -103,7 +105,7 @@ class AudioPlayerViewModel @Inject constructor(
                 ?.takeIf { path in it } ?: listOf(path)
         }
         c.setPlaybackSpeed(1f) // a video may have changed it
-        c.setMediaItems(queue.map { context.playbackItem(it) }, queue.indexOf(path), C.TIME_UNSET)
+        c.setMediaItems(queue.map { context.playbackItem(it) }, queue.indexOf(path), positions.startPosition(path))
         c.prepare()
         c.play()
     }
