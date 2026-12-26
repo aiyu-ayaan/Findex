@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">모든 폴더, SD 카드 및 USB 드라이브 탐색</string>
     <string name="onboarding_point_fast">백그라운드에서 복사, 이동 및 압축</string>
     <string name="onboarding_point_private">모든 데이터는 기기에만 안전하게 보관됩니다</string>
+    <string name="onboarding_point_files">파일은 기기에만 보관됩니다</string>
     <string name="onboarding_permissions">권한</string>
     <string name="onboarding_storage_title">모든 파일 접근 권한</string>
     <string name="onboarding_storage_body">파일을 탐색하고 관리하는 데 필요합니다</string>
@@ -889,7 +890,7 @@
     <string name="viewer_text_preview">읽기 보기</string>
     <string name="viewer_text_edit">텍스트 편집</string>
     <string name="viewer_doc_slide">슬라이드 %1$d</string>
-    <string name="viewer_doc_note">텍스트와 표만 표시됩니다. 이미지와 레이아웃을 보려면 다른 앱에서 여세요.</string>
+    <string name="viewer_doc_note">페이지 레이아웃 없는 읽기 보기입니다. 원본을 보려면 다른 앱에서 여세요.</string>
     <string name="viewer_doc_empty">이 파일에는 텍스트가 없습니다</string>
     <string name="viewer_doc_error">문서를 열 수 없습니다</string>
     <string name="filter_title">필터</string>
@@ -926,4 +927,12 @@
     <string name="analyzer_apps_access">앱별 사용 공간을 보려면 Findex에 사용 정보 접근을 허용하세요.</string>
     <string name="analyzer_apps_allow">접근 허용</string>
     <string name="analyzer_other_files">기타 파일</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">분석 및 피드백</string>
+    <string name="settings_analytics">사용 통계</string>
+    <string name="settings_analytics_desc">사용한 화면과 기능 및 대략적인 도시 정보를 전송합니다. 파일 이름이나 내용은 전송하지 않습니다.</string>
+    <string name="settings_feedback">피드백 보내기</string>
+    <string name="settings_feedback_desc">앱 평가, 아이디어 공유 또는 문제 신고</string>
+    <string name="rate_title">Findex가 마음에 드시나요?</string>
 </resources>

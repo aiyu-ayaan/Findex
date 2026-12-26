@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">ஒவ்வொரு கோப்புறை, SD கார்டு மற்றும் USB இயக்ககத்தையும் உலாவுங்கள்</string>
     <string name="onboarding_point_fast">பின்னணியில் நகலெடுக்கவும், நகர்த்தவும் மற்றும் சுருக்கவும்</string>
     <string name="onboarding_point_private">எல்லாம் உங்கள் சாதனத்திலேயே இருக்கும்</string>
+    <string name="onboarding_point_files">உங்கள் கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்</string>
     <string name="onboarding_permissions">அனுமதிகள்</string>
     <string name="onboarding_storage_title">அனைத்து கோப்புகள் அணுகல்</string>
     <string name="onboarding_storage_body">உங்கள் கோப்புகளை உலாவவும் நிர்வகிக்கவும் தேவை</string>
@@ -911,7 +912,7 @@
     <string name="viewer_text_preview">வாசிப்புக் காட்சி</string>
     <string name="viewer_text_edit">உரையைத் திருத்து</string>
     <string name="viewer_doc_slide">ஸ்லைடு %1$d</string>
-    <string name="viewer_doc_note">உரையும் அட்டவணைகளும் மட்டும். படங்களையும் தளவமைப்பையும் பார்க்க வேறு ஆப்ஸில் திறக்கவும்.</string>
+    <string name="viewer_doc_note">பக்க தளவமைப்பு இல்லாத வாசிப்புக் காட்சி. அசலைப் பார்க்க வேறு ஆப்ஸில் திறக்கவும்.</string>
     <string name="viewer_doc_empty">இந்தக் கோப்பில் உரை இல்லை</string>
     <string name="viewer_doc_error">இந்த ஆவணத்தைத் திறக்க முடியவில்லை</string>
     <string name="filter_title">வடிகட்டி</string>
@@ -949,4 +950,12 @@
     <string name="analyzer_apps_access">ஒவ்வொரு ஆப்ஸும் எவ்வளவு இடம் எடுக்கிறது என்பதைப் பார்க்க Findex-க்குப் பயன்பாட்டு அணுகலை அனுமதிக்கவும்.</string>
     <string name="analyzer_apps_allow">அணுகலை அனுமதி</string>
     <string name="analyzer_other_files">பிற கோப்புகள்</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">பகுப்பாய்வு மற்றும் கருத்து</string>
+    <string name="settings_analytics">பயன்பாட்டு புள்ளிவிவரங்கள்</string>
+    <string name="settings_analytics_desc">எந்தத் திரைகளும் அம்சங்களும் பயன்படுத்தப்படுகின்றன என்பதைத் தோராயமான நகரத்துடன் அனுப்பவும். கோப்புப் பெயர்கள் அல்லது உள்ளடக்கங்கள் ஒருபோதும் அனுப்பப்படாது.</string>
+    <string name="settings_feedback">கருத்து அனுப்பு</string>
+    <string name="settings_feedback_desc">ஆப்ஸை மதிப்பிடவும், யோசனையைப் பகிரவும் அல்லது சிக்கலைப் புகாரளிக்கவும்</string>
+    <string name="rate_title">Findex உங்களுக்கு எப்படி உள்ளது?</string>
 </resources>

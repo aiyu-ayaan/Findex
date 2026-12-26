@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">प्रत्येक फोल्डर, SD कार्ड आणि USB ड्राइव्ह ब्राउझ करा</string>
     <string name="onboarding_point_fast">पार्श्वभूमीत कॉपी, हलवा आणि ZIP करा</string>
     <string name="onboarding_point_private">सर्व काही तुमच्या डिव्हाइसवरच राहते</string>
+    <string name="onboarding_point_files">तुमच्या फाइल तुमच्या डिव्हाइसवरच राहतात</string>
     <string name="onboarding_permissions">परवानग्या</string>
     <string name="onboarding_storage_title">सर्व फाइल्सचा प्रवेश</string>
     <string name="onboarding_storage_body">तुमच्या फाइल्स ब्राउझ आणि व्यवस्थापित करण्यासाठी आवश्यक</string>
@@ -910,7 +911,7 @@
     <string name="viewer_text_preview">वाचन दृश्य</string>
     <string name="viewer_text_edit">मजकूर संपादित करा</string>
     <string name="viewer_doc_slide">स्लाइड %1$d</string>
-    <string name="viewer_doc_note">फक्त मजकूर आणि तक्ते. प्रतिमा आणि मांडणी पाहण्यासाठी दुसऱ्या अ‍ॅपमध्ये उघडा.</string>
+    <string name="viewer_doc_note">पृष्ठ मांडणीशिवाय वाचन दृश्य. मूळ पाहण्यासाठी दुसऱ्या अ‍ॅपमध्ये उघडा.</string>
     <string name="viewer_doc_empty">या फाइलमध्ये मजकूर नाही</string>
     <string name="viewer_doc_error">हा दस्तऐवज उघडता आला नाही</string>
     <string name="filter_title">फिल्टर</string>
@@ -948,4 +949,12 @@
     <string name="analyzer_apps_access">प्रत्येक अ‍ॅप किती जागा घेते हे पाहण्यासाठी Findex ला वापर अ‍ॅक्सेस द्या.</string>
     <string name="analyzer_apps_allow">अ‍ॅक्सेस द्या</string>
     <string name="analyzer_other_files">इतर फाइल</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">विश्लेषण आणि अभिप्राय</string>
+    <string name="settings_analytics">वापर आकडेवारी</string>
+    <string name="settings_analytics_desc">कोणत्या स्क्रीन आणि वैशिष्ट्यांचा वापर केला जातो हे अंदाजे शहरासह पाठवा. फाइलची नावे किंवा मजकूर कधीही पाठवला जात नाही.</string>
+    <string name="settings_feedback">अभिप्राय पाठवा</string>
+    <string name="settings_feedback_desc">अ‍ॅपला रेटिंग द्या, कल्पना शेअर करा किंवा समस्येची तक्रार करा</string>
+    <string name="rate_title">तुम्हाला Findex कसे वाटते?</string>
 </resources>

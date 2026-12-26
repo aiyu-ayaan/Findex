@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">દરેક ફોલ્ડર, SD કાર્ડ અને USB ડ્રાઇવ બ્રાઉઝ કરો</string>
     <string name="onboarding_point_fast">બૅકગ્રાઉન્ડમાં કૉપિ, મૂવ અને ઝિપ કરો</string>
     <string name="onboarding_point_private">બધું તમારા ડિવાઇસ પર જ રહે છે</string>
+    <string name="onboarding_point_files">તમારી ફાઇલો તમારા ડિવાઇસ પર જ રહે છે</string>
     <string name="onboarding_permissions">પરવાનગીઓ</string>
     <string name="onboarding_storage_title">બધી ફાઇલોની ઍક્સેસ</string>
     <string name="onboarding_storage_body">તમારી ફાઇલો બ્રાઉઝ અને મેનેજ કરવા માટે જરૂરી</string>
@@ -911,7 +912,7 @@
     <string name="viewer_text_preview">વાંચન દૃશ્ય</string>
     <string name="viewer_text_edit">ટેક્સ્ટમાં ફેરફાર કરો</string>
     <string name="viewer_doc_slide">સ્લાઇડ %1$d</string>
-    <string name="viewer_doc_note">ફક્ત ટેક્સ્ટ અને કોષ્ટકો. છબીઓ અને લેઆઉટ જોવા માટે બીજી ઍપમાં ખોલો.</string>
+    <string name="viewer_doc_note">પેજ લેઆઉટ વિના વાંચન દૃશ્ય. મૂળ સ્વરૂપ જોવા માટે બીજી ઍપમાં ખોલો.</string>
     <string name="viewer_doc_empty">આ ફાઇલમાં કોઈ ટેક્સ્ટ નથી</string>
     <string name="viewer_doc_error">આ દસ્તાવેજ ખોલી શકાયો નહીં</string>
     <string name="filter_title">ફિલ્ટર</string>
@@ -949,4 +950,12 @@
     <string name="analyzer_apps_access">દરેક ઍપ કેટલી જગ્યા લે છે તે જોવા Findex ને વપરાશ ઍક્સેસ આપો.</string>
     <string name="analyzer_apps_allow">ઍક્સેસ આપો</string>
     <string name="analyzer_other_files">અન્ય ફાઇલો</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">ઍનલિટિક્સ અને પ્રતિસાદ</string>
+    <string name="settings_analytics">વપરાશના આંકડા</string>
+    <string name="settings_analytics_desc">કઈ સ્ક્રીન અને સુવિધાઓ વપરાય છે તે અંદાજિત શહેર સાથે મોકલો. ફાઇલના નામ કે સામગ્રી ક્યારેય નહીં.</string>
+    <string name="settings_feedback">પ્રતિસાદ મોકલો</string>
+    <string name="settings_feedback_desc">ઍપને રેટ કરો, વિચાર શેર કરો અથવા સમસ્યાની જાણ કરો</string>
+    <string name="rate_title">તમને Findex કેવું લાગ્યું?</string>
 </resources>

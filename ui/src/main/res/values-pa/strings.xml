@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">ਹਰ ਫ਼ੋਲਡਰ, SD ਕਾਰਡ ਅਤੇ USB ਡਰਾਈਵ ਬ੍ਰਾਊਜ਼ ਕਰੋ</string>
     <string name="onboarding_point_fast">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਕਾਪੀ, ਮੂਵ ਅਤੇ ZIP ਕਰੋ</string>
     <string name="onboarding_point_private">ਸਭ ਕੁਝ ਤੁਹਾਡੇ ਡਿਵਾਈਸ \'ਤੇ ਹੀ ਰਹਿੰਦਾ ਹੈ</string>
+    <string name="onboarding_point_files">ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਤੁਹਾਡੇ ਡਿਵਾਈਸ \'ਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ</string>
     <string name="onboarding_permissions">ਇਜਾਜ਼ਤਾਂ</string>
     <string name="onboarding_storage_title">ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ ਤੱਕ ਪਹੁੰਚ</string>
     <string name="onboarding_storage_body">ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਲਈ ਲੋੜੀਂਦਾ ਹੈ</string>
@@ -910,7 +911,7 @@
     <string name="viewer_text_preview">ਪੜ੍ਹਨ ਦਾ ਦ੍ਰਿਸ਼</string>
     <string name="viewer_text_edit">ਲਿਖਤ ਸੋਧੋ</string>
     <string name="viewer_doc_slide">ਸਲਾਈਡ %1$d</string>
-    <string name="viewer_doc_note">ਸਿਰਫ਼ ਲਿਖਤ ਅਤੇ ਸਾਰਣੀਆਂ। ਤਸਵੀਰਾਂ ਅਤੇ ਖਾਕਾ ਦੇਖਣ ਲਈ ਕਿਸੇ ਹੋਰ ਐਪ ਵਿੱਚ ਖੋਲ੍ਹੋ।</string>
+    <string name="viewer_doc_note">ਪੰਨਾ ਖਾਕੇ ਤੋਂ ਬਿਨਾਂ ਪੜ੍ਹਨ ਦਾ ਦ੍ਰਿਸ਼। ਅਸਲ ਦਸਤਾਵੇਜ਼ ਦੇਖਣ ਲਈ ਕਿਸੇ ਹੋਰ ਐਪ ਵਿੱਚ ਖੋਲ੍ਹੋ।</string>
     <string name="viewer_doc_empty">ਇਸ ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਲਿਖਤ ਨਹੀਂ ਹੈ</string>
     <string name="viewer_doc_error">ਇਹ ਦਸਤਾਵੇਜ਼ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
     <string name="filter_title">ਫਿਲਟਰ</string>
@@ -948,4 +949,12 @@
     <string name="analyzer_apps_access">ਹਰ ਐਪ ਕਿੰਨੀ ਥਾਂ ਲੈਂਦੀ ਹੈ ਇਹ ਦੇਖਣ ਲਈ Findex ਨੂੰ ਵਰਤੋਂ ਪਹੁੰਚ ਦਿਓ।</string>
     <string name="analyzer_apps_allow">ਪਹੁੰਚ ਦਿਓ</string>
     <string name="analyzer_other_files">ਹੋਰ ਫ਼ਾਈਲਾਂ</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਫ਼ੀਡਬੈਕ</string>
+    <string name="settings_analytics">ਵਰਤੋਂ ਦੇ ਅੰਕੜੇ</string>
+    <string name="settings_analytics_desc">ਅੰਦਾਜ਼ਨ ਸ਼ਹਿਰ ਦੇ ਨਾਲ ਇਹ ਭੇਜੋ ਕਿ ਕਿਹੜੀਆਂ ਸਕ੍ਰੀਨਾਂ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਫ਼ਾਈਲ ਦੇ ਨਾਮ ਜਾਂ ਸਮੱਗਰੀ ਕਦੇ ਨਹੀਂ।</string>
+    <string name="settings_feedback">ਫ਼ੀਡਬੈਕ ਭੇਜੋ</string>
+    <string name="settings_feedback_desc">ਐਪ ਨੂੰ ਰੇਟ ਕਰੋ, ਕੋਈ ਵਿਚਾਰ ਸਾਂਝਾ ਕਰੋ ਜਾਂ ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ</string>
+    <string name="rate_title">ਤੁਹਾਨੂੰ Findex ਕਿਵੇਂ ਲੱਗਾ?</string>
 </resources>

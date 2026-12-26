@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">เรียกดูทุกโฟลเดอร์ การ์ด SD และไดรฟ์ USB</string>
     <string name="onboarding_point_fast">คัดลอก ย้าย และบีบอัดในพื้นหลัง</string>
     <string name="onboarding_point_private">ทุกอย่างอยู่บนอุปกรณ์ของคุณ</string>
+    <string name="onboarding_point_files">ไฟล์ของคุณจะอยู่บนอุปกรณ์ของคุณ</string>
     <string name="onboarding_permissions">สิทธิ์การเข้าถึง</string>
     <string name="onboarding_storage_title">สิทธิ์เข้าถึงไฟล์ทั้งหมด</string>
     <string name="onboarding_storage_body">จำเป็นสำหรับการเรียกดูและจัดการไฟล์ของคุณ</string>
@@ -891,7 +892,7 @@
     <string name="viewer_text_preview">มุมมองการอ่าน</string>
     <string name="viewer_text_edit">แก้ไขข้อความ</string>
     <string name="viewer_doc_slide">สไลด์ %1$d</string>
-    <string name="viewer_doc_note">แสดงเฉพาะข้อความและตาราง เปิดในแอปอื่นเพื่อดูรูปภาพและเลย์เอาต์</string>
+    <string name="viewer_doc_note">มุมมองการอ่านที่ไม่มีการจัดหน้า เปิดในแอปอื่นเพื่อดูต้นฉบับ</string>
     <string name="viewer_doc_empty">ไฟล์นี้ไม่มีข้อความ</string>
     <string name="viewer_doc_error">เปิดเอกสารนี้ไม่ได้</string>
     <string name="filter_title">ตัวกรอง</string>
@@ -928,4 +929,12 @@
     <string name="analyzer_apps_access">หากต้องการดูว่าแต่ละแอปใช้พื้นที่เท่าใด ให้อนุญาต Findex เข้าถึงข้อมูลการใช้งาน</string>
     <string name="analyzer_apps_allow">อนุญาตการเข้าถึง</string>
     <string name="analyzer_other_files">ไฟล์อื่นๆ</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">การวิเคราะห์และข้อเสนอแนะ</string>
+    <string name="settings_analytics">สถิติการใช้งาน</string>
+    <string name="settings_analytics_desc">ส่งข้อมูลหน้าจอและฟีเจอร์ที่ใช้งาน พร้อมเมืองโดยประมาณ ไม่รวมชื่อไฟล์หรือเนื้อหา</string>
+    <string name="settings_feedback">ส่งข้อเสนอแนะ</string>
+    <string name="settings_feedback_desc">ให้คะแนนแอป แบ่งปันไอเดีย หรือแจ้งปัญหา</string>
+    <string name="rate_title">คุณชอบ Findex แค่ไหน?</string>
 </resources>

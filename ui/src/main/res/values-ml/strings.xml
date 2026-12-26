@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">എല്ലാ ഫോൾഡറുകളും SD കാർഡും USB ഡ്രൈവും ബ്രൗസ് ചെയ്യുക</string>
     <string name="onboarding_point_fast">പശ്ചാത്തലത്തിൽ പകർത്തുക, നീക്കുക, ZIP ചെയ്യുക</string>
     <string name="onboarding_point_private">എല്ലാം നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ തുടരുന്നു</string>
+    <string name="onboarding_point_files">നിങ്ങളുടെ ഫയലുകൾ നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ തുടരുന്നു</string>
     <string name="onboarding_permissions">അനുമതികൾ</string>
     <string name="onboarding_storage_title">എല്ലാ ഫയലുകളിലേക്കും ആക്സസ്</string>
     <string name="onboarding_storage_body">നിങ്ങളുടെ ഫയലുകൾ ബ്രൗസ് ചെയ്യാനും കൈകാര്യം ചെയ്യാനും ആവശ്യമാണ്</string>
@@ -910,7 +911,7 @@
     <string name="viewer_text_preview">വായനാ കാഴ്ച</string>
     <string name="viewer_text_edit">ടെക്സ്റ്റ് എഡിറ്റ് ചെയ്യുക</string>
     <string name="viewer_doc_slide">സ്ലൈഡ് %1$d</string>
-    <string name="viewer_doc_note">ടെക്സ്റ്റും പട്ടികകളും മാത്രം. ചിത്രങ്ങളും ലേഔട്ടും കാണാൻ മറ്റൊരു ആപ്പിൽ തുറക്കുക.</string>
+    <string name="viewer_doc_note">പേജ് ലേഔട്ട് ഇല്ലാത്ത വായനാ കാഴ്ച. യഥാർത്ഥ രൂപം കാണാൻ മറ്റൊരു ആപ്പിൽ തുറക്കുക.</string>
     <string name="viewer_doc_empty">ഈ ഫയലിൽ ടെക്സ്റ്റ് ഇല്ല</string>
     <string name="viewer_doc_error">ഈ ഡോക്യുമെന്റ് തുറക്കാനായില്ല</string>
     <string name="filter_title">ഫിൽട്ടർ</string>
@@ -948,4 +949,12 @@
     <string name="analyzer_apps_access">ഓരോ ആപ്പും എത്ര ഇടം എടുക്കുന്നു എന്ന് കാണാൻ Findex-ന് ഉപയോഗ ആക്സസ് നൽകുക.</string>
     <string name="analyzer_apps_allow">ആക്സസ് നൽകുക</string>
     <string name="analyzer_other_files">മറ്റ് ഫയലുകൾ</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">അനലിറ്റിക്സും ഫീഡ്‌ബാക്കും</string>
+    <string name="settings_analytics">ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ</string>
+    <string name="settings_analytics_desc">ഏതൊക്കെ സ്ക്രീനുകളും ഫീച്ചറുകളും ഉപയോഗിക്കുന്നു എന്ന് ഏകദേശ നഗരത്തോടൊപ്പം അയയ്ക്കുക. ഫയൽ പേരുകളോ ഉള്ളടക്കമോ ഒരിക്കലും അയയ്ക്കില്ല.</string>
+    <string name="settings_feedback">ഫീഡ്‌ബാക്ക് അയയ്ക്കുക</string>
+    <string name="settings_feedback_desc">ആപ്പ് റേറ്റ് ചെയ്യുക, ആശയം പങ്കിടുക അല്ലെങ്കിൽ പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക</string>
+    <string name="rate_title">Findex നിങ്ങൾക്ക് എത്രത്തോളം ഇഷ്ടപ്പെട്ടു?</string>
 </resources>

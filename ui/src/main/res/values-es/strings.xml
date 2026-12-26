@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">Explora cada carpeta, tarjeta SD y unidad USB</string>
     <string name="onboarding_point_fast">Copia, mueve y comprime en segundo plano</string>
     <string name="onboarding_point_private">Todo permanece en tu dispositivo</string>
+    <string name="onboarding_point_files">Tus archivos permanecen en tu dispositivo</string>
     <string name="onboarding_permissions">Permisos</string>
     <string name="onboarding_storage_title">Acceso a todos los archivos</string>
     <string name="onboarding_storage_body">Necesario para explorar y gestionar tus archivos</string>
@@ -911,7 +912,7 @@
     <string name="viewer_text_preview">Vista de lectura</string>
     <string name="viewer_text_edit">Editar texto</string>
     <string name="viewer_doc_slide">Diapositiva %1$d</string>
-    <string name="viewer_doc_note">Solo texto y tablas. Ábrelo en otra aplicación para ver las imágenes y el diseño.</string>
+    <string name="viewer_doc_note">Vista de lectura sin diseño de página. Ábrelo en otra aplicación para ver el original.</string>
     <string name="viewer_doc_empty">Este archivo no contiene texto</string>
     <string name="viewer_doc_error">No se pudo abrir el documento</string>
     <string name="filter_title">Filtro</string>
@@ -950,4 +951,12 @@
     <string name="analyzer_apps_access">Para ver cuánto espacio ocupa cada aplicación, permite a Findex el acceso a los datos de uso.</string>
     <string name="analyzer_apps_allow">Permitir acceso de uso</string>
     <string name="analyzer_other_files">Otros archivos</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Análisis y comentarios</string>
+    <string name="settings_analytics">Estadísticas de uso</string>
+    <string name="settings_analytics_desc">Envía qué pantallas y funciones se usan, con una ciudad aproximada. Nunca nombres ni contenido de archivos.</string>
+    <string name="settings_feedback">Enviar comentarios</string>
+    <string name="settings_feedback_desc">Califica la app, comparte una idea o informa un problema</string>
+    <string name="rate_title">¿Qué te parece Findex?</string>
 </resources>

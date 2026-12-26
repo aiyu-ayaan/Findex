@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">Sfoglia ogni cartella, scheda SD e unità USB</string>
     <string name="onboarding_point_fast">Copia, sposta e comprimi in background</string>
     <string name="onboarding_point_private">Tutto rimane sul tuo dispositivo</string>
+    <string name="onboarding_point_files">I tuoi file restano sul tuo dispositivo</string>
     <string name="onboarding_permissions">Autorizzazioni</string>
     <string name="onboarding_storage_title">Accesso a tutti i file</string>
     <string name="onboarding_storage_body">Necessario per sfogliare e gestire i file</string>
@@ -911,7 +912,7 @@
     <string name="viewer_text_preview">Vista lettura</string>
     <string name="viewer_text_edit">Modifica testo</string>
     <string name="viewer_doc_slide">Diapositiva %1$d</string>
-    <string name="viewer_doc_note">Solo testo e tabelle. Apri in un\'altra app per vedere immagini e layout.</string>
+    <string name="viewer_doc_note">Vista lettura senza layout di pagina. Apri in un\'altra app per vedere l\'originale.</string>
     <string name="viewer_doc_empty">Questo file non contiene testo</string>
     <string name="viewer_doc_error">Impossibile aprire il documento</string>
     <string name="filter_title">Filtro</string>
@@ -950,4 +951,12 @@
     <string name="analyzer_apps_access">Per vedere quanto spazio occupa ogni app, consenti a Findex l\'accesso ai dati di utilizzo.</string>
     <string name="analyzer_apps_allow">Consenti accesso</string>
     <string name="analyzer_other_files">Altri file</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Analisi e feedback</string>
+    <string name="settings_analytics">Statistiche di utilizzo</string>
+    <string name="settings_analytics_desc">Invia quali schermate e funzioni vengono usate, con una città approssimativa. Mai nomi o contenuti dei file.</string>
+    <string name="settings_feedback">Invia feedback</string>
+    <string name="settings_feedback_desc">Valuta l\'app, condividi un\'idea o segnala un problema</string>
+    <string name="rate_title">Come ti trovi con Findex?</string>
 </resources>

@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">Her klasöre, SD karta ve USB sürücüye göz atın</string>
     <string name="onboarding_point_fast">Arka planda kopyalayın, taşıyın ve sıkıştırın</string>
     <string name="onboarding_point_private">Her şey cihazınızda kalır</string>
+    <string name="onboarding_point_files">Dosyalarınız cihazınızda kalır</string>
     <string name="onboarding_permissions">İzinler</string>
     <string name="onboarding_storage_title">Tüm dosyalara erişim</string>
     <string name="onboarding_storage_body">Dosyalarınıza göz atmak ve onları yönetmek için gereklidir</string>
@@ -912,7 +913,7 @@
     <string name="viewer_text_preview">Okuma görünümü</string>
     <string name="viewer_text_edit">Metni düzenle</string>
     <string name="viewer_doc_slide">Slayt %1$d</string>
-    <string name="viewer_doc_note">Yalnızca metin ve tablolar. Görselleri ve düzeni görmek için başka bir uygulamada açın.</string>
+    <string name="viewer_doc_note">Sayfa düzeni olmadan okuma görünümü. Orijinalini görmek için başka bir uygulamada açın.</string>
     <string name="viewer_doc_empty">Bu dosyada metin yok</string>
     <string name="viewer_doc_error">Belge açılamadı</string>
     <string name="filter_title">Filtre</string>
@@ -950,4 +951,12 @@
     <string name="analyzer_apps_access">Her uygulamanın ne kadar yer kapladığını görmek için Findex\'e kullanım erişimi verin.</string>
     <string name="analyzer_apps_allow">Kullanım erişimi ver</string>
     <string name="analyzer_other_files">Diğer dosyalar</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Analiz ve geri bildirim</string>
+    <string name="settings_analytics">Kullanım istatistikleri</string>
+    <string name="settings_analytics_desc">Kullanılan ekranları ve özellikleri yaklaşık şehir bilgisiyle gönderir. Dosya adlarını veya içeriklerini asla göndermez.</string>
+    <string name="settings_feedback">Geri bildirim gönder</string>
+    <string name="settings_feedback_desc">Uygulamayı değerlendirin, fikir paylaşın veya sorun bildirin</string>
+    <string name="rate_title">Findex\'i nasıl buldunuz?</string>
 </resources>

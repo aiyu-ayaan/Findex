@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">ప్రతి ఫోల్డర్, SD కార్డ్ మరియు USB డ్రైవ్‌ను బ్రౌజ్ చేయండి</string>
     <string name="onboarding_point_fast">బ్యాక్‌గ్రౌండ్‌లో కాపీ చేయండి, తరలించండి మరియు జిప్ చేయండి</string>
     <string name="onboarding_point_private">అన్నీ మీ పరికరంలోనే ఉంటాయి</string>
+    <string name="onboarding_point_files">మీ ఫైల్‌లు మీ పరికరంలోనే ఉంటాయి</string>
     <string name="onboarding_permissions">అనుమతులు</string>
     <string name="onboarding_storage_title">అన్ని ఫైళ్ల యాక్సెస్</string>
     <string name="onboarding_storage_body">మీ ఫైళ్లను బ్రౌజ్ చేయడానికి మరియు నిర్వహించడానికి అవసరం</string>
@@ -911,7 +912,7 @@
     <string name="viewer_text_preview">పఠన వీక్షణ</string>
     <string name="viewer_text_edit">వచనాన్ని సవరించండి</string>
     <string name="viewer_doc_slide">స్లయిడ్ %1$d</string>
-    <string name="viewer_doc_note">వచనం, పట్టికలు మాత్రమే. చిత్రాలు, లేఅవుట్ చూడటానికి మరో యాప్‌లో తెరవండి.</string>
+    <string name="viewer_doc_note">పేజీ లేఅవుట్ లేని పఠన వీక్షణ. అసలు దాన్ని చూడటానికి మరో యాప్‌లో తెరవండి.</string>
     <string name="viewer_doc_empty">ఈ ఫైల్‌లో వచనం లేదు</string>
     <string name="viewer_doc_error">ఈ పత్రాన్ని తెరవలేకపోయాం</string>
     <string name="filter_title">ఫిల్టర్</string>
@@ -949,4 +950,12 @@
     <string name="analyzer_apps_access">ప్రతి యాప్ ఎంత స్థలం తీసుకుంటుందో చూడటానికి Findexకు వినియోగ యాక్సెస్ ఇవ్వండి.</string>
     <string name="analyzer_apps_allow">యాక్సెస్ ఇవ్వండి</string>
     <string name="analyzer_other_files">ఇతర ఫైల్‌లు</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">విశ్లేషణ &amp; అభిప్రాయం</string>
+    <string name="settings_analytics">వినియోగ గణాంకాలు</string>
+    <string name="settings_analytics_desc">ఏ స్క్రీన్‌లు మరియు ఫీచర్‌లు ఉపయోగించబడుతున్నాయో సుమారు నగరంతో సహా పంపండి. ఫైల్ పేర్లు లేదా కంటెంట్‌లు ఎప్పుడూ పంపబడవు.</string>
+    <string name="settings_feedback">అభిప్రాయం పంపండి</string>
+    <string name="settings_feedback_desc">యాప్‌ను రేట్ చేయండి, ఆలోచనను పంచుకోండి లేదా సమస్యను నివేదించండి</string>
+    <string name="rate_title">Findex మీకు ఎలా అనిపిస్తోంది?</string>
 </resources>

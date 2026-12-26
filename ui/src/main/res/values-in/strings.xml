@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">Jelajahi setiap folder, kartu SD, dan drive USB</string>
     <string name="onboarding_point_fast">Salin, pindahkan, dan zip di latar belakang</string>
     <string name="onboarding_point_private">Semuanya tetap berada di perangkat Anda</string>
+    <string name="onboarding_point_files">File Anda tetap berada di perangkat Anda</string>
     <string name="onboarding_permissions">Izin</string>
     <string name="onboarding_storage_title">Akses semua file</string>
     <string name="onboarding_storage_body">Diperlukan untuk menjelajah dan mengelola file Anda</string>
@@ -889,7 +890,7 @@
     <string name="viewer_text_preview">Tampilan baca</string>
     <string name="viewer_text_edit">Edit teks</string>
     <string name="viewer_doc_slide">Slide %1$d</string>
-    <string name="viewer_doc_note">Hanya teks dan tabel. Buka di aplikasi lain untuk melihat gambar dan tata letak.</string>
+    <string name="viewer_doc_note">Tampilan baca tanpa tata letak halaman. Buka di aplikasi lain untuk melihat aslinya.</string>
     <string name="viewer_doc_empty">Tidak ada teks dalam file ini</string>
     <string name="viewer_doc_error">Tidak dapat membuka dokumen ini</string>
     <string name="filter_title">Filter</string>
@@ -926,4 +927,12 @@
     <string name="analyzer_apps_access">Untuk melihat ruang yang dipakai tiap aplikasi, izinkan Findex mengakses data penggunaan.</string>
     <string name="analyzer_apps_allow">Izinkan akses penggunaan</string>
     <string name="analyzer_other_files">File lain</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Analitik &amp; masukan</string>
+    <string name="settings_analytics">Statistik penggunaan</string>
+    <string name="settings_analytics_desc">Kirim layar dan fitur yang digunakan, beserta perkiraan kota. Tidak pernah mengirim nama atau isi file.</string>
+    <string name="settings_feedback">Kirim masukan</string>
+    <string name="settings_feedback_desc">Beri nilai aplikasi, bagikan ide, atau laporkan masalah</string>
+    <string name="rate_title">Bagaimana pendapat Anda tentang Findex?</string>
 </resources>

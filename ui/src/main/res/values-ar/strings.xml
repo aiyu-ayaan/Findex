@@ -50,6 +50,7 @@
     <string name="onboarding_point_access">تصفح كل مجلد وبطاقة SD ومحرك USB</string>
     <string name="onboarding_point_fast">نسخ ونقل وضغط الملفات في الخلفية</string>
     <string name="onboarding_point_private">كل شيء يبقى على جهازك</string>
+    <string name="onboarding_point_files">ملفاتك تبقى على جهازك</string>
     <string name="onboarding_permissions">الأذونات</string>
     <string name="onboarding_storage_title">الوصول إلى جميع الملفات</string>
     <string name="onboarding_storage_body">مطلوب لتصفح ملفاتك وإدارتها</string>
@@ -998,7 +999,7 @@
     <string name="viewer_text_preview">وضع القراءة</string>
     <string name="viewer_text_edit">تعديل النص</string>
     <string name="viewer_doc_slide">الشريحة %1$d</string>
-    <string name="viewer_doc_note">النص والجداول فقط. افتح الملف في تطبيق آخر لعرض الصور والتخطيط.</string>
+    <string name="viewer_doc_note">وضع القراءة بدون تخطيط الصفحة. افتح الملف في تطبيق آخر لعرض الأصل.</string>
     <string name="viewer_doc_empty">لا يوجد نص في هذا الملف</string>
     <string name="viewer_doc_error">تعذّر فتح هذا المستند</string>
     <string name="filter_title">تصفية</string>
@@ -1040,4 +1041,12 @@
     <string name="analyzer_apps_access">لمعرفة المساحة التي يشغلها كل تطبيق، اسمح لـ Findex بالوصول إلى بيانات الاستخدام.</string>
     <string name="analyzer_apps_allow">السماح بالوصول</string>
     <string name="analyzer_other_files">ملفات أخرى</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">التحليلات والملاحظات</string>
+    <string name="settings_analytics">إحصائيات الاستخدام</string>
+    <string name="settings_analytics_desc">إرسال الشاشات والميزات المستخدمة مع المدينة التقريبية، دون أسماء الملفات أو محتواها إطلاقًا.</string>
+    <string name="settings_feedback">إرسال ملاحظات</string>
+    <string name="settings_feedback_desc">قيّم التطبيق أو شارك فكرة أو أبلغ عن مشكلة</string>
+    <string name="rate_title">ما رأيك في Findex؟</string>
 </resources>

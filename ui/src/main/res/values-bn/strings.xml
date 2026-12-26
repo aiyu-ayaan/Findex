@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">প্রতিটি ফোল্ডার, SD কার্ড এবং USB ড্রাইভ ব্রাউজ করুন</string>
     <string name="onboarding_point_fast">ব্যাকগ্রাউন্ডে কপি, মুভ ও জিপ করুন</string>
     <string name="onboarding_point_private">সবকিছু আপনার ডিভাইসেই থাকে</string>
+    <string name="onboarding_point_files">আপনার ফাইলগুলো আপনার ডিভাইসেই থাকে</string>
     <string name="onboarding_permissions">অনুমতিসমূহ</string>
     <string name="onboarding_storage_title">সব ফাইলে অ্যাক্সেস</string>
     <string name="onboarding_storage_body">আপনার ফাইল ব্রাউজ ও পরিচালনা করার জন্য প্রয়োজন</string>
@@ -911,7 +912,7 @@
     <string name="viewer_text_preview">পড়ার ভিউ</string>
     <string name="viewer_text_edit">টেক্সট সম্পাদনা করুন</string>
     <string name="viewer_doc_slide">স্লাইড %1$d</string>
-    <string name="viewer_doc_note">শুধু টেক্সট ও টেবিল। ছবি ও লেআউট দেখতে অন্য অ্যাপে খুলুন।</string>
+    <string name="viewer_doc_note">পেজ লেআউট ছাড়া পড়ার ভিউ। মূল রূপ দেখতে অন্য অ্যাপে খুলুন।</string>
     <string name="viewer_doc_empty">এই ফাইলে কোনো টেক্সট নেই</string>
     <string name="viewer_doc_error">ডকুমেন্টটি খোলা যায়নি</string>
     <string name="filter_title">ফিল্টার</string>
@@ -949,4 +950,12 @@
     <string name="analyzer_apps_access">প্রতিটি অ্যাপ কত জায়গা নেয় তা দেখতে Findex-কে ব্যবহারের অ্যাক্সেস দিন।</string>
     <string name="analyzer_apps_allow">অ্যাক্সেস দিন</string>
     <string name="analyzer_other_files">অন্যান্য ফাইল</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">অ্যানালিটিক্স ও মতামত</string>
+    <string name="settings_analytics">ব্যবহারের পরিসংখ্যান</string>
+    <string name="settings_analytics_desc">কোন স্ক্রিন ও ফিচার ব্যবহার হচ্ছে তা আনুমানিক শহরের তথ্যসহ পাঠান। ফাইলের নাম বা বিষয়বস্তু কখনোই নয়।</string>
+    <string name="settings_feedback">মতামত পাঠান</string>
+    <string name="settings_feedback_desc">অ্যাপটি রেট করুন, কোনো ধারণা জানান বা সমস্যার রিপোর্ট করুন</string>
+    <string name="rate_title">Findex আপনার কেমন লাগছে?</string>
 </resources>

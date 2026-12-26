@@ -48,6 +48,7 @@
     <string name="onboarding_point_access">Просмотр всех папок, SD-карты и USB-накопителя</string>
     <string name="onboarding_point_fast">Копирование, перемещение и архивация в фоне</string>
     <string name="onboarding_point_private">Всё остаётся на вашем устройстве</string>
+    <string name="onboarding_point_files">Ваши файлы остаются на вашем устройстве</string>
     <string name="onboarding_permissions">Разрешения</string>
     <string name="onboarding_storage_title">Доступ ко всем файлам</string>
     <string name="onboarding_storage_body">Необходим для просмотра и управления файлами</string>
@@ -954,7 +955,7 @@
     <string name="viewer_text_preview">Режим чтения</string>
     <string name="viewer_text_edit">Изменить текст</string>
     <string name="viewer_doc_slide">Слайд %1$d</string>
-    <string name="viewer_doc_note">Только текст и таблицы. Чтобы увидеть изображения и оформление, откройте в другом приложении.</string>
+    <string name="viewer_doc_note">Режим чтения без разметки страницы. Чтобы увидеть оригинал, откройте в другом приложении.</string>
     <string name="viewer_doc_empty">В этом файле нет текста</string>
     <string name="viewer_doc_error">Не удалось открыть документ</string>
     <string name="filter_title">Фильтр</string>
@@ -994,4 +995,12 @@
     <string name="analyzer_apps_access">Чтобы увидеть, сколько места занимает каждое приложение, разрешите Findex доступ к данным об использовании.</string>
     <string name="analyzer_apps_allow">Разрешить доступ</string>
     <string name="analyzer_other_files">Другие файлы</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Аналитика и отзывы</string>
+    <string name="settings_analytics">Статистика использования</string>
+    <string name="settings_analytics_desc">Отправлять сведения об используемых экранах и функциях с приблизительным городом. Имена и содержимое файлов никогда не отправляются.</string>
+    <string name="settings_feedback">Отправить отзыв</string>
+    <string name="settings_feedback_desc">Оцените приложение, поделитесь идеей или сообщите о проблеме</string>
+    <string name="rate_title">Как вам Findex?</string>
 </resources>

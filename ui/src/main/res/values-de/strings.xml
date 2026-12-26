@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">Jeden Ordner, jede SD-Karte und jedes USB-Laufwerk durchsuchen</string>
     <string name="onboarding_point_fast">Im Hintergrund kopieren, verschieben und komprimieren</string>
     <string name="onboarding_point_private">Alles bleibt auf deinem Gerät</string>
+    <string name="onboarding_point_files">Deine Dateien bleiben auf deinem Gerät</string>
     <string name="onboarding_permissions">Berechtigungen</string>
     <string name="onboarding_storage_title">Zugriff auf alle Dateien</string>
     <string name="onboarding_storage_body">Erforderlich zum Durchsuchen und Verwalten deiner Dateien</string>
@@ -911,7 +912,7 @@
     <string name="viewer_text_preview">Leseansicht</string>
     <string name="viewer_text_edit">Text bearbeiten</string>
     <string name="viewer_doc_slide">Folie %1$d</string>
-    <string name="viewer_doc_note">Nur Text und Tabellen. Für Bilder und Layout in einer anderen App öffnen.</string>
+    <string name="viewer_doc_note">Leseansicht ohne Seitenlayout. Für das Original in einer anderen App öffnen.</string>
     <string name="viewer_doc_empty">Diese Datei enthält keinen Text</string>
     <string name="viewer_doc_error">Dokument konnte nicht geöffnet werden</string>
     <string name="filter_title">Filter</string>
@@ -949,4 +950,12 @@
     <string name="analyzer_apps_access">Um den Speicherverbrauch jeder App zu sehen, erlaube Findex den Zugriff auf Nutzungsdaten.</string>
     <string name="analyzer_apps_allow">Zugriff erlauben</string>
     <string name="analyzer_other_files">Andere Dateien</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Analyse &amp; Feedback</string>
+    <string name="settings_analytics">Nutzungsstatistiken</string>
+    <string name="settings_analytics_desc">Sendet, welche Bildschirme und Funktionen genutzt werden, samt ungefährer Stadt. Niemals Dateinamen oder Inhalte.</string>
+    <string name="settings_feedback">Feedback senden</string>
+    <string name="settings_feedback_desc">App bewerten, eine Idee teilen oder ein Problem melden</string>
+    <string name="rate_title">Wie gefällt dir Findex?</string>
 </resources>

@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">ಪ್ರತಿ ಫೋಲ್ಡರ್, SD ಕಾರ್ಡ್ ಮತ್ತು USB ಡ್ರೈವ್ ಬ್ರೌಸ್ ಮಾಡಿ</string>
     <string name="onboarding_point_fast">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ನಕಲಿಸಿ, ಸರಿಸಿ ಮತ್ತು ಜಿಪ್ ಮಾಡಿ</string>
     <string name="onboarding_point_private">ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ</string>
+    <string name="onboarding_point_files">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ</string>
     <string name="onboarding_permissions">ಅನುಮತಿಗಳು</string>
     <string name="onboarding_storage_title">ಎಲ್ಲಾ ಫೈಲ್‌ಗಳ ಪ್ರವೇಶ</string>
     <string name="onboarding_storage_body">ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು ಅಗತ್ಯವಿದೆ</string>
@@ -911,7 +912,7 @@
     <string name="viewer_text_preview">ಓದುವ ನೋಟ</string>
     <string name="viewer_text_edit">ಪಠ್ಯ ಸಂಪಾದಿಸಿ</string>
     <string name="viewer_doc_slide">ಸ್ಲೈಡ್ %1$d</string>
-    <string name="viewer_doc_note">ಪಠ್ಯ ಮತ್ತು ಕೋಷ್ಟಕಗಳು ಮಾತ್ರ. ಚಿತ್ರಗಳು ಮತ್ತು ವಿನ್ಯಾಸವನ್ನು ನೋಡಲು ಬೇರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</string>
+    <string name="viewer_doc_note">ಪುಟ ವಿನ್ಯಾಸವಿಲ್ಲದ ಓದುವ ನೋಟ. ಮೂಲವನ್ನು ನೋಡಲು ಬೇರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</string>
     <string name="viewer_doc_empty">ಈ ಫೈಲ್‌ನಲ್ಲಿ ಪಠ್ಯವಿಲ್ಲ</string>
     <string name="viewer_doc_error">ಈ ಡಾಕ್ಯುಮೆಂಟ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="filter_title">ಫಿಲ್ಟರ್</string>
@@ -949,4 +950,12 @@
     <string name="analyzer_apps_access">ಪ್ರತಿ ಆ್ಯಪ್ ಎಷ್ಟು ಸ್ಥಳ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ ಎಂದು ನೋಡಲು Findex ಗೆ ಬಳಕೆಯ ಪ್ರವೇಶ ನೀಡಿ.</string>
     <string name="analyzer_apps_allow">ಪ್ರವೇಶ ನೀಡಿ</string>
     <string name="analyzer_other_files">ಇತರ ಫೈಲ್‌ಗಳು</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ</string>
+    <string name="settings_analytics">ಬಳಕೆಯ ಅಂಕಿಅಂಶಗಳು</string>
+    <string name="settings_analytics_desc">ಯಾವ ಪರದೆಗಳು ಮತ್ತು ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಲಾಗಿದೆ ಎಂಬುದನ್ನು ಅಂದಾಜು ನಗರದೊಂದಿಗೆ ಕಳುಹಿಸಿ. ಫೈಲ್ ಹೆಸರುಗಳು ಅಥವಾ ವಿಷಯಗಳನ್ನು ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="settings_feedback">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
+    <string name="settings_feedback_desc">ಆ್ಯಪ್ ಅನ್ನು ರೇಟ್ ಮಾಡಿ, ಕಲ್ಪನೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ</string>
+    <string name="rate_title">ನಿಮಗೆ Findex ಹೇಗೆ ಅನಿಸುತ್ತಿದೆ?</string>
 </resources>

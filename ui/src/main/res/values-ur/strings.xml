@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">ہر فولڈر، SD کارڈ اور USB ڈرائیو براؤز کریں</string>
     <string name="onboarding_point_fast">پس منظر میں کاپی، منتقل اور زپ کریں</string>
     <string name="onboarding_point_private">سب کچھ آپ کے آلے پر ہی رہتا ہے</string>
+    <string name="onboarding_point_files">آپ کی فائلیں آپ کے آلے پر ہی رہتی ہیں</string>
     <string name="onboarding_permissions">اجازتیں</string>
     <string name="onboarding_storage_title">تمام فائلوں تک رسائی</string>
     <string name="onboarding_storage_body">آپ کی فائلیں دیکھنے اور منظم کرنے کے لیے ضروری ہے</string>
@@ -912,7 +913,7 @@
     <string name="viewer_text_preview">پڑھنے کا منظر</string>
     <string name="viewer_text_edit">متن میں ترمیم کریں</string>
     <string name="viewer_doc_slide">سلائیڈ %1$d</string>
-    <string name="viewer_doc_note">صرف متن اور جدول۔ تصاویر اور لے آؤٹ دیکھنے کے لیے کسی اور ایپ میں کھولیں۔</string>
+    <string name="viewer_doc_note">صفحہ لے آؤٹ کے بغیر مطالعہ منظر۔ اصل دیکھنے کے لیے کسی اور ایپ میں کھولیں۔</string>
     <string name="viewer_doc_empty">اس فائل میں کوئی متن نہیں ہے</string>
     <string name="viewer_doc_error">یہ دستاویز نہیں کھل سکی</string>
     <string name="filter_title">فلٹر</string>
@@ -950,4 +951,12 @@
     <string name="analyzer_apps_access">ہر ایپ کتنی جگہ لیتی ہے یہ دیکھنے کے لیے Findex کو استعمال تک رسائی دیں۔</string>
     <string name="analyzer_apps_allow">رسائی دیں</string>
     <string name="analyzer_other_files">دیگر فائلیں</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">تجزیات اور تاثرات</string>
+    <string name="settings_analytics">استعمال کے اعدادوشمار</string>
+    <string name="settings_analytics_desc">تقریباً شہر کے ساتھ کون سی اسکرینیں اور خصوصیات استعمال ہوئیں یہ بھیجیں۔ فائل کے نام یا مواد کبھی نہیں۔</string>
+    <string name="settings_feedback">تاثرات بھیجیں</string>
+    <string name="settings_feedback_desc">ایپ کی درجہ بندی کریں، کوئی خیال شیئر کریں یا مسئلے کی اطلاع دیں</string>
+    <string name="rate_title">آپ کو Findex کیسا لگا؟</string>
 </resources>

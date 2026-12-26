@@ -47,6 +47,7 @@
     <string name="onboarding_point_access">Przeglądaj każdy folder, kartę SD i dysk USB</string>
     <string name="onboarding_point_fast">Kopiuj, przenoś i pakuj do ZIP w tle</string>
     <string name="onboarding_point_private">Wszystko pozostaje na Twoim urządzeniu</string>
+    <string name="onboarding_point_files">Twoje pliki pozostają na Twoim urządzeniu</string>
     <string name="onboarding_permissions">Uprawnienia</string>
     <string name="onboarding_storage_title">Dostęp do wszystkich plików</string>
     <string name="onboarding_storage_body">Wymagany do przeglądania i zarządzania plikami</string>
@@ -953,7 +954,7 @@
     <string name="viewer_text_preview">Widok do czytania</string>
     <string name="viewer_text_edit">Edytuj tekst</string>
     <string name="viewer_doc_slide">Slajd %1$d</string>
-    <string name="viewer_doc_note">Tylko tekst i tabele. Otwórz w innej aplikacji, aby zobaczyć obrazy i układ.</string>
+    <string name="viewer_doc_note">Widok do czytania bez układu strony. Otwórz w innej aplikacji, aby zobaczyć oryginał.</string>
     <string name="viewer_doc_empty">W tym pliku nie ma tekstu</string>
     <string name="viewer_doc_error">Nie udało się otworzyć dokumentu</string>
     <string name="filter_title">Filtr</string>
@@ -993,4 +994,12 @@
     <string name="analyzer_apps_access">Aby zobaczyć, ile miejsca zajmuje każda aplikacja, przyznaj Findex dostęp do danych o użyciu.</string>
     <string name="analyzer_apps_allow">Przyznaj dostęp</string>
     <string name="analyzer_other_files">Inne pliki</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Analityka i opinie</string>
+    <string name="settings_analytics">Statystyki użycia</string>
+    <string name="settings_analytics_desc">Wysyłaj informacje o używanych ekranach i funkcjach wraz z przybliżonym miastem. Nigdy nazwy ani zawartość plików.</string>
+    <string name="settings_feedback">Prześlij opinię</string>
+    <string name="settings_feedback_desc">Oceń aplikację, podziel się pomysłem lub zgłoś problem</string>
+    <string name="rate_title">Jak oceniasz Findex?</string>
 </resources>

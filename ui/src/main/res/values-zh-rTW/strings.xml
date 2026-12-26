@@ -44,6 +44,7 @@
     <string name="onboarding_point_access">瀏覽每個資料夾、SD 卡和 USB 隨身碟</string>
     <string name="onboarding_point_fast">在背景複製、移動與壓縮</string>
     <string name="onboarding_point_private">所有資料皆保留在您的裝置上</string>
+    <string name="onboarding_point_files">您的檔案保留在您的裝置上</string>
     <string name="onboarding_permissions">權限</string>
     <string name="onboarding_storage_title">所有檔案存取權</string>
     <string name="onboarding_storage_body">瀏覽及管理您的檔案所必需</string>
@@ -888,7 +889,7 @@
     <string name="viewer_text_preview">閱讀檢視</string>
     <string name="viewer_text_edit">編輯文字</string>
     <string name="viewer_doc_slide">投影片 %1$d</string>
-    <string name="viewer_doc_note">僅顯示文字和表格。如要查看圖片和版面，請用其他應用程式開啟。</string>
+    <string name="viewer_doc_note">無頁面版面的閱讀檢視。如要查看原檔案，請用其他應用程式開啟。</string>
     <string name="viewer_doc_empty">這個檔案沒有文字</string>
     <string name="viewer_doc_error">無法開啟這份文件</string>
     <string name="filter_title">篩選</string>
@@ -925,4 +926,12 @@
     <string name="analyzer_apps_access">如要查看每個應用程式占用的空間，請授予 Findex 使用情況存取權。</string>
     <string name="analyzer_apps_allow">授予存取權</string>
     <string name="analyzer_other_files">其他檔案</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">分析與意見回饋</string>
+    <string name="settings_analytics">使用統計</string>
+    <string name="settings_analytics_desc">傳送使用的畫面與功能以及約略城市。絕不傳送檔案名稱或內容。</string>
+    <string name="settings_feedback">傳送意見回饋</string>
+    <string name="settings_feedback_desc">為應用程式評分、分享想法或回報問題</string>
+    <string name="rate_title">您覺得 Findex 怎麼樣？</string>
 </resources>

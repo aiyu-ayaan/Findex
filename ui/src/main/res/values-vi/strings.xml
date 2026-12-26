@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">Duyệt mọi thư mục, thẻ SD và ổ USB</string>
     <string name="onboarding_point_fast">Sao chép, di chuyển và nén trong nền</string>
     <string name="onboarding_point_private">Mọi thứ đều nằm trên thiết bị của bạn</string>
+    <string name="onboarding_point_files">Tệp của bạn luôn ở trên thiết bị</string>
     <string name="onboarding_permissions">Quyền truy cập</string>
     <string name="onboarding_storage_title">Quyền truy cập tất cả tệp</string>
     <string name="onboarding_storage_body">Cần thiết để duyệt và quản lý tệp của bạn</string>
@@ -891,7 +892,7 @@
     <string name="viewer_text_preview">Chế độ đọc</string>
     <string name="viewer_text_edit">Sửa văn bản</string>
     <string name="viewer_doc_slide">Trang chiếu %1$d</string>
-    <string name="viewer_doc_note">Chỉ có văn bản và bảng. Mở bằng ứng dụng khác để xem hình ảnh và bố cục.</string>
+    <string name="viewer_doc_note">Chế độ đọc không có bố cục trang. Mở bằng ứng dụng khác để xem bản gốc.</string>
     <string name="viewer_doc_empty">Tệp này không có văn bản</string>
     <string name="viewer_doc_error">Không mở được tài liệu này</string>
     <string name="filter_title">Bộ lọc</string>
@@ -928,4 +929,12 @@
     <string name="analyzer_apps_access">Để xem mỗi ứng dụng chiếm bao nhiêu dung lượng, hãy cho Findex quyền truy cập dữ liệu sử dụng.</string>
     <string name="analyzer_apps_allow">Cho phép truy cập</string>
     <string name="analyzer_other_files">Tệp khác</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Phân tích &amp; phản hồi</string>
+    <string name="settings_analytics">Thống kê sử dụng</string>
+    <string name="settings_analytics_desc">Gửi thông tin màn hình và tính năng đã dùng cùng thành phố gần đúng. Không bao giờ gửi tên hoặc nội dung tệp.</string>
+    <string name="settings_feedback">Gửi phản hồi</string>
+    <string name="settings_feedback_desc">Đánh giá ứng dụng, chia sẻ ý tưởng hoặc báo cáo sự cố</string>
+    <string name="rate_title">Bạn thấy Findex thế nào?</string>
 </resources>
