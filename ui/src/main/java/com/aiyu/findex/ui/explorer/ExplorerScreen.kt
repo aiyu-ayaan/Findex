@@ -294,6 +294,7 @@ fun ExplorerScreen(
                     )
                 }
                 if (tab != null) Breadcrumbs(tab = tab, onJump = viewModel::jumpTo)
+                FilterBanner(state.filter, state.items.size, state.allItems.size, onClear = { viewModel.setFilter(FileFilter.NONE) })
             }
         },
         floatingActionButton = {
@@ -358,7 +359,12 @@ fun ExplorerScreen(
                     tabId == null || path == null -> Unit
                     items.isEmpty() -> Column(Modifier.fillMaxSize()) {
                         Box(Modifier.padding(horizontal = Dimens.gutter)) { header() }
-                        EmptyFolder()
+                        if (state.filter.isActive) {
+                            Text(
+                                stringResource(R.string.bigfiles_empty), color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.align(Alignment.CenterHorizontally).padding(Dimens.xxl)
+                            )
+                        } else EmptyFolder()
                     }
                     state.settings.gridView -> FileGrid(
                         items = items,
@@ -626,8 +632,11 @@ fun ExplorerScreen(
         )
         ExplorerModal.Sort -> SortSheet(
             sort = state.settings.sort,
-            showHidden = state.settings.showHidden,
             onSort = viewModel::setSort,
+            filter = state.filter,
+            onFilter = viewModel::setFilter,
+            extensions = remember(state.allItems, state.filter.extensions) { state.allItems.commonExtensions(state.filter.extensions) },
+            showHidden = state.settings.showHidden,
             onShowHidden = viewModel::setShowHidden,
             onDismiss = { modal = null }
         )

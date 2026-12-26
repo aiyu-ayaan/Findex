@@ -168,7 +168,7 @@
     <string name="error_invalid_name">Names can\'t contain “/”</string>
     <string name="error_rename">Couldn\'t rename — the name may already exist</string>
     <string name="error_new_folder">Couldn\'t create folder — the name may already exist</string>
-    <string name="sort_title">Sort &amp; view</string>
+    <string name="sort_title">Sort &amp; filter</string>
     <string name="sort_name">Name</string>
     <string name="sort_date">Date modified</string>
     <string name="sort_size">Size</string>
@@ -909,6 +909,16 @@
         <item quantity="other">%d conflicts</item>
     </plurals>
     <string name="action_back_up">Sync with network</string>
+
+    <!-- Filters -->
+    <string name="filter_title">Filter</string>
+    <string name="filter_clear">Clear</string>
+    <string name="filter_extension">Extension</string>
+    <string name="filter_active">Filter on: %1$d of %2$d shown</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">Last day</item>
+        <item quantity="other">Last %d days</item>
+    </plurals>
 
     <!-- Video player -->
     <string name="video_seek">Position in the video</string>

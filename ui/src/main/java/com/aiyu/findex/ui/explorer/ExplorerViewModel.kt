@@ -60,7 +60,11 @@ data class ExplorerTab(
 data class ExplorerUiState(
     val tabs: List<ExplorerTab> = emptyList(),
     val activeTab: Int = 0,
+    /** The visible part of [allItems]: what the screen shows, selects and acts on. */
     val items: List<StorageItem> = emptyList(),
+    val allItems: List<StorageItem> = emptyList(),
+    /** Stays on while browsing, until the user clears it; not stored. */
+    val filter: FileFilter = FileFilter.NONE,
     /** Folder that [items] belong to; the UI switches content only when this changes. */
     val itemsPath: String? = null,
     val isLoading: Boolean = false,
@@ -216,11 +220,17 @@ class ExplorerViewModel @Inject constructor(
         }
     }
 
+    /** Also drops selections of items that vanished (deleted, moved elsewhere, filtered out). */
+    private fun ExplorerUiState.refiltered(): ExplorerUiState {
+        val visible = allItems.filteredBy(filter, keepFolders = true)
+        return copy(items = visible, selection = selection.keepVisible(visible))
+    }
+
+    fun setFilter(filter: FileFilter) = _uiState.update { it.copy(filter = filter).refiltered() }
+
     private fun publish(path: String, items: List<StorageItem>) {
         _uiState.update { state ->
-            // Drop selections of items that vanished (deleted/moved elsewhere).
-            val paths = items.mapTo(HashSet()) { it.path }
-            state.copy(items = items, itemsPath = path, isLoading = false, selection = state.selection.filterTo(HashSet()) { it in paths })
+            state.copy(allItems = items, itemsPath = path, isLoading = false).refiltered()
         }
     }
 

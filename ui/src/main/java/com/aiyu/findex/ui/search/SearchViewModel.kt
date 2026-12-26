@@ -3,10 +3,16 @@ package com.aiyu.findex.ui.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.aiyu.findex.core.model.FileOperation
+import com.aiyu.findex.core.model.SortBy
+import com.aiyu.findex.core.model.SortSpec
 import com.aiyu.findex.core.model.StorageItem
+import com.aiyu.findex.core.model.sortedBy
 import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.repository.LibraryRepository
 import com.aiyu.findex.core.repository.StorageRepository
+import com.aiyu.findex.ui.explorer.FileFilter
+import com.aiyu.findex.ui.explorer.filteredBy
+import com.aiyu.findex.ui.explorer.keepVisible
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -25,7 +31,11 @@ import javax.inject.Inject
 
 data class SearchUiState(
     val query: String = "",
+    /** The visible part of [allResults]: what the screen shows, selects and acts on. */
     val results: List<StorageItem> = emptyList(),
+    val allResults: List<StorageItem> = emptyList(),
+    val sort: SortSpec = SortSpec(SortBy.DATE, ascending = false),
+    val filter: FileFilter = FileFilter.NONE,
     val isSearching: Boolean = false,
     val selection: Set<String> = emptySet()
 )
@@ -51,16 +61,14 @@ class SearchViewModel @Inject constructor(
                 .mapLatest { q -> q to storageRepository.search(q) }
                 .collect { (q, items) ->
                     if (q != query.value) return@collect
-                    // Keep only selected paths that are still in the results (deleted/moved ones drop out).
-                    val paths = items.mapTo(HashSet()) { it.path }
-                    _uiState.update { s -> s.copy(results = items, isSearching = false, selection = s.selection.filterTo(HashSet()) { it in paths }) }
+                    _uiState.update { it.copy(allResults = items, isSearching = false).arranged() }
                 }
         }
     }
 
     fun onQueryChange(text: String) {
         query.value = text
-        _uiState.update { it.copy(query = text, isSearching = text.isNotBlank(), results = if (text.isBlank()) emptyList() else it.results, selection = emptySet()) }
+        _uiState.update { it.copy(query = text, isSearching = text.isNotBlank(), allResults = if (text.isBlank()) emptyList() else it.allResults, selection = emptySet()).arranged() }
     }
 
     /** Re-runs the current query; a rename is not an operation, so [OperationManager.results] never reports it. */
@@ -69,9 +77,17 @@ class SearchViewModel @Inject constructor(
         if (q.isBlank()) return
         viewModelScope.launch {
             val items = storageRepository.search(q)
-            val paths = items.mapTo(HashSet()) { it.path }
-            if (q == query.value) _uiState.update { s -> s.copy(results = items, selection = s.selection.filterTo(HashSet()) { it in paths }) }
+            if (q == query.value) _uiState.update { it.copy(allResults = items).arranged() }
         }
+    }
+
+    fun setSort(sort: SortSpec) = _uiState.update { it.copy(sort = sort).arranged() }
+    fun setFilter(filter: FileFilter) = _uiState.update { it.copy(filter = filter).arranged() }
+
+    /** Keeps only selected paths that are still visible (deleted, moved and filtered ones drop out). */
+    private fun SearchUiState.arranged(): SearchUiState {
+        val visible = allResults.filteredBy(filter, keepFolders = false).sortedBy(sort)
+        return copy(results = visible, selection = selection.keepVisible(visible))
     }
 
     fun setSelection(paths: Set<String>) = _uiState.update { it.copy(selection = paths) }

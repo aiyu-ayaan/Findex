@@ -49,6 +49,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SheetValue
@@ -86,6 +87,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.rounded.FilterList
+import androidx.compose.animation.AnimatedVisibility
+import com.aiyu.findex.core.model.FileCategory
+import com.aiyu.findex.ui.components.titleRes
 import com.aiyu.findex.core.model.SortBy
 import com.aiyu.findex.core.model.SortSpec
 import com.aiyu.findex.core.model.ArchiveFormat
@@ -278,13 +288,20 @@ internal fun ActionRow(icon: ImageVector, labelRes: Int, tint: Color = MaterialT
 @Composable
 fun SortSheet(
     sort: SortSpec,
-    showHidden: Boolean,
     onSort: (SortSpec) -> Unit,
-    onShowHidden: (Boolean) -> Unit,
-    onDismiss: () -> Unit
+    filter: FileFilter,
+    onFilter: (FileFilter) -> Unit,
+    /** Offered under "Extension"; see [commonExtensions]. */
+    extensions: List<String>,
+    onDismiss: () -> Unit,
+    /** Off where every file has the same type anyway. */
+    showCategories: Boolean = true,
+    showHidden: Boolean = false,
+    /** Null hides the switch. */
+    onShowHidden: ((Boolean) -> Unit)? = null
 ) {
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(Modifier.navigationBarsPadding().padding(horizontal = Dimens.xl).padding(bottom = Dimens.xl)) {
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = Dimens.xl).padding(bottom = Dimens.xl)) {
             Text(stringResource(R.string.sort_title), style = MaterialTheme.typography.titleLargeEmphasized)
             Spacer(Modifier.height(Dimens.md))
             val labels = mapOf(
@@ -322,16 +339,78 @@ fun SortSheet(
                     modifier = Modifier.weight(1f)
                 ) { Text(stringResource(R.string.sort_descending)) }
             }
-            Spacer(Modifier.height(Dimens.lg))
-            ToggleButton(
-                checked = showHidden,
-                onCheckedChange = onShowHidden,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Icon(if (showHidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff, contentDescription = null, modifier = Modifier.size(ToggleButtonDefaults.IconSize))
-                Spacer(Modifier.width(Dimens.sm))
-                Text(stringResource(R.string.show_hidden_files))
+            FilterSection(filter, onFilter, extensions, showCategories)
+            if (onShowHidden != null) {
+                Spacer(Modifier.height(Dimens.lg))
+                ToggleButton(
+                    checked = showHidden,
+                    onCheckedChange = onShowHidden,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Icon(if (showHidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff, contentDescription = null, modifier = Modifier.size(ToggleButtonDefaults.IconSize))
+                    Spacer(Modifier.width(Dimens.sm))
+                    Text(stringResource(R.string.show_hidden_files))
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun FilterSection(filter: FileFilter, onFilter: (FileFilter) -> Unit, extensions: List<String>, showCategories: Boolean) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = Dimens.xl)) {
+        Text(stringResource(R.string.filter_title), style = MaterialTheme.typography.titleLargeEmphasized, modifier = Modifier.weight(1f))
+        TextButton(onClick = { onFilter(FileFilter.NONE) }, enabled = filter.isActive) { Text(stringResource(R.string.filter_clear)) }
+    }
+    // Tapping a chip that is on switches it off again.
+    if (showCategories) ChipGroup(R.string.sort_type, FileCategory.entries - FileCategory.DOWNLOADS, { it == filter.category }, { stringResource(it.titleRes) }) {
+        onFilter(filter.copy(category = it.takeIf { c -> c != filter.category }))
+    }
+    ChipGroup(R.string.sort_size, SizeRange.entries, { it == filter.size }, { it.label() }) {
+        onFilter(filter.copy(size = it.takeIf { r -> r != filter.size }))
+    }
+    ChipGroup(R.string.sort_date, FILTER_DAYS, { it == filter.withinDays }, { pluralStringResource(R.plurals.filter_last_days, it, it) }) {
+        onFilter(filter.copy(withinDays = it.takeIf { d -> d != filter.withinDays }))
+    }
+    if (extensions.isNotEmpty()) ChipGroup(R.string.filter_extension, extensions, { it in filter.extensions }, { ".$it" }) {
+        onFilter(filter.copy(extensions = if (it in filter.extensions) filter.extensions - it else filter.extensions + it))
+    }
+}
+
+@Composable
+private fun SizeRange.label(): String = when {
+    min == 0L -> "< " + formatSize(max)
+    max == Long.MAX_VALUE -> "≥ " + formatSize(min)
+    else -> formatSize(min) + " – " + formatSize(max)
+}
+
+@Composable
+private fun <T> ChipGroup(titleRes: Int, options: List<T>, selected: (T) -> Boolean, label: @Composable (T) -> String, onPick: (T) -> Unit) {
+    Text(stringResource(titleRes), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = Dimens.md))
+    Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.horizontalScroll(rememberScrollState())) {
+        options.forEach { option -> FilterChip(selected(option), { onPick(option) }, { Text(label(option)) }) }
+    }
+}
+
+/** Says that files are hidden by a filter, and lets the user lift it. */
+@Composable
+fun FilterBanner(filter: FileFilter, shown: Int, total: Int, onClear: () -> Unit) {
+    AnimatedVisibility(filter.isActive) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .padding(horizontal = Dimens.gutter, vertical = Dimens.xs)
+                .fillMaxWidth()
+                .clip(MaterialTheme.shapes.large)
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .padding(start = Dimens.lg)
+        ) {
+            Icon(Icons.Rounded.FilterList, null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
+            Text(
+                stringResource(R.string.filter_active, shown, total), style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.weight(1f).padding(horizontal = Dimens.md)
+            )
+            TextButton(onClick = onClear) { Text(stringResource(R.string.filter_clear)) }
         }
     }
 }
