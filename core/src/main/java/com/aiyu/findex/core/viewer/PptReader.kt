@@ -1,6 +1,9 @@
 package com.aiyu.findex.core.viewer
 
+import com.aiyu.findex.core.util.readUpTo
+import java.io.File
 import java.io.IOException
+import java.util.zip.InflaterInputStream
 
 /** The slides of a PPT presentation (MS-PPT). */
 internal class PptReader(private val cfb: CompoundFile) {
@@ -49,6 +52,7 @@ internal class PptReader(private val cfb: CompoundFile) {
         val document = record(documentId) ?: throw IOException("no document record")
         val slides = mutableListOf<Slide>()
         var pictures = emptyList<Long>()
+        val objects = HashMap<Int, Int>()
         for (child in OfficeArt.records(data, document.start, document.end)) {
             if (child.type == SLIDE_LIST && child.instance == 0) {
                 var type = 0
@@ -60,6 +64,10 @@ internal class PptReader(private val cfb: CompoundFile) {
                 }
             }
             if (child.type == DRAWING_GROUP) pictures = OfficeArt.delayed(data, child.start, child.end)
+            // Embedded objects: the number a shape uses, and where the object is kept.
+            if (child.type == OBJECT_LIST) OfficeArt.walk(data, child.start, child.end) { r ->
+                if (r.type == OBJECT && r.length >= 20) objects[data.i32(r.start + 8)] = data.i32(r.start + 16)
+            }
         }
 
         val blocks = mutableListOf<DocBlock>()
@@ -68,8 +76,18 @@ internal class PptReader(private val cfb: CompoundFile) {
             blocks += DocBlock.Section(slide = index + 1)
             val container = record(slide.persistId) ?: return@forEachIndexed
             var type = 0
+            // A shape that holds a readable object shows that instead of its preview picture.
+            var handled = 0
             OfficeArt.walk(data, container.start, container.end) { r ->
+                if (r.start < handled) return@walk
                 when (r.type) {
+                    SHAPE -> {
+                        var found = emptyList<DocBlock>()
+                        OfficeArt.walk(data, r.start, r.end) { inner ->
+                            if (inner.type == OBJECT_REF) found = objects[data.i32(inner.start)]?.let(::embedded).orEmpty()
+                        }
+                        if (found.isNotEmpty()) { blocks += found; handled = r.end }
+                    }
                     TEXT_HEADER -> type = data.i32(r.start)
                     CHARS, BYTES -> add(blocks, type, text(r))
                     OUTLINE_REF -> slide.outline.getOrNull(data.i32(r.start))?.let { add(blocks, it.type, it.value) }
@@ -83,6 +101,32 @@ internal class PptReader(private val cfb: CompoundFile) {
             }
         }
         return ParsedDocument(blocks)
+    }
+
+    /** The numbers inside an embedded sheet or chart; empty when it is something else. */
+    private fun embedded(id: Int): List<DocBlock> {
+        val record = record(id)?.takeIf { it.type == OBJECT_STORAGE } ?: return emptyList()
+        return try {
+            val raw = data.copyOfRange(record.start, record.end)
+            val bytes = if (record.instance == 1) InflaterInputStream(raw.inputStream(4, raw.size - 4)).readUpTo(CompoundFile.MAX_STREAM) else raw
+            val file = File.createTempFile("object", ".bin")
+            try {
+                file.writeBytes(bytes)
+                CompoundFile(file).use { inner ->
+                    when {
+                        "Workbook" in inner -> XlsReader(inner).read().blocks.filterIsInstance<DocBlock.Table>()
+                        "package_stream" in inner -> OfficeDocuments.openDocumentTables(inner.read("package_stream"))
+                        else -> emptyList()
+                    }
+                }
+            } finally {
+                file.delete()
+            }
+        } catch (_: IOException) {
+            emptyList()
+        } catch (_: RuntimeException) {
+            emptyList() // a damaged object costs only itself
+        }
     }
 
     private fun add(blocks: MutableList<DocBlock>, type: Int, value: String) {
@@ -102,5 +146,10 @@ internal class PptReader(private val cfb: CompoundFile) {
         const val BYTES = 0x0FA8
         const val OUTLINE_REF = 0x0F9E
         const val PROPERTIES = 0xF00B
+        const val SHAPE = 0xF004
+        const val OBJECT_LIST = 0x0409
+        const val OBJECT = 0x0FC3
+        const val OBJECT_REF = 0x0BC1
+        const val OBJECT_STORAGE = 0x1011
     }
 }

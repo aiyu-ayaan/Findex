@@ -88,10 +88,13 @@ internal class XlsReader(private val cfb: CompoundFile) {
         return parts
     }
 
-    private fun pictures(): List<DocBlock> {
+    /** The workbook's pictures in store order; null where an entry has none. */
+    private class Store(val pictures: List<DocBlock?>, val others: List<DocBlock>)
+
+    private fun store(): Store {
         val parts = drawingParts()
         val joined = ByteArrayOutputStream().apply { parts.forEach { write(data, it.at, it.length) } }.toByteArray()
-        return OfficeArt.blips(joined).map { offset ->
+        fun picture(offset: Int): DocBlock {
             val end = offset + 8L + joined.u32(offset + 4)
             val pieces = mutableListOf<Pair<Int, Int>>()
             var start = 0
@@ -101,8 +104,76 @@ internal class XlsReader(private val cfb: CompoundFile) {
                 if (from < to) pieces += (part.at + (from - start).toInt()) to (to - from).toInt()
                 start += part.length
             }
-            LegacyOffice.image(stream, pieces)
+            return LegacyOffice.image(stream, pieces)
         }
+        val stored = OfficeArt.stored(joined)
+        return Store(stored.map { if (it < 0) null else picture(it) }, OfficeArt.blips(joined).filter { it !in stored }.map(::picture))
+    }
+
+    /** Where a series takes its cells from: rows and columns of one sheet. */
+    private class Area(val external: Int, val rows: IntRange, val columns: IntRange)
+
+    private class ChartSeries {
+        var name = ""
+        var nameAt: Area? = null
+        var values: Area? = null
+        var categories: Area? = null
+    }
+
+    private class Chart {
+        var title = ""
+        val series = mutableListOf<ChartSeries>()
+        /** Which part of the current series the next record belongs to; -1 outside one. */
+        var link = -1
+        /** Records nest between BEGIN and END; the title's records look like a series' but lie outside. */
+        private var depth = 0
+        private var seriesDepth = -1
+        private var inSeries = false
+
+        fun record(data: ByteArray, r: Record, text: () -> String) {
+            when (r.id) {
+                SERIES -> { series += ChartSeries(); seriesDepth = depth + 1; inSeries = true }
+                BEGIN -> depth++
+                END -> { if (inSeries && depth == seriesDepth) inSeries = false; depth--; link = -1 }
+                SERIES_LINK -> {
+                    link = data.u8(r.at)
+                    val current = series.lastOrNull().takeIf { inSeries } ?: return
+                    // Type 2 takes its data from the sheet; the formula is one reference.
+                    if (data.u8(r.at + 1) != 2 || r.length < 9) return
+                    val token = data.u8(r.at + 8) and 0x1F
+                    val at = r.at + 9
+                    fun column(c: Int) = data.u16(c) and 0x3FFF
+                    val area = when {
+                        token == 0x1B && r.length >= 19 -> Area(data.u16(at), data.u16(at + 2)..data.u16(at + 4), column(at + 6)..column(at + 8))
+                        token == 0x1A && r.length >= 15 -> Area(data.u16(at), data.u16(at + 2)..data.u16(at + 2), column(at + 4)..column(at + 4))
+                        else -> return
+                    }
+                    when (link) { 0 -> current.nameAt = area; 1 -> current.values = area; 2 -> current.categories = area }
+                }
+                SERIES_TEXT -> {
+                    val value = text()
+                    val current = series.lastOrNull().takeIf { inSeries }
+                    if (current != null) current.name = value
+                    else if (title.isEmpty()) title = value
+                    link = -1
+                }
+            }
+        }
+    }
+
+    private class Sheet(val name: String) {
+        val cells = java.util.TreeMap<Int, java.util.TreeMap<Int, String>>()
+        val drawing = ByteArrayOutputStream()
+        val charts = mutableListOf<Chart>()
+    }
+
+    /** For each entry of EXTERNSHEET, the sheet of this workbook it means. */
+    private fun externals(): List<Int> {
+        for (r in records(0)) {
+            if (r.id == EOF) break
+            if (r.id == EXTERNAL_SHEETS) return List(minOf(data.u16(r.at), (r.length - 2) / 6)) { data.u16(r.at + 4 + it * 6) }
+        }
+        return emptyList()
     }
 
     fun read(): ParsedDocument {
@@ -121,7 +192,8 @@ internal class XlsReader(private val cfb: CompoundFile) {
                 DATEMODE -> since1904 = data.u16(r.at) == 1
                 FORMAT -> if (modern) formats[data.u16(r.at)] = string(r.at + 2, true)
                 XF -> cellFormats += data.u16(r.at + 2)
-                SHEET -> if (data.u8(r.at + 5) == 0) {
+                // Worksheets and chart sheets; references count both.
+                SHEET -> if (data.u8(r.at + 5) == 0 || data.u8(r.at + 5) == 2) {
                     val count = data.u8(r.at + 6)
                     val wide = modern && data.u8(r.at + 7) and 1 != 0
                     val start = r.at + if (modern) 8 else 7
@@ -139,12 +211,11 @@ internal class XlsReader(private val cfb: CompoundFile) {
             id in 14..22 || id in 45..47 || formats[id]?.let(OfficeDocuments::isDateFormat) == true
         }
 
-        val blocks = mutableListOf<DocBlock>()
         var truncated = false
         var total = 0L
-        for ((name, start) in sheets) {
-            blocks += DocBlock.Section(sheet = name)
-            val cells = java.util.TreeMap<Int, java.util.TreeMap<Int, String>>()
+        val read = sheets.map { (name, start) ->
+            val sheet = Sheet(name)
+            val cells = sheet.cells
             fun put(row: Int, column: Int, value: String) {
                 if (value.isEmpty()) return
                 if (row >= MAX_ROWS || column >= MAX_COLUMNS || total > MAX_CHARS) { truncated = true; return }
@@ -154,14 +225,29 @@ internal class XlsReader(private val cfb: CompoundFile) {
             fun number(value: Double, style: Int) =
                 if (style in dates) OfficeDocuments.formatDate(value, since1904) else OfficeDocuments.number(value.toString()).removeSuffix(".0")
 
-            var depth = 0
+            /** One entry for each open stream: the chart it is, or null. */
+            val open = ArrayList<Chart?>()
             var pending: Pair<Int, Int>? = null
+            var drawing = false
             for (r in records(start)) {
-                if (r.id == BOF) { depth++; continue }
-                if (r.id == EOF) { if (--depth <= 0) break else continue }
+                if (r.id == BOF) {
+                    open.add(if (data.u16(r.at + 2) == CHART) Chart().also(sheet.charts::add) else null)
+                    drawing = false
+                    continue
+                }
+                if (r.id == EOF) { open.removeLastOrNull(); if (open.isEmpty()) break else continue }
                 // Charts inside a sheet are streams of their own.
-                if (depth > 1 || r.length < 6) {
-                    if (depth == 1 && r.id == STRING) pending?.let { put(it.first, it.second, string(r.at, modern)) }
+                val chart = open.lastOrNull()
+                if (chart != null) {
+                    chart.record(data, r) { String(data, r.at + 4, minOf(data.u8(r.at + 2) * (1 + (data.u8(r.at + 3) and 1)), r.length - 4), if (data.u8(r.at + 3) and 1 != 0) Charsets.UTF_16LE else Charsets.ISO_8859_1) }
+                    continue
+                }
+                if (open.size > 1) continue
+                // The sheet's drawing is cut up too, with other records between its parts.
+                drawing = r.id == DRAWING || (drawing && r.id == CONTINUE)
+                if (drawing) { sheet.drawing.write(data, r.at, r.length); continue }
+                if (r.length < 6) {
+                    if (r.id == STRING) pending?.let { put(it.first, it.second, string(r.at, modern)) }
                     continue
                 }
                 val row = data.u16(r.at)
@@ -186,17 +272,50 @@ internal class XlsReader(private val cfb: CompoundFile) {
                     STRING -> pending?.let { put(it.first, it.second, string(r.at, modern)) }
                 }
             }
+            sheet
+        }
+
+        val refersTo = externals()
+        fun values(area: Area?): List<String> {
+            area ?: return emptyList()
+            val cells = read.getOrNull(refersTo.getOrNull(area.external) ?: -1)?.cells ?: return emptyList()
+            val found = mutableListOf<String>()
+            for (row in area.rows) for (column in area.columns) {
+                if (found.size >= MAX_POINTS) return found
+                found += cells[row]?.get(column).orEmpty()
+            }
+            return found
+        }
+
+        val blocks = mutableListOf<DocBlock>()
+        val store = store()
+        val used = HashSet<Int>()
+        for (sheet in read) {
+            blocks += DocBlock.Section(sheet = sheet.name)
             val rows = mutableListOf<List<String>>()
             var last = -1
-            for ((index, row) in cells) {
+            for ((index, row) in sheet.cells) {
                 // Keep a gap, but not one of thousands of rows.
                 if (last >= 0) repeat((index - last - 1).coerceIn(0, 3)) { rows += emptyList<String>() }
                 last = index
                 rows += List(row.lastKey() + 1) { row[it].orEmpty() }
             }
             if (rows.isNotEmpty()) blocks += DocBlock.Table(rows)
+            for (index in OfficeArt.shown(sheet.drawing.toByteArray())) {
+                store.pictures.getOrNull(index)?.let { blocks += it; used += index }
+            }
+            for (chart in sheet.charts) {
+                blocks += OfficeDocuments.chartBlocks(chart.title, chart.series.map { from ->
+                    OfficeDocuments.Series().also { to ->
+                        to.name = from.name.ifEmpty { values(from.nameAt).joinToString(" ") }
+                        values(from.values).forEachIndexed { i, v -> to.values[i] = v }
+                        values(from.categories).forEachIndexed { i, v -> to.categories[i] = v }
+                    }
+                })
+            }
         }
-        blocks += pictures()
+        // Pictures no sheet claims, such as backgrounds, are not lost.
+        blocks += store.pictures.filterIndexed { i, _ -> i !in used }.filterNotNull() + store.others
         return ParsedDocument(blocks, truncated)
     }
 
@@ -228,5 +347,14 @@ internal class XlsReader(private val cfb: CompoundFile) {
         const val BOOL = 0x205
         const val FORMULA = 0x06
         const val STRING = 0x207
+        const val DRAWING = 0xEC
+        const val EXTERNAL_SHEETS = 0x17
+        const val CHART = 0x20
+        const val SERIES = 0x1003
+        const val SERIES_LINK = 0x1051
+        const val SERIES_TEXT = 0x100D
+        const val BEGIN = 0x1033
+        const val END = 0x1034
+        const val MAX_POINTS = 2_000
     }
 }

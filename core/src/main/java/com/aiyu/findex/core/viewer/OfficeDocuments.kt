@@ -65,6 +65,33 @@ object OfficeDocuments {
         throw IOException(e)
     }
 
+    /** The data LibreOffice keeps with a chart it saves into an old file: an OpenDocument package. */
+    internal fun openDocumentTables(bytes: ByteArray): List<DocBlock> {
+        val content = java.util.zip.ZipInputStream(bytes.inputStream()).use { zip ->
+            generateSequence { zip.nextEntry }.firstOrNull { it.name == "content.xml" } ?: return emptyList()
+            zip.readUpTo(MAX_IMAGE_BYTES)
+        }
+        val rows = mutableListOf<List<String>>()
+        var row = mutableListOf<String>()
+        val cell = StringBuilder()
+        var inText = false
+        val handler = object : Handler() {
+            override fun start(name: String, a: Attributes) {
+                when (name) { "table-row" -> row = mutableListOf(); "table-cell" -> cell.clear(); "p" -> inText = true }
+            }
+            override fun characters(ch: CharArray, start: Int, length: Int) { if (inText && cell.length < 1_000) cell.append(ch, start, length) }
+            override fun end(name: String) {
+                when (name) {
+                    "p" -> inText = false
+                    "table-cell" -> if (row.size < MAX_COLUMNS) row.add(cell.toString().also { cell.clear() })
+                    "table-row" -> if (rows.size < MAX_ROWS) rows.add(row)
+                }
+            }
+        }
+        secureSaxFactory().newSAXParser().parse(content.inputStream(), handler)
+        return if (rows.isEmpty()) emptyList() else listOf(DocBlock.Table(rows, header = true))
+    }
+
     private fun isCompound(file: File) =
         file.inputStream().use { it.readUpTo(CompoundFile.MAGIC.size) }.contentEquals(CompoundFile.MAGIC)
 
@@ -149,17 +176,21 @@ object OfficeDocuments {
 
     private fun chart(zip: ZipFile, path: String): List<DocBlock> {
         val handler = ChartHandler().also { zip.read(path, it) }
-        val series = handler.series.filter { it.values.isNotEmpty() }
+        return chartBlocks(handler.title.toString(), handler.series)
+    }
+
+    /** A chart of any format: its title, then one row for each point. */
+    internal fun chartBlocks(title: String, all: List<Series>): List<DocBlock> {
+        val series = all.filter { it.values.isNotEmpty() }
         if (series.isEmpty()) return emptyList()
         val points = series.flatMapTo(sortedSetOf()) { it.values.keys + it.categories.keys }
         val header = listOf("") + series.map { it.name }
         val rows = points.map { i -> listOf(series.firstNotNullOfOrNull { it.categories[i] } ?: "${i + 1}") + series.map { it.values[i].orEmpty() } }
-        val title = handler.title.toString().trim()
-        return listOfNotNull(title.takeIf { it.isNotEmpty() }?.let { DocBlock.Paragraph(listOf(DocSpan(it, bold = true))) }) +
+        return listOfNotNull(title.trim().takeIf { it.isNotEmpty() }?.let { DocBlock.Paragraph(listOf(DocSpan(it, bold = true))) }) +
             DocBlock.Table(listOf(header) + rows, header = true)
     }
 
-    private class Series {
+    internal class Series {
         var name = ""
         val categories = HashMap<Int, String>()
         val values = HashMap<Int, String>()

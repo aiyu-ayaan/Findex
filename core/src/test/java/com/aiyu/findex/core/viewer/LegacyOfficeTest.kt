@@ -24,6 +24,8 @@ class LegacyOfficeTest {
     private fun pictureSizes(file: File) =
         OfficeDocuments.parse(file).blocks.filterIsInstance<DocBlock.Image>().map { OfficeDocuments.imageBytes(file, it.id)?.size }
 
+    private fun sales() = listOf(listOf("", "Sales"), listOf("Jan", "10"), listOf("Feb", "25"), listOf("Mar", "17"))
+
     @Test fun docHeadingsListsTablesAndPictures() {
         val blocks = OfficeDocuments.parse(file("doc.doc")).blocks.filter { it !is DocBlock.Image }
         val paragraphs = blocks.filterIsInstance<DocBlock.Paragraph>()
@@ -41,14 +43,18 @@ class LegacyOfficeTest {
         val tables = OfficeDocuments.parse(file("book.xls")).blocks.filterIsInstance<DocBlock.Table>()
         assertEquals(listOf("1", "2026-01-02", "Row 1"), tables[0].rows.first())
         assertEquals(listOf("second sheet"), tables[1].rows.single())
-        assertEquals(listOf<Int?>(1988), pictureSizes(file("media.xls")))
+        val media = file("media.xls")
+        assertEquals(listOf<Int?>(1988), pictureSizes(media))
+        assertEquals(sales(), OfficeDocuments.parse(media).blocks.filterIsInstance<DocBlock.Table>().last().rows)
     }
 
     @Test fun pptSlidesAndPictures() {
         val deck = OfficeDocuments.parse(file("deck.ppt")).blocks
         assertEquals(listOf("Title 1", "Point on slide 1", "Title 2", "Point on slide 2"), text(deck).take(4))
-        // The second picture is the chart's preview, a drawing Android can't show.
-        assertEquals(listOf(1988, null), pictureSizes(file("media.ppt")))
+        // The chart shows its numbers, not its preview drawing.
+        val media = file("media.ppt")
+        assertEquals(listOf<Int?>(1988), pictureSizes(media))
+        assertEquals(sales(), OfficeDocuments.parse(media).blocks.filterIsInstance<DocBlock.Table>().single().rows)
     }
 
     @Test fun aWrongPieceCountIsAnError() {

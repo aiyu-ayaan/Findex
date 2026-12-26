@@ -50,6 +50,31 @@ internal object OfficeArt {
         return found
     }
 
+    /** For each store entry, in order: the offset of the picture record it holds itself, or -1. */
+    fun stored(data: ByteArray): List<Int> {
+        val found = mutableListOf<Int>()
+        walk(data) { r ->
+            if (r.type != BSE) return@walk
+            val inner = if (r.length > 36) records(data, r.start + 36 + data.u8(r.start + 33), r.end).firstOrNull() else null
+            found += if (inner != null && isBlip(inner.type)) inner.start - 8 else -1
+        }
+        return found
+    }
+
+    /** The pictures the shapes in [from, to) show, as their places in the store, counting from 0. */
+    fun shown(data: ByteArray, from: Int = 0, to: Int = data.size): List<Int> {
+        val found = mutableListOf<Int>()
+        walk(data, from, to) { r ->
+            // Property 0x104 is the picture of a shape, counting from 1.
+            if (r.type == PROPERTIES) for (i in 0 until minOf(r.instance, r.length / 6)) {
+                if (data.u16(r.start + i * 6) and 0x3FFF == 0x104) found += data.i32(r.start + i * 6 + 2) - 1
+            }
+        }
+        return found
+    }
+
+    private const val PROPERTIES = 0xF00B
+
     /** For each store entry, in order: the offset of its picture in the delay stream, or -1. */
     fun delayed(data: ByteArray, from: Int = 0, to: Int = data.size): List<Long> {
         val found = mutableListOf<Long>()
