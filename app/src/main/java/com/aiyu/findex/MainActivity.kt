@@ -78,6 +78,6 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val SPLASH_EXIT_MS = 200L // M3 emphasized accelerate exit duration
-        val EXTERNAL_ACTIONS = setOf(Intent.ACTION_VIEW, Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE)
+        val EXTERNAL_ACTIONS = setOf(LaunchRequests.ACTION_OPEN_PLAYER, Intent.ACTION_VIEW, Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE)
     }
 }

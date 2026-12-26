@@ -127,9 +127,10 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          DWELL_SERVICES_JSON: ${{ secrets.DWELL_SERVICES_JSON }}
         run: |
           missing=""
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD DWELL_SERVICES_JSON; do
             [ -n "$(printenv "$name")" ] || missing="$missing $name"
           done
           [ -z "$missing" ] && exit 0
@@ -234,6 +235,17 @@ jobs:
             echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
             echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
           } >> "$GITHUB_ENV"
+      # Not committed. Without it the released app would record nothing and drop feedback.
+      - name: Dwell connect file
+        env:
+          DWELL_SERVICES_JSON: ${{ secrets.DWELL_SERVICES_JSON }}
+        run: |
+          if [ -z "$DWELL_SERVICES_JSON" ]; then
+            echo "::error::Add the DWELL_SERVICES_JSON secret (contents of app/src/main/assets/dwell-services.json)."
+            exit 1
+          fi
+          mkdir -p app/src/main/assets
+          printf '%s' "$DWELL_SERVICES_JSON" > app/src/main/assets/dwell-services.json
       # Version name and code come from version.properties, which the release PR bumped.
       # The baseline profile is committed (app/src/release/generated), so no device is needed here.
       - run: ./gradlew :app:assembleRelease --stacktrace

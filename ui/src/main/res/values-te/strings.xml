@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">ప్రతి ఫోల్డర్, SD కార్డ్ మరియు USB డ్రైవ్‌ను బ్రౌజ్ చేయండి</string>
     <string name="onboarding_point_fast">బ్యాక్‌గ్రౌండ్‌లో కాపీ చేయండి, తరలించండి మరియు జిప్ చేయండి</string>
     <string name="onboarding_point_private">అన్నీ మీ పరికరంలోనే ఉంటాయి</string>
+    <string name="onboarding_point_files">మీ ఫైల్‌లు మీ పరికరంలోనే ఉంటాయి</string>
     <string name="onboarding_permissions">అనుమతులు</string>
     <string name="onboarding_storage_title">అన్ని ఫైళ్ల యాక్సెస్</string>
     <string name="onboarding_storage_body">మీ ఫైళ్లను బ్రౌజ్ చేయడానికి మరియు నిర్వహించడానికి అవసరం</string>
@@ -166,7 +167,7 @@
     <string name="error_rename">పేరు మార్చడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
     <string name="error_new_folder">ఫోల్డర్‌ను సృష్టించడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
     <string name="error_new_file">ఫైల్‌ను సృష్టించడం సాధ్యం కాలేదు — ఆ పేరు ఇప్పటికే ఉండవచ్చు</string>
-    <string name="sort_title">క్రమబద్ధీకరణ &amp; వీక్షణ</string>
+    <string name="sort_title">క్రమీకరణ &amp; ఫిల్టర్</string>
     <string name="sort_name">పేరు</string>
     <string name="sort_date">సవరించిన తేదీ</string>
     <string name="sort_size">పరిమాణం</string>
@@ -907,4 +908,83 @@
         <item quantity="one">%d వైరుధ్యం</item>
         <item quantity="other">%d వైరుధ్యాలు</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">ఇటీవలి ఫోల్డర్‌లు</string>
+    <string name="viewer_text_preview">పఠన వీక్షణ</string>
+    <string name="viewer_text_edit">వచనాన్ని సవరించండి</string>
+    <string name="viewer_doc_slide">స్లయిడ్ %1$d</string>
+    <string name="viewer_doc_note">పేజీ లేఅవుట్ లేని పఠన వీక్షణ. అసలు దాన్ని చూడటానికి మరో యాప్‌లో తెరవండి.</string>
+    <string name="viewer_doc_empty">ఈ ఫైల్‌లో వచనం లేదు</string>
+    <string name="viewer_doc_error">ఈ పత్రాన్ని తెరవలేకపోయాం</string>
+    <string name="filter_title">ఫిల్టర్</string>
+    <string name="filter_clear">క్లియర్ చేయండి</string>
+    <string name="filter_extension">ఎక్స్‌టెన్షన్</string>
+    <string name="filter_active">ఫిల్టర్ ఆన్‌లో ఉంది: %2$dలో %1$d చూపబడ్డాయి</string>
+    <string name="tool_review_files">ఫైల్‌లను సమీక్షించండి</string>
+    <string name="filter_active_selected">%2$dలో %1$d ఎంచుకోబడ్డాయి</string>
+    <string name="media_all">అన్నీ</string>
+    <string name="media_received">స్వీకరించినవి</string>
+    <string name="media_sent">పంపినవి</string>
+    <string name="video_seek">వీడియోలో స్థానం</string>
+    <string name="video_speed">ప్లేబ్యాక్ వేగం</string>
+    <string name="video_back_10">10 సెకన్లు వెనుకకు</string>
+    <string name="video_forward_10">10 సెకన్లు ముందుకు</string>
+    <string name="video_background">బ్యాక్‌గ్రౌండ్‌లో ధ్వనిని ప్లే చేస్తూ ఉండండి</string>
+    <string name="playlists_title">ప్లేలిస్ట్‌లు</string>
+    <string name="playlists_empty">ఇంకా ప్లేలిస్ట్‌లు లేవు</string>
+    <string name="playlist_new">కొత్త ప్లేలిస్ట్</string>
+    <string name="playlist_create">సృష్టించండి</string>
+    <string name="playlist_add_to">ప్లేలిస్ట్‌కు జోడించండి</string>
+    <string name="playlist_empty">ఈ ప్లేలిస్ట్ ఖాళీగా ఉంది. ప్లేయర్ లేదా ఫైల్ మెనూ నుండి ఆడియో ఫైల్‌లను జోడించండి.</string>
+    <string name="playlist_missing">ఫైల్ కనబడలేదు</string>
+    <string name="playlist_remove">ప్లేలిస్ట్ నుండి %1$sను తీసివేయండి</string>
+    <string name="playlist_delete_title">“%1$s”ను తొలగించాలా?</string>
+    <string name="playlist_delete_body">ఆడియో ఫైల్‌లు మీ పరికరంలోనే ఉంటాయి.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">గత ఒక రోజు</item>
+        <item quantity="other">గత %d రోజులు</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">తీసిన లేదా జోడించిన తేదీ</string>
+    <string name="analyzer_apps">యాప్‌లు</string>
+    <string name="analyzer_apps_access">ప్రతి యాప్ ఎంత స్థలం తీసుకుంటుందో చూడటానికి Findexకు వినియోగ యాక్సెస్ ఇవ్వండి.</string>
+    <string name="analyzer_apps_allow">యాక్సెస్ ఇవ్వండి</string>
+    <string name="analyzer_other_files">ఇతర ఫైల్‌లు</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">విశ్లేషణ &amp; అభిప్రాయం</string>
+    <string name="settings_analytics">వినియోగ గణాంకాలు</string>
+    <string name="settings_analytics_desc">ఏ స్క్రీన్‌లు మరియు ఫీచర్‌లు ఉపయోగించబడుతున్నాయో సుమారు నగరంతో సహా పంపండి. ఫైల్ పేర్లు లేదా కంటెంట్‌లు ఎప్పుడూ పంపబడవు.</string>
+    <string name="settings_feedback">అభిప్రాయం పంపండి</string>
+    <string name="settings_feedback_desc">యాప్‌ను రేట్ చేయండి, ఆలోచనను పంచుకోండి లేదా సమస్యను నివేదించండి</string>
+    <string name="rate_title">Findex మీకు ఎలా అనిపిస్తోంది?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">మీరు ఏమి చూడాలనుకుంటున్నారు?</string>
+    <string name="dwell_ask_other">మీరు మాకు ఏమి చెప్పాలనుకుంటున్నారు?</string>
+    <string name="dwell_ask_problem">ఏమి తప్పు జరిగింది?</string>
+    <string name="dwell_ask_rating">ఎందుకు? (ఐచ్ఛికం)</string>
+    <string name="dwell_close">మూసివేయి</string>
+    <string name="dwell_failed">ఇప్పుడు అభిప్రాయాన్ని పంపలేము. మీరు రాసినది ఇక్కడే ఉంది.</string>
+    <string name="dwell_idea">ఆలోచన</string>
+    <string name="dwell_kinds">ఇది దేని గురించి?</string>
+    <string name="dwell_letters_left">మిగిలిన అక్షరాలు: %1$d</string>
+    <string name="dwell_need_message">ముందుగా కొన్ని పదాలు రాయండి.</string>
+    <string name="dwell_need_score">1 నుండి 5 వరకు ఒక సంఖ్యను ఎంచుకోండి.</string>
+    <string name="dwell_on_its_way">మీ అభిప్రాయం పంపబడుతోంది. కనెక్షన్ లేకపోతే తర్వాత పంపబడుతుంది.</string>
+    <string name="dwell_other">ఇంకేదైనా</string>
+    <string name="dwell_personal">పేర్లు, ఈమెయిల్ చిరునామాలు, పాస్‌వర్డ్‌లు రాయవద్దు.</string>
+    <string name="dwell_problem">సమస్య</string>
+    <string name="dwell_rating">రేటింగ్</string>
+    <string name="dwell_score">యాప్ మీకు ఎంతగా నచ్చింది?</string>
+    <string name="dwell_score_high">చాలా</string>
+    <string name="dwell_score_low">అస్సలు లేదు</string>
+    <string name="dwell_score_of">5లో %1$d</string>
+    <string name="dwell_score_optional">యాప్ మీకు ఎంతగా నచ్చింది? (ఐచ్ఛికం)</string>
+    <string name="dwell_send">పంపు</string>
+    <string name="dwell_thanks">ధన్యవాదాలు</string>
+    <string name="dwell_title">అభిప్రాయం పంపు</string>
+    <string name="dwell_too_long">చాలా పొడవుగా ఉంది. తీసివేయవలసిన అక్షరాలు: %1$d</string>
 </resources>

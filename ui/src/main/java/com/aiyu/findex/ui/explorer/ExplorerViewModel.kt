@@ -11,6 +11,7 @@ import com.aiyu.findex.core.model.ArchiveFormat
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.OperationResult
 import com.aiyu.findex.core.model.SortSpec
+import com.aiyu.findex.core.model.SortBy
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.core.model.sortedBy
 import com.aiyu.findex.core.operation.FileClipboard
@@ -36,7 +37,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.distinctUntilChangedBy
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
@@ -60,7 +63,11 @@ data class ExplorerTab(
 data class ExplorerUiState(
     val tabs: List<ExplorerTab> = emptyList(),
     val activeTab: Int = 0,
+    /** The visible part of [allItems]: what the screen shows, selects and acts on. */
     val items: List<StorageItem> = emptyList(),
+    val allItems: List<StorageItem> = emptyList(),
+    /** Stays on while browsing, until the user clears it; not stored. */
+    val filter: FileFilter = FileFilter.NONE,
     /** Folder that [items] belong to; the UI switches content only when this changes. */
     val itemsPath: String? = null,
     val isLoading: Boolean = false,
@@ -188,12 +195,23 @@ class ExplorerViewModel @Inject constructor(
                 .flatMapLatest { path -> libraryRepository.isBookmarked(path ?: "") }
                 .collect { b -> _uiState.update { it.copy(isBookmarked = b) } }
         }
+        viewModelScope.launch {
+            _uiState.map { it.tab }.distinctUntilChangedBy { it?.path }.collectLatest { tab -> tab?.let { recordRecentFolder(it) } }
+        }
+    }
+
+    /** Folders only passed through on the way to another one don't count as recent. */
+    private suspend fun recordRecentFolder(tab: ExplorerTab) {
+        if (SmbPath.parse(tab.path) != null || tab.path == tab.root) return
+        delay(RECENT_AFTER_MS)
+        libraryRepository.recordFolder(File(tab.path))
     }
 
     fun load(showLoading: Boolean = true) {
         val tab = _uiState.value.tab ?: return
         val settings = _uiState.value.settings
-        val key = "${tab.path}|${settings.showHidden}|${settings.sort}"
+        val withAdded = _uiState.value.needsDateAdded
+        val key = "${tab.path}|${settings.showHidden}|${settings.sort}|$withAdded"
         loadJob?.cancel()
         listingCache[key]?.let { cached -> publish(tab.path, cached) }
         loadJob = viewModelScope.launch {
@@ -203,7 +221,7 @@ class ExplorerViewModel @Inject constructor(
                 _uiState.update { it.copy(isLoading = true) }
             } else null
             val items = try {
-                storageRepository.getFilesInDirectory(tab.path, settings.showHidden).sortedBy(settings.sort)
+                storageRepository.getFilesInDirectory(tab.path, settings.showHidden, withAdded).sortedBy(settings.sort)
             } catch (e: NetworkException) {
                 spinner?.cancel()
                 _uiState.update { it.copy(isLoading = false) }
@@ -216,11 +234,24 @@ class ExplorerViewModel @Inject constructor(
         }
     }
 
+    /** Also drops selections of items that vanished (deleted, moved elsewhere, filtered out). */
+    private fun ExplorerUiState.refiltered(): ExplorerUiState {
+        val visible = allItems.filteredBy(filter, keepFolders = true)
+        return copy(items = visible, selection = selection.keepVisible(visible))
+    }
+
+    private val ExplorerUiState.needsDateAdded: Boolean get() = settings.sort.by == SortBy.ADDED || filter.addedWithinDays != null
+
+    fun setFilter(filter: FileFilter) {
+        val had = _uiState.value.needsDateAdded
+        _uiState.update { it.copy(filter = filter).refiltered() }
+        // The listing was read without dates added; read it again with them.
+        if (!had && _uiState.value.needsDateAdded) load(showLoading = false)
+    }
+
     private fun publish(path: String, items: List<StorageItem>) {
         _uiState.update { state ->
-            // Drop selections of items that vanished (deleted/moved elsewhere).
-            val paths = items.mapTo(HashSet()) { it.path }
-            state.copy(items = items, itemsPath = path, isLoading = false, selection = state.selection.filterTo(HashSet()) { it in paths })
+            state.copy(allItems = items, itemsPath = path, isLoading = false).refiltered()
         }
     }
 
@@ -455,5 +486,6 @@ class ExplorerViewModel @Inject constructor(
 
     private companion object {
         const val KEY_START_APPLIED = "start_applied"
+        const val RECENT_AFTER_MS = 1_500L
     }
 }

@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
@@ -57,6 +58,10 @@ import com.aiyu.findex.ui.explorer.DeleteDialog
 import com.aiyu.findex.ui.explorer.FileList
 import com.aiyu.findex.ui.explorer.ItemAction
 import com.aiyu.findex.ui.explorer.ItemActionSheet
+import com.aiyu.findex.ui.explorer.FileFilter
+import com.aiyu.findex.ui.explorer.FilterBanner
+import com.aiyu.findex.ui.explorer.SortSheet
+import com.aiyu.findex.ui.explorer.commonExtensions
 import com.aiyu.findex.ui.explorer.MediaViewerDialog
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.openFile
@@ -78,6 +83,7 @@ fun SearchScreen(
     val context = LocalContext.current
     val keyboard = LocalSoftwareKeyboardController.current
     val focusRequester = remember { FocusRequester() }
+    var showSort by remember { mutableStateOf(false) }
     var actionsFor by remember { mutableStateOf<StorageItem?>(null) }
     var deletePaths by remember { mutableStateOf<List<String>?>(null) }
     var viewerInitialPath by remember { mutableStateOf<String?>(null) }
@@ -107,41 +113,45 @@ fun SearchScreen(
 
     Scaffold(
         topBar = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .statusBarsPadding()
-                    .padding(start = Dimens.xs, end = readableGutter(), top = Dimens.sm, bottom = Dimens.sm)
-            ) {
-                IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.cd_back))
-                }
-                Surface(
-                    shape = MaterialTheme.shapes.extraLarge,
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    modifier = Modifier.weight(1f)
+            Column {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .statusBarsPadding()
+                        .padding(start = Dimens.xs, end = readableGutter(), top = Dimens.sm, bottom = Dimens.sm)
                 ) {
-                    SearchBarDefaults.InputField(
-                        query = state.query,
-                        onQueryChange = viewModel::onQueryChange,
-                        onSearch = { keyboard?.hide() },
-                        expanded = false,
-                        onExpandedChange = {},
-                        placeholder = { Text(stringResource(R.string.search_hint)) },
-                        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-                        trailingIcon = {
-                            if (state.query.isNotEmpty()) {
-                                IconButton(onClick = { viewModel.onQueryChange("") }) {
-                                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_clear_search))
+                    IconButton(onClick = onBack) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.cd_back))
+                    }
+                    Surface(
+                        shape = MaterialTheme.shapes.extraLarge,
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        SearchBarDefaults.InputField(
+                            query = state.query,
+                            onQueryChange = viewModel::onQueryChange,
+                            onSearch = { keyboard?.hide() },
+                            expanded = false,
+                            onExpandedChange = {},
+                            placeholder = { Text(stringResource(R.string.search_hint)) },
+                            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                            trailingIcon = {
+                                if (state.query.isNotEmpty()) {
+                                    IconButton(onClick = { viewModel.onQueryChange("") }) {
+                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_clear_search))
+                                    }
                                 }
-                            }
-                        },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .focusRequester(focusRequester)
-                    )
+                            },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .focusRequester(focusRequester)
+                        )
+                    }
+                    IconButton(onClick = { keyboard?.hide(); showSort = true }) { Icon(Icons.AutoMirrored.Rounded.Sort, stringResource(R.string.sort_title)) }
                 }
+                FilterBanner(state.filter, state.results.size, state.allResults.size, onClear = { viewModel.setFilter(FileFilter.NONE) })
             }
         }
     ) { padding ->
@@ -149,6 +159,7 @@ fun SearchScreen(
             when {
                 state.query.isBlank() -> SearchMessage(Icons.Rounded.Search, stringResource(R.string.search_prompt))
                 state.isSearching && state.results.isEmpty() -> LoadingIndicator(Modifier.align(Alignment.Center))
+                state.results.isEmpty() && state.allResults.isNotEmpty() -> SearchMessage(Icons.Rounded.SearchOff, stringResource(R.string.bigfiles_empty))
                 state.results.isEmpty() -> SearchMessage(Icons.Rounded.SearchOff, stringResource(R.string.search_no_results, state.query.trim()))
                 else -> FileList(
                     items = state.results,
@@ -181,6 +192,16 @@ fun SearchScreen(
         }
     }
 
+    if (showSort) {
+        SortSheet(
+            sort = state.sort,
+            onSort = viewModel::setSort,
+            filter = state.filter,
+            onFilter = viewModel::setFilter,
+            extensions = remember(state.allResults, state.filter.extensions) { state.allResults.commonExtensions(state.filter.extensions) },
+            onDismiss = { showSort = false }
+        )
+    }
     actionsFor?.let { item ->
         ItemActionSheet(
             item = item,

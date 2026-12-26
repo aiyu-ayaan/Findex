@@ -1,5 +1,14 @@
 package com.aiyu.findex.ui
 
+import io.github.aiyuayaan.dwell.FeedbackKind
+import io.github.aiyuayaan.dwell.feedback.DwellFeedbackDialog
+import io.github.aiyuayaan.dwell.feedback.FeedbackOptions
+import io.github.aiyuayaan.dwell.feedback.FeedbackTexts
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import com.aiyu.findex.ui.R
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -41,6 +50,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.rememberNavController
+import com.aiyu.findex.core.analytics.Track
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.OperationResult
 import coil3.compose.setSingletonImageLoaderFactory
@@ -117,7 +127,12 @@ import com.aiyu.findex.ui.navigation.FavoritesRoute
 import com.aiyu.findex.ui.navigation.ImageCompressRoute
 import com.aiyu.findex.ui.navigation.LargeFilesRoute
 import com.aiyu.findex.ui.navigation.LaunchRequests
+import com.aiyu.findex.ui.navigation.DocumentViewerRoute
 import com.aiyu.findex.ui.navigation.PdfViewerRoute
+import com.aiyu.findex.ui.navigation.PlaylistRoute
+import com.aiyu.findex.ui.navigation.PlaylistsRoute
+import com.aiyu.findex.ui.playlist.PlaylistScreen
+import com.aiyu.findex.ui.playlist.PlaylistsScreen
 import com.aiyu.findex.ui.navigation.RecentChangesRoute
 import com.aiyu.findex.ui.navigation.TaggedFilesRoute
 import com.aiyu.findex.ui.navigation.TextViewerRoute
@@ -202,7 +217,14 @@ fun FindexApp(
                     onInstall = viewModel::installUpdate,
                     onDismiss = viewModel::dismissUpdate
                 )
-                FindexNavigation(onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
+                // Counted once for each launch, not again after a rotation.
+                var counted by rememberSaveable { mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    if (!counted && current.onboardingDone) viewModel.countOpen()
+                    counted = true
+                }
+                val askRating by viewModel.askRating.collectAsStateWithLifecycle()
+                FindexNavigation(askRating = askRating, onRatingShown = viewModel::ratingShown, onRatingClosed = viewModel::ratingClosed, onRated = viewModel::rated, onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
                 SnackbarHost(
                     hostState = snackbarHostState,
                     modifier = Modifier
@@ -216,12 +238,26 @@ fun FindexApp(
 }
 
 @Composable
-private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
+private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRatingClosed: () -> Unit, onRated: () -> Unit, onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
     val navController = rememberNavController()
+    // Which screens are used. Dwell drops it without consent.
+    LaunchedEffect(navController) {
+        navController.currentBackStackEntryFlow.collect { entry -> entry.destination.route?.let(Track::screen) }
+    }
     val drawerState = rememberPushDrawerState()
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val onHome = backStackEntry?.destination?.hasRoute(HomeRoute::class) == true
+    // Only on Home, so it never lands on top of a file being viewed.
+    if (askRating && onHome) {
+        LaunchedEffect(Unit) { onRatingShown() }
+        DwellFeedbackDialog(
+            onDismiss = onRatingClosed,
+            onSent = { draft -> if (draft.kind == FeedbackKind.RATING) onRated() },
+            options = FeedbackOptions(kind = FeedbackKind.RATING),
+            texts = FeedbackTexts.defaults().copy(title = stringResource(R.string.rate_title)),
+        )
+    }
     // Onboarding is the only place permissions are asked: storage is required, notifications once.
     val startDestination: Any = remember {
         val context = navController.context
@@ -246,6 +282,10 @@ private fun FindexNavigation(onboardingDone: Boolean, onOnboardingFinished: () -
             val context = navController.context
             externalIntents.filterNotNull().collect { intent ->
                 externalIntents.value = null
+                if (intent.action == LaunchRequests.ACTION_OPEN_PLAYER) {
+                    if (navController.currentDestination?.hasRoute(AudioPlayerRoute::class) != true) navController.navigate(AudioPlayerRoute())
+                    return@collect
+                }
                 // Pinned folder shortcuts.
                 intent.getStringExtra(LaunchRequests.EXTRA_FOLDER_PATH)?.let { path ->
                     navController.navigate(ExplorerRoute(path)) { launchSingleTop = true; popUpTo<HomeRoute>() }
@@ -354,13 +394,15 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     composable<FolderSyncRoute> { com.aiyu.findex.ui.sync.FolderSyncScreen(onBack = back, onEdit = { navController.navigate(FolderSyncEditRoute(it ?: 0)) }) }
     composable<FolderSyncEditRoute> { com.aiyu.findex.ui.sync.SyncRulesScreen(onBack = back) }
     composable<CategoryRoute> { CategoryScreen(onBack = back, onOpenFolder = openFolder, onOpenArchive = openArchive, onOpenFile = openFile) }
-    composable<AnalyzerRoute> { AnalyzerScreen(onBack = back, onOpenFolder = openFolder) }
-    composable<CleanerRoute> { CleanerScreen(onBack = back) }
+    composable<AnalyzerRoute> { AnalyzerScreen(onBack = back, onOpenFolder = openFolder, onOpenCategory = { navController.navigate(CategoryRoute(it.name)) }, onOpenApps = { navController.navigate(com.aiyu.findex.ui.navigation.AppSizesRoute) })
+    }
+    composable<com.aiyu.findex.ui.navigation.AppSizesRoute> { com.aiyu.findex.ui.tools.AppSizesScreen(onBack = back) }
+    composable<CleanerRoute> { CleanerScreen(onBack = back, onOpenFile = openFile) }
     composable<CleanerHubRoute> { CleanerHubScreen(onBack = back, onNavigate = { navController.navigate(it) }) }
-    composable<WhatsAppRoute> { WhatsAppScreen(onBack = back) }
-    composable<TelegramRoute> { TelegramScreen(onBack = back) }
-    composable<InstagramRoute> { InstagramScreen(onBack = back) }
-    composable<AppCleanerRoute> { AppCleanerScreen(onBack = back) }
+    composable<WhatsAppRoute> { WhatsAppScreen(onBack = back, onOpenFile = openFile) }
+    composable<TelegramRoute> { TelegramScreen(onBack = back, onOpenFile = openFile) }
+    composable<InstagramRoute> { InstagramScreen(onBack = back, onOpenFile = openFile) }
+    composable<AppCleanerRoute> { AppCleanerScreen(onBack = back, onOpenFile = openFile) }
     composable<DualPaneRoute> { DualPaneScreen(onBack = back) }
     composable<SettingsRoute> {
         SettingsScreen(
@@ -375,14 +417,17 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     composable<AboutRoute> { AboutScreen(onBack = back, onOpenAcknowledgements = { navController.navigate(AcknowledgementsRoute) }) }
     composable<AcknowledgementsRoute> { AcknowledgementsScreen(onBack = back) }
     composable<RecycleBinRoute> { RecycleBinScreen(onBack = back) }
-    composable<DuplicatesRoute> { DuplicatesScreen(onBack = back, onOpenFolder = openFolder) }
+    composable<DuplicatesRoute> { DuplicatesScreen(onBack = back, onOpenFolder = openFolder, onOpenFile = openFile) }
     composable<SearchRoute> { SearchScreen(onBack = back, onOpenFolder = openFolder, onOpenArchive = openArchive, onOpenFile = openFile) }
     composable<BatchRenameRoute> { BatchRenameScreen(onBack = back) }
     composable<VaultRoute> { VaultScreen(onBack = back) }
-    composable<LargeFilesRoute> { LargeFilesScreen(onBack = back, onOpenFolder = openFolder) }
+    composable<LargeFilesRoute> { LargeFilesScreen(onBack = back, onOpenFolder = openFolder, onOpenFile = openFile) }
     dialog<ImageCompressRoute> { ImageCompressDialog(onDismiss = back) }
     composable<TextViewerRoute> { TextViewerScreen(onBack = back) }
     composable<PdfViewerRoute> { PdfViewerScreen(onBack = back) }
+    composable<DocumentViewerRoute> { com.aiyu.findex.ui.viewer.DocumentViewerScreen(onBack = back) }
+    composable<PlaylistsRoute> { PlaylistsScreen(onBack = back, onOpen = { navController.navigate(PlaylistRoute(it)) }) }
+    composable<PlaylistRoute> { PlaylistScreen(onBack = back, onPlay = { id, path -> navController.navigate(AudioPlayerRoute(path, id)) }) }
     composable<AudioPlayerRoute> { AudioPlayerScreen(onBack = back) }
     composable<FavoritesRoute> {
         FavoritesScreen(

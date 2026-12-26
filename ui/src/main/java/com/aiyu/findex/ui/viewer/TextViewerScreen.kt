@@ -19,6 +19,8 @@ import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.Redo
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.automirrored.rounded.WrapText
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -61,6 +63,7 @@ import java.io.File
 fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val wrap by viewModel.wrap.collectAsStateWithLifecycle()
+    val preview by viewModel.preview.collectAsStateWithLifecycle()
     val snackbar = LocalSnackbarHostState.current
     val context = androidx.compose.ui.platform.LocalContext.current
     var confirmLeave by remember { mutableStateOf(false) }
@@ -78,7 +81,13 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
                 title = { Text(File(viewModel.route.path).name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
                 navigationIcon = { IconButton(onClick = { if (dirty) confirmLeave = true else onBack() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
                 actions = {
-                    if (state is TextViewerState.Ready) {
+                    if (state is TextViewerState.Ready && viewModel.hasPreview) {
+                        IconButton(onClick = viewModel::togglePreview) {
+                            if (preview != null) Icon(Icons.Rounded.Edit, stringResource(R.string.viewer_text_edit))
+                            else Icon(Icons.AutoMirrored.Rounded.MenuBook, stringResource(R.string.viewer_text_preview))
+                        }
+                    }
+                    if (state is TextViewerState.Ready && preview == null) {
                         IconButton(onClick = { editor.undoState.undo() }, enabled = editor.undoState.canUndo) { Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.viewer_text_undo)) }
                         IconButton(onClick = { editor.undoState.redo() }, enabled = editor.undoState.canRedo) { Icon(Icons.AutoMirrored.Rounded.Redo, stringResource(R.string.viewer_text_redo)) }
                         IconToggleButton(checked = wrap, onCheckedChange = { viewModel.toggleWrap() }) { Icon(Icons.AutoMirrored.Rounded.WrapText, stringResource(R.string.viewer_text_wrap)) }
@@ -101,8 +110,8 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
                 is TextViewerState.Failed -> Text(stringResource(s.errorRes), Modifier.align(Alignment.Center).padding(Dimens.xl), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 is TextViewerState.Ready -> Column(Modifier.fillMaxSize()) {
                     val note = when {
-                        s.doc.truncated -> R.string.viewer_text_truncated
-                        s.doc.readOnly -> R.string.viewer_text_read_only
+                        s.doc.truncated || preview?.truncated == true -> R.string.viewer_text_truncated
+                        s.doc.readOnly && preview == null -> R.string.viewer_text_read_only
                         else -> null
                     }
                     if (note != null) {
@@ -111,7 +120,7 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
                         }
                     }
                     val body = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).let { if (wrap) it else it.horizontalScroll(rememberScrollState()) }
-                    BasicTextField(
+                    preview?.let { DocumentBlocks(it.blocks) } ?: BasicTextField(
                         state = editor,
                         readOnly = s.doc.readOnly,
                         lineLimits = TextFieldLineLimits.MultiLine(),

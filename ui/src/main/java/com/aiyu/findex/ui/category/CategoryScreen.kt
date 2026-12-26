@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.SelectAll
@@ -48,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.aiyu.findex.core.model.FileCategory
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.components.readableGutter
@@ -57,6 +59,10 @@ import com.aiyu.findex.ui.components.CategoryShape
 import com.aiyu.findex.ui.components.isMediaExtension
 import com.aiyu.findex.ui.components.titleRes
 import com.aiyu.findex.ui.explorer.DeleteDialog
+import com.aiyu.findex.ui.explorer.FileFilter
+import com.aiyu.findex.ui.explorer.FilterBanner
+import com.aiyu.findex.ui.explorer.SortSheet
+import com.aiyu.findex.ui.explorer.commonExtensions
 import com.aiyu.findex.ui.explorer.FileGrid
 import com.aiyu.findex.ui.explorer.FileList
 import com.aiyu.findex.ui.explorer.ItemAction
@@ -82,6 +88,7 @@ fun CategoryScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    var showSort by remember { mutableStateOf(false) }
     var actionsFor by remember { mutableStateOf<StorageItem?>(null) }
     var deletePaths by remember { mutableStateOf<List<String>?>(null) }
     var viewerInitialPath by remember { mutableStateOf<String?>(null) }
@@ -107,42 +114,46 @@ fun CategoryScreen(
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            AnimatedContent(state.selection.isNotEmpty(), transitionSpec = { fadeIn(fastEffects) togetherWith fadeOut(fastEffects) }, label = "bar") { selecting ->
-                // Same bar type both ways: a shorter selection bar would shift the list under the finger mid drag-select.
-                if (selecting) {
-                    MediumFlexibleTopAppBar(
-                        title = { Text(stringResource(R.string.selected_count, state.selection.size), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        subtitle = { Text(stringResource(state.category.titleRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        navigationIcon = { IconButton(onClick = viewModel::clearSelection) { Icon(Icons.Rounded.Close, stringResource(R.string.cd_clear_selection)) } },
-                        actions = {
-                            IconButton(onClick = viewModel::selectAll) { Icon(Icons.Rounded.SelectAll, stringResource(R.string.action_select_all)) }
-                        },
-                        colors = TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
-                            scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
-                        ),
-                        scrollBehavior = scrollBehavior
-                    )
-                } else {
-                    MediumFlexibleTopAppBar(
-                        title = { Text(stringResource(state.category.titleRes)) },
-                        subtitle = {
-                            if (!state.isLoading) {
-                                Text(pluralStringResource(R.plurals.item_count, state.items.size, state.items.size) + " · " + formatSize(state.totalBytes))
-                            }
-                        },
-                        navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
-                        actions = {
-                            IconButton(onClick = viewModel::toggleGrid) {
-                                Icon(
-                                    if (state.gridView) Icons.Rounded.ViewAgenda else Icons.Rounded.GridView,
-                                    stringResource(if (state.gridView) R.string.cd_list_view else R.string.cd_grid_view)
-                                )
-                            }
-                        },
-                        scrollBehavior = scrollBehavior
-                    )
+            Column {
+                AnimatedContent(state.selection.isNotEmpty(), transitionSpec = { fadeIn(fastEffects) togetherWith fadeOut(fastEffects) }, label = "bar") { selecting ->
+                    // Same bar type both ways: a shorter selection bar would shift the list under the finger mid drag-select.
+                    if (selecting) {
+                        MediumFlexibleTopAppBar(
+                            title = { Text(stringResource(R.string.selected_count, state.selection.size), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            subtitle = { Text(stringResource(state.category.titleRes), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            navigationIcon = { IconButton(onClick = viewModel::clearSelection) { Icon(Icons.Rounded.Close, stringResource(R.string.cd_clear_selection)) } },
+                            actions = {
+                                IconButton(onClick = viewModel::selectAll) { Icon(Icons.Rounded.SelectAll, stringResource(R.string.action_select_all)) }
+                            },
+                            colors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                                scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer
+                            ),
+                            scrollBehavior = scrollBehavior
+                        )
+                    } else {
+                        MediumFlexibleTopAppBar(
+                            title = { Text(stringResource(state.category.titleRes)) },
+                            subtitle = {
+                                if (!state.isLoading) {
+                                    Text(pluralStringResource(R.plurals.item_count, state.items.size, state.items.size) + " · " + formatSize(state.totalBytes))
+                                }
+                            },
+                            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
+                            actions = {
+                                IconButton(onClick = { showSort = true }) { Icon(Icons.AutoMirrored.Rounded.Sort, stringResource(R.string.sort_title)) }
+                                IconButton(onClick = viewModel::toggleGrid) {
+                                    Icon(
+                                        if (state.gridView) Icons.Rounded.ViewAgenda else Icons.Rounded.GridView,
+                                        stringResource(if (state.gridView) R.string.cd_list_view else R.string.cd_grid_view)
+                                    )
+                                }
+                            },
+                            scrollBehavior = scrollBehavior
+                        )
+                    }
                 }
+                FilterBanner(state.filter, state.items.size, state.allItems.size, onClear = { viewModel.setFilter(FileFilter.NONE) })
             }
         }
     ) { padding ->
@@ -155,6 +166,9 @@ fun CategoryScreen(
         Box(Modifier.fillMaxSize()) {
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
+            state.items.isEmpty() && state.filter.isActive -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text(stringResource(R.string.bigfiles_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             state.items.isEmpty() -> Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
@@ -206,6 +220,17 @@ fun CategoryScreen(
         }
     }
 
+    if (showSort) {
+        SortSheet(
+            sort = state.sort,
+            onSort = viewModel::setSort,
+            filter = state.filter,
+            onFilter = viewModel::setFilter,
+            extensions = remember(state.allItems, state.filter.extensions) { state.allItems.commonExtensions(state.filter.extensions) },
+            showCategories = state.category == FileCategory.DOWNLOADS,
+            onDismiss = { showSort = false }
+        )
+    }
     actionsFor?.let { item ->
         ItemActionSheet(
             item = item,

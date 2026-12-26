@@ -18,7 +18,7 @@ enum class JunkType { EMPTY_FOLDERS, ZERO_BYTE_FILES, THUMBNAILS, TEMP_FILES, AP
 
 enum class WhatsAppMediaType { IMAGES, VIDEOS, AUDIO, VOICE_NOTES, DOCUMENTS, STICKERS, GIFS, BACKUPS }
 
-enum class AppMediaType { IMAGES, VIDEOS, AUDIO, DOCUMENTS }
+enum class AppMediaType { IMAGES, GIFS, VIDEOS, AUDIO, DOCUMENTS }
 
 /** Apps whose shared media folders are cleaned like WhatsApp's; [folders] are relative to primary storage. */
 enum class MediaApp(val folders: List<String>) {
@@ -116,6 +116,25 @@ class StorageScanner @Inject constructor() {
             )
         }
 
+        internal suspend fun folderSizes(root: File, limit: Int): List<StorageItem> {
+            val bytes = HashMap<File, Long>()
+            val count = HashMap<File, Int>()
+            for (file in walk(root)) {
+                currentCoroutineContext().ensureActive()
+                if (!file.isFile) continue
+                val length = file.length()
+                var parent = file.parentFile
+                while (parent != null && parent != root) {
+                    bytes.merge(parent, length, Long::plus)
+                    count.merge(parent, 1, Int::plus)
+                    parent = parent.parentFile
+                }
+            }
+            return bytes.entries.sortedByDescending { it.value }.take(limit).map { (folder, size) ->
+                StorageItem(folder.absolutePath, folder.name, size, folder.lastModified(), isDirectory = true, itemCount = count.getValue(folder))
+            }
+        }
+
         internal fun appMediaFiles(root: File, app: MediaApp): List<Pair<AppMediaType, List<File>>> =
             app.folders.map { File(root, it) }.filter { it.isDirectory }
                 .flatMap { dir -> dir.walkTopDown().filter { it.isFile && it.name != ".nomedia" }.toList() }
@@ -125,6 +144,7 @@ class StorageScanner @Inject constructor() {
                 .sortedBy { it.first.ordinal }
 
         internal fun appMediaTypeOf(extension: String): AppMediaType = when (extension.lowercase()) {
+            "gif" -> AppMediaType.GIFS
             in IMAGE_EXTENSIONS -> AppMediaType.IMAGES
             in VIDEO_EXTENSIONS -> AppMediaType.VIDEOS
             in AUDIO_EXTENSIONS -> AppMediaType.AUDIO
@@ -142,6 +162,9 @@ class StorageScanner @Inject constructor() {
         }
         heap.toList().sortedByDescending { it.length() }.map { it.toStorageItem() }
     }
+
+    /** Folders by the size of everything inside them; a folder and its parent can both be listed. */
+    suspend fun largestFolders(limit: Int = 100): List<StorageItem> = withContext(Dispatchers.IO) { folderSizes(root, limit) }
 
     suspend fun scanJunk(): List<ScanGroup<JunkType>> = withContext(Dispatchers.IO) {
         val junk = junkFiles(root)

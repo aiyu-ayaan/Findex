@@ -25,15 +25,24 @@ class CleanerScansTest {
         assertEquals(listOf(root.resolve("Docs/zero.txt")), junk[JunkType.ZERO_BYTE_FILES])
     }
 
+    @Test fun folderSizesAddUpThroughSubFolders() = kotlinx.coroutines.runBlocking {
+        val root = tempRoot()
+        root.resolve("a/b").mkdirs()
+        root.resolve("a/x").writeText("12")
+        root.resolve("a/b/y").writeText("12345")
+        root.resolve("loose").writeText("1234567890")
+        assertEquals(listOf("a" to 7L, "b" to 5L), StorageScanner.folderSizes(root, 10).map { it.name to it.size })
+    }
+
     @Test fun appMediaGroupsByKind() {
         val root = tempRoot()
-        root.resolve("Android/media/org.telegram.messenger/Telegram/Telegram Images").apply { mkdirs(); resolve("a.jpg").writeText("i") }
+        root.resolve("Android/media/org.telegram.messenger/Telegram/Telegram Images").apply { mkdirs(); resolve("a.jpg").writeText("i"); resolve("g.gif").writeText("g") }
         root.resolve("Android/media/org.telegram.messenger/Telegram/Telegram Video").apply { mkdirs(); resolve("b.mp4").writeText("v"); resolve(".nomedia").createNewFile() }
         root.resolve("Telegram/Telegram Documents").apply { mkdirs(); resolve("c.pdf").writeText("d") }
 
         val groups = StorageScanner.appMediaFiles(root, MediaApp.TELEGRAM).associate { (type, files) -> type to files.map { it.name } }
 
-        assertEquals(mapOf(AppMediaType.IMAGES to listOf("a.jpg"), AppMediaType.VIDEOS to listOf("b.mp4"), AppMediaType.DOCUMENTS to listOf("c.pdf")), groups)
+        assertEquals(mapOf(AppMediaType.IMAGES to listOf("a.jpg"), AppMediaType.GIFS to listOf("g.gif"), AppMediaType.VIDEOS to listOf("b.mp4"), AppMediaType.DOCUMENTS to listOf("c.pdf")), groups)
     }
 
     @Test fun leftoversOnlyForUninstalledPackages() {

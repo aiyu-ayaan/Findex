@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">ಪ್ರತಿ ಫೋಲ್ಡರ್, SD ಕಾರ್ಡ್ ಮತ್ತು USB ಡ್ರೈವ್ ಬ್ರೌಸ್ ಮಾಡಿ</string>
     <string name="onboarding_point_fast">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ನಕಲಿಸಿ, ಸರಿಸಿ ಮತ್ತು ಜಿಪ್ ಮಾಡಿ</string>
     <string name="onboarding_point_private">ಎಲ್ಲವೂ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ</string>
+    <string name="onboarding_point_files">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತವೆ</string>
     <string name="onboarding_permissions">ಅನುಮತಿಗಳು</string>
     <string name="onboarding_storage_title">ಎಲ್ಲಾ ಫೈಲ್‌ಗಳ ಪ್ರವೇಶ</string>
     <string name="onboarding_storage_body">ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು ಅಗತ್ಯವಿದೆ</string>
@@ -166,7 +167,7 @@
     <string name="error_rename">ಮರುಹೆಸರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
     <string name="error_new_folder">ಫೋಲ್ಡರ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
     <string name="error_new_file">ಫೈಲ್ ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ — ಈ ಹೆಸರು ಈಗಾಗಲೇ ಇರಬಹುದು</string>
-    <string name="sort_title">ವಿಂಗಡಣೆ ಮತ್ತು ವೀಕ್ಷಣೆ</string>
+    <string name="sort_title">ವಿಂಗಡಿಸಿ ಮತ್ತು ಫಿಲ್ಟರ್ ಮಾಡಿ</string>
     <string name="sort_name">ಹೆಸರು</string>
     <string name="sort_date">ಮಾರ್ಪಡಿಸಿದ ದಿನಾಂಕ</string>
     <string name="sort_size">ಗಾತ್ರ</string>
@@ -907,4 +908,83 @@
         <item quantity="one">%d ಸಂಘರ್ಷ</item>
         <item quantity="other">%d ಸಂಘರ್ಷಗಳು</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">ಇತ್ತೀಚಿನ ಫೋಲ್ಡರ್‌ಗಳು</string>
+    <string name="viewer_text_preview">ಓದುವ ನೋಟ</string>
+    <string name="viewer_text_edit">ಪಠ್ಯ ಸಂಪಾದಿಸಿ</string>
+    <string name="viewer_doc_slide">ಸ್ಲೈಡ್ %1$d</string>
+    <string name="viewer_doc_note">ಪುಟ ವಿನ್ಯಾಸವಿಲ್ಲದ ಓದುವ ನೋಟ. ಮೂಲವನ್ನು ನೋಡಲು ಬೇರೆ ಆ್ಯಪ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ.</string>
+    <string name="viewer_doc_empty">ಈ ಫೈಲ್‌ನಲ್ಲಿ ಪಠ್ಯವಿಲ್ಲ</string>
+    <string name="viewer_doc_error">ಈ ಡಾಕ್ಯುಮೆಂಟ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="filter_title">ಫಿಲ್ಟರ್</string>
+    <string name="filter_clear">ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="filter_extension">ವಿಸ್ತರಣೆ</string>
+    <string name="filter_active">ಫಿಲ್ಟರ್ ಆನ್ ಆಗಿದೆ: %2$d ರಲ್ಲಿ %1$d ತೋರಿಸಲಾಗಿದೆ</string>
+    <string name="tool_review_files">ಫೈಲ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿ</string>
+    <string name="filter_active_selected">%2$d ರಲ್ಲಿ %1$d ಆಯ್ಕೆಯಾಗಿದೆ</string>
+    <string name="media_all">ಎಲ್ಲಾ</string>
+    <string name="media_received">ಸ್ವೀಕರಿಸಿದವು</string>
+    <string name="media_sent">ಕಳುಹಿಸಿದವು</string>
+    <string name="video_seek">ವೀಡಿಯೊದಲ್ಲಿನ ಸ್ಥಾನ</string>
+    <string name="video_speed">ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ</string>
+    <string name="video_back_10">10 ಸೆಕೆಂಡು ಹಿಂದೆ</string>
+    <string name="video_forward_10">10 ಸೆಕೆಂಡು ಮುಂದೆ</string>
+    <string name="video_background">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಧ್ವನಿ ಪ್ಲೇ ಆಗುತ್ತಿರಲಿ</string>
+    <string name="playlists_title">ಪ್ಲೇಪಟ್ಟಿಗಳು</string>
+    <string name="playlists_empty">ಇನ್ನೂ ಪ್ಲೇಪಟ್ಟಿಗಳಿಲ್ಲ</string>
+    <string name="playlist_new">ಹೊಸ ಪ್ಲೇಪಟ್ಟಿ</string>
+    <string name="playlist_create">ರಚಿಸಿ</string>
+    <string name="playlist_add_to">ಪ್ಲೇಪಟ್ಟಿಗೆ ಸೇರಿಸಿ</string>
+    <string name="playlist_empty">ಈ ಪ್ಲೇಪಟ್ಟಿ ಖಾಲಿಯಾಗಿದೆ. ಪ್ಲೇಯರ್ ಅಥವಾ ಫೈಲ್‌ನ ಮೆನುವಿನಿಂದ ಆಡಿಯೊ ಫೈಲ್‌ಗಳನ್ನು ಸೇರಿಸಿ.</string>
+    <string name="playlist_missing">ಫೈಲ್ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="playlist_remove">ಪ್ಲೇಪಟ್ಟಿಯಿಂದ %1$s ತೆಗೆದುಹಾಕಿ</string>
+    <string name="playlist_delete_title">“%1$s” ಅಳಿಸಬೇಕೇ?</string>
+    <string name="playlist_delete_body">ಆಡಿಯೊ ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿಯೇ ಇರುತ್ತವೆ.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">ಕಳೆದ %d ದಿನ</item>
+        <item quantity="other">ಕಳೆದ %d ದಿನಗಳು</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">ತೆಗೆದ ಅಥವಾ ಸೇರಿಸಿದ ದಿನಾಂಕ</string>
+    <string name="analyzer_apps">ಆ್ಯಪ್‌ಗಳು</string>
+    <string name="analyzer_apps_access">ಪ್ರತಿ ಆ್ಯಪ್ ಎಷ್ಟು ಸ್ಥಳ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ ಎಂದು ನೋಡಲು Findex ಗೆ ಬಳಕೆಯ ಪ್ರವೇಶ ನೀಡಿ.</string>
+    <string name="analyzer_apps_allow">ಪ್ರವೇಶ ನೀಡಿ</string>
+    <string name="analyzer_other_files">ಇತರ ಫೈಲ್‌ಗಳು</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ</string>
+    <string name="settings_analytics">ಬಳಕೆಯ ಅಂಕಿಅಂಶಗಳು</string>
+    <string name="settings_analytics_desc">ಯಾವ ಪರದೆಗಳು ಮತ್ತು ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಲಾಗಿದೆ ಎಂಬುದನ್ನು ಅಂದಾಜು ನಗರದೊಂದಿಗೆ ಕಳುಹಿಸಿ. ಫೈಲ್ ಹೆಸರುಗಳು ಅಥವಾ ವಿಷಯಗಳನ್ನು ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="settings_feedback">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
+    <string name="settings_feedback_desc">ಆ್ಯಪ್ ಅನ್ನು ರೇಟ್ ಮಾಡಿ, ಕಲ್ಪನೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ</string>
+    <string name="rate_title">ನಿಮಗೆ Findex ಹೇಗೆ ಅನಿಸುತ್ತಿದೆ?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">ನೀವು ಏನನ್ನು ನೋಡಲು ಬಯಸುತ್ತೀರಿ?</string>
+    <string name="dwell_ask_other">ನೀವು ನಮಗೆ ಏನು ಹೇಳಲು ಬಯಸುತ್ತೀರಿ?</string>
+    <string name="dwell_ask_problem">ಏನು ತಪ್ಪಾಯಿತು?</string>
+    <string name="dwell_ask_rating">ಏಕೆ? (ಐಚ್ಛಿಕ)</string>
+    <string name="dwell_close">ಮುಚ್ಚಿ</string>
+    <string name="dwell_failed">ಈಗ ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಲಾಗುತ್ತಿಲ್ಲ. ನಿಮ್ಮ ಪಠ್ಯ ಇಲ್ಲೇ ಇದೆ.</string>
+    <string name="dwell_idea">ಐಡಿಯಾ</string>
+    <string name="dwell_kinds">ಇದು ಯಾವುದರ ಬಗ್ಗೆ?</string>
+    <string name="dwell_letters_left">ಉಳಿದ ಅಕ್ಷರಗಳು: %1$d</string>
+    <string name="dwell_need_message">ಮೊದಲು ಕೆಲವು ಪದಗಳನ್ನು ಬರೆಯಿರಿ.</string>
+    <string name="dwell_need_score">1 ರಿಂದ 5 ರವರೆಗಿನ ಸಂಖ್ಯೆಯನ್ನು ಆರಿಸಿ.</string>
+    <string name="dwell_on_its_way">ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ ದಾರಿಯಲ್ಲಿದೆ. ಸಂಪರ್ಕ ಇಲ್ಲದಿದ್ದರೆ ನಂತರ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="dwell_other">ಬೇರೆ ಏನಾದರೂ</string>
+    <string name="dwell_personal">ಹೆಸರು, ಇಮೇಲ್ ವಿಳಾಸ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ಬರೆಯಬೇಡಿ.</string>
+    <string name="dwell_problem">ಸಮಸ್ಯೆ</string>
+    <string name="dwell_rating">ರೇಟಿಂಗ್</string>
+    <string name="dwell_score">ಆ್ಯಪ್ ನಿಮಗೆ ಹೇಗನಿಸಿತು?</string>
+    <string name="dwell_score_high">ತುಂಬಾ ಇಷ್ಟ</string>
+    <string name="dwell_score_low">ಇಷ್ಟವಿಲ್ಲ</string>
+    <string name="dwell_score_of">5 ರಲ್ಲಿ %1$d</string>
+    <string name="dwell_score_optional">ಆ್ಯಪ್ ನಿಮಗೆ ಹೇಗನಿಸಿತು? (ಐಚ್ಛಿಕ)</string>
+    <string name="dwell_send">ಕಳುಹಿಸಿ</string>
+    <string name="dwell_thanks">ಧನ್ಯವಾದಗಳು</string>
+    <string name="dwell_title">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
+    <string name="dwell_too_long">ತುಂಬಾ ಉದ್ದವಾಗಿದೆ. ತೆಗೆಯಬೇಕಾದ ಅಕ್ಷರಗಳು: %1$d</string>
 </resources>

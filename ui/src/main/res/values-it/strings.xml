@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">Sfoglia ogni cartella, scheda SD e unità USB</string>
     <string name="onboarding_point_fast">Copia, sposta e comprimi in background</string>
     <string name="onboarding_point_private">Tutto rimane sul tuo dispositivo</string>
+    <string name="onboarding_point_files">I tuoi file restano sul tuo dispositivo</string>
     <string name="onboarding_permissions">Autorizzazioni</string>
     <string name="onboarding_storage_title">Accesso a tutti i file</string>
     <string name="onboarding_storage_body">Necessario per sfogliare e gestire i file</string>
@@ -166,7 +167,7 @@
     <string name="error_rename">Impossibile rinominare — il nome potrebbe già esistere</string>
     <string name="error_new_folder">Impossibile creare la cartella — il nome potrebbe già esistere</string>
     <string name="error_new_file">Impossibile creare il file — il nome potrebbe già esistere</string>
-    <string name="sort_title">Ordine e vista</string>
+    <string name="sort_title">Ordina e filtra</string>
     <string name="sort_name">Nome</string>
     <string name="sort_date">Data di modifica</string>
     <string name="sort_size">Dimensione</string>
@@ -907,4 +908,84 @@
         <item quantity="one">%d conflitto</item>
         <item quantity="other">%d conflitti</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Cartelle recenti</string>
+    <string name="viewer_text_preview">Vista lettura</string>
+    <string name="viewer_text_edit">Modifica testo</string>
+    <string name="viewer_doc_slide">Diapositiva %1$d</string>
+    <string name="viewer_doc_note">Vista lettura senza layout di pagina. Apri in un\'altra app per vedere l\'originale.</string>
+    <string name="viewer_doc_empty">Questo file non contiene testo</string>
+    <string name="viewer_doc_error">Impossibile aprire il documento</string>
+    <string name="filter_title">Filtro</string>
+    <string name="filter_clear">Cancella</string>
+    <string name="filter_extension">Estensione</string>
+    <string name="filter_active">Filtro attivo: %1$d di %2$d mostrati</string>
+    <string name="tool_review_files">Controlla i file</string>
+    <string name="filter_active_selected">%1$d di %2$d selezionati</string>
+    <string name="media_all">Tutti</string>
+    <string name="media_received">Ricevuti</string>
+    <string name="media_sent">Inviati</string>
+    <string name="video_seek">Posizione nel video</string>
+    <string name="video_speed">Velocità di riproduzione</string>
+    <string name="video_back_10">Indietro di 10 secondi</string>
+    <string name="video_forward_10">Avanti di 10 secondi</string>
+    <string name="video_background">Continua l\'audio in background</string>
+    <string name="playlists_title">Playlist</string>
+    <string name="playlists_empty">Ancora nessuna playlist</string>
+    <string name="playlist_new">Nuova playlist</string>
+    <string name="playlist_create">Crea</string>
+    <string name="playlist_add_to">Aggiungi alla playlist</string>
+    <string name="playlist_empty">Questa playlist è vuota. Aggiungi file audio dal lettore o dal menu di un file.</string>
+    <string name="playlist_missing">File non trovato</string>
+    <string name="playlist_remove">Rimuovi %1$s dalla playlist</string>
+    <string name="playlist_delete_title">Eliminare “%1$s”?</string>
+    <string name="playlist_delete_body">I file audio restano sul dispositivo.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">Ultimo giorno</item>
+        <item quantity="many">Ultimi %d giorni</item>
+        <item quantity="other">Ultimi %d giorni</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Data di scatto o aggiunta</string>
+    <string name="analyzer_apps">App</string>
+    <string name="analyzer_apps_access">Per vedere quanto spazio occupa ogni app, consenti a Findex l\'accesso ai dati di utilizzo.</string>
+    <string name="analyzer_apps_allow">Consenti accesso</string>
+    <string name="analyzer_other_files">Altri file</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Analisi e feedback</string>
+    <string name="settings_analytics">Statistiche di utilizzo</string>
+    <string name="settings_analytics_desc">Invia quali schermate e funzioni vengono usate, con una città approssimativa. Mai nomi o contenuti dei file.</string>
+    <string name="settings_feedback">Invia feedback</string>
+    <string name="settings_feedback_desc">Valuta l\'app, condividi un\'idea o segnala un problema</string>
+    <string name="rate_title">Come ti trovi con Findex?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">Cosa ti piacerebbe vedere?</string>
+    <string name="dwell_ask_other">Cosa vuoi dirci?</string>
+    <string name="dwell_ask_problem">Cosa è andato storto?</string>
+    <string name="dwell_ask_rating">Perché? (facoltativo)</string>
+    <string name="dwell_close">Chiudi</string>
+    <string name="dwell_failed">Impossibile inviare il feedback al momento. Il testo è ancora qui.</string>
+    <string name="dwell_idea">Idea</string>
+    <string name="dwell_kinds">Di cosa si tratta?</string>
+    <string name="dwell_letters_left">Caratteri rimasti: %1$d</string>
+    <string name="dwell_need_message">Scrivi prima qualche parola.</string>
+    <string name="dwell_need_score">Scegli un numero da 1 a 5.</string>
+    <string name="dwell_on_its_way">Il tuo feedback è in viaggio. Senza connessione verrà inviato più tardi.</string>
+    <string name="dwell_other">Altro</string>
+    <string name="dwell_personal">Non inserire nomi, indirizzi email o password.</string>
+    <string name="dwell_problem">Problema</string>
+    <string name="dwell_rating">Valutazione</string>
+    <string name="dwell_score">Quanto ti piace l\'app?</string>
+    <string name="dwell_score_high">Moltissimo</string>
+    <string name="dwell_score_low">Per niente</string>
+    <string name="dwell_score_of">%1$d su 5</string>
+    <string name="dwell_score_optional">Quanto ti piace l\'app? (facoltativo)</string>
+    <string name="dwell_send">Invia</string>
+    <string name="dwell_thanks">Grazie</string>
+    <string name="dwell_title">Invia feedback</string>
+    <string name="dwell_too_long">Troppo lungo. Caratteri da rimuovere: %1$d</string>
 </resources>

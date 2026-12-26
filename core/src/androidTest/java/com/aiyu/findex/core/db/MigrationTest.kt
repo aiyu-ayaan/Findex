@@ -4,6 +4,7 @@ import androidx.room.testing.MigrationTestHelper
 import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import kotlinx.coroutines.flow.first
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -21,6 +22,32 @@ class MigrationTest {
         emptyList(),
         FrameworkSQLiteOpenHelperFactory()
     )
+
+    @Test fun v11ToV12KeepsRecentsAndAddsPlaylists() {
+        helper.createDatabase(name, 11).use { db ->
+            db.execSQL("INSERT INTO recent_files (path, name, size, openedAt) VALUES ('/a.mp3', 'a.mp3', 1, 1)")
+        }
+        helper.runMigrationsAndValidate(name, 12, true).use { db ->
+            db.query("SELECT path FROM recent_files").use { assertEquals(1, it.count) }
+            db.query("SELECT * FROM playlists").use { assertEquals(0, it.count) }
+        }
+    }
+
+    /** Renaming a folder carries the playlist tracks and playback positions below it. */
+    @Test fun movesKeepPlaylistsAndPositions() = kotlinx.coroutines.runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val db = androidx.room.Room.inMemoryDatabaseBuilder(context, FindexDatabase::class.java).build()
+        try {
+            val dao = db.playbackDao()
+            val id = dao.createPlaylist("Mix", listOf("/m/a.mp3", "/m/b.mp3"))
+            dao.upsertPosition(PlaybackPositionEntity("/m/a.mp3", 5000))
+            db.pathIndexDao().onMoved("/m", "/n")
+            assertEquals(listOf("/n/a.mp3", "/n/b.mp3"), dao.observeTracks(id).first())
+            assertEquals(5000L, dao.position("/n/a.mp3"))
+        } finally {
+            db.close()
+        }
+    }
 
     @Test fun v9ToV11DropsLinkKeepsShares() {
         helper.createDatabase(name, 9).use { db ->

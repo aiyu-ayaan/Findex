@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">Duyệt mọi thư mục, thẻ SD và ổ USB</string>
     <string name="onboarding_point_fast">Sao chép, di chuyển và nén trong nền</string>
     <string name="onboarding_point_private">Mọi thứ đều nằm trên thiết bị của bạn</string>
+    <string name="onboarding_point_files">Tệp của bạn luôn ở trên thiết bị</string>
     <string name="onboarding_permissions">Quyền truy cập</string>
     <string name="onboarding_storage_title">Quyền truy cập tất cả tệp</string>
     <string name="onboarding_storage_body">Cần thiết để duyệt và quản lý tệp của bạn</string>
@@ -165,7 +166,7 @@
     <string name="error_rename">Không thể đổi tên — tên này có thể đã tồn tại</string>
     <string name="error_new_folder">Không thể tạo thư mục — tên này có thể đã tồn tại</string>
     <string name="error_new_file">Không thể tạo tệp — tên này có thể đã tồn tại</string>
-    <string name="sort_title">Sắp xếp &amp; hiển thị</string>
+    <string name="sort_title">Sắp xếp và lọc</string>
     <string name="sort_name">Tên</string>
     <string name="sort_date">Ngày sửa đổi</string>
     <string name="sort_size">Kích thước</string>
@@ -887,4 +888,82 @@
     <plurals name="sync_conflicts">
         <item quantity="other">%d xung đột</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Thư mục gần đây</string>
+    <string name="viewer_text_preview">Chế độ đọc</string>
+    <string name="viewer_text_edit">Sửa văn bản</string>
+    <string name="viewer_doc_slide">Trang chiếu %1$d</string>
+    <string name="viewer_doc_note">Chế độ đọc không có bố cục trang. Mở bằng ứng dụng khác để xem bản gốc.</string>
+    <string name="viewer_doc_empty">Tệp này không có văn bản</string>
+    <string name="viewer_doc_error">Không mở được tài liệu này</string>
+    <string name="filter_title">Bộ lọc</string>
+    <string name="filter_clear">Xóa</string>
+    <string name="filter_extension">Phần mở rộng</string>
+    <string name="filter_active">Đang lọc: hiển thị %1$d trên %2$d</string>
+    <string name="tool_review_files">Xem lại tệp</string>
+    <string name="filter_active_selected">Đã chọn %1$d trên %2$d</string>
+    <string name="media_all">Tất cả</string>
+    <string name="media_received">Đã nhận</string>
+    <string name="media_sent">Đã gửi</string>
+    <string name="video_seek">Vị trí trong video</string>
+    <string name="video_speed">Tốc độ phát</string>
+    <string name="video_back_10">Lùi 10 giây</string>
+    <string name="video_forward_10">Tiến 10 giây</string>
+    <string name="video_background">Tiếp tục phát âm thanh trong nền</string>
+    <string name="playlists_title">Danh sách phát</string>
+    <string name="playlists_empty">Chưa có danh sách phát</string>
+    <string name="playlist_new">Danh sách phát mới</string>
+    <string name="playlist_create">Tạo</string>
+    <string name="playlist_add_to">Thêm vào danh sách phát</string>
+    <string name="playlist_empty">Danh sách phát này trống. Thêm tệp âm thanh từ trình phát hoặc menu của tệp.</string>
+    <string name="playlist_missing">Không tìm thấy tệp</string>
+    <string name="playlist_remove">Xóa %1$s khỏi danh sách phát</string>
+    <string name="playlist_delete_title">Xóa “%1$s”?</string>
+    <string name="playlist_delete_body">Các tệp âm thanh vẫn còn trên thiết bị của bạn.</string>
+    <plurals name="filter_last_days">
+        <item quantity="other">%d ngày qua</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Ngày chụp hoặc thêm</string>
+    <string name="analyzer_apps">Ứng dụng</string>
+    <string name="analyzer_apps_access">Để xem mỗi ứng dụng chiếm bao nhiêu dung lượng, hãy cho Findex quyền truy cập dữ liệu sử dụng.</string>
+    <string name="analyzer_apps_allow">Cho phép truy cập</string>
+    <string name="analyzer_other_files">Tệp khác</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Phân tích &amp; phản hồi</string>
+    <string name="settings_analytics">Thống kê sử dụng</string>
+    <string name="settings_analytics_desc">Gửi thông tin màn hình và tính năng đã dùng cùng thành phố gần đúng. Không bao giờ gửi tên hoặc nội dung tệp.</string>
+    <string name="settings_feedback">Gửi phản hồi</string>
+    <string name="settings_feedback_desc">Đánh giá ứng dụng, chia sẻ ý tưởng hoặc báo cáo sự cố</string>
+    <string name="rate_title">Bạn thấy Findex thế nào?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">Bạn muốn thấy điều gì?</string>
+    <string name="dwell_ask_other">Bạn muốn nói gì với chúng tôi?</string>
+    <string name="dwell_ask_problem">Đã xảy ra lỗi gì?</string>
+    <string name="dwell_ask_rating">Vì sao? (không bắt buộc)</string>
+    <string name="dwell_close">Đóng</string>
+    <string name="dwell_failed">Hiện không gửi được phản hồi. Nội dung của bạn vẫn còn đây.</string>
+    <string name="dwell_idea">Ý tưởng</string>
+    <string name="dwell_kinds">Nội dung về vấn đề gì?</string>
+    <string name="dwell_letters_left">Số ký tự còn lại: %1$d</string>
+    <string name="dwell_need_message">Hãy viết vài từ trước.</string>
+    <string name="dwell_need_score">Chọn một số từ 1 đến 5.</string>
+    <string name="dwell_on_its_way">Phản hồi của bạn đang được gửi. Nếu không có kết nối, phản hồi sẽ được gửi sau.</string>
+    <string name="dwell_other">Khác</string>
+    <string name="dwell_personal">Đừng ghi tên, địa chỉ email hay mật khẩu.</string>
+    <string name="dwell_problem">Sự cố</string>
+    <string name="dwell_rating">Đánh giá</string>
+    <string name="dwell_score">Bạn thấy ứng dụng thế nào?</string>
+    <string name="dwell_score_high">Rất thích</string>
+    <string name="dwell_score_low">Không chút nào</string>
+    <string name="dwell_score_of">%1$d trên 5</string>
+    <string name="dwell_score_optional">Bạn thấy ứng dụng thế nào? (không bắt buộc)</string>
+    <string name="dwell_send">Gửi</string>
+    <string name="dwell_thanks">Cảm ơn bạn</string>
+    <string name="dwell_title">Gửi phản hồi</string>
+    <string name="dwell_too_long">Quá dài. Số ký tự cần xoá: %1$d</string>
 </resources>

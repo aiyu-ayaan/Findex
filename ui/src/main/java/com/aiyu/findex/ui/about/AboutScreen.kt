@@ -1,5 +1,6 @@
 package com.aiyu.findex.ui.about
 
+import androidx.core.content.pm.PackageInfoCompat
 import android.content.Intent
 import android.net.Uri
 import androidx.annotation.StringRes
@@ -63,6 +64,8 @@ private val libraries = listOf(
     Library("AndroidX Core, Lifecycle, Activity, Navigation, DataStore, Room, WorkManager, SplashScreen", "https://developer.android.com/jetpack/androidx"),
     Library("Hilt", "https://github.com/google/dagger"),
     Library("Coil", "https://github.com/coil-kt/coil"),
+    Library("Dwell", "https://central.sonatype.com/artifact/io.github.aiyu-ayaan/dwell", "MIT"),
+    Library("AndroidX Media3", "https://github.com/androidx/media"),
     Library("Zip4j", "https://github.com/srikanth-lingala/zip4j"),
     Library("Apache Commons Compress", "https://commons.apache.org/proper/commons-compress/"),
     Library("XZ for Java", "https://tukaani.org/xz/java.html", "0BSD"),
@@ -85,7 +88,7 @@ fun AboutScreen(onBack: () -> Unit, onOpenAcknowledgements: () -> Unit) {
     val open = rememberOpenUrl()
     val info = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull() }
     val version = info?.versionName.orEmpty()
-    val build = info?.longVersionCode ?: 0L
+    val build = info?.let(PackageInfoCompat::getLongVersionCode) ?: 0L
 
     AboutScaffold(R.string.about_title, onBack) {
         item { SectionHeader(stringResource(R.string.about_section_app)) }

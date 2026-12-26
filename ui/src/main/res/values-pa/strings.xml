@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">ਹਰ ਫ਼ੋਲਡਰ, SD ਕਾਰਡ ਅਤੇ USB ਡਰਾਈਵ ਬ੍ਰਾਊਜ਼ ਕਰੋ</string>
     <string name="onboarding_point_fast">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਕਾਪੀ, ਮੂਵ ਅਤੇ ZIP ਕਰੋ</string>
     <string name="onboarding_point_private">ਸਭ ਕੁਝ ਤੁਹਾਡੇ ਡਿਵਾਈਸ \'ਤੇ ਹੀ ਰਹਿੰਦਾ ਹੈ</string>
+    <string name="onboarding_point_files">ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਤੁਹਾਡੇ ਡਿਵਾਈਸ \'ਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ</string>
     <string name="onboarding_permissions">ਇਜਾਜ਼ਤਾਂ</string>
     <string name="onboarding_storage_title">ਸਾਰੀਆਂ ਫ਼ਾਈਲਾਂ ਤੱਕ ਪਹੁੰਚ</string>
     <string name="onboarding_storage_body">ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਨੂੰ ਬ੍ਰਾਊਜ਼ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਲਈ ਲੋੜੀਂਦਾ ਹੈ</string>
@@ -165,7 +166,7 @@
     <string name="error_rename">ਨਾਮ ਨਹੀਂ ਬਦਲਿਆ ਜਾ ਸਕਿਆ — ਇਹ ਨਾਮ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੋ ਸਕਦਾ ਹੈ</string>
     <string name="error_new_folder">ਫ਼ੋਲਡਰ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਿਆ — ਇਹ ਨਾਮ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੋ ਸਕਦਾ ਹੈ</string>
     <string name="error_new_file">ਫ਼ਾਈਲ ਨਹੀਂ ਬਣਾਈ ਜਾ ਸਕੀ — ਇਹ ਨਾਮ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੋ ਸਕਦਾ ਹੈ</string>
-    <string name="sort_title">ਕ੍ਰਮਬੱਧ ਅਤੇ ਦ੍ਰਿਸ਼</string>
+    <string name="sort_title">ਕ੍ਰਮਬੱਧ ਅਤੇ ਫਿਲਟਰ</string>
     <string name="sort_name">ਨਾਮ</string>
     <string name="sort_date">ਬਦਲਣ ਦੀ ਮਿਤੀ</string>
     <string name="sort_size">ਆਕਾਰ</string>
@@ -906,4 +907,83 @@
         <item quantity="one">%d ਟਕਰਾਅ</item>
         <item quantity="other">%d ਟਕਰਾਅ</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">ਹਾਲੀਆ ਫੋਲਡਰ</string>
+    <string name="viewer_text_preview">ਪੜ੍ਹਨ ਦਾ ਦ੍ਰਿਸ਼</string>
+    <string name="viewer_text_edit">ਲਿਖਤ ਸੋਧੋ</string>
+    <string name="viewer_doc_slide">ਸਲਾਈਡ %1$d</string>
+    <string name="viewer_doc_note">ਪੰਨਾ ਖਾਕੇ ਤੋਂ ਬਿਨਾਂ ਪੜ੍ਹਨ ਦਾ ਦ੍ਰਿਸ਼। ਅਸਲ ਦਸਤਾਵੇਜ਼ ਦੇਖਣ ਲਈ ਕਿਸੇ ਹੋਰ ਐਪ ਵਿੱਚ ਖੋਲ੍ਹੋ।</string>
+    <string name="viewer_doc_empty">ਇਸ ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਲਿਖਤ ਨਹੀਂ ਹੈ</string>
+    <string name="viewer_doc_error">ਇਹ ਦਸਤਾਵੇਜ਼ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ</string>
+    <string name="filter_title">ਫਿਲਟਰ</string>
+    <string name="filter_clear">ਸਾਫ਼ ਕਰੋ</string>
+    <string name="filter_extension">ਐਕਸਟੈਂਸ਼ਨ</string>
+    <string name="filter_active">ਫਿਲਟਰ ਚਾਲੂ: %2$d ਵਿੱਚੋਂ %1$d ਦਿਖਾਏ ਗਏ</string>
+    <string name="tool_review_files">ਫ਼ਾਈਲਾਂ ਦੀ ਜਾਂਚ ਕਰੋ</string>
+    <string name="filter_active_selected">%2$d ਵਿੱਚੋਂ %1$d ਚੁਣੇ ਗਏ</string>
+    <string name="media_all">ਸਾਰੇ</string>
+    <string name="media_received">ਪ੍ਰਾਪਤ</string>
+    <string name="media_sent">ਭੇਜੇ ਗਏ</string>
+    <string name="video_seek">ਵੀਡੀਓ ਵਿੱਚ ਸਥਿਤੀ</string>
+    <string name="video_speed">ਚਲਾਉਣ ਦੀ ਗਤੀ</string>
+    <string name="video_back_10">10 ਸਕਿੰਟ ਪਿੱਛੇ</string>
+    <string name="video_forward_10">10 ਸਕਿੰਟ ਅੱਗੇ</string>
+    <string name="video_background">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਅਵਾਜ਼ ਚਲਾਉਂਦੇ ਰਹੋ</string>
+    <string name="playlists_title">ਪਲੇਲਿਸਟਾਂ</string>
+    <string name="playlists_empty">ਹਾਲੇ ਕੋਈ ਪਲੇਲਿਸਟ ਨਹੀਂ</string>
+    <string name="playlist_new">ਨਵੀਂ ਪਲੇਲਿਸਟ</string>
+    <string name="playlist_create">ਬਣਾਓ</string>
+    <string name="playlist_add_to">ਪਲੇਲਿਸਟ ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="playlist_empty">ਇਹ ਪਲੇਲਿਸਟ ਖਾਲੀ ਹੈ। ਪਲੇਅਰ ਜਾਂ ਫ਼ਾਈਲ ਦੇ ਮੀਨੂ ਤੋਂ ਆਡੀਓ ਫ਼ਾਈਲਾਂ ਸ਼ਾਮਲ ਕਰੋ।</string>
+    <string name="playlist_missing">ਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲੀ</string>
+    <string name="playlist_remove">%1$s ਨੂੰ ਪਲੇਲਿਸਟ ਤੋਂ ਹਟਾਓ</string>
+    <string name="playlist_delete_title">“%1$s” ਮਿਟਾਉਣੀ ਹੈ?</string>
+    <string name="playlist_delete_body">ਆਡੀਓ ਫ਼ਾਈਲਾਂ ਤੁਹਾਡੇ ਡੀਵਾਈਸ \'ਤੇ ਰਹਿਣਗੀਆਂ।</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">ਪਿਛਲਾ %d ਦਿਨ</item>
+        <item quantity="other">ਪਿਛਲੇ %d ਦਿਨ</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">ਲੈਣ ਜਾਂ ਸ਼ਾਮਲ ਕਰਨ ਦੀ ਤਾਰੀਖ</string>
+    <string name="analyzer_apps">ਐਪਾਂ</string>
+    <string name="analyzer_apps_access">ਹਰ ਐਪ ਕਿੰਨੀ ਥਾਂ ਲੈਂਦੀ ਹੈ ਇਹ ਦੇਖਣ ਲਈ Findex ਨੂੰ ਵਰਤੋਂ ਪਹੁੰਚ ਦਿਓ।</string>
+    <string name="analyzer_apps_allow">ਪਹੁੰਚ ਦਿਓ</string>
+    <string name="analyzer_other_files">ਹੋਰ ਫ਼ਾਈਲਾਂ</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਫ਼ੀਡਬੈਕ</string>
+    <string name="settings_analytics">ਵਰਤੋਂ ਦੇ ਅੰਕੜੇ</string>
+    <string name="settings_analytics_desc">ਅੰਦਾਜ਼ਨ ਸ਼ਹਿਰ ਦੇ ਨਾਲ ਇਹ ਭੇਜੋ ਕਿ ਕਿਹੜੀਆਂ ਸਕ੍ਰੀਨਾਂ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਫ਼ਾਈਲ ਦੇ ਨਾਮ ਜਾਂ ਸਮੱਗਰੀ ਕਦੇ ਨਹੀਂ।</string>
+    <string name="settings_feedback">ਫ਼ੀਡਬੈਕ ਭੇਜੋ</string>
+    <string name="settings_feedback_desc">ਐਪ ਨੂੰ ਰੇਟ ਕਰੋ, ਕੋਈ ਵਿਚਾਰ ਸਾਂਝਾ ਕਰੋ ਜਾਂ ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ</string>
+    <string name="rate_title">ਤੁਹਾਨੂੰ Findex ਕਿਵੇਂ ਲੱਗਾ?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">ਤੁਸੀਂ ਕੀ ਦੇਖਣਾ ਚਾਹੋਗੇ?</string>
+    <string name="dwell_ask_other">ਤੁਸੀਂ ਸਾਨੂੰ ਕੀ ਦੱਸਣਾ ਚਾਹੁੰਦੇ ਹੋ?</string>
+    <string name="dwell_ask_problem">ਕੀ ਗਲਤ ਹੋਇਆ?</string>
+    <string name="dwell_ask_rating">ਕਿਉਂ? (ਵਿਕਲਪਿਕ)</string>
+    <string name="dwell_close">ਬੰਦ ਕਰੋ</string>
+    <string name="dwell_failed">ਹੁਣ ਫੀਡਬੈਕ ਨਹੀਂ ਭੇਜਿਆ ਜਾ ਸਕਦਾ। ਤੁਹਾਡੀ ਲਿਖਤ ਇੱਥੇ ਹੀ ਹੈ।</string>
+    <string name="dwell_idea">ਵਿਚਾਰ</string>
+    <string name="dwell_kinds">ਇਹ ਕਿਸ ਬਾਰੇ ਹੈ?</string>
+    <string name="dwell_letters_left">ਬਾਕੀ ਅੱਖਰ: %1$d</string>
+    <string name="dwell_need_message">ਪਹਿਲਾਂ ਕੁਝ ਸ਼ਬਦ ਲਿਖੋ।</string>
+    <string name="dwell_need_score">1 ਤੋਂ 5 ਤੱਕ ਕੋਈ ਅੰਕ ਚੁਣੋ।</string>
+    <string name="dwell_on_its_way">ਤੁਹਾਡਾ ਫੀਡਬੈਕ ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ। ਕਨੈਕਸ਼ਨ ਨਾ ਹੋਣ \'ਤੇ ਬਾਅਦ ਵਿੱਚ ਭੇਜਿਆ ਜਾਵੇਗਾ।</string>
+    <string name="dwell_other">ਕੁਝ ਹੋਰ</string>
+    <string name="dwell_personal">ਨਾਮ, ਈਮੇਲ ਪਤੇ ਜਾਂ ਪਾਸਵਰਡ ਨਾ ਲਿਖੋ।</string>
+    <string name="dwell_problem">ਸਮੱਸਿਆ</string>
+    <string name="dwell_rating">ਰੇਟਿੰਗ</string>
+    <string name="dwell_score">ਤੁਹਾਨੂੰ ਐਪ ਕਿਵੇਂ ਲੱਗੀ?</string>
+    <string name="dwell_score_high">ਬਹੁਤ ਪਸੰਦ</string>
+    <string name="dwell_score_low">ਬਿਲਕੁਲ ਨਹੀਂ</string>
+    <string name="dwell_score_of">5 ਵਿੱਚੋਂ %1$d</string>
+    <string name="dwell_score_optional">ਤੁਹਾਨੂੰ ਐਪ ਕਿਵੇਂ ਲੱਗੀ? (ਵਿਕਲਪਿਕ)</string>
+    <string name="dwell_send">ਭੇਜੋ</string>
+    <string name="dwell_thanks">ਧੰਨਵਾਦ</string>
+    <string name="dwell_title">ਫੀਡਬੈਕ ਭੇਜੋ</string>
+    <string name="dwell_too_long">ਬਹੁਤ ਲੰਮਾ ਹੈ। ਹਟਾਉਣ ਵਾਲੇ ਅੱਖਰ: %1$d</string>
 </resources>

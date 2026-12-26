@@ -7,10 +7,16 @@ import androidx.navigation.toRoute
 import com.aiyu.findex.core.model.FileCategory
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.OperationResult
+import com.aiyu.findex.core.model.SortBy
+import com.aiyu.findex.core.model.SortSpec
 import com.aiyu.findex.core.model.StorageItem
+import com.aiyu.findex.core.model.sortedBy
 import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.repository.LibraryRepository
 import com.aiyu.findex.core.repository.StorageRepository
+import com.aiyu.findex.ui.explorer.FileFilter
+import com.aiyu.findex.ui.explorer.filteredBy
+import com.aiyu.findex.ui.explorer.keepVisible
 import com.aiyu.findex.ui.navigation.CategoryRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +31,11 @@ import javax.inject.Inject
 
 data class CategoryUiState(
     val category: FileCategory,
+    /** The sorted, visible part of [allItems]: what the screen shows, selects and acts on. */
     val items: List<StorageItem> = emptyList(),
+    val allItems: List<StorageItem> = emptyList(),
+    val sort: SortSpec = SortSpec(SortBy.DATE, ascending = false),
+    val filter: FileFilter = FileFilter.NONE,
     val isLoading: Boolean = true,
     val selection: Set<String> = emptySet(),
     val gridView: Boolean = category == FileCategory.PHOTOS || category == FileCategory.VIDEOS
@@ -54,9 +64,16 @@ class CategoryViewModel @Inject constructor(
         viewModelScope.launch {
             // MediaStore can lag behind deletes; drop entries whose file is gone.
             val items = withContext(Dispatchers.IO) { storageRepository.getCategoryFiles(category).filter { File(it.path).exists() } }
-            val paths = items.mapTo(HashSet()) { it.path }
-            _uiState.update { s -> s.copy(items = items, isLoading = false, selection = s.selection.filterTo(HashSet()) { it in paths }) }
+            _uiState.update { it.copy(allItems = items, isLoading = false).arranged() }
         }
+    }
+
+    fun setSort(sort: SortSpec) = _uiState.update { it.copy(sort = sort).arranged() }
+    fun setFilter(filter: FileFilter) = _uiState.update { it.copy(filter = filter).arranged() }
+
+    private fun CategoryUiState.arranged(): CategoryUiState {
+        val visible = allItems.filteredBy(filter, keepFolders = false).sortedBy(sort)
+        return copy(items = visible, selection = selection.keepVisible(visible))
     }
 
     fun toggleGrid() = _uiState.update { it.copy(gridView = !it.gridView) }

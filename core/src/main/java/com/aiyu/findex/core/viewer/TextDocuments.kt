@@ -1,5 +1,6 @@
 package com.aiyu.findex.core.viewer
 
+import com.aiyu.findex.core.util.readUpTo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -36,7 +37,7 @@ class TextDocuments @Inject constructor() {
     suspend fun load(path: String, editLimit: Long = EDIT_LIMIT, viewLimit: Long = VIEW_LIMIT): TextDocument = withContext(Dispatchers.IO) {
         val file = File(path)
         val length = file.length()
-        val bytes = file.inputStream().use { it.readNBytes(minOf(length, viewLimit).toInt()) }
+        val bytes = file.inputStream().use { it.readUpTo(minOf(length, viewLimit).toInt()) }
         if (bytes.take(BINARY_SCAN).any { it == 0.toByte() }) throw NotTextException()
         val bom = bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte()
         val body = if (bom) bytes.copyOfRange(3, bytes.size) else bytes

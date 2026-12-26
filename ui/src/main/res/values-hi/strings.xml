@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">हर फ़ोल्डर, SD कार्ड और USB ड्राइव ब्राउज़ करें</string>
     <string name="onboarding_point_fast">बैकग्राउंड में कॉपी, मूव और ज़िप करें</string>
     <string name="onboarding_point_private">सब कुछ आपके डिवाइस पर ही रहता है</string>
+    <string name="onboarding_point_files">आपकी फ़ाइलें आपके डिवाइस पर ही रहती हैं</string>
     <string name="onboarding_permissions">अनुमतियाँ</string>
     <string name="onboarding_storage_title">सभी फ़ाइलों तक पहुँच</string>
     <string name="onboarding_storage_body">आपकी फ़ाइलें ब्राउज़ और प्रबंधित करने के लिए आवश्यक</string>
@@ -166,7 +167,7 @@
     <string name="error_rename">नाम नहीं बदला जा सका — यह नाम पहले से मौजूद हो सकता है</string>
     <string name="error_new_folder">फ़ोल्डर नहीं बनाया जा सका — यह नाम पहले से मौजूद हो सकता है</string>
     <string name="error_new_file">फ़ाइल नहीं बनाई जा सकी — यह नाम पहले से मौजूद हो सकता है</string>
-    <string name="sort_title">क्रमबद्ध करें और देखें</string>
+    <string name="sort_title">क्रमबद्ध और फ़िल्टर करें</string>
     <string name="sort_name">नाम</string>
     <string name="sort_date">संशोधन दिनांक</string>
     <string name="sort_size">आकार</string>
@@ -907,4 +908,83 @@
         <item quantity="one">%d टकराव</item>
         <item quantity="other">%d टकराव</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">हाल के फ़ोल्डर</string>
+    <string name="viewer_text_preview">पढ़ने का दृश्य</string>
+    <string name="viewer_text_edit">टेक्स्ट संपादित करें</string>
+    <string name="viewer_doc_slide">स्लाइड %1$d</string>
+    <string name="viewer_doc_note">पेज लेआउट के बिना पढ़ने का दृश्य। मूल रूप देखने के लिए किसी दूसरे ऐप में खोलें।</string>
+    <string name="viewer_doc_empty">इस फ़ाइल में कोई टेक्स्ट नहीं है</string>
+    <string name="viewer_doc_error">यह दस्तावेज़ नहीं खुल सका</string>
+    <string name="filter_title">फ़िल्टर</string>
+    <string name="filter_clear">साफ़ करें</string>
+    <string name="filter_extension">एक्सटेंशन</string>
+    <string name="filter_active">फ़िल्टर चालू: %2$d में से %1$d दिख रहे हैं</string>
+    <string name="tool_review_files">फ़ाइलें देखें</string>
+    <string name="filter_active_selected">%2$d में से %1$d चुने गए</string>
+    <string name="media_all">सभी</string>
+    <string name="media_received">प्राप्त</string>
+    <string name="media_sent">भेजे गए</string>
+    <string name="video_seek">वीडियो में स्थिति</string>
+    <string name="video_speed">चलाने की गति</string>
+    <string name="video_back_10">10 सेकंड पीछे</string>
+    <string name="video_forward_10">10 सेकंड आगे</string>
+    <string name="video_background">बैकग्राउंड में आवाज़ चलाते रहें</string>
+    <string name="playlists_title">प्लेलिस्ट</string>
+    <string name="playlists_empty">अभी कोई प्लेलिस्ट नहीं है</string>
+    <string name="playlist_new">नई प्लेलिस्ट</string>
+    <string name="playlist_create">बनाएं</string>
+    <string name="playlist_add_to">प्लेलिस्ट में जोड़ें</string>
+    <string name="playlist_empty">यह प्लेलिस्ट खाली है। प्लेयर या फ़ाइल के मेनू से ऑडियो फ़ाइलें जोड़ें।</string>
+    <string name="playlist_missing">फ़ाइल नहीं मिली</string>
+    <string name="playlist_remove">%1$s को प्लेलिस्ट से हटाएं</string>
+    <string name="playlist_delete_title">“%1$s” हटाएं?</string>
+    <string name="playlist_delete_body">ऑडियो फ़ाइलें आपके डिवाइस पर बनी रहेंगी।</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">पिछला %d दिन</item>
+        <item quantity="other">पिछले %d दिन</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">लेने या जोड़ने की तारीख</string>
+    <string name="analyzer_apps">ऐप्लिकेशन</string>
+    <string name="analyzer_apps_access">हर ऐप कितनी जगह लेता है, यह देखने के लिए Findex को उपयोग का ऐक्सेस दें।</string>
+    <string name="analyzer_apps_allow">ऐक्सेस दें</string>
+    <string name="analyzer_other_files">अन्य फ़ाइलें</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">विश्लेषण और फ़ीडबैक</string>
+    <string name="settings_analytics">उपयोग के आंकड़े</string>
+    <string name="settings_analytics_desc">अनुमानित शहर के साथ यह भेजें कि कौन-सी स्क्रीन और सुविधाएँ उपयोग की जाती हैं। फ़ाइल के नाम या सामग्री कभी नहीं।</string>
+    <string name="settings_feedback">फ़ीडबैक भेजें</string>
+    <string name="settings_feedback_desc">ऐप को रेट करें, कोई सुझाव साझा करें या समस्या की रिपोर्ट करें</string>
+    <string name="rate_title">आपको Findex कैसा लगा?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">आप क्या देखना चाहेंगे?</string>
+    <string name="dwell_ask_other">आप हमें क्या बताना चाहते हैं?</string>
+    <string name="dwell_ask_problem">क्या गड़बड़ हुई?</string>
+    <string name="dwell_ask_rating">क्यों? (वैकल्पिक)</string>
+    <string name="dwell_close">बंद करें</string>
+    <string name="dwell_failed">अभी फ़ीडबैक नहीं भेजा जा सकता। आपका लिखा हुआ यहीं है।</string>
+    <string name="dwell_idea">सुझाव</string>
+    <string name="dwell_kinds">यह किस बारे में है?</string>
+    <string name="dwell_letters_left">बचे अक्षर: %1$d</string>
+    <string name="dwell_need_message">पहले कुछ शब्द लिखें।</string>
+    <string name="dwell_need_score">1 से 5 तक की कोई संख्या चुनें।</string>
+    <string name="dwell_on_its_way">आपका फ़ीडबैक भेजा जा रहा है। कनेक्शन न होने पर बाद में भेजा जाएगा।</string>
+    <string name="dwell_other">कुछ और</string>
+    <string name="dwell_personal">नाम, ईमेल पते या पासवर्ड न लिखें।</string>
+    <string name="dwell_problem">समस्या</string>
+    <string name="dwell_rating">रेटिंग</string>
+    <string name="dwell_score">आपको ऐप कैसा लगा?</string>
+    <string name="dwell_score_high">बहुत पसंद</string>
+    <string name="dwell_score_low">बिल्कुल नहीं</string>
+    <string name="dwell_score_of">5 में से %1$d</string>
+    <string name="dwell_score_optional">आपको ऐप कैसा लगा? (वैकल्पिक)</string>
+    <string name="dwell_send">भेजें</string>
+    <string name="dwell_thanks">धन्यवाद</string>
+    <string name="dwell_title">फ़ीडबैक भेजें</string>
+    <string name="dwell_too_long">बहुत लंबा है। हटाने वाले अक्षर: %1$d</string>
 </resources>

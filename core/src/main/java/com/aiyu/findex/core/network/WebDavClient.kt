@@ -1,6 +1,7 @@
 package com.aiyu.findex.core.network
 
 import com.aiyu.findex.core.model.StorageItem
+import com.aiyu.findex.core.util.secureSaxFactory
 import org.xml.sax.Attributes
 import org.xml.sax.InputSource
 import org.xml.sax.helpers.DefaultHandler
@@ -24,7 +25,6 @@ import java.util.Locale
 import javax.net.ssl.HttpsURLConnection
 import javax.net.ssl.SSLPeerUnverifiedException
 import javax.net.ssl.SSLSocket
-import javax.xml.parsers.SAXParserFactory
 
 internal data class WebDavResource(
     val href: String,
@@ -115,12 +115,7 @@ internal object WebDavXml {
      */
     fun parsePropfind(xml: InputStream, requestedUrlPath: String): PropfindResult {
         val responses = mutableListOf<WebDavResource>()
-        val factory = SAXParserFactory.newInstance().apply {
-            isNamespaceAware = true
-            runCatching { setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
-            runCatching { setFeature("http://xml.org/sax/features/external-general-entities", false) }
-            runCatching { setFeature("http://xml.org/sax/features/external-parameter-entities", false) }
-        }
+        val factory = secureSaxFactory()
 
         val handler = object : DefaultHandler() {
             private var inResponse = false

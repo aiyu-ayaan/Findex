@@ -1,6 +1,7 @@
 package com.aiyu.findex.core.repository
 
 import android.content.Context
+import android.database.Cursor
 import com.aiyu.findex.core.db.PathIndexDao
 import android.media.MediaScannerConnection
 import android.net.Uri
@@ -83,18 +84,39 @@ class StorageRepositoryImpl @Inject constructor(
         emit(drives.sortedByDescending { it.isPrimary })
     }.flowOn(Dispatchers.IO)
 
-    override suspend fun getFilesInDirectory(directoryPath: String, showHidden: Boolean): List<StorageItem> =
+    override suspend fun getFilesInDirectory(directoryPath: String, showHidden: Boolean, withAdded: Boolean): List<StorageItem> =
         withContext(Dispatchers.IO) {
             // Network shares open in normal tabs; their listing comes from SMB. Throws NetworkException.
             SmbPath.parse(directoryPath)?.let { (id, inner) ->
                 return@withContext smb.list(id, inner).filter { showHidden || !it.isHidden }
             }
             val files = File(directoryPath).listFiles() ?: return@withContext emptyList()
+            val added = if (withAdded) datesAdded(directoryPath, deep = false) else emptyMap()
             files.asSequence()
                 .filter { showHidden || !it.isHidden }
-                .map { it.toStorageItem() }
+                .map { it.toStorageItem().copy(added = added[it.absolutePath] ?: 0L) }
                 .toList()
         }
+
+    /** Path to "date added" for what MediaStore knows in [directory]; with [deep] also below its folders. */
+    private fun datesAdded(directory: String, deep: Boolean): Map<String, Long> {
+        val prefix = directory.trimEnd('/').replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "/"
+        val data = MediaStore.MediaColumns.DATA
+        val dates = HashMap<String, Long>()
+        // Only a nicety: a provider that refuses or fails leaves the modified date in its place.
+        runCatching { context.contentResolver.query(
+            MediaStore.Files.getContentUri("external"),
+            arrayOf(data, MediaStore.MediaColumns.DATE_ADDED, DATE_TAKEN),
+            "$data LIKE ? ESCAPE '\\'" + if (deep) "" else " AND $data NOT LIKE ? ESCAPE '\\'",
+            if (deep) arrayOf("$prefix%") else arrayOf("$prefix%", "$prefix%/%"),
+            null
+        )?.use { c -> while (c.moveToNext()) c.getString(0)?.let { dates[it] = takenOrAdded(c, 2, 1) } } }
+        return dates
+    }
+
+    /** When a photo or video was taken (milliseconds), else when the file was added (seconds). */
+    private fun takenOrAdded(c: Cursor, taken: Int, added: Int): Long =
+        (if (taken >= 0) c.getLong(taken) else 0L).takeIf { it > 0 } ?: (c.getLong(added) * 1000)
 
     override suspend fun getItem(path: String): StorageItem? = withContext(Dispatchers.IO) {
         SmbPath.parse(path)?.let { (id, inner) -> return@withContext runCatching { smb.stat(id, inner) }.getOrNull() }
@@ -103,7 +125,8 @@ class StorageRepositoryImpl @Inject constructor(
 
     override suspend fun getCategoryFiles(category: FileCategory): List<StorageItem> = withContext(Dispatchers.IO) {
         if (category == FileCategory.DOWNLOADS) {
-            return@withContext File(downloadsPath).walkTopDown().filter { it.isFile }.map { it.toStorageItem() }
+            val added = datesAdded(downloadsPath, deep = true)
+            return@withContext File(downloadsPath).walkTopDown().filter { it.isFile }.map { it.toStorageItem().copy(added = added[it.absolutePath] ?: 0L) }
                 .sortedByDescending { it.lastModified }.toList()
         }
         val query = category.mediaQuery()
@@ -112,8 +135,9 @@ class StorageRepositoryImpl @Inject constructor(
             MediaStore.MediaColumns.DISPLAY_NAME,
             MediaStore.MediaColumns.SIZE,
             MediaStore.MediaColumns.DATE_MODIFIED,
-            MediaStore.MediaColumns.MIME_TYPE
-        )
+            MediaStore.MediaColumns.MIME_TYPE,
+            MediaStore.MediaColumns.DATE_ADDED
+        ) + if (category == FileCategory.PHOTOS || category == FileCategory.VIDEOS) arrayOf(DATE_TAKEN) else emptyArray()
         val items = mutableListOf<StorageItem>()
         context.contentResolver.query(
             query.uri, projection, query.selection, query.args,
@@ -124,6 +148,8 @@ class StorageRepositoryImpl @Inject constructor(
             val size = c.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
             val modified = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED)
             val mime = c.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE)
+            val added = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_ADDED)
+            val taken = c.getColumnIndex(DATE_TAKEN)
             while (c.moveToNext()) {
                 val path = c.getString(data) ?: continue
                 val displayName = c.getString(name) ?: path.substringAfterLast('/')
@@ -133,7 +159,8 @@ class StorageRepositoryImpl @Inject constructor(
                     size = c.getLong(size),
                     lastModified = c.getLong(modified) * 1000,
                     extension = displayName.substringAfterLast('.', "").lowercase(),
-                    mimeType = c.getString(mime)
+                    mimeType = c.getString(mime),
+                    added = takenOrAdded(c, taken, added)
                 )
             }
         }
@@ -163,9 +190,10 @@ class StorageRepositoryImpl @Inject constructor(
         // shortcut: MediaStore skips hidden and .nomedia folders; build a filesystem index if users miss those.
         val escaped = term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         val paths = mutableListOf<String>()
+        val added = HashMap<String, Long>()
         context.contentResolver.query(
             MediaStore.Files.getContentUri("external"),
-            arrayOf(MediaStore.MediaColumns.DATA),
+            arrayOf(MediaStore.MediaColumns.DATA, MediaStore.MediaColumns.DATE_ADDED, DATE_TAKEN),
             "${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ? ESCAPE '\\'",
             arrayOf("%$escaped%"),
             "${MediaStore.MediaColumns.DATE_MODIFIED} DESC"
@@ -174,10 +202,11 @@ class StorageRepositoryImpl @Inject constructor(
                 val p = c.getString(0) ?: continue
                 if ("/${com.aiyu.findex.core.vault.VaultKeyManager.DIR_NAME}/" in "$p/" || "/.FindexTrash/" in "$p/") continue
                 paths.add(p)
+                added[p] = takenOrAdded(c, 2, 1)
             }
         }
         // The index lags behind deletes; only report what is still on disk.
-        paths.map(::File).filter { it.exists() }.map { it.toStorageItem() }
+        paths.map(::File).filter { it.exists() }.map { it.toStorageItem().copy(added = added[it.path] ?: 0L) }
             .sortedWith(compareByDescending<StorageItem> { it.isDirectory }.thenByDescending { it.name.startsWith(term, ignoreCase = true) })
     }
 
@@ -270,6 +299,9 @@ class StorageRepositoryImpl @Inject constructor(
     )
 
     private companion object {
+        /** Same column in the Files, Images and Video tables, also before it moved to MediaColumns. */
+        const val DATE_TAKEN = MediaStore.Images.ImageColumns.DATE_TAKEN
+
         val DOCUMENT_EXTENSIONS = listOf("pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "rtf", "csv", "odt", "ods", "odp", "md", "epub")
         val ARCHIVE_EXTENSIONS = listOf("zip", "7z", "rar", "tar", "gz", "tgz", "bz2", "xz")
     }

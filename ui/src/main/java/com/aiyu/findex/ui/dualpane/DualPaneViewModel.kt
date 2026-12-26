@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.toRoute
+import com.aiyu.findex.core.model.SortBy
 import com.aiyu.findex.core.compare.CompareStatus
 import com.aiyu.findex.core.compare.FolderCompare
 import com.aiyu.findex.core.model.ActiveOperation
@@ -122,7 +123,7 @@ class DualPaneViewModel @Inject constructor(
         loadJobs[index] = viewModelScope.launch {
             updatePane(index) { it.copy(loading = true) }
             val items = try {
-                storageRepository.getFilesInDirectory(path, settings.showHidden).sortedBy(settings.sort)
+                storageRepository.getFilesInDirectory(path, settings.showHidden, settings.sort.by == SortBy.ADDED).sortedBy(settings.sort)
             } catch (e: NetworkException) {
                 _messages.send(e.error.messageRes())
                 emptyList()

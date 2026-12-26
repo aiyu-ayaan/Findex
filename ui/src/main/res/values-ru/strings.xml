@@ -48,6 +48,7 @@
     <string name="onboarding_point_access">Просмотр всех папок, SD-карты и USB-накопителя</string>
     <string name="onboarding_point_fast">Копирование, перемещение и архивация в фоне</string>
     <string name="onboarding_point_private">Всё остаётся на вашем устройстве</string>
+    <string name="onboarding_point_files">Ваши файлы остаются на вашем устройстве</string>
     <string name="onboarding_permissions">Разрешения</string>
     <string name="onboarding_storage_title">Доступ ко всем файлам</string>
     <string name="onboarding_storage_body">Необходим для просмотра и управления файлами</string>
@@ -170,7 +171,7 @@
     <string name="error_rename">Не удалось переименовать — возможно, такое имя уже существует</string>
     <string name="error_new_folder">Не удалось создать папку — возможно, такое имя уже существует</string>
     <string name="error_new_file">Не удалось создать файл — возможно, такое имя уже существует</string>
-    <string name="sort_title">Сортировка и вид</string>
+    <string name="sort_title">Сортировка и фильтр</string>
     <string name="sort_name">Имя</string>
     <string name="sort_date">Дата изменения</string>
     <string name="sort_size">Размер</string>
@@ -950,4 +951,85 @@
         <item quantity="many">%d конфликтов</item>
         <item quantity="other">%d конфликта</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">Недавние папки</string>
+    <string name="viewer_text_preview">Режим чтения</string>
+    <string name="viewer_text_edit">Изменить текст</string>
+    <string name="viewer_doc_slide">Слайд %1$d</string>
+    <string name="viewer_doc_note">Режим чтения без разметки страницы. Чтобы увидеть оригинал, откройте в другом приложении.</string>
+    <string name="viewer_doc_empty">В этом файле нет текста</string>
+    <string name="viewer_doc_error">Не удалось открыть документ</string>
+    <string name="filter_title">Фильтр</string>
+    <string name="filter_clear">Сбросить</string>
+    <string name="filter_extension">Расширение</string>
+    <string name="filter_active">Фильтр включён: показано %1$d из %2$d</string>
+    <string name="tool_review_files">Просмотреть файлы</string>
+    <string name="filter_active_selected">Выбрано %1$d из %2$d</string>
+    <string name="media_all">Все</string>
+    <string name="media_received">Полученные</string>
+    <string name="media_sent">Отправленные</string>
+    <string name="video_seek">Позиция в видео</string>
+    <string name="video_speed">Скорость воспроизведения</string>
+    <string name="video_back_10">Назад на 10 секунд</string>
+    <string name="video_forward_10">Вперёд на 10 секунд</string>
+    <string name="video_background">Воспроизводить звук в фоне</string>
+    <string name="playlists_title">Плейлисты</string>
+    <string name="playlists_empty">Плейлистов пока нет</string>
+    <string name="playlist_new">Новый плейлист</string>
+    <string name="playlist_create">Создать</string>
+    <string name="playlist_add_to">Добавить в плейлист</string>
+    <string name="playlist_empty">Этот плейлист пуст. Добавьте аудиофайлы из плеера или из меню файла.</string>
+    <string name="playlist_missing">Файл не найден</string>
+    <string name="playlist_remove">Убрать %1$s из плейлиста</string>
+    <string name="playlist_delete_title">Удалить «%1$s»?</string>
+    <string name="playlist_delete_body">Аудиофайлы останутся на устройстве.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">Последний %d день</item>
+        <item quantity="few">Последние %d дня</item>
+        <item quantity="many">Последние %d дней</item>
+        <item quantity="other">Последние %d дня</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Дата съёмки или добавления</string>
+    <string name="analyzer_apps">Приложения</string>
+    <string name="analyzer_apps_access">Чтобы увидеть, сколько места занимает каждое приложение, разрешите Findex доступ к данным об использовании.</string>
+    <string name="analyzer_apps_allow">Разрешить доступ</string>
+    <string name="analyzer_other_files">Другие файлы</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Аналитика и отзывы</string>
+    <string name="settings_analytics">Статистика использования</string>
+    <string name="settings_analytics_desc">Отправлять сведения об используемых экранах и функциях с приблизительным городом. Имена и содержимое файлов никогда не отправляются.</string>
+    <string name="settings_feedback">Отправить отзыв</string>
+    <string name="settings_feedback_desc">Оцените приложение, поделитесь идеей или сообщите о проблеме</string>
+    <string name="rate_title">Как вам Findex?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">Что бы вы хотели увидеть?</string>
+    <string name="dwell_ask_other">Что вы хотите нам сказать?</string>
+    <string name="dwell_ask_problem">Что пошло не так?</string>
+    <string name="dwell_ask_rating">Почему? (необязательно)</string>
+    <string name="dwell_close">Закрыть</string>
+    <string name="dwell_failed">Сейчас отправить отзыв нельзя. Ваш текст сохранён.</string>
+    <string name="dwell_idea">Идея</string>
+    <string name="dwell_kinds">О чём это?</string>
+    <string name="dwell_letters_left">Осталось символов: %1$d</string>
+    <string name="dwell_need_message">Сначала напишите несколько слов.</string>
+    <string name="dwell_need_score">Выберите число от 1 до 5.</string>
+    <string name="dwell_on_its_way">Ваш отзыв отправляется. Без подключения он уйдёт позже.</string>
+    <string name="dwell_other">Другое</string>
+    <string name="dwell_personal">Не указывайте имена, адреса эл. почты и пароли.</string>
+    <string name="dwell_problem">Проблема</string>
+    <string name="dwell_rating">Оценка</string>
+    <string name="dwell_score">Как вам приложение?</string>
+    <string name="dwell_score_high">Очень нравится</string>
+    <string name="dwell_score_low">Совсем нет</string>
+    <string name="dwell_score_of">%1$d из 5</string>
+    <string name="dwell_score_optional">Как вам приложение? (необязательно)</string>
+    <string name="dwell_send">Отправить</string>
+    <string name="dwell_thanks">Спасибо</string>
+    <string name="dwell_title">Отправить отзыв</string>
+    <string name="dwell_too_long">Слишком длинно. Нужно удалить символов: %1$d</string>
 </resources>

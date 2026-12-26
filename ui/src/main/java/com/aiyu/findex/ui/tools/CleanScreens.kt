@@ -1,5 +1,17 @@
 package com.aiyu.findex.ui.tools
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TriStateCheckbox
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.state.ToggleableState
+import com.aiyu.findex.core.model.StorageItem
+import com.aiyu.findex.ui.util.formatDate
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -85,7 +97,7 @@ import com.aiyu.findex.ui.util.formatSize
 data class GroupPresentation(val titleRes: Int, val descRes: Int?, val icon: ImageVector, val shape: RoundedPolygon)
 
 @Composable
-fun CleanerScreen(onBack: () -> Unit, viewModel: CleanerViewModel = hiltViewModel()) {
+fun CleanerScreen(onBack: () -> Unit, onOpenFile: (Any) -> Unit, viewModel: CleanerViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     CleanScaffold(
         title = stringResource(R.string.cleaner_title),
@@ -104,12 +116,13 @@ fun CleanerScreen(onBack: () -> Unit, viewModel: CleanerViewModel = hiltViewMode
         onToggle = viewModel::toggle,
         onClean = viewModel::clean,
         onRescan = viewModel::rescan,
-        onBack = onBack
+        onBack = onBack,
+        onOpenFile = onOpenFile
     )
 }
 
 @Composable
-fun WhatsAppScreen(onBack: () -> Unit, viewModel: WhatsAppViewModel = hiltViewModel()) {
+fun WhatsAppScreen(onBack: () -> Unit, onOpenFile: (Any) -> Unit, viewModel: WhatsAppViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     CleanScaffold(
         title = stringResource(R.string.whatsapp_cleaner_title),
@@ -131,18 +144,19 @@ fun WhatsAppScreen(onBack: () -> Unit, viewModel: WhatsAppViewModel = hiltViewMo
         onToggle = viewModel::toggle,
         onClean = viewModel::clean,
         onRescan = viewModel::rescan,
-        onBack = onBack
+        onBack = onBack,
+        onOpenFile = onOpenFile
     )
 }
 
 @Composable
-fun TelegramScreen(onBack: () -> Unit, viewModel: TelegramViewModel = hiltViewModel()) = AppMediaScreen(onBack, viewModel)
+fun TelegramScreen(onBack: () -> Unit, onOpenFile: (Any) -> Unit, viewModel: TelegramViewModel = hiltViewModel()) = AppMediaScreen(onBack, onOpenFile, viewModel)
 
 @Composable
-fun InstagramScreen(onBack: () -> Unit, viewModel: InstagramViewModel = hiltViewModel()) = AppMediaScreen(onBack, viewModel)
+fun InstagramScreen(onBack: () -> Unit, onOpenFile: (Any) -> Unit, viewModel: InstagramViewModel = hiltViewModel()) = AppMediaScreen(onBack, onOpenFile, viewModel)
 
 @Composable
-private fun AppMediaScreen(onBack: () -> Unit, viewModel: AppMediaViewModel) {
+private fun AppMediaScreen(onBack: () -> Unit, onOpenFile: (Any) -> Unit, viewModel: AppMediaViewModel) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val telegram = viewModel.app == MediaApp.TELEGRAM
     CleanScaffold(
@@ -152,6 +166,7 @@ private fun AppMediaScreen(onBack: () -> Unit, viewModel: AppMediaViewModel) {
         state = state,
         present = { type ->
             when (type) {
+                AppMediaType.GIFS -> GroupPresentation(R.string.wa_gifs, null, Icons.Rounded.Gif, MaterialShapes.SoftBurst)
                 AppMediaType.IMAGES -> GroupPresentation(R.string.wa_images, null, Icons.Rounded.Image, MaterialShapes.Cookie9Sided)
                 AppMediaType.VIDEOS -> GroupPresentation(R.string.wa_videos, null, Icons.Rounded.Movie, MaterialShapes.Cookie7Sided)
                 AppMediaType.AUDIO -> GroupPresentation(R.string.wa_audio, null, Icons.Rounded.MusicNote, MaterialShapes.Sunny)
@@ -161,12 +176,13 @@ private fun AppMediaScreen(onBack: () -> Unit, viewModel: AppMediaViewModel) {
         onToggle = viewModel::toggle,
         onClean = viewModel::clean,
         onRescan = viewModel::rescan,
-        onBack = onBack
+        onBack = onBack,
+        onOpenFile = onOpenFile
     )
 }
 
 @Composable
-fun AppCleanerScreen(onBack: () -> Unit, viewModel: AppCleanerViewModel = hiltViewModel()) {
+fun AppCleanerScreen(onBack: () -> Unit, onOpenFile: (Any) -> Unit, viewModel: AppCleanerViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     CleanScaffold(
         title = stringResource(R.string.app_cleaner_title),
@@ -182,22 +198,32 @@ fun AppCleanerScreen(onBack: () -> Unit, viewModel: AppCleanerViewModel = hiltVi
         onToggle = viewModel::toggle,
         onClean = viewModel::clean,
         onRescan = viewModel::rescan,
-        onBack = onBack
+        onBack = onBack,
+        onOpenFile = onOpenFile
     )
 }
 
 @Composable
-private fun <T> CleanScaffold(
+private fun <T : Any> CleanScaffold(
     title: String,
     hint: String,
     emptyText: String,
     state: CleanUiState<T>,
     present: (T) -> GroupPresentation,
-    onToggle: (T) -> Unit,
+    onToggle: (Collection<String>) -> Unit,
     onClean: () -> Unit,
     onRescan: () -> Unit,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenFile: (Any) -> Unit
 ) {
+    // The group whose files are listed. The types are enums, so the name survives a trip to a viewer and back.
+    var openedType by rememberSaveable { mutableStateOf<String?>(null) }
+    val opened = state.groups.firstOrNull { it.type.toString() == openedType }
+    if (opened != null) {
+        BackHandler { openedType = null }
+        GroupFilesScreen(stringResource(present(opened.type).titleRes), opened.files, state.selected, onToggle, onOpenFile, onBack = { openedType = null })
+        return
+    }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var confirm by remember { mutableStateOf(false) }
     val selectedSize = formatSize(state.selectedBytes)
@@ -221,7 +247,8 @@ private fun <T> CleanScaffold(
             AnimatedVisibility(visible = !state.isScanning && state.selected.isNotEmpty()) {
                 ExtendedFloatingActionButton(
                     onClick = { confirm = true },
-                    icon = { Icon(Icons.Rounded.CleaningServices, null) },
+                    // The FAB hides its text from accessibility.
+                    icon = { Icon(Icons.Rounded.CleaningServices, stringResource(R.string.tool_clean_button, selectedSize)) },
                     text = { Text(stringResource(R.string.tool_clean_button, selectedSize)) }
                 )
             }
@@ -292,9 +319,10 @@ private fun <T> CleanScaffold(
                 GroupRow(
                     group = group,
                     presentation = present(group.type),
-                    checked = group.type in state.selected,
+                    check = state.checkOf(group),
                     shape = groupedShape(index, state.groups.size),
-                    onToggle = { onToggle(group.type) }
+                    onToggle = { onToggle(group.files.map { it.path }) },
+                    onOpen = { openedType = group.type.toString() }
                 )
             }
         }
@@ -316,10 +344,12 @@ private fun <T> CleanScaffold(
 private fun <T> GroupRow(
     group: ScanGroup<T>,
     presentation: GroupPresentation,
-    checked: Boolean,
+    check: ToggleableState,
     shape: androidx.compose.ui.graphics.Shape,
-    onToggle: () -> Unit
+    onToggle: () -> Unit,
+    onOpen: () -> Unit
 ) {
+    val checked = check != ToggleableState.Off
     val container by animateColorAsState(
         if (checked) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow,
         MaterialTheme.motionScheme.defaultEffectsSpec(),
@@ -330,7 +360,7 @@ private fun <T> GroupRow(
         color = container,
         modifier = Modifier
             .fillMaxWidth()
-            .toggleable(value = checked, role = Role.Checkbox, onValueChange = { onToggle() })
+            .clickable(onClickLabel = stringResource(R.string.tool_review_files), onClick = onOpen)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = Dimens.lg, end = Dimens.sm, top = Dimens.md, bottom = Dimens.md)) {
             MorphingShapeIcon(
@@ -353,8 +383,67 @@ private fun <T> GroupRow(
                     color = MaterialTheme.colorScheme.primary
                 )
             }
-            Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(Dimens.md))
+            val title = stringResource(presentation.titleRes)
+            TriStateCheckbox(check, onClick = onToggle, modifier = Modifier.semantics { contentDescription = title })
         }
     }
 }
 
+/** The files of one group: look at them, keep some, then go back and clean. */
+@Composable
+private fun GroupFilesScreen(
+    title: String,
+    files: List<StorageItem>,
+    selected: Set<String>,
+    onToggle: (Collection<String>) -> Unit,
+    onOpenFile: (Any) -> Unit,
+    onBack: () -> Unit
+) {
+    val preview = rememberFilePreview(onOpenFile)
+    val hasSent = remember(files) { files.any { isSentMedia(it.path) } }
+    /** Null shows both. */
+    var sent by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    val shown = remember(files, sent) { if (sent == null) files else files.filter { isSentMedia(it.path) == sent } }
+    val marked = shown.count { it.path in selected }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(title) },
+                subtitle = { Text(stringResource(R.string.filter_active_selected, marked, shown.size)) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
+                actions = {
+                    IconButton(onClick = { onToggle(shown.map { it.path }) }, enabled = shown.isNotEmpty()) {
+                        Icon(Icons.Rounded.SelectAll, stringResource(R.string.action_select_all))
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        LazyColumn(
+            contentPadding = PaddingValues(
+                start = readableGutter(), end = readableGutter(),
+                top = padding.calculateTopPadding() + Dimens.sm, bottom = padding.calculateBottomPadding() + Dimens.xxl
+            ),
+            verticalArrangement = Arrangement.spacedBy(Dimens.xxs)
+        ) {
+            if (hasSent) item(key = "sent") {
+                Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.padding(bottom = Dimens.sm)) {
+                    listOf(null to R.string.media_all, false to R.string.media_received, true to R.string.media_sent).forEach { (value, label) ->
+                        FilterChip(sent == value, { sent = value }, { Text(stringResource(label)) })
+                    }
+                }
+            }
+            itemsIndexed(shown, key = { _, f -> f.path }) { index, file ->
+                PickFileRow(
+                    item = file,
+                    checked = file.path in selected,
+                    supporting = formatSize(file.size) + " · " + formatDate(file.lastModified),
+                    onToggle = { onToggle(listOf(file.path)) },
+                    onPreview = { preview.open(file) },
+                    shape = groupedShape(index, shown.size)
+                )
+            }
+        }
+    }
+    preview.Viewer(shown)
+}

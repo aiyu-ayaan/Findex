@@ -50,6 +50,7 @@
     <string name="onboarding_point_access">تصفح كل مجلد وبطاقة SD ومحرك USB</string>
     <string name="onboarding_point_fast">نسخ ونقل وضغط الملفات في الخلفية</string>
     <string name="onboarding_point_private">كل شيء يبقى على جهازك</string>
+    <string name="onboarding_point_files">ملفاتك تبقى على جهازك</string>
     <string name="onboarding_permissions">الأذونات</string>
     <string name="onboarding_storage_title">الوصول إلى جميع الملفات</string>
     <string name="onboarding_storage_body">مطلوب لتصفح ملفاتك وإدارتها</string>
@@ -174,7 +175,7 @@
     <string name="error_rename">تعذرت إعادة التسمية — قد يكون الاسم موجودًا بالفعل</string>
     <string name="error_new_folder">تعذر إنشاء المجلد — قد يكون الاسم موجودًا بالفعل</string>
     <string name="error_new_file">تعذر إنشاء الملف — قد يكون الاسم موجودًا بالفعل</string>
-    <string name="sort_title">الفرز والعرض</string>
+    <string name="sort_title">الفرز والتصفية</string>
     <string name="sort_name">الاسم</string>
     <string name="sort_date">تاريخ التعديل</string>
     <string name="sort_size">الحجم</string>
@@ -994,4 +995,87 @@
         <item quantity="many">%d تعارضًا</item>
         <item quantity="other">%d تعارض</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">المجلدات الأخيرة</string>
+    <string name="viewer_text_preview">وضع القراءة</string>
+    <string name="viewer_text_edit">تعديل النص</string>
+    <string name="viewer_doc_slide">الشريحة %1$d</string>
+    <string name="viewer_doc_note">وضع القراءة بدون تخطيط الصفحة. افتح الملف في تطبيق آخر لعرض الأصل.</string>
+    <string name="viewer_doc_empty">لا يوجد نص في هذا الملف</string>
+    <string name="viewer_doc_error">تعذّر فتح هذا المستند</string>
+    <string name="filter_title">تصفية</string>
+    <string name="filter_clear">مسح</string>
+    <string name="filter_extension">الامتداد</string>
+    <string name="filter_active">التصفية مفعّلة: يظهر %1$d من %2$d</string>
+    <string name="tool_review_files">مراجعة الملفات</string>
+    <string name="filter_active_selected">تم تحديد %1$d من %2$d</string>
+    <string name="media_all">الكل</string>
+    <string name="media_received">المستلمة</string>
+    <string name="media_sent">المرسلة</string>
+    <string name="video_seek">الموضع في الفيديو</string>
+    <string name="video_speed">سرعة التشغيل</string>
+    <string name="video_back_10">الرجوع 10 ثوانٍ</string>
+    <string name="video_forward_10">التقديم 10 ثوانٍ</string>
+    <string name="video_background">مواصلة تشغيل الصوت في الخلفية</string>
+    <string name="playlists_title">قوائم التشغيل</string>
+    <string name="playlists_empty">لا توجد قوائم تشغيل بعد</string>
+    <string name="playlist_new">قائمة تشغيل جديدة</string>
+    <string name="playlist_create">إنشاء</string>
+    <string name="playlist_add_to">إضافة إلى قائمة التشغيل</string>
+    <string name="playlist_empty">قائمة التشغيل هذه فارغة. أضف ملفات صوتية من المشغّل أو من قائمة الملف.</string>
+    <string name="playlist_missing">لم يتم العثور على الملف</string>
+    <string name="playlist_remove">إزالة %1$s من قائمة التشغيل</string>
+    <string name="playlist_delete_title">هل تريد حذف \"%1$s\"؟</string>
+    <string name="playlist_delete_body">تبقى الملفات الصوتية على جهازك.</string>
+    <plurals name="filter_last_days">
+        <item quantity="zero">آخر %d يوم</item>
+        <item quantity="one">آخر يوم</item>
+        <item quantity="two">آخر يومين</item>
+        <item quantity="few">آخر %d أيام</item>
+        <item quantity="many">آخر %d يومًا</item>
+        <item quantity="other">آخر %d يوم</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">تاريخ الالتقاط أو الإضافة</string>
+    <string name="analyzer_apps">التطبيقات</string>
+    <string name="analyzer_apps_access">لمعرفة المساحة التي يشغلها كل تطبيق، اسمح لـ Findex بالوصول إلى بيانات الاستخدام.</string>
+    <string name="analyzer_apps_allow">السماح بالوصول</string>
+    <string name="analyzer_other_files">ملفات أخرى</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">التحليلات والملاحظات</string>
+    <string name="settings_analytics">إحصائيات الاستخدام</string>
+    <string name="settings_analytics_desc">إرسال الشاشات والميزات المستخدمة مع المدينة التقريبية، دون أسماء الملفات أو محتواها إطلاقًا.</string>
+    <string name="settings_feedback">إرسال ملاحظات</string>
+    <string name="settings_feedback_desc">قيّم التطبيق أو شارك فكرة أو أبلغ عن مشكلة</string>
+    <string name="rate_title">ما رأيك في Findex؟</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">ماذا تودّ أن ترى؟</string>
+    <string name="dwell_ask_other">ماذا تريد أن تخبرنا؟</string>
+    <string name="dwell_ask_problem">ما الذي حدث خطأ؟</string>
+    <string name="dwell_ask_rating">لماذا؟ (اختياري)</string>
+    <string name="dwell_close">إغلاق</string>
+    <string name="dwell_failed">يتعذّر إرسال الملاحظات الآن. نصّك ما زال هنا.</string>
+    <string name="dwell_idea">فكرة</string>
+    <string name="dwell_kinds">ما موضوعها؟</string>
+    <string name="dwell_letters_left">الأحرف المتبقية: %1$d</string>
+    <string name="dwell_need_message">اكتب بضع كلمات أولاً.</string>
+    <string name="dwell_need_score">اختر رقماً من 1 إلى 5.</string>
+    <string name="dwell_on_its_way">ملاحظاتك في طريقها. إذا لم يكن هناك اتصال فستُرسل لاحقاً.</string>
+    <string name="dwell_other">شيء آخر</string>
+    <string name="dwell_personal">لا تذكر أسماء أو عناوين بريد إلكتروني أو كلمات مرور.</string>
+    <string name="dwell_problem">مشكلة</string>
+    <string name="dwell_rating">تقييم</string>
+    <string name="dwell_score">ما رأيك في التطبيق؟</string>
+    <string name="dwell_score_high">يعجبني جداً</string>
+    <string name="dwell_score_low">لا يعجبني أبداً</string>
+    <string name="dwell_score_of">%1$d من 5</string>
+    <string name="dwell_score_optional">ما رأيك في التطبيق؟ (اختياري)</string>
+    <string name="dwell_send">إرسال</string>
+    <string name="dwell_thanks">شكراً لك</string>
+    <string name="dwell_title">إرسال ملاحظات</string>
+    <string name="dwell_too_long">النص طويل جداً. عدد الأحرف المطلوب حذفها: %1$d</string>
 </resources>

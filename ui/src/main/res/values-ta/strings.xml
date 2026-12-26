@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">ஒவ்வொரு கோப்புறை, SD கார்டு மற்றும் USB இயக்ககத்தையும் உலாவுங்கள்</string>
     <string name="onboarding_point_fast">பின்னணியில் நகலெடுக்கவும், நகர்த்தவும் மற்றும் சுருக்கவும்</string>
     <string name="onboarding_point_private">எல்லாம் உங்கள் சாதனத்திலேயே இருக்கும்</string>
+    <string name="onboarding_point_files">உங்கள் கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்</string>
     <string name="onboarding_permissions">அனுமதிகள்</string>
     <string name="onboarding_storage_title">அனைத்து கோப்புகள் அணுகல்</string>
     <string name="onboarding_storage_body">உங்கள் கோப்புகளை உலாவவும் நிர்வகிக்கவும் தேவை</string>
@@ -166,7 +167,7 @@
     <string name="error_rename">மறுபெயரிட முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
     <string name="error_new_folder">கோப்புறையை உருவாக்க முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
     <string name="error_new_file">கோப்பை உருவாக்க முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
-    <string name="sort_title">வரிசைப்படுத்து &amp; காட்சி</string>
+    <string name="sort_title">வரிசைப்படுத்து &amp; வடிகட்டு</string>
     <string name="sort_name">பெயர்</string>
     <string name="sort_date">மாற்றப்பட்ட தேதி</string>
     <string name="sort_size">அளவு</string>
@@ -907,4 +908,83 @@
         <item quantity="one">%d முரண்பாடு</item>
         <item quantity="other">%d முரண்பாடுகள்</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">சமீபத்திய கோப்புறைகள்</string>
+    <string name="viewer_text_preview">வாசிப்புக் காட்சி</string>
+    <string name="viewer_text_edit">உரையைத் திருத்து</string>
+    <string name="viewer_doc_slide">ஸ்லைடு %1$d</string>
+    <string name="viewer_doc_note">பக்க தளவமைப்பு இல்லாத வாசிப்புக் காட்சி. அசலைப் பார்க்க வேறு ஆப்ஸில் திறக்கவும்.</string>
+    <string name="viewer_doc_empty">இந்தக் கோப்பில் உரை இல்லை</string>
+    <string name="viewer_doc_error">இந்த ஆவணத்தைத் திறக்க முடியவில்லை</string>
+    <string name="filter_title">வடிகட்டி</string>
+    <string name="filter_clear">அழி</string>
+    <string name="filter_extension">நீட்டிப்பு</string>
+    <string name="filter_active">வடிகட்டி இயக்கத்தில்: %2$d இல் %1$d காட்டப்படுகிறது</string>
+    <string name="tool_review_files">கோப்புகளைப் பார்வையிடு</string>
+    <string name="filter_active_selected">%2$d இல் %1$d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="media_all">அனைத்தும்</string>
+    <string name="media_received">பெற்றவை</string>
+    <string name="media_sent">அனுப்பியவை</string>
+    <string name="video_seek">வீடியோவில் உள்ள இடம்</string>
+    <string name="video_speed">இயக்க வேகம்</string>
+    <string name="video_back_10">10 வினாடிகள் பின்</string>
+    <string name="video_forward_10">10 வினாடிகள் முன்</string>
+    <string name="video_background">பின்னணியில் ஒலியைத் தொடர்ந்து இயக்கு</string>
+    <string name="playlists_title">பிளேலிஸ்ட்கள்</string>
+    <string name="playlists_empty">இன்னும் பிளேலிஸ்ட்கள் இல்லை</string>
+    <string name="playlist_new">புதிய பிளேலிஸ்ட்</string>
+    <string name="playlist_create">உருவாக்கு</string>
+    <string name="playlist_add_to">பிளேலிஸ்ட்டில் சேர்</string>
+    <string name="playlist_empty">இந்தப் பிளேலிஸ்ட் காலியாக உள்ளது. பிளேயர் அல்லது கோப்பின் மெனுவிலிருந்து ஆடியோ கோப்புகளைச் சேர்க்கவும்.</string>
+    <string name="playlist_missing">கோப்பு கிடைக்கவில்லை</string>
+    <string name="playlist_remove">பிளேலிஸ்ட்டிலிருந்து %1$s ஐ அகற்று</string>
+    <string name="playlist_delete_title">“%1$s” ஐ நீக்கவா?</string>
+    <string name="playlist_delete_body">ஆடியோ கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்.</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">கடந்த ஒரு நாள்</item>
+        <item quantity="other">கடந்த %d நாட்கள்</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">எடுத்த அல்லது சேர்த்த தேதி</string>
+    <string name="analyzer_apps">ஆப்ஸ்</string>
+    <string name="analyzer_apps_access">ஒவ்வொரு ஆப்ஸும் எவ்வளவு இடம் எடுக்கிறது என்பதைப் பார்க்க Findex-க்குப் பயன்பாட்டு அணுகலை அனுமதிக்கவும்.</string>
+    <string name="analyzer_apps_allow">அணுகலை அனுமதி</string>
+    <string name="analyzer_other_files">பிற கோப்புகள்</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">பகுப்பாய்வு மற்றும் கருத்து</string>
+    <string name="settings_analytics">பயன்பாட்டு புள்ளிவிவரங்கள்</string>
+    <string name="settings_analytics_desc">எந்தத் திரைகளும் அம்சங்களும் பயன்படுத்தப்படுகின்றன என்பதைத் தோராயமான நகரத்துடன் அனுப்பவும். கோப்புப் பெயர்கள் அல்லது உள்ளடக்கங்கள் ஒருபோதும் அனுப்பப்படாது.</string>
+    <string name="settings_feedback">கருத்து அனுப்பு</string>
+    <string name="settings_feedback_desc">ஆப்ஸை மதிப்பிடவும், யோசனையைப் பகிரவும் அல்லது சிக்கலைப் புகாரளிக்கவும்</string>
+    <string name="rate_title">Findex உங்களுக்கு எப்படி உள்ளது?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">நீங்கள் எதைப் பார்க்க விரும்புகிறீர்கள்?</string>
+    <string name="dwell_ask_other">எங்களிடம் என்ன சொல்ல விரும்புகிறீர்கள்?</string>
+    <string name="dwell_ask_problem">என்ன தவறு நடந்தது?</string>
+    <string name="dwell_ask_rating">ஏன்? (விருப்பம்)</string>
+    <string name="dwell_close">மூடு</string>
+    <string name="dwell_failed">இப்போது கருத்தை அனுப்ப முடியவில்லை. நீங்கள் எழுதியது இங்கேயே உள்ளது.</string>
+    <string name="dwell_idea">யோசனை</string>
+    <string name="dwell_kinds">இது எதைப் பற்றியது?</string>
+    <string name="dwell_letters_left">மீதமுள்ள எழுத்துகள்: %1$d</string>
+    <string name="dwell_need_message">முதலில் சில சொற்களை எழுதுங்கள்.</string>
+    <string name="dwell_need_score">1 முதல் 5 வரை ஒரு எண்ணைத் தேர்ந்தெடுங்கள்.</string>
+    <string name="dwell_on_its_way">உங்கள் கருத்து அனுப்பப்படுகிறது. இணைப்பு இல்லையென்றால் பின்னர் அனுப்பப்படும்.</string>
+    <string name="dwell_other">வேறு ஏதாவது</string>
+    <string name="dwell_personal">பெயர்கள், மின்னஞ்சல் முகவரிகள், கடவுச்சொற்களை எழுத வேண்டாம்.</string>
+    <string name="dwell_problem">சிக்கல்</string>
+    <string name="dwell_rating">மதிப்பீடு</string>
+    <string name="dwell_score">ஆப்ஸ் உங்களுக்கு எப்படிப் பிடித்துள்ளது?</string>
+    <string name="dwell_score_high">மிகவும்</string>
+    <string name="dwell_score_low">சிறிதும் இல்லை</string>
+    <string name="dwell_score_of">5-இல் %1$d</string>
+    <string name="dwell_score_optional">ஆப்ஸ் உங்களுக்கு எப்படிப் பிடித்துள்ளது? (விருப்பம்)</string>
+    <string name="dwell_send">அனுப்பு</string>
+    <string name="dwell_thanks">நன்றி</string>
+    <string name="dwell_title">கருத்தை அனுப்பு</string>
+    <string name="dwell_too_long">மிக நீளமாக உள்ளது. நீக்க வேண்டிய எழுத்துகள்: %1$d</string>
 </resources>

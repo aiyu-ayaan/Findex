@@ -2,6 +2,7 @@ package com.aiyu.findex.core.operation
 
 import android.content.Context
 import android.content.Intent
+import com.aiyu.findex.core.analytics.Track
 import androidx.core.content.ContextCompat
 import com.aiyu.findex.core.model.ActiveOperation
 import com.aiyu.findex.core.model.FileOperation
@@ -36,6 +37,7 @@ class OperationManager @Inject constructor(
 
     fun enqueue(operation: FileOperation) {
         synchronized(queue) { queue.addLast(operation) }
+        Track.operation(operation)
         ContextCompat.startForegroundService(
             context,
             Intent(context, FileOperationForegroundService::class.java).setAction(FileOperationForegroundService.ACTION_START)

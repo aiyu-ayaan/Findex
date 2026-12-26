@@ -1,5 +1,12 @@
 package com.aiyu.findex.ui.settings
 
+import androidx.compose.material.icons.rounded.BarChart
+import androidx.compose.material.icons.rounded.Feedback
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import io.github.aiyuayaan.dwell.FeedbackKind
+import io.github.aiyuayaan.dwell.feedback.DwellFeedbackDialog
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -85,6 +92,8 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
     fun setGrid(on: Boolean) = viewModelScope.launch { repo.setGridView(on) }
     fun setBuiltInViewers(on: Boolean) = viewModelScope.launch { repo.setBuiltInViewers(on) }
     fun setCleanupReminder(on: Boolean) = viewModelScope.launch { repo.setCleanupReminder(on) }
+    fun rated() = viewModelScope.launch { repo.setRated() }
+    fun setAnalytics(on: Boolean) = viewModelScope.launch { repo.setAnalytics(on) }
 }
 
 @Composable
@@ -100,6 +109,14 @@ fun SettingsScreen(
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val appearanceCount = if (dynamicSupported) 4 else 3
     val currentLanguage = AppLocale.current(LocalContext.current)
+    var feedback by rememberSaveable { mutableStateOf(false) }
+    if (feedback) {
+        DwellFeedbackDialog(
+            onDismiss = { feedback = false },
+            // A rating given here ends the asking.
+            onSent = { draft -> if (draft.kind == FeedbackKind.RATING) viewModel.rated() },
+        )
+    }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -187,6 +204,16 @@ fun SettingsScreen(
                     supportingContent = { Text(stringResource(R.string.settings_updates_subtitle)) },
                     leadingContent = { Icon(Icons.Rounded.SystemUpdate, null) },
                     modifier = Modifier.clip(groupedShape(0, 1)).clickable(onClick = onOpenUpdates)
+                )
+            }
+            item { SectionHeader(stringResource(R.string.settings_analytics_section)) }
+            item { SwitchRow(Icons.Rounded.BarChart, R.string.settings_analytics, R.string.settings_analytics_desc, settings.analytics, viewModel::setAnalytics, groupedShape(0, 2)) }
+            item {
+                SettingItem(
+                    headlineContent = { Text(stringResource(R.string.settings_feedback)) },
+                    supportingContent = { Text(stringResource(R.string.settings_feedback_desc)) },
+                    leadingContent = { Icon(Icons.Rounded.Feedback, null) },
+                    modifier = Modifier.clip(groupedShape(1, 2)).clickable { feedback = true }
                 )
             }
             item { SectionHeader(stringResource(R.string.settings_about)) }

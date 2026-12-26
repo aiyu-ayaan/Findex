@@ -45,6 +45,7 @@
     <string name="onboarding_point_access">เรียกดูทุกโฟลเดอร์ การ์ด SD และไดรฟ์ USB</string>
     <string name="onboarding_point_fast">คัดลอก ย้าย และบีบอัดในพื้นหลัง</string>
     <string name="onboarding_point_private">ทุกอย่างอยู่บนอุปกรณ์ของคุณ</string>
+    <string name="onboarding_point_files">ไฟล์ของคุณจะอยู่บนอุปกรณ์ของคุณ</string>
     <string name="onboarding_permissions">สิทธิ์การเข้าถึง</string>
     <string name="onboarding_storage_title">สิทธิ์เข้าถึงไฟล์ทั้งหมด</string>
     <string name="onboarding_storage_body">จำเป็นสำหรับการเรียกดูและจัดการไฟล์ของคุณ</string>
@@ -165,7 +166,7 @@
     <string name="error_rename">เปลี่ยนชื่อไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
     <string name="error_new_folder">สร้างโฟลเดอร์ไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
     <string name="error_new_file">สร้างไฟล์ไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
-    <string name="sort_title">เรียงลำดับและมุมมอง</string>
+    <string name="sort_title">จัดเรียงและกรอง</string>
     <string name="sort_name">ชื่อ</string>
     <string name="sort_date">วันที่แก้ไข</string>
     <string name="sort_size">ขนาด</string>
@@ -887,4 +888,82 @@
     <plurals name="sync_conflicts">
         <item quantity="other">%d ข้อขัดแย้ง</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">โฟลเดอร์ล่าสุด</string>
+    <string name="viewer_text_preview">มุมมองการอ่าน</string>
+    <string name="viewer_text_edit">แก้ไขข้อความ</string>
+    <string name="viewer_doc_slide">สไลด์ %1$d</string>
+    <string name="viewer_doc_note">มุมมองการอ่านที่ไม่มีการจัดหน้า เปิดในแอปอื่นเพื่อดูต้นฉบับ</string>
+    <string name="viewer_doc_empty">ไฟล์นี้ไม่มีข้อความ</string>
+    <string name="viewer_doc_error">เปิดเอกสารนี้ไม่ได้</string>
+    <string name="filter_title">ตัวกรอง</string>
+    <string name="filter_clear">ล้าง</string>
+    <string name="filter_extension">นามสกุลไฟล์</string>
+    <string name="filter_active">เปิดตัวกรองอยู่: แสดง %1$d จาก %2$d</string>
+    <string name="tool_review_files">ตรวจดูไฟล์</string>
+    <string name="filter_active_selected">เลือก %1$d จาก %2$d</string>
+    <string name="media_all">ทั้งหมด</string>
+    <string name="media_received">ได้รับ</string>
+    <string name="media_sent">ส่งแล้ว</string>
+    <string name="video_seek">ตำแหน่งในวิดีโอ</string>
+    <string name="video_speed">ความเร็วในการเล่น</string>
+    <string name="video_back_10">ย้อนกลับ 10 วินาที</string>
+    <string name="video_forward_10">ข้ามไป 10 วินาที</string>
+    <string name="video_background">เล่นเสียงต่อในเบื้องหลัง</string>
+    <string name="playlists_title">เพลย์ลิสต์</string>
+    <string name="playlists_empty">ยังไม่มีเพลย์ลิสต์</string>
+    <string name="playlist_new">เพลย์ลิสต์ใหม่</string>
+    <string name="playlist_create">สร้าง</string>
+    <string name="playlist_add_to">เพิ่มลงในเพลย์ลิสต์</string>
+    <string name="playlist_empty">เพลย์ลิสต์นี้ว่างอยู่ เพิ่มไฟล์เสียงจากเครื่องเล่นหรือเมนูของไฟล์</string>
+    <string name="playlist_missing">ไม่พบไฟล์</string>
+    <string name="playlist_remove">นำ %1$s ออกจากเพลย์ลิสต์</string>
+    <string name="playlist_delete_title">ลบ “%1$s” ไหม</string>
+    <string name="playlist_delete_body">ไฟล์เสียงจะยังอยู่ในอุปกรณ์ของคุณ</string>
+    <plurals name="filter_last_days">
+        <item quantity="other">%d วันที่ผ่านมา</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">วันที่ถ่ายหรือเพิ่ม</string>
+    <string name="analyzer_apps">แอป</string>
+    <string name="analyzer_apps_access">หากต้องการดูว่าแต่ละแอปใช้พื้นที่เท่าใด ให้อนุญาต Findex เข้าถึงข้อมูลการใช้งาน</string>
+    <string name="analyzer_apps_allow">อนุญาตการเข้าถึง</string>
+    <string name="analyzer_other_files">ไฟล์อื่นๆ</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">การวิเคราะห์และข้อเสนอแนะ</string>
+    <string name="settings_analytics">สถิติการใช้งาน</string>
+    <string name="settings_analytics_desc">ส่งข้อมูลหน้าจอและฟีเจอร์ที่ใช้งาน พร้อมเมืองโดยประมาณ ไม่รวมชื่อไฟล์หรือเนื้อหา</string>
+    <string name="settings_feedback">ส่งข้อเสนอแนะ</string>
+    <string name="settings_feedback_desc">ให้คะแนนแอป แบ่งปันไอเดีย หรือแจ้งปัญหา</string>
+    <string name="rate_title">คุณชอบ Findex แค่ไหน?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">คุณอยากเห็นอะไร</string>
+    <string name="dwell_ask_other">คุณอยากบอกอะไรกับเรา</string>
+    <string name="dwell_ask_problem">เกิดปัญหาอะไรขึ้น</string>
+    <string name="dwell_ask_rating">เพราะอะไร (ไม่บังคับ)</string>
+    <string name="dwell_close">ปิด</string>
+    <string name="dwell_failed">ส่งความคิดเห็นไม่ได้ในตอนนี้ ข้อความของคุณยังอยู่ที่นี่</string>
+    <string name="dwell_idea">ไอเดีย</string>
+    <string name="dwell_kinds">เกี่ยวกับเรื่องอะไร</string>
+    <string name="dwell_letters_left">ตัวอักษรที่เหลือ: %1$d</string>
+    <string name="dwell_need_message">พิมพ์ข้อความก่อน</string>
+    <string name="dwell_need_score">เลือกตัวเลข 1 ถึง 5</string>
+    <string name="dwell_on_its_way">กำลังส่งความคิดเห็นของคุณ หากไม่มีการเชื่อมต่อจะส่งภายหลัง</string>
+    <string name="dwell_other">เรื่องอื่น</string>
+    <string name="dwell_personal">อย่าใส่ชื่อ อีเมล หรือรหัสผ่าน</string>
+    <string name="dwell_problem">ปัญหา</string>
+    <string name="dwell_rating">ให้คะแนน</string>
+    <string name="dwell_score">คุณชอบแอปนี้แค่ไหน</string>
+    <string name="dwell_score_high">ชอบมาก</string>
+    <string name="dwell_score_low">ไม่ชอบเลย</string>
+    <string name="dwell_score_of">%1$d จาก 5</string>
+    <string name="dwell_score_optional">คุณชอบแอปนี้แค่ไหน (ไม่บังคับ)</string>
+    <string name="dwell_send">ส่ง</string>
+    <string name="dwell_thanks">ขอบคุณ</string>
+    <string name="dwell_title">ส่งความคิดเห็น</string>
+    <string name="dwell_too_long">ยาวเกินไป ตัวอักษรที่ต้องลบ: %1$d</string>
 </resources>

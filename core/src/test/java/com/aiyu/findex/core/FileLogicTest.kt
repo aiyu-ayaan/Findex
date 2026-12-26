@@ -37,6 +37,8 @@ class FileLogicTest {
             StorageItem("/c", "c", isDirectory = true),
         )
         assertEquals(listOf("c", "z", "a.txt", "b.txt"), items.sortedBy(SortSpec(SortBy.NAME, true)).map { it.name })
+        val added = listOf(StorageItem("/old", "old", lastModified = 1, added = 9), StorageItem("/plain", "plain", lastModified = 5))
+        assertEquals(listOf("plain", "old"), added.sortedBy(SortSpec(SortBy.ADDED, true)).map { it.name })
         val bySizeDesc = items.sortedBy(SortSpec(SortBy.SIZE, false)).map { it.name }
         assertEquals(setOf("c", "z"), bySizeDesc.take(2).toSet())
         assertEquals(listOf("a.txt", "b.txt"), bySizeDesc.drop(2))

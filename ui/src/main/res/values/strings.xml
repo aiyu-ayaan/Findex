@@ -48,6 +48,7 @@
     <string name="onboarding_point_access">Browse every folder, SD card and USB drive</string>
     <string name="onboarding_point_fast">Copy, move and zip in the background</string>
     <string name="onboarding_point_private">Everything stays on your device</string>
+    <string name="onboarding_point_files">Your files stay on your device</string>
     <string name="onboarding_permissions">Permissions</string>
     <string name="onboarding_storage_title">All files access</string>
     <string name="onboarding_storage_body">Required to browse and manage your files</string>
@@ -85,6 +86,7 @@
     <string name="section_categories">Categories</string>
     <string name="section_bookmarks">Bookmarks</string>
     <string name="section_recents">Recent files</string>
+    <string name="section_recent_folders">Recent folders</string>
     <string name="cd_open_drawer">Open navigation drawer</string>
     <string name="cd_browse_drive">Browse storage</string>
     <plurals name="item_count">
@@ -170,7 +172,7 @@
     <string name="error_rename">Couldn\'t rename — the name may already exist</string>
     <string name="error_new_folder">Couldn\'t create folder — the name may already exist</string>
     <string name="error_new_file">Couldn\'t create file — the name may already exist</string>
-    <string name="sort_title">Sort &amp; view</string>
+    <string name="sort_title">Sort &amp; filter</string>
     <string name="sort_name">Name</string>
     <string name="sort_date">Date modified</string>
     <string name="sort_size">Size</string>
@@ -710,6 +712,12 @@
     <string name="cleaner_hub_files">Find space hogs</string>
     <string name="large_files_desc">Big and old files worth a second look</string>
     <string name="viewer_audio_error">Couldn\'t play this file</string>
+    <string name="viewer_text_preview">Reading view</string>
+    <string name="viewer_text_edit">Edit text</string>
+    <string name="viewer_doc_slide">Slide %1$d</string>
+    <string name="viewer_doc_note">Reading view without page layout. Open in another app to see the original.</string>
+    <string name="viewer_doc_empty">There is no text in this file</string>
+    <string name="viewer_doc_error">Couldn\'t open this document</string>
     <string name="viewer_text_error">Couldn\'t read or save this file</string>
     <!-- END viewers -->
     <!-- BEGIN tags-favorites -->
@@ -911,4 +919,82 @@
         <item quantity="other">%d conflicts</item>
     </plurals>
     <string name="action_back_up">Sync with network</string>
+
+    <!-- Filters -->
+    <string name="filter_title">Filter</string>
+    <string name="filter_clear">Clear</string>
+    <string name="filter_extension">Extension</string>
+    <string name="filter_active">Filter on: %1$d of %2$d shown</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">Last day</item>
+        <item quantity="other">Last %d days</item>
+    </plurals>
+
+    <!-- Reviewing files in the cleaners -->
+    <string name="tool_review_files">Review files</string>
+    <string name="filter_active_selected">%1$d of %2$d selected</string>
+    <string name="media_all">All</string>
+    <string name="media_received">Received</string>
+    <string name="media_sent">Sent</string>
+
+    <!-- Video player -->
+    <string name="video_seek">Position in the video</string>
+    <string name="video_speed">Playback speed</string>
+    <string name="video_back_10">Back 10 seconds</string>
+    <string name="video_forward_10">Forward 10 seconds</string>
+    <string name="video_background">Keep playing the sound in the background</string>
+
+    <!-- Playlists -->
+    <string name="playlists_title">Playlists</string>
+    <string name="playlists_empty">No playlists yet</string>
+    <string name="playlist_new">New playlist</string>
+    <string name="playlist_create">Create</string>
+    <string name="playlist_add_to">Add to playlist</string>
+    <string name="playlist_empty">This playlist is empty. Add audio files from the player or a file\'s menu.</string>
+    <string name="playlist_missing">File not found</string>
+    <string name="playlist_remove">Remove %1$s from the playlist</string>
+    <string name="playlist_delete_title">Delete “%1$s”?</string>
+    <string name="playlist_delete_body">The audio files stay on your device.</string>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">Date taken or added</string>
+    <string name="analyzer_apps">Apps</string>
+    <string name="analyzer_apps_access">To see how much space each app takes, allow usage access for Findex.</string>
+    <string name="analyzer_apps_allow">Allow usage access</string>
+    <string name="analyzer_other_files">Other files</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">Analytics &amp; feedback</string>
+    <string name="settings_analytics">Usage statistics</string>
+    <string name="settings_analytics_desc">Send which screens and features are used, with an approximate city. Never file names or contents.</string>
+    <string name="settings_feedback">Send feedback</string>
+    <string name="settings_feedback_desc">Rate the app, share an idea or report a problem</string>
+    <string name="rate_title">How do you like Findex?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">What would you like to see?</string>
+    <string name="dwell_ask_other">What do you want to tell us?</string>
+    <string name="dwell_ask_problem">What went wrong?</string>
+    <string name="dwell_ask_rating">Why? (optional)</string>
+    <string name="dwell_close">Close</string>
+    <string name="dwell_failed">Feedback cannot be sent right now. Your text is still here.</string>
+    <string name="dwell_idea">Idea</string>
+    <string name="dwell_kinds">What is it about?</string>
+    <string name="dwell_letters_left">Letters left: %1$d</string>
+    <string name="dwell_need_message">Write a few words first.</string>
+    <string name="dwell_need_score">Choose a number from 1 to 5.</string>
+    <string name="dwell_on_its_way">Your feedback is on its way. Without a connection it is sent later.</string>
+    <string name="dwell_other">Something else</string>
+    <string name="dwell_personal">Leave out names, email addresses and passwords.</string>
+    <string name="dwell_problem">Problem</string>
+    <string name="dwell_rating">Rating</string>
+    <string name="dwell_score">How do you like the app?</string>
+    <string name="dwell_score_high">Very much</string>
+    <string name="dwell_score_low">Not at all</string>
+    <string name="dwell_score_of">%1$d of 5</string>
+    <string name="dwell_score_optional">How do you like the app? (optional)</string>
+    <string name="dwell_send">Send</string>
+    <string name="dwell_thanks">Thank you</string>
+    <string name="dwell_title">Send feedback</string>
+    <string name="dwell_too_long">Too long. Letters to remove: %1$d</string>
 </resources>

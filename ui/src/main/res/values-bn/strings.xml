@@ -46,6 +46,7 @@
     <string name="onboarding_point_access">প্রতিটি ফোল্ডার, SD কার্ড এবং USB ড্রাইভ ব্রাউজ করুন</string>
     <string name="onboarding_point_fast">ব্যাকগ্রাউন্ডে কপি, মুভ ও জিপ করুন</string>
     <string name="onboarding_point_private">সবকিছু আপনার ডিভাইসেই থাকে</string>
+    <string name="onboarding_point_files">আপনার ফাইলগুলো আপনার ডিভাইসেই থাকে</string>
     <string name="onboarding_permissions">অনুমতিসমূহ</string>
     <string name="onboarding_storage_title">সব ফাইলে অ্যাক্সেস</string>
     <string name="onboarding_storage_body">আপনার ফাইল ব্রাউজ ও পরিচালনা করার জন্য প্রয়োজন</string>
@@ -166,7 +167,7 @@
     <string name="error_rename">নাম পরিবর্তন করা যায়নি — নামটি ইতিমধ্যেই থাকতে পারে</string>
     <string name="error_new_folder">ফোল্ডার তৈরি করা যায়নি — নামটি ইতিমধ্যেই থাকতে পারে</string>
     <string name="error_new_file">ফাইল তৈরি করা যায়নি — নামটি ইতিমধ্যেই থাকতে পারে</string>
-    <string name="sort_title">সাজানো ও প্রদর্শন</string>
+    <string name="sort_title">সাজান ও ফিল্টার করুন</string>
     <string name="sort_name">নাম</string>
     <string name="sort_date">পরিবর্তনের তারিখ</string>
     <string name="sort_size">আকার</string>
@@ -907,4 +908,83 @@
         <item quantity="one">%dটি দ্বন্দ্ব</item>
         <item quantity="other">%dটি দ্বন্দ্ব</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">সাম্প্রতিক ফোল্ডার</string>
+    <string name="viewer_text_preview">পড়ার ভিউ</string>
+    <string name="viewer_text_edit">টেক্সট সম্পাদনা করুন</string>
+    <string name="viewer_doc_slide">স্লাইড %1$d</string>
+    <string name="viewer_doc_note">পেজ লেআউট ছাড়া পড়ার ভিউ। মূল রূপ দেখতে অন্য অ্যাপে খুলুন।</string>
+    <string name="viewer_doc_empty">এই ফাইলে কোনো টেক্সট নেই</string>
+    <string name="viewer_doc_error">ডকুমেন্টটি খোলা যায়নি</string>
+    <string name="filter_title">ফিল্টার</string>
+    <string name="filter_clear">মুছুন</string>
+    <string name="filter_extension">এক্সটেনশন</string>
+    <string name="filter_active">ফিল্টার চালু: %2$dটির মধ্যে %1$dটি দেখানো হচ্ছে</string>
+    <string name="tool_review_files">ফাইল পর্যালোচনা করুন</string>
+    <string name="filter_active_selected">%2$dটির মধ্যে %1$dটি নির্বাচিত</string>
+    <string name="media_all">সব</string>
+    <string name="media_received">প্রাপ্ত</string>
+    <string name="media_sent">পাঠানো</string>
+    <string name="video_seek">ভিডিওতে অবস্থান</string>
+    <string name="video_speed">চালানোর গতি</string>
+    <string name="video_back_10">১০ সেকেন্ড পেছনে</string>
+    <string name="video_forward_10">১০ সেকেন্ড সামনে</string>
+    <string name="video_background">ব্যাকগ্রাউন্ডে শব্দ চালু রাখুন</string>
+    <string name="playlists_title">প্লেলিস্ট</string>
+    <string name="playlists_empty">এখনও কোনো প্লেলিস্ট নেই</string>
+    <string name="playlist_new">নতুন প্লেলিস্ট</string>
+    <string name="playlist_create">তৈরি করুন</string>
+    <string name="playlist_add_to">প্লেলিস্টে যোগ করুন</string>
+    <string name="playlist_empty">এই প্লেলিস্ট খালি। প্লেয়ার বা ফাইলের মেনু থেকে অডিও ফাইল যোগ করুন।</string>
+    <string name="playlist_missing">ফাইল পাওয়া যায়নি</string>
+    <string name="playlist_remove">প্লেলিস্ট থেকে %1$s সরান</string>
+    <string name="playlist_delete_title">“%1$s” মুছবেন?</string>
+    <string name="playlist_delete_body">অডিও ফাইলগুলো আপনার ডিভাইসে থাকবে।</string>
+    <plurals name="filter_last_days">
+        <item quantity="one">গত %d দিন</item>
+        <item quantity="other">গত %d দিন</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">তোলা বা যোগ করার তারিখ</string>
+    <string name="analyzer_apps">অ্যাপ</string>
+    <string name="analyzer_apps_access">প্রতিটি অ্যাপ কত জায়গা নেয় তা দেখতে Findex-কে ব্যবহারের অ্যাক্সেস দিন।</string>
+    <string name="analyzer_apps_allow">অ্যাক্সেস দিন</string>
+    <string name="analyzer_other_files">অন্যান্য ফাইল</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">অ্যানালিটিক্স ও মতামত</string>
+    <string name="settings_analytics">ব্যবহারের পরিসংখ্যান</string>
+    <string name="settings_analytics_desc">কোন স্ক্রিন ও ফিচার ব্যবহার হচ্ছে তা আনুমানিক শহরের তথ্যসহ পাঠান। ফাইলের নাম বা বিষয়বস্তু কখনোই নয়।</string>
+    <string name="settings_feedback">মতামত পাঠান</string>
+    <string name="settings_feedback_desc">অ্যাপটি রেট করুন, কোনো ধারণা জানান বা সমস্যার রিপোর্ট করুন</string>
+    <string name="rate_title">Findex আপনার কেমন লাগছে?</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">আপনি কী দেখতে চান?</string>
+    <string name="dwell_ask_other">আপনি আমাদের কী জানাতে চান?</string>
+    <string name="dwell_ask_problem">কী সমস্যা হয়েছে?</string>
+    <string name="dwell_ask_rating">কেন? (ঐচ্ছিক)</string>
+    <string name="dwell_close">বন্ধ করুন</string>
+    <string name="dwell_failed">এখন মতামত পাঠানো যাচ্ছে না। আপনার লেখা এখানেই আছে।</string>
+    <string name="dwell_idea">আইডিয়া</string>
+    <string name="dwell_kinds">এটি কী বিষয়ে?</string>
+    <string name="dwell_letters_left">বাকি অক্ষর: %1$d</string>
+    <string name="dwell_need_message">আগে কিছু লিখুন।</string>
+    <string name="dwell_need_score">1 থেকে 5-এর মধ্যে একটি সংখ্যা বেছে নিন।</string>
+    <string name="dwell_on_its_way">আপনার মতামত পাঠানো হচ্ছে। সংযোগ না থাকলে পরে পাঠানো হবে।</string>
+    <string name="dwell_other">অন্য কিছু</string>
+    <string name="dwell_personal">নাম, ইমেল ঠিকানা বা পাসওয়ার্ড লিখবেন না।</string>
+    <string name="dwell_problem">সমস্যা</string>
+    <string name="dwell_rating">রেটিং</string>
+    <string name="dwell_score">অ্যাপটি আপনার কেমন লাগে?</string>
+    <string name="dwell_score_high">খুব ভালো</string>
+    <string name="dwell_score_low">একদম না</string>
+    <string name="dwell_score_of">5-এর মধ্যে %1$d</string>
+    <string name="dwell_score_optional">অ্যাপটি আপনার কেমন লাগে? (ঐচ্ছিক)</string>
+    <string name="dwell_send">পাঠান</string>
+    <string name="dwell_thanks">ধন্যবাদ</string>
+    <string name="dwell_title">মতামত পাঠান</string>
+    <string name="dwell_too_long">খুব বড়। যত অক্ষর মুছতে হবে: %1$d</string>
 </resources>

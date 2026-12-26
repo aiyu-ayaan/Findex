@@ -44,6 +44,7 @@
     <string name="onboarding_point_access">瀏覽每個資料夾、SD 卡和 USB 隨身碟</string>
     <string name="onboarding_point_fast">在背景複製、移動與壓縮</string>
     <string name="onboarding_point_private">所有資料皆保留在您的裝置上</string>
+    <string name="onboarding_point_files">您的檔案保留在您的裝置上</string>
     <string name="onboarding_permissions">權限</string>
     <string name="onboarding_storage_title">所有檔案存取權</string>
     <string name="onboarding_storage_body">瀏覽及管理您的檔案所必需</string>
@@ -163,7 +164,7 @@
     <string name="error_rename">無法重新命名 — 該名稱可能已存在</string>
     <string name="error_new_folder">無法建立資料夾 — 該名稱可能已存在</string>
     <string name="error_new_file">無法建立檔案 — 該名稱可能已存在</string>
-    <string name="sort_title">排序與檢視</string>
+    <string name="sort_title">排序與篩選</string>
     <string name="sort_name">名稱</string>
     <string name="sort_date">修改日期</string>
     <string name="sort_size">大小</string>
@@ -884,4 +885,82 @@
     <plurals name="sync_conflicts">
         <item quantity="other">衝突：%d</item>
     </plurals>
+
+    <!-- Playback, playlists, filters and documents -->
+    <string name="section_recent_folders">最近的資料夾</string>
+    <string name="viewer_text_preview">閱讀檢視</string>
+    <string name="viewer_text_edit">編輯文字</string>
+    <string name="viewer_doc_slide">投影片 %1$d</string>
+    <string name="viewer_doc_note">無頁面版面的閱讀檢視。如要查看原檔案，請用其他應用程式開啟。</string>
+    <string name="viewer_doc_empty">這個檔案沒有文字</string>
+    <string name="viewer_doc_error">無法開啟這份文件</string>
+    <string name="filter_title">篩選</string>
+    <string name="filter_clear">清除</string>
+    <string name="filter_extension">副檔名</string>
+    <string name="filter_active">篩選已開啟：顯示 %2$d 個中的 %1$d 個</string>
+    <string name="tool_review_files">檢查檔案</string>
+    <string name="filter_active_selected">已選取 %2$d 個中的 %1$d 個</string>
+    <string name="media_all">全部</string>
+    <string name="media_received">已接收</string>
+    <string name="media_sent">已傳送</string>
+    <string name="video_seek">影片播放位置</string>
+    <string name="video_speed">播放速度</string>
+    <string name="video_back_10">倒轉 10 秒</string>
+    <string name="video_forward_10">快轉 10 秒</string>
+    <string name="video_background">在背景繼續播放聲音</string>
+    <string name="playlists_title">播放清單</string>
+    <string name="playlists_empty">還沒有播放清單</string>
+    <string name="playlist_new">新增播放清單</string>
+    <string name="playlist_create">建立</string>
+    <string name="playlist_add_to">加入播放清單</string>
+    <string name="playlist_empty">這個播放清單是空的。你可以從播放器或檔案選單加入音訊檔案。</string>
+    <string name="playlist_missing">找不到檔案</string>
+    <string name="playlist_remove">從播放清單移除「%1$s」</string>
+    <string name="playlist_delete_title">要刪除「%1$s」嗎？</string>
+    <string name="playlist_delete_body">音訊檔案會保留在你的裝置上。</string>
+    <plurals name="filter_last_days">
+        <item quantity="other">最近 %d 天</item>
+    </plurals>
+
+    <!-- Date added and app sizes -->
+    <string name="sort_date_added">拍攝或新增日期</string>
+    <string name="analyzer_apps">應用程式</string>
+    <string name="analyzer_apps_access">如要查看每個應用程式占用的空間，請授予 Findex 使用情況存取權。</string>
+    <string name="analyzer_apps_allow">授予存取權</string>
+    <string name="analyzer_other_files">其他檔案</string>
+
+    <!-- Analytics & feedback -->
+    <string name="settings_analytics_section">分析與意見回饋</string>
+    <string name="settings_analytics">使用統計</string>
+    <string name="settings_analytics_desc">傳送使用的畫面與功能以及約略城市。絕不傳送檔案名稱或內容。</string>
+    <string name="settings_feedback">傳送意見回饋</string>
+    <string name="settings_feedback_desc">為應用程式評分、分享想法或回報問題</string>
+    <string name="rate_title">您覺得 Findex 怎麼樣？</string>
+
+    <!-- Dwell feedback dialog, overriding the library's texts -->
+    <string name="dwell_ask_idea">您希望看到什麼功能？</string>
+    <string name="dwell_ask_other">您想告訴我們什麼？</string>
+    <string name="dwell_ask_problem">發生了什麼問題？</string>
+    <string name="dwell_ask_rating">原因是什麼？（選填）</string>
+    <string name="dwell_close">關閉</string>
+    <string name="dwell_failed">目前無法傳送意見回饋。您輸入的內容仍在這裡。</string>
+    <string name="dwell_idea">建議</string>
+    <string name="dwell_kinds">是關於什麼？</string>
+    <string name="dwell_letters_left">剩餘字數：%1$d</string>
+    <string name="dwell_need_message">請先寫幾個字。</string>
+    <string name="dwell_need_score">請選擇 1 到 5 的數字。</string>
+    <string name="dwell_on_its_way">您的意見回饋正在傳送。如果沒有網路連線，會稍後傳送。</string>
+    <string name="dwell_other">其他</string>
+    <string name="dwell_personal">請勿填寫姓名、電子郵件地址或密碼。</string>
+    <string name="dwell_problem">問題</string>
+    <string name="dwell_rating">評分</string>
+    <string name="dwell_score">您覺得這個應用程式如何？</string>
+    <string name="dwell_score_high">非常喜歡</string>
+    <string name="dwell_score_low">一點也不喜歡</string>
+    <string name="dwell_score_of">%1$d 分（滿分 5 分）</string>
+    <string name="dwell_score_optional">您覺得這個應用程式如何？（選填）</string>
+    <string name="dwell_send">傳送</string>
+    <string name="dwell_thanks">謝謝</string>
+    <string name="dwell_title">傳送意見回饋</string>
+    <string name="dwell_too_long">內容過長。需刪除的字數：%1$d</string>
 </resources>

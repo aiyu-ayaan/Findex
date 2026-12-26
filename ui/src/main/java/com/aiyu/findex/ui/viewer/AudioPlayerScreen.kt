@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MusicNote
@@ -70,6 +71,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.components.ShapeIcon
+import com.aiyu.findex.ui.playlist.AddToPlaylistSheet
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.openFileWithChooser
 import java.io.File
@@ -78,6 +80,7 @@ import java.io.File
 @Composable
 fun AudioPlayerScreen(onBack: () -> Unit, viewModel: AudioPlayerViewModel = hiltViewModel()) {
     val s by viewModel.state.collectAsStateWithLifecycle()
+    var showAdd by rememberSaveable { mutableStateOf(false) }
     var showQueue by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         topBar = {
@@ -87,7 +90,10 @@ fun AudioPlayerScreen(onBack: () -> Unit, viewModel: AudioPlayerViewModel = hilt
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
                 actions = {
                     val context = LocalContext.current
-                    IconButton(onClick = { context.openFileWithChooser(s.current ?: viewModel.route.path) }) {
+                    IconButton(onClick = { showAdd = true }, enabled = s.current?.let(InAppViewers::isLocalAudio) == true) {
+                        Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.playlist_add_to))
+                    }
+                    IconButton(onClick = { s.current?.let { context.openFileWithChooser(it) } }, enabled = s.current != null) {
                         Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.action_open_in_another_app))
                     }
                 }
@@ -115,6 +121,7 @@ fun AudioPlayerScreen(onBack: () -> Unit, viewModel: AudioPlayerViewModel = hilt
             }
         }
     }
+    if (showAdd) s.current?.let { AddToPlaylistSheet(listOf(it), onDismiss = { showAdd = false }) }
     if (showQueue) QueueSheet(s, onPick = viewModel::playAt, onDismiss = { showQueue = false })
 }
 
@@ -244,4 +251,5 @@ private fun QueueSheet(s: AudioUiState, onPick: (Int) -> Unit, onDismiss: () -> 
     }
 }
 
-private fun clock(ms: Int): String = "%d:%02d".format(ms / 60000, ms / 1000 % 60)
+internal fun clock(ms: Int): String =
+    if (ms >= 3_600_000) "%d:%02d:%02d".format(ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60) else "%d:%02d".format(ms / 60_000, ms / 1000 % 60)
