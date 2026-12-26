@@ -75,6 +75,7 @@ private data class Slice(val label: String, val bytes: Long, val color: Color)
 fun AnalyzerScreen(
     onBack: () -> Unit,
     onOpenFolder: (String) -> Unit,
+    onOpenCategory: (FileCategory) -> Unit,
     viewModel: AnalyzerViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -144,7 +145,8 @@ fun AnalyzerScreen(
                         bytes = bytes,
                         fraction = bytes.toFloat() / drive.usedBytes.coerceAtLeast(1),
                         color = c.tone.accent,
-                        shape = groupedShape(index, rows.size + 1)
+                        shape = groupedShape(index, rows.size + 1),
+                        onClick = { onOpenCategory(c) }
                     )
                 }
                 item(key = "other") {
@@ -198,7 +200,8 @@ private fun BreakdownRow(
     bytes: Long,
     fraction: Float,
     color: Color,
-    shape: androidx.compose.ui.graphics.Shape
+    shape: androidx.compose.ui.graphics.Shape,
+    onClick: (() -> Unit)? = null
 ) {
     ListItem(
         headlineContent = { Text(title) },
@@ -216,7 +219,7 @@ private fun BreakdownRow(
         leadingContent = leading,
         trailingContent = { Text(formatSize(bytes), style = MaterialTheme.typography.labelLarge) },
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        modifier = Modifier.clip(shape)
+        modifier = Modifier.clip(shape).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
     )
 }
 

@@ -362,7 +362,7 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     composable<FolderSyncRoute> { com.aiyu.findex.ui.sync.FolderSyncScreen(onBack = back, onEdit = { navController.navigate(FolderSyncEditRoute(it ?: 0)) }) }
     composable<FolderSyncEditRoute> { com.aiyu.findex.ui.sync.SyncRulesScreen(onBack = back) }
     composable<CategoryRoute> { CategoryScreen(onBack = back, onOpenFolder = openFolder, onOpenArchive = openArchive, onOpenFile = openFile) }
-    composable<AnalyzerRoute> { AnalyzerScreen(onBack = back, onOpenFolder = openFolder) }
+    composable<AnalyzerRoute> { AnalyzerScreen(onBack = back, onOpenFolder = openFolder, onOpenCategory = { navController.navigate(CategoryRoute(it.name)) }) }
     composable<CleanerRoute> { CleanerScreen(onBack = back, onOpenFile = openFile) }
     composable<CleanerHubRoute> { CleanerHubScreen(onBack = back, onNavigate = { navController.navigate(it) }) }
     composable<WhatsAppRoute> { WhatsAppScreen(onBack = back, onOpenFile = openFile) }
