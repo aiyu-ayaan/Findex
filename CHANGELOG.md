@@ -1,3 +1,44 @@
+## v1.0.1 (2026-12-26)
+
+- !fix release(App) : Ship media playback, document viewer, filters and feedback
+- ui(Strings) : Translate the feedback dialog into 26 languages
+- ui(Strings) : Translate pending strings and update viewer_doc_note across 26 locales
+- docs(Claude) : Point planning to Tasker and translate only when asked
+- ui(Feedback) : Count a rating ask when shown, correct the privacy texts
+- ui(Feedback) : Ask for a rating after a few days of use
+- docs(Privacy) : Describe Dwell usage statistics and feedback
+- ci(Release) : Write the Dwell connect file from a secret
+- analytics(Events) : Count screens opened and file tasks started
+- ui(Settings) : Add Analytics & feedback with a feedback form
+- build(Dwell) : Add Dwell with consent from a usage statistics setting
+- core(Viewer) : Show charts in old Office files, keep XLS pictures with their sheet
+- fix(Viewer) : Place old Office pictures right and load them without running out of memory
+- fix(Android) : Replace calls missing on older Android versions
+- core(Viewer) : Read DOC, XLS and PPT
+- ui(Viewer) : Show pictures and charts in Office documents
+- ui(Filters) : Use date taken for photos and videos
+- fix(Storage) : Read dates added only when used, refresh app sizes on return
+- ui(Storage) : Add date added, largest folders and app sizes
+- fix(Filters) : Keep the dot before extensions in right-to-left languages
+- fix(Viewer) : Keep row gaps true in sheets and text around text boxes
+- fix(Playback) : Declare the playback service in the ui module
+- docs(Readme) : Describe playback, playlists, filters and the reading view
+- ui(Strings) : Translate the new texts into 26 languages
+- ui(Viewer) : Read Word, Excel, PowerPoint, CSV and Markdown files
+- ui(Home) : Show recent files as a grid, recent folders and category sizes
+- ui(Analyzer) : Open a category from the storage breakdown
+- ui(Cleaners) : Review and preview files before cleaning
+- ui(Filters) : Filter files by type, size, date and extension
+- ui(Viewer) : Add video controls and background sound
+- ui(Playlists) : Add audio playlists
+- ui(Playback) : Resume audio where it was left
+- ui(Playback) : Play audio in a Media3 service with a media notification
+- core(Database) : Add playlists, playback positions and recent folders (v12)
+- ui(Settings) : Add pure black (AMOLED) theme option
+- ui(Explorer) : Redesign the file actions sheet and open it fully
+-  Move off alpha26 to stable 1.5.0
+- Update Gradle configuration and gitignore
+
 ## v1.0.0 (2026-12-08)
 
 - ui(I18n) : Update 5 Middle Eastern and SE Asian locale translations
