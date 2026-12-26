@@ -33,6 +33,14 @@ data class RecentFileEntity(
     val openedAt: Long = System.currentTimeMillis()
 )
 
+/** A folder the user opened, for "Recent folders" on Home. */
+@Entity(tableName = "recent_folders")
+data class RecentFolderEntity(
+    @PrimaryKey val path: String,
+    val name: String,
+    val openedAt: Long = System.currentTimeMillis()
+)
+
 @Dao
 interface BookmarkDao {
     @Query("SELECT * FROM bookmarks ORDER BY createdAt ASC")
@@ -58,6 +66,15 @@ interface RecentFileDao {
 
     @Query("DELETE FROM recent_files WHERE path IN (:paths)")
     suspend fun delete(paths: List<String>)
+
+    @Query("SELECT * FROM recent_folders ORDER BY openedAt DESC LIMIT :limit")
+    fun observeRecentFolders(limit: Int): Flow<List<RecentFolderEntity>>
+
+    @Upsert
+    suspend fun upsertFolder(folder: RecentFolderEntity)
+
+    @Query("DELETE FROM recent_folders WHERE path NOT IN (SELECT path FROM recent_folders ORDER BY openedAt DESC LIMIT :keep)")
+    suspend fun trimFolders(keep: Int)
 
     // Keep the table small: only the newest entries matter.
     @Query("DELETE FROM recent_files WHERE path NOT IN (SELECT path FROM recent_files ORDER BY openedAt DESC LIMIT :keep)")
@@ -286,9 +303,11 @@ interface SyncJobDao {
         ClipboardEntity::class,
         // v9 had LinkPeerEntity (Findex Link, removed in v10)
         // v11
-        SyncJobEntity::class, SyncFileEntity::class
+        SyncJobEntity::class, SyncFileEntity::class,
+        // v12
+        PlaybackPositionEntity::class, PlaylistEntity::class, PlaylistItemEntity::class, RecentFolderEntity::class
     ],
-    version = 11,
+    version = 12,
     exportSchema = true,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
@@ -300,7 +319,8 @@ interface SyncJobDao {
         AutoMigration(from = 7, to = 8),
         AutoMigration(from = 8, to = 9),
         AutoMigration(from = 9, to = 10, spec = RemoveFindexLink::class),
-        AutoMigration(from = 10, to = 11)
+        AutoMigration(from = 10, to = 11),
+        AutoMigration(from = 11, to = 12)
     ]
 )
 abstract class FindexDatabase : RoomDatabase() {
@@ -315,6 +335,7 @@ abstract class FindexDatabase : RoomDatabase() {
     abstract fun pathIndexDao(): PathIndexDao
     abstract fun clipboardDao(): ClipboardDao
     abstract fun syncJobDao(): SyncJobDao
+    abstract fun playbackDao(): PlaybackDao
 }
 
 /** v10: Findex Link is gone; drop its peers and the paired computers saved as network servers. */

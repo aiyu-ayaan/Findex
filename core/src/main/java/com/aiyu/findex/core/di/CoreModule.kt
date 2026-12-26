@@ -8,6 +8,7 @@ import com.aiyu.findex.core.db.FindexDatabase
 import com.aiyu.findex.core.db.NetworkServerDao
 import com.aiyu.findex.core.db.OpenTabDao
 import com.aiyu.findex.core.db.PathIndexDao
+import com.aiyu.findex.core.db.PlaybackDao
 import com.aiyu.findex.core.db.RecentFileDao
 import com.aiyu.findex.core.db.StorageSnapshotDao
 import com.aiyu.findex.core.db.TagDao
@@ -65,6 +66,9 @@ abstract class CoreModule {
 
         @Provides
         fun providePathIndexDao(db: FindexDatabase): PathIndexDao = db.pathIndexDao()
+
+        @Provides
+        fun providePlaybackDao(db: FindexDatabase): PlaybackDao = db.playbackDao()
 
         @Provides
         fun provideClipboardDao(db: FindexDatabase): ClipboardDao = db.clipboardDao()
