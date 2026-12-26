@@ -372,7 +372,7 @@ private fun FilterSection(filter: FileFilter, onFilter: (FileFilter) -> Unit, ex
     ChipGroup(R.string.sort_date, FILTER_DAYS, { it == filter.withinDays }, { pluralStringResource(R.plurals.filter_last_days, it, it) }) {
         onFilter(filter.copy(withinDays = it.takeIf { d -> d != filter.withinDays }))
     }
-    if (extensions.isNotEmpty()) ChipGroup(R.string.filter_extension, extensions, { it in filter.extensions }, { ".$it" }) {
+    if (extensions.isNotEmpty()) ChipGroup(R.string.filter_extension, extensions, { it in filter.extensions }, { "\u200E.$it" }) { // LRM: keeps the dot in front in right-to-left languages
         onFilter(filter.copy(extensions = if (it in filter.extensions) filter.extensions - it else filter.extensions + it))
     }
 }
