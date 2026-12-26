@@ -11,7 +11,6 @@ import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.navigation.toRoute
-import com.aiyu.findex.core.repository.PlaybackRepository
 import com.aiyu.findex.core.repository.PlaylistRepository
 import com.aiyu.findex.ui.navigation.AudioPlayerRoute
 import com.aiyu.findex.ui.playback.connectPlayback
@@ -57,7 +56,6 @@ data class AudioUiState(
 class AudioPlayerViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     @ApplicationContext private val context: Context,
-    private val positions: PlaybackRepository,
     private val playlists: PlaylistRepository
 ) : ViewModel() {
     private val route: AudioPlayerRoute = savedStateHandle.toRoute<AudioPlayerRoute>()
@@ -102,7 +100,7 @@ class AudioPlayerViewModel @Inject constructor(
         val path = route.path ?: queue.firstOrNull() ?: return
         val same = c.currentMediaItem?.mediaId == path && c.playerError == null
         if (!same || List(c.mediaItemCount) { c.getMediaItemAt(it).mediaId } != queue) {
-            val start = if (same) c.currentPosition else positions.startPosition(path)
+            val start = if (same) c.currentPosition else C.TIME_UNSET // the service resumes it
             c.setPlaybackSpeed(1f) // a video may have changed it
             c.setMediaItems(queue.map { context.playbackItem(it) }, queue.indexOf(path).coerceAtLeast(0), start)
         }

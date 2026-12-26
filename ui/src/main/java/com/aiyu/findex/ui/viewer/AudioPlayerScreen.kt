@@ -90,7 +90,7 @@ fun AudioPlayerScreen(onBack: () -> Unit, viewModel: AudioPlayerViewModel = hilt
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
                 actions = {
                     val context = LocalContext.current
-                    IconButton(onClick = { showAdd = true }, enabled = s.current != null) {
+                    IconButton(onClick = { showAdd = true }, enabled = s.current?.let(InAppViewers::isLocalAudio) == true) {
                         Icon(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.playlist_add_to))
                     }
                     IconButton(onClick = { s.current?.let { context.openFileWithChooser(it) } }, enabled = s.current != null) {
@@ -251,4 +251,5 @@ private fun QueueSheet(s: AudioUiState, onPick: (Int) -> Unit, onDismiss: () -> 
     }
 }
 
-private fun clock(ms: Int): String = "%d:%02d".format(ms / 60000, ms / 1000 % 60)
+internal fun clock(ms: Int): String =
+    if (ms >= 3_600_000) "%d:%02d:%02d".format(ms / 3_600_000, ms / 60_000 % 60, ms / 1000 % 60) else "%d:%02d".format(ms / 60_000, ms / 1000 % 60)

@@ -3,7 +3,6 @@ package com.aiyu.findex.ui.explorer
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.media.MediaPlayer
-import android.widget.VideoView
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -114,9 +113,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -134,6 +134,7 @@ import com.aiyu.findex.ui.components.Thumb
 import com.aiyu.findex.ui.components.isMediaExtension
 import com.aiyu.findex.ui.components.isVideoExtension
 import com.aiyu.findex.ui.theme.Dimens
+import com.aiyu.findex.ui.viewer.VideoPlayer
 import com.aiyu.findex.ui.theme.tone
 import com.aiyu.findex.ui.util.contentUriFor
 import com.aiyu.findex.ui.util.formatDate
@@ -295,6 +296,8 @@ fun MediaViewerDialog(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showChrome by remember { mutableStateOf(true) }
+    var bottomBarHeight by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     var showDetailsSheet by remember { mutableStateOf(false) }
     var overflowMenuOpen by remember { mutableStateOf(false) }
 
@@ -366,6 +369,8 @@ fun MediaViewerDialog(
                     MediaVideoSlide(
                         item = pageItem,
                         isCurrentPage = isCurrentPage,
+                        showControls = showChrome,
+                        bottomInset = bottomBarHeight,
                         onToggleChrome = { showChrome = !showChrome },
                         onOpenExternal = { context.openFile(pageItem.path, pageItem.size) },
                         onOpenInAnotherApp = { context.openFileWithChooser(pageItem.path, pageItem.size) }
@@ -544,7 +549,7 @@ fun MediaViewerDialog(
                 visible = showChrome,
                 enter = fadeIn(effectsSpec) + slideInVertically(spatialSpec) { it / 2 },
                 exit = fadeOut(effectsSpec) + slideOutVertically(spatialSpec) { it / 2 },
-                modifier = Modifier.align(Alignment.BottomCenter)
+                modifier = Modifier.align(Alignment.BottomCenter).onSizeChanged { bottomBarHeight = with(density) { it.height.toDp() } }
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -891,28 +896,14 @@ private fun MediaImageSlide(
 private fun MediaVideoSlide(
     item: StorageItem,
     isCurrentPage: Boolean,
+    showControls: Boolean,
+    bottomInset: Dp,
     onToggleChrome: () -> Unit,
     onOpenExternal: () -> Unit,
     onOpenInAnotherApp: () -> Unit
 ) {
-    val context = LocalContext.current
     var playingInline by remember(item.path) { mutableStateOf(false) }
-    var isPaused by remember(item.path) { mutableStateOf(false) }
-    var videoViewRef by remember(item.path) { mutableStateOf<VideoView?>(null) }
-
-    LaunchedEffect(isCurrentPage) {
-        if (!isCurrentPage && playingInline) {
-            runCatching { videoViewRef?.stopPlayback() }
-            playingInline = false
-            isPaused = false
-        }
-    }
-
-    DisposableEffect(item.path) {
-        onDispose {
-            runCatching { videoViewRef?.stopPlayback() }
-        }
-    }
+    LaunchedEffect(isCurrentPage) { if (!isCurrentPage) playingInline = false }
 
     Box(
         contentAlignment = Alignment.Center,
@@ -925,54 +916,13 @@ private fun MediaVideoSlide(
             )
     ) {
         if (playingInline) {
-            val uri = remember(item.path, item.size) { context.contentUriFor(item.path, item.size) }
-            AndroidView(
-                factory = { ctx ->
-                    VideoView(ctx).apply {
-                        videoViewRef = this
-                        setVideoURI(uri)
-                        setOnPreparedListener { mp ->
-                            mp.isLooping = false
-                            start()
-                            isPaused = false
-                        }
-                        setOnCompletionListener {
-                            playingInline = false
-                            isPaused = false
-                        }
-                        setOnErrorListener { _, _, _ ->
-                            playingInline = false
-                            onOpenExternal()
-                            true
-                        }
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
+            VideoPlayer(
+                item = item,
+                showControls = showControls,
+                bottomInset = bottomInset,
+                onEnded = { playingInline = false },
+                onError = { playingInline = false; onOpenExternal() }
             )
-
-            // Floating Play/Pause toggle in top-start or bottom-end of video when playing
-            FilledTonalIconButton(
-                onClick = {
-                    val vv = videoViewRef ?: return@FilledTonalIconButton
-                    if (vv.isPlaying) {
-                        vv.pause()
-                        isPaused = true
-                    } else {
-                        vv.start()
-                        isPaused = false
-                    }
-                },
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(56.dp)
-                    .alpha(if (isPaused) 0.95f else 0f)
-            ) {
-                Icon(
-                    if (isPaused) Icons.Rounded.PlayArrow else Icons.Rounded.Pause,
-                    contentDescription = stringResource(if (isPaused) R.string.action_play else R.string.action_pause),
-                    modifier = Modifier.size(32.dp)
-                )
-            }
         } else {
             AsyncImage(
                 model = remember(item.path, item.lastModified) {

@@ -15,6 +15,7 @@ import androidx.media3.session.MediaSessionService
 import com.aiyu.findex.ui.navigation.LaunchRequests
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.SettableFuture
 import com.aiyu.findex.core.repository.PlaybackRepository
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -93,6 +94,21 @@ class PlaybackService : MediaSessionService() {
             if (controller.packageName != packageName) emptyList()
             else mediaItems.map { it.buildUpon().setUri(it.requestMetadata.mediaUri).build() }
         )
+
+        /** Without a start position the file resumes where it was left. */
+        override fun onSetMediaItems(
+            mediaSession: MediaSession, controller: MediaSession.ControllerInfo, mediaItems: List<MediaItem>, startIndex: Int, startPositionMs: Long
+        ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+            val index = startIndex.coerceAtLeast(0) // INDEX_UNSET for a single file; Media3 then ignores the position
+            val resume = mediaItems.getOrNull(index)?.takeIf { startPositionMs == C.TIME_UNSET }
+                ?: return super.onSetMediaItems(mediaSession, controller, mediaItems, startIndex, startPositionMs)
+            val result = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
+            scope.launch {
+                val start = positions.startPosition(resume.mediaId)
+                result.setFuture(super@Callback.onSetMediaItems(mediaSession, controller, mediaItems, index, start))
+            }
+            return result
+        }
     }
 
     /** Names untagged files after the file; set only after reading, because item metadata would hide the file's own tags. */

@@ -25,6 +25,8 @@ object InAppViewers {
     /** Photos and videos open in the built-in media viewer. */
     fun opensMedia(extension: String) = enabled && isMediaExtension(extension)
 
+    fun isLocalAudio(path: String): Boolean = path.substringAfterLast('.').lowercase() in AUDIO && SmbPath.parse(path) == null
+
     /** TextViewerRoute / PdfViewerRoute / AudioPlayerRoute, or null to open in another app. Local files only. */
     fun routeFor(item: StorageItem): Any? = if (item.isDirectory) null else routeFor(item.path)
 
@@ -41,4 +43,4 @@ object InAppViewers {
 }
 
 /** Can go into a playlist and the built-in player. */
-val StorageItem.isLocalAudio: Boolean get() = !isDirectory && extension.lowercase() in InAppViewers.AUDIO && SmbPath.parse(path) == null
+val StorageItem.isLocalAudio: Boolean get() = !isDirectory && InAppViewers.isLocalAudio(path)

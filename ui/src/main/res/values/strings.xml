@@ -910,6 +910,13 @@
     </plurals>
     <string name="action_back_up">Sync with network</string>
 
+    <!-- Video player -->
+    <string name="video_seek">Position in the video</string>
+    <string name="video_speed">Playback speed</string>
+    <string name="video_back_10">Back 10 seconds</string>
+    <string name="video_forward_10">Forward 10 seconds</string>
+    <string name="video_background">Keep playing the sound in the background</string>
+
     <!-- Playlists -->
     <string name="playlists_title">Playlists</string>
     <string name="playlists_empty">No playlists yet</string>
