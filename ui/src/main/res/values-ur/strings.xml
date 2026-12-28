@@ -123,6 +123,7 @@
     <string name="action_search">فائلیں تلاش کریں</string>
     <string name="action_clean">ابھی صاف کریں</string>
     <string name="action_new_folder">نیا فولڈر</string>
+    <string name="action_new_file">نئی فائل</string>
     <string name="action_new_tab">نیا ٹیب</string>
     <string name="action_close_tab">ٹیب بند کریں</string>
     <string name="action_open_in_new_tab">نئے ٹیب میں کھولیں</string>
@@ -166,6 +167,7 @@
     <string name="error_invalid_name">ناموں میں “/” شامل نہیں ہو سکتا</string>
     <string name="error_rename">نام تبدیل نہیں ہو سکا — ہو سکتا ہے یہ نام پہلے سے موجود ہو</string>
     <string name="error_new_folder">فولڈر نہیں بن سکا — ہو سکتا ہے یہ نام پہلے سے موجود ہو</string>
+    <string name="error_new_file">فائل نہیں بن سکی — ہو سکتا ہے یہ نام پہلے سے موجود ہو</string>
     <string name="sort_title">ترتیب اور فلٹر</string>
     <string name="sort_name">نام</string>
     <string name="sort_date">ترمیم کی تاریخ</string>

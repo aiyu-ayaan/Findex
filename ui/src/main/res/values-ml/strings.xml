@@ -122,6 +122,7 @@
     <string name="action_search">ഫയലുകൾ തിരയുക</string>
     <string name="action_clean">ഇപ്പോൾ വൃത്തിയാക്കുക</string>
     <string name="action_new_folder">പുതിയ ഫോൾഡർ</string>
+    <string name="action_new_file">പുതിയ ഫയൽ</string>
     <string name="action_new_tab">പുതിയ ടാബ്</string>
     <string name="action_close_tab">ടാബ് അടയ്ക്കുക</string>
     <string name="action_open_in_new_tab">പുതിയ ടാബിൽ തുറക്കുക</string>
@@ -164,6 +165,7 @@
     <string name="error_invalid_name">പേരുകളിൽ “/” അടങ്ങാൻ പാടില്ല</string>
     <string name="error_rename">പേര് മാറ്റാനായില്ല — ഈ പേര് ഇതിനകം നിലവിലുണ്ടാകാം</string>
     <string name="error_new_folder">ഫോൾഡർ സൃഷ്ടിക്കാനായില്ല — ഈ പേര് ഇതിനകം നിലവിലുണ്ടാകാം</string>
+    <string name="error_new_file">ഫയൽ സൃഷ്ടിക്കാനായില്ല — ഈ പേര് ഇതിനകം നിലവിലുണ്ടാകാം</string>
     <string name="sort_title">അടുക്കുക, ഫിൽട്ടർ ചെയ്യുക</string>
     <string name="sort_name">പേര്</string>
     <string name="sort_date">മാറ്റം വരുത്തിയ തീയതി</string>

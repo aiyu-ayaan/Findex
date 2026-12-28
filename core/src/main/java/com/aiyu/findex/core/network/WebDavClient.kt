@@ -363,6 +363,22 @@ internal class WebDavSession(
         }
     }
 
+    /** `If-None-Match: *` makes the server refuse (412) when the file already exists. */
+    override suspend fun createFile(inner: String) {
+        val conn = openStandardConnection(buildUrl(inner, trailingSlash = false), "PUT")
+        try {
+            conn.doOutput = true
+            conn.setFixedLengthStreamingMode(0)
+            conn.setRequestProperty("Content-Type", "application/octet-stream")
+            conn.setRequestProperty("If-None-Match", "*")
+            conn.outputStream.close()
+            val code = conn.responseCode
+            if (code !in 200..299) throw mapStatusToException(code)
+        } finally {
+            conn.disconnect()
+        }
+    }
+
     override fun delete(inner: String, isDirectory: Boolean) {
         val url = buildUrl(inner, trailingSlash = isDirectory)
         val conn = openStandardConnection(url, "DELETE")

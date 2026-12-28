@@ -121,6 +121,7 @@
     <string name="action_search">Tìm kiếm tệp</string>
     <string name="action_clean">Dọn ngay</string>
     <string name="action_new_folder">Thư mục mới</string>
+    <string name="action_new_file">Tệp mới</string>
     <string name="action_new_tab">Thẻ mới</string>
     <string name="action_close_tab">Đóng thẻ</string>
     <string name="action_open_in_new_tab">Mở trong thẻ mới</string>
@@ -164,6 +165,7 @@
     <string name="error_invalid_name">Tên không được chứa “/”</string>
     <string name="error_rename">Không thể đổi tên — tên này có thể đã tồn tại</string>
     <string name="error_new_folder">Không thể tạo thư mục — tên này có thể đã tồn tại</string>
+    <string name="error_new_file">Không thể tạo tệp — tên này có thể đã tồn tại</string>
     <string name="sort_title">Sắp xếp và lọc</string>
     <string name="sort_name">Tên</string>
     <string name="sort_date">Ngày sửa đổi</string>

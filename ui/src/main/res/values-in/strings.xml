@@ -121,6 +121,7 @@
     <string name="action_search">Cari file</string>
     <string name="action_clean">Bersihkan Sekarang</string>
     <string name="action_new_folder">Folder Baru</string>
+    <string name="action_new_file">File Baru</string>
     <string name="action_new_tab">Tab Baru</string>
     <string name="action_close_tab">Tutup Tab</string>
     <string name="action_open_in_new_tab">Buka di tab baru</string>
@@ -163,6 +164,7 @@
     <string name="error_invalid_name">Nama tidak boleh berisi “/”</string>
     <string name="error_rename">Tidak dapat mengubah nama — nama mungkin sudah ada</string>
     <string name="error_new_folder">Tidak dapat membuat folder — nama mungkin sudah ada</string>
+    <string name="error_new_file">Tidak dapat membuat file — nama mungkin sudah ada</string>
     <string name="sort_title">Urutkan &amp; filter</string>
     <string name="sort_name">Nama</string>
     <string name="sort_date">Tanggal diubah</string>

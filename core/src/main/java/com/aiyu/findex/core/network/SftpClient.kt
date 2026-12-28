@@ -100,6 +100,15 @@ internal class SftpSession private constructor(
         }
     }
 
+    /** Opened in APPEND mode, which creates a missing file and never truncates an existing one. */
+    override suspend fun createFile(inner: String) = synchronized(channelLock) {
+        try {
+            channel.put(remotePath(inner), ChannelSftp.APPEND).close()
+        } catch (e: Exception) {
+            throw mapSftpException(e)
+        }
+    }
+
     override fun delete(inner: String, isDirectory: Boolean) = synchronized(channelLock) {
         try {
             val target = remotePath(inner)

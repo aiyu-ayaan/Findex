@@ -121,6 +121,7 @@
     <string name="action_search">ค้นหาไฟล์</string>
     <string name="action_clean">ล้างทันที</string>
     <string name="action_new_folder">โฟลเดอร์ใหม่</string>
+    <string name="action_new_file">ไฟล์ใหม่</string>
     <string name="action_new_tab">แท็บใหม่</string>
     <string name="action_close_tab">ปิดแท็บ</string>
     <string name="action_open_in_new_tab">เปิดในแท็บใหม่</string>
@@ -164,6 +165,7 @@
     <string name="error_invalid_name">ชื่อต้องไม่มี “/”</string>
     <string name="error_rename">เปลี่ยนชื่อไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
     <string name="error_new_folder">สร้างโฟลเดอร์ไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
+    <string name="error_new_file">สร้างไฟล์ไม่สำเร็จ — อาจมีชื่อนี้อยู่แล้ว</string>
     <string name="sort_title">จัดเรียงและกรอง</string>
     <string name="sort_name">ชื่อ</string>
     <string name="sort_date">วันที่แก้ไข</string>

@@ -123,6 +123,7 @@
     <string name="action_search">Cerca file</string>
     <string name="action_clean">Pulisci ora</string>
     <string name="action_new_folder">Nuova cartella</string>
+    <string name="action_new_file">Nuovo file</string>
     <string name="action_new_tab">Nuova scheda</string>
     <string name="action_close_tab">Chiudi scheda</string>
     <string name="action_open_in_new_tab">Apri in una nuova scheda</string>
@@ -165,6 +166,7 @@
     <string name="error_invalid_name">I nomi non possono contenere “/”</string>
     <string name="error_rename">Impossibile rinominare — il nome potrebbe già esistere</string>
     <string name="error_new_folder">Impossibile creare la cartella — il nome potrebbe già esistere</string>
+    <string name="error_new_file">Impossibile creare il file — il nome potrebbe già esistere</string>
     <string name="sort_title">Ordina e filtra</string>
     <string name="sort_name">Nome</string>
     <string name="sort_date">Data di modifica</string>

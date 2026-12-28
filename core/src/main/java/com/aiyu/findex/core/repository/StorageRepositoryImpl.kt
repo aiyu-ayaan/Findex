@@ -246,6 +246,29 @@ class StorageRepositoryImpl @Inject constructor(
         dir.toStorageItem()
     }
 
+    override suspend fun createFile(parentPath: String, name: String): StorageItem? = withContext(Dispatchers.IO) {
+        val trimmed = name.trim()
+        if (!isValidName(trimmed)) return@withContext null
+        SmbPath.parse(parentPath)?.let { (id, inner) ->
+            val newInner = if (inner.isEmpty()) trimmed else "$inner/$trimmed"
+            return@withContext runCatching {
+                if (smb.stat(id, newInner) != null) return@runCatching null
+                // stat can miss a file the server hides, so createFile itself must never overwrite.
+                smb.createFile(id, newInner)
+                smb.stat(id, newInner) ?: StorageItem(
+                    path = SmbPath.of(id, newInner),
+                    name = trimmed,
+                    extension = trimmed.substringAfterLast('.', "").lowercase()
+                )
+            }.getOrNull()
+        }
+        val file = File(parentPath, trimmed)
+        // createNewFile returns false for a taken name and throws when the folder is not writable.
+        if (!runCatching { file.createNewFile() }.getOrDefault(false)) return@withContext null
+        scan(file)
+        file.toStorageItem()
+    }
+
     private fun isValidName(name: String) =
         name.isNotEmpty() && name != "." && name != ".." && name.none { it == '/' || it == '\u0000' }
 

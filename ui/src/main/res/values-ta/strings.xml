@@ -123,6 +123,7 @@
     <string name="action_search">கோப்புகளைத் தேடு</string>
     <string name="action_clean">இப்போது சுத்தம் செய்</string>
     <string name="action_new_folder">புதிய கோப்புறை</string>
+    <string name="action_new_file">புதிய கோப்பு</string>
     <string name="action_new_tab">புதிய தாவல்</string>
     <string name="action_close_tab">தாவலை மூடு</string>
     <string name="action_open_in_new_tab">புதிய தாவலில் திற</string>
@@ -165,6 +166,7 @@
     <string name="error_invalid_name">பெயர்களில் “/” இருக்கக்கூடாது</string>
     <string name="error_rename">மறுபெயரிட முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
     <string name="error_new_folder">கோப்புறையை உருவாக்க முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
+    <string name="error_new_file">கோப்பை உருவாக்க முடியவில்லை — பெயர் ஏற்கனவே இருக்கலாம்</string>
     <string name="sort_title">வரிசைப்படுத்து &amp; வடிகட்டு</string>
     <string name="sort_name">பெயர்</string>
     <string name="sort_date">மாற்றப்பட்ட தேதி</string>

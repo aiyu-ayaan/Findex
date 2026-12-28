@@ -123,6 +123,7 @@
     <string name="action_search">Dosya ara</string>
     <string name="action_clean">Şimdi Temizle</string>
     <string name="action_new_folder">Yeni Klasör</string>
+    <string name="action_new_file">Yeni Dosya</string>
     <string name="action_new_tab">Yeni Sekme</string>
     <string name="action_close_tab">Sekmeyi Kapat</string>
     <string name="action_open_in_new_tab">Yeni sekmede aç</string>
@@ -166,6 +167,7 @@
     <string name="error_invalid_name">Adlar “/” içeremez</string>
     <string name="error_rename">Yeniden adlandırılamadı — bu ad zaten var olabilir</string>
     <string name="error_new_folder">Klasör oluşturulamadı — bu ad zaten var olabilir</string>
+    <string name="error_new_file">Dosya oluşturulamadı — bu ad zaten var olabilir</string>
     <string name="sort_title">Sırala ve filtrele</string>
     <string name="sort_name">Ad</string>
     <string name="sort_date">Değiştirilme tarihi</string>

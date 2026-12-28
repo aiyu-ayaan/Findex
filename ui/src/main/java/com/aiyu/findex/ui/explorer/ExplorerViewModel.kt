@@ -432,6 +432,15 @@ class ExplorerViewModel @Inject constructor(
         }
     }
 
+    /** Creates an empty file in the current folder. */
+    fun createFile(name: String) {
+        val tab = _uiState.value.tab ?: return
+        viewModelScope.launch {
+            val created = storageRepository.createFile(tab.path, name)
+            if (created == null) _messages.send(R.string.error_new_file) else load(showLoading = false)
+        }
+    }
+
     /** Toggles the current folder's bookmark. */
     fun toggleBookmark() {
         val tab = _uiState.value.tab ?: return

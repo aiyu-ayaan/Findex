@@ -127,6 +127,7 @@
     <string name="action_search">Поиск файлов</string>
     <string name="action_clean">Очистить сейчас</string>
     <string name="action_new_folder">Новая папка</string>
+    <string name="action_new_file">Новый файл</string>
     <string name="action_new_tab">Новая вкладка</string>
     <string name="action_close_tab">Закрыть вкладку</string>
     <string name="action_open_in_new_tab">Открыть в новой вкладке</string>
@@ -169,6 +170,7 @@
     <string name="error_invalid_name">Имя не может содержать «/»</string>
     <string name="error_rename">Не удалось переименовать — возможно, такое имя уже существует</string>
     <string name="error_new_folder">Не удалось создать папку — возможно, такое имя уже существует</string>
+    <string name="error_new_file">Не удалось создать файл — возможно, такое имя уже существует</string>
     <string name="sort_title">Сортировка и фильтр</string>
     <string name="sort_name">Имя</string>
     <string name="sort_date">Дата изменения</string>

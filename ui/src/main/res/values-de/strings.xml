@@ -123,6 +123,7 @@
     <string name="action_search">Dateien suchen</string>
     <string name="action_clean">Jetzt bereinigen</string>
     <string name="action_new_folder">Neuer Ordner</string>
+    <string name="action_new_file">Neue Datei</string>
     <string name="action_new_tab">Neuer Tab</string>
     <string name="action_close_tab">Tab schließen</string>
     <string name="action_open_in_new_tab">In neuem Tab öffnen</string>
@@ -165,6 +166,7 @@
     <string name="error_invalid_name">Namen dürfen kein „/“ enthalten</string>
     <string name="error_rename">Umbenennen fehlgeschlagen — der Name existiert möglicherweise bereits</string>
     <string name="error_new_folder">Ordner konnte nicht erstellt werden — der Name existiert möglicherweise bereits</string>
+    <string name="error_new_file">Datei konnte nicht erstellt werden — der Name existiert möglicherweise bereits</string>
     <string name="sort_title">Sortieren &amp; filtern</string>
     <string name="sort_name">Name</string>
     <string name="sort_date">Änderungsdatum</string>

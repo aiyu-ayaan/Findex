@@ -239,6 +239,8 @@ internal interface NetworkSession : Closeable {
     /** Share capacity, or null when the server cannot report it. */
     fun space(): NetworkSpace? = null
     fun mkdir(inner: String)
+    /** Creates an empty file. Must never truncate a file that already exists, even one [stat] cannot see. */
+    suspend fun createFile(inner: String)
     fun delete(inner: String, isDirectory: Boolean)
     fun rename(inner: String, newInner: String)
     suspend fun <T> read(inner: String, block: suspend (InputStream) -> T): T
@@ -431,6 +433,11 @@ class SmbRepository @Inject constructor(
 
     suspend fun mkdir(serverId: Long, inner: String) = withContext(Dispatchers.IO) {
         withSession(serverId) { session -> session.mkdir(inner) }
+    }
+
+    /** Creates an empty file; an existing file keeps its content. */
+    suspend fun createFile(serverId: Long, inner: String) = withContext(Dispatchers.IO) {
+        withSession(serverId) { session -> session.createFile(inner) }
     }
 
     /** Removes a file, or a folder with everything in it. */
@@ -641,6 +648,9 @@ private class SmbSession(
     override fun mkdir(inner: String) {
         share.mkdir(resolveSmbPath(inner))
     }
+
+    // write opens with FILE_CREATE, which fails when the name is taken.
+    override suspend fun createFile(inner: String) = write(inner) { }
 
     override fun delete(inner: String, isDirectory: Boolean) {
         val path = resolveSmbPath(inner)
