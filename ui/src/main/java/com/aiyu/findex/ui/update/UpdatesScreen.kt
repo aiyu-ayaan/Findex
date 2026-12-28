@@ -38,7 +38,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.aiyu.findex.core.model.AppSettings
 import com.aiyu.findex.core.settings.SettingsRepository
 import com.aiyu.findex.core.update.UpdateChannel
 import com.aiyu.findex.core.update.UpdateRepository
@@ -56,7 +55,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class UpdatesViewModel @Inject constructor(private val repo: SettingsRepository, private val updates: UpdateRepository) : ViewModel() {
-    val settings = repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppSettings())
+    val settings = repo.settings.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     val state = updates.state
     val installedVersion = updates.installedName
     fun setAutoUpdate(on: Boolean) = viewModelScope.launch { repo.setAutoUpdate(on) }
@@ -71,9 +70,8 @@ class UpdatesViewModel @Inject constructor(private val repo: SettingsRepository,
 /** Own screen so Settings stays short; a found release opens the global [UpdateDialog]. */
 @Composable
 fun UpdatesScreen(onBack: () -> Unit, viewModel: UpdatesViewModel = hiltViewModel()) {
-    val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val loaded by viewModel.settings.collectAsStateWithLifecycle()
     val updateState by viewModel.state.collectAsStateWithLifecycle()
-    val channel = settings.updateChannel ?: UpdateChannel.forVersion(viewModel.installedVersion)
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
     Scaffold(
@@ -86,6 +84,9 @@ fun UpdatesScreen(onBack: () -> Unit, viewModel: UpdatesViewModel = hiltViewMode
             )
         }
     ) { padding ->
+        // Nothing until the saved values arrive: drawing defaults first makes switches slide into place.
+        val settings = loaded ?: return@Scaffold
+        val channel = settings.updateChannel ?: UpdateChannel.forVersion(viewModel.installedVersion)
         LazyColumn(
             contentPadding = PaddingValues(start = readableGutter(), end = readableGutter(), top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + Dimens.xxl),
             verticalArrangement = Arrangement.spacedBy(Dimens.xxs)
