@@ -1,0 +1,9 @@
+id = "com.aiyu.findex"
+name = "Findex"
+tagline = "Android file manager with Material 3 Expressive"
+category = "tools"
+website = "https://github.com/aiyu-ayaan/Findex"
+video = "https://github.com/aiyu-ayaan/Findex/blob/master/intro-video.mp4"
+
+[files]
+android = ["Findex-*.apk"]
