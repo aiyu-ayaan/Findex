@@ -25,7 +25,7 @@ flowchart TD
     Plan -- marker --> PR[Release PR<br/>version.properties bumped<br/>CHANGELOG entry]
     PR -- merge --> Rel[mode = release<br/>version.properties changed]
     Plan -- "!patch" --> Apk
-    Rel --> Apk[Android job<br/>keystore and Dwell file from secrets<br/>assembleRelease + apksigner verify]
+    Rel --> Apk[Android job<br/>keystore, Dwell and Firebase files from secrets<br/>assembleRelease + apksigner verify]
     Apk --> Pub[Publish job<br/>tag vX + GitHub Release<br/>Findex-X.apk]
 ```
 
@@ -42,6 +42,7 @@ flowchart TD
 | `ANDROID_KEY_ALIAS` | `findex` |
 | `ANDROID_KEY_PASSWORD` | key password |
 | `DWELL_SERVICES_JSON` | contents of `app/src/main/assets/dwell-services.json` (usage statistics and feedback; from the Dwell admin app, never committed) |
+| `GOOGLE_SERVICES_JSON` | contents of `app/google-services.json` (Firebase Crashlytics and Analytics; from the Firebase console, never committed) |
 | `RELEASE_TOKEN` (optional) | PAT, only if Actions may not open PRs |
 
 Also enable Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".

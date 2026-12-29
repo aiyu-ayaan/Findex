@@ -128,9 +128,10 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           DWELL_SERVICES_JSON: ${{ secrets.DWELL_SERVICES_JSON }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
           missing=""
-          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD DWELL_SERVICES_JSON; do
+          for name in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD DWELL_SERVICES_JSON GOOGLE_SERVICES_JSON; do
             [ -n "$(printenv "$name")" ] || missing="$missing $name"
           done
           [ -z "$missing" ] && exit 0
@@ -246,6 +247,16 @@ jobs:
           fi
           mkdir -p app/src/main/assets
           printf '%s' "$DWELL_SERVICES_JSON" > app/src/main/assets/dwell-services.json
+      # Not committed. Without it the released app would send no crash reports.
+      - name: Firebase connect file
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::Add the GOOGLE_SERVICES_JSON secret (contents of app/google-services.json)."
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
       # Version name and code come from version.properties, which the release PR bumped.
       # The baseline profile is committed (app/src/release/generated), so no device is needed here.
       - run: ./gradlew :app:assembleRelease --stacktrace
