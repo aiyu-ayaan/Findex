@@ -3,6 +3,8 @@ package com.aiyu.findex.core.repository
 import android.content.Context
 import android.database.Cursor
 import com.aiyu.findex.core.db.PathIndexDao
+import com.aiyu.findex.core.operation.FileOperationExecutor
+import com.aiyu.findex.core.vault.VaultKeyManager
 import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
@@ -152,6 +154,7 @@ class StorageRepositoryImpl @Inject constructor(
             val taken = c.getColumnIndex(DATE_TAKEN)
             while (c.moveToNext()) {
                 val path = c.getString(data) ?: continue
+                if (isInFindexStore(path)) continue
                 val displayName = c.getString(name) ?: path.substringAfterLast('/')
                 items += StorageItem(
                     path = path,
@@ -173,9 +176,10 @@ class StorageRepositoryImpl @Inject constructor(
             var count = 0
             var bytes = 0L
             context.contentResolver.query(
-                query.uri, arrayOf(MediaStore.MediaColumns.SIZE), query.selection, query.args, null
+                query.uri, arrayOf(MediaStore.MediaColumns.SIZE, MediaStore.MediaColumns.DATA), query.selection, query.args, null
             )?.use { c ->
                 while (c.moveToNext()) {
+                    if (c.getString(1)?.let(::isInFindexStore) == true) continue
                     count++
                     bytes += c.getLong(0)
                 }
@@ -200,7 +204,7 @@ class StorageRepositoryImpl @Inject constructor(
         )?.use { c ->
             while (c.moveToNext() && paths.size < limit) {
                 val p = c.getString(0) ?: continue
-                if ("/${com.aiyu.findex.core.vault.VaultKeyManager.DIR_NAME}/" in "$p/" || "/.FindexTrash/" in "$p/") continue
+                if (isInFindexStore(p)) continue
                 paths.add(p)
                 added[p] = takenOrAdded(c, 2, 1)
             }
@@ -306,6 +310,13 @@ class StorageRepositoryImpl @Inject constructor(
         val ARCHIVE_EXTENSIONS = listOf("zip", "7z", "rar", "tar", "gz", "tgz", "bz2", "xz")
     }
 }
+
+/**
+ * True for files in the recycle bin or the vault. MediaStore can keep listing a file after it moved there, so every
+ * MediaStore query must leave these out: deleting a listed bin file a second time erases it for good.
+ */
+internal fun isInFindexStore(path: String): Boolean =
+    "/${FileOperationExecutor.TRASH_DIR}/" in "$path/" || "/${VaultKeyManager.DIR_NAME}/" in "$path/"
 
 fun File.toStorageItem(): StorageItem {
     val isDir = isDirectory

@@ -28,7 +28,7 @@ class RecentChangesRepository @Inject constructor(@ApplicationContext private va
             val data = c.getColumnIndexOrThrow(MediaStore.MediaColumns.DATA)
             while (c.moveToNext() && out.size < limit) {
                 val path = c.getString(data) ?: continue
-                if ("/${com.aiyu.findex.core.vault.VaultKeyManager.DIR_NAME}/" in "$path/" || "/.FindexTrash/" in "$path/") continue
+                if (isInFindexStore(path)) continue
                 val file = File(path)
                 if (!file.isFile) continue
                 out += StorageItem(
