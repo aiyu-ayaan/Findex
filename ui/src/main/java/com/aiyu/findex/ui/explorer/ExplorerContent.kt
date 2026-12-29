@@ -65,6 +65,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.core.repository.Tag
@@ -396,6 +397,7 @@ private fun FileCell(
         label = "cellColor"
     )
     // Selected previews shrink a little inside their highlight, like Google Photos.
+    // The spring swings below 0 when a cell is deselected, and a negative padding crashes: clamped where it is used.
     val inset by animateDpAsState(if (selected) Dimens.sm else 0.dp, MaterialTheme.motionScheme.fastSpatialSpec(), label = "cellInset")
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -406,7 +408,7 @@ private fun FileCell(
             .combinedClickable(onClick = onClick, onLongClick = onLongClick, hapticFeedbackEnabled = false)
             .semantics { this.selected = selected }
     ) {
-        BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1f).padding(inset), contentAlignment = Alignment.Center) {
+        BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1f).padding(inset.coerceAtLeast(0.dp)), contentAlignment = Alignment.Center) {
             FileThumbnail(item.path, item.isDirectory, item.extension, size = maxWidth, lastModified = item.lastModified)
             if (selected) {
                 MorphingShapeIcon(
