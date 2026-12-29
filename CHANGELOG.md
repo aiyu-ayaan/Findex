@@ -1,3 +1,16 @@
+## v1.0.2 (2026-12-29)
+
+- !fix release(App) : Fix double delete and grid crash, add crash reports
+- docs(Privacy) : Describe Firebase and the details sent with feedback
+- ui(Feedback) : Send Android version and device details with feedback
+- ci(Release) : Write the Firebase connect file from a secret
+- build(Firebase) : Add Crashlytics, and Analytics that follows the usage statistics switch
+- fix(Explorer) : Stop the crash when a grid item is deselected
+- fix(Trash) : Hide recycle bin files from categories so a second delete cannot erase them
+- docs: update the Aiyu Store listing
+- feat(Explorer) : Add New File to the + and overflow menus (#25)
+- fix(Settings) : Stop switches animating when screens open (#34)
+
 ## v1.0.1 (2026-12-26)
 
 - !fix release(App) : Ship media playback, document viewer, filters and feedback
