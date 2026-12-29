@@ -6,7 +6,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import io.github.aiyuayaan.dwell.FeedbackKind
-import io.github.aiyuayaan.dwell.feedback.DwellFeedbackDialog
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -70,6 +69,7 @@ import com.aiyu.findex.ui.components.readableGutter
 import com.aiyu.findex.ui.components.SectionHeader
 import com.aiyu.findex.ui.components.groupedShape
 import com.aiyu.findex.ui.components.SettingItem
+import com.aiyu.findex.ui.components.FeedbackDialog
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.theme.isDark
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -110,7 +110,7 @@ fun SettingsScreen(
     val currentLanguage = AppLocale.current(LocalContext.current)
     var feedback by rememberSaveable { mutableStateOf(false) }
     if (feedback) {
-        DwellFeedbackDialog(
+        FeedbackDialog(
             onDismiss = { feedback = false },
             // A rating given here ends the asking.
             onSent = { draft -> if (draft.kind == FeedbackKind.RATING) viewModel.rated() },

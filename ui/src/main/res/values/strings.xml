@@ -966,10 +966,13 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Analytics &amp; feedback</string>
     <string name="settings_analytics">Usage statistics</string>
-    <string name="settings_analytics_desc">Send which screens and features are used, with an approximate city. Never file names or contents.</string>
+    <string name="settings_analytics_desc">Send which screens and features are used, with an approximate city. Never file names or contents. Crash reports are sent even when this is off.</string>
     <string name="settings_feedback">Send feedback</string>
     <string name="settings_feedback_desc">Rate the app, share an idea or report a problem</string>
     <string name="rate_title">How do you like Findex?</string>
+
+    <!-- Under the feedback form; %1$s lists the details, e.g. "Android 15 (API 35)" and the phone model -->
+    <string name="feedback_device_note">Sent with your feedback: %1$s</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">What would you like to see?</string>

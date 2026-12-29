@@ -1,7 +1,7 @@
 package com.aiyu.findex.ui
 
 import io.github.aiyuayaan.dwell.FeedbackKind
-import io.github.aiyuayaan.dwell.feedback.DwellFeedbackDialog
+import com.aiyu.findex.ui.components.FeedbackDialog
 import io.github.aiyuayaan.dwell.feedback.FeedbackOptions
 import io.github.aiyuayaan.dwell.feedback.FeedbackTexts
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -251,7 +251,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
     // Only on Home, so it never lands on top of a file being viewed.
     if (askRating && onHome) {
         LaunchedEffect(Unit) { onRatingShown() }
-        DwellFeedbackDialog(
+        FeedbackDialog(
             onDismiss = onRatingClosed,
             onSent = { draft -> if (draft.kind == FeedbackKind.RATING) onRated() },
             options = FeedbackOptions(kind = FeedbackKind.RATING),
