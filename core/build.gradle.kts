@@ -38,6 +38,8 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime.ktx)
     api(libs.dwell) // usage statistics; the ui module sends feedback through it
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics) // follows the same setting as Dwell
     implementation(libs.zip4j)
     implementation(libs.commons.compress)
     implementation(libs.xz) // LZMA/LZMA2 for 7z and .tar.xz

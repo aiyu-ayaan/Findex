@@ -7,6 +7,8 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.baselineprofile)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -147,7 +149,26 @@ dependencies {
     ksp(libs.hilt.compiler)
     ksp(libs.kotlin.metadata.jvm)
 
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics)
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.test.ext.junit)
     androidTestImplementation(libs.androidx.test.runner)
+}
+
+// Without google-services.json (not committed) the app builds, and Firebase stays off.
+googleServices {
+    missingGoogleServicesStrategy = com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy.WARN
+}
+
+// Allow debug builds when google-services.json only registers the release package (com.aiyu.findex).
+val hasDebugGoogleServices = file("src/debug/google-services.json").exists() ||
+    file("google-services.json").let { it.exists() && it.readText().contains("\"com.aiyu.findex.debug\"") }
+if (!hasDebugGoogleServices) {
+    tasks.configureEach {
+        if (name == "processDebugGoogleServices") {
+            enabled = false
+        }
+    }
 }

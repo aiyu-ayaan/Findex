@@ -39,7 +39,7 @@ data class AppSettings(
     val cleanupReminder: Boolean = false,
     /** Daily storage snapshots for the growth graph. */
     val storageHistory: Boolean = true,
-    /** Usage statistics through Dwell; feedback is sent only when the user writes it. */
+    /** Usage statistics through Dwell and Firebase Analytics, not crash reports; feedback is sent only when the user writes it. */
     val analytics: Boolean = true,
     /** When to ask for a rating: time and launches since the first open or the last ask. */
     val ratingSince: Long = 0,

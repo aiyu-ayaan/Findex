@@ -2,6 +2,7 @@ package com.aiyu.findex.core.analytics
 
 import android.content.Context
 import com.aiyu.findex.core.settings.SettingsRepository
+import com.google.firebase.analytics.FirebaseAnalytics
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.aiyuayaan.dwell.Dwell
 import kotlinx.coroutines.CoroutineScope
@@ -15,7 +16,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 /**
- * Starts Dwell and keeps its consent in line with Settings, "Usage statistics" (on by default).
+ * Starts Dwell and keeps its consent, and Firebase Analytics, in line with Settings, "Usage statistics" (on by default).
+ * Crash reports (Firebase Crashlytics) do not follow this setting.
  * Dwell reads `assets/dwell-services.json`; a build without that file records and sends nothing.
  */
 @Singleton
@@ -27,7 +29,10 @@ class UsageStats @Inject constructor(
     fun start() {
         Dwell.start(context)
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
-            settings.settings.map { it.analytics }.distinctUntilChanged().collect(::tell)
+            settings.settings.map { it.analytics }.distinctUntilChanged().collect { on ->
+                FirebaseAnalytics.getInstance(context).setAnalyticsCollectionEnabled(on)
+                tell(on)
+            }
         }
     }
 
