@@ -1,3 +1,13 @@
+## v1.0.3 (2026-12-30)
+
+- !fix release(App) : Add a connection guide and a Home button
+- ui(Explorer) : Add a Home button next to the path bar
+- ui(Share) : Fade the connected title in without moving the steps
+- ui(Network) : Show how to share a computer folder when no server is saved
+- ui(Share) : Add animated guide for connecting a computer
+- build(Dwell) : Use Dwell 0.1.0-alpha.3, which sends the device details with feedback
+- Add downloads badge to README
+
 ## v1.0.2 (2026-12-29)
 
 - !fix release(App) : Fix double delete and grid crash, add crash reports
