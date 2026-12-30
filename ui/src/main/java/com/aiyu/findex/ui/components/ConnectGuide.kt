@@ -1,8 +1,12 @@
 package com.aiyu.findex.ui.components
 
 import android.provider.Settings
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -72,7 +76,18 @@ fun ConnectGuide(
 
     Surface(shape = MaterialTheme.shapes.extraLarge, color = colors.surfaceContainerLow, modifier = modifier.fillMaxWidth()) {
         Column(Modifier.padding(Dimens.xl), verticalArrangement = Arrangement.spacedBy(Dimens.md)) {
-            Text(title, style = MaterialTheme.typography.titleMediumEmphasized)
+            // The title swaps in place, so "Connected" never pushes the steps down.
+            AnimatedContent(
+                targetState = connected,
+                transitionSpec = { fadeIn(motion.defaultEffectsSpec()) togetherWith fadeOut(motion.fastEffectsSpec()) },
+                label = "title"
+            ) { done ->
+                Text(
+                    if (done) stringResource(R.string.connect_done) else title,
+                    style = MaterialTheme.typography.titleMediumEmphasized,
+                    color = if (done) colors.primary else colors.onSurface
+                )
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Dimens.md, Alignment.CenterHorizontally),
@@ -87,7 +102,6 @@ fun ConnectGuide(
                 }
                 ShapeIcon(Icons.Rounded.Computer, MaterialShapes.Cookie9Sided, colors.tertiaryContainer, colors.onTertiaryContainer, size = Dimens.xxxl + Dimens.sm)
             }
-            if (connected) Text(stringResource(R.string.connect_done), style = MaterialTheme.typography.labelLarge, color = colors.primary)
             steps.forEachIndexed { index, step ->
                 val selected = !connected && index == current
                 val badge by animateColorAsState(if (selected || connected) colors.primary else colors.surfaceContainerHighest, motion.defaultEffectsSpec(), label = "badge")
