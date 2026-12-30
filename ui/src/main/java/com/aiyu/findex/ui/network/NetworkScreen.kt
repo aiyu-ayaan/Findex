@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -93,6 +94,7 @@ import com.aiyu.findex.core.network.NetworkProtocol
 import com.aiyu.findex.core.network.SmbScan
 import com.aiyu.findex.core.network.NetworkServer
 import com.aiyu.findex.ui.R
+import com.aiyu.findex.ui.components.ConnectGuide
 import com.aiyu.findex.ui.components.ShapeIcon
 import com.aiyu.findex.ui.components.groupedShape
 import com.aiyu.findex.ui.components.readableGutter
@@ -139,8 +141,12 @@ fun NetworkScreen(onBack: () -> Unit, onOpenServer: (Long) -> Unit, viewModel: N
             list == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
             list.isEmpty() -> Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxSize().padding(padding).padding(Dimens.xxl)
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(padding)
+                    // Bottom room so the Add server button never covers the last step.
+                    .padding(start = Dimens.xl, end = Dimens.xl, top = Dimens.lg, bottom = Dimens.xxxl * 2)
             ) {
                 ShapeIcon(
                     icon = Icons.Rounded.Dns,
@@ -157,6 +163,18 @@ fun NetworkScreen(onBack: () -> Unit, onOpenServer: (Long) -> Unit, viewModel: N
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(Dimens.xl))
+                ConnectGuide(
+                    title = stringResource(R.string.connect_title),
+                    steps = listOf(
+                        stringResource(R.string.connect_pc_step_network),
+                        stringResource(R.string.connect_pc_step_share),
+                        stringResource(R.string.connect_pc_step_add),
+                        stringResource(R.string.connect_pc_step_login)
+                    ),
+                    towardsPhone = true,
+                    modifier = Modifier.widthIn(max = Dimens.contentMaxWidth)
                 )
             }
             else -> LazyColumn(
