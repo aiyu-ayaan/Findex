@@ -5,6 +5,7 @@
 [![Last commit](https://badgen.net/github/last-commit/aiyu-ayaan/Findex)](https://github.com/aiyu-ayaan/Findex/commits/master)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Release](https://badgen.net/github/release/aiyu-ayaan/Findex)](https://github.com/aiyu-ayaan/Findex/releases)
+![Downloads](https://img.shields.io/github/downloads/aiyu-ayaan/Findex/total?label=downloads&color=brightgreen)
 
 ![Kotlin](https://img.shields.io/badge/language-Kotlin-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)
