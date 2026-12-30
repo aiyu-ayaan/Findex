@@ -65,6 +65,7 @@ import com.aiyu.findex.core.settings.SettingsRepository
 import com.aiyu.findex.core.share.ShareServerManager
 import com.aiyu.findex.core.share.ShareState
 import com.aiyu.findex.ui.R
+import com.aiyu.findex.ui.components.ConnectGuide
 import com.aiyu.findex.ui.components.SectionHeader
 import com.aiyu.findex.ui.components.SettingItem
 import com.aiyu.findex.ui.components.ShapeIcon
@@ -146,6 +147,22 @@ fun ShareScreen(onBack: () -> Unit, viewModel: ShareViewModel = hiltViewModel())
                     if (running) RunningCard(state as? ShareState.Running ?: return@AnimatedContent, viewModel::stop)
                     else IdleCard(state, viewModel::start)
                 }
+            }
+
+            item {
+                val clients = (state as? ShareState.Running)?.clients
+                ConnectGuide(
+                    title = stringResource(R.string.connect_title),
+                    steps = listOf(
+                        stringResource(R.string.connect_share_step_network),
+                        stringResource(R.string.connect_share_step_start),
+                        stringResource(R.string.connect_share_step_address),
+                        stringResource(R.string.connect_share_step_pin)
+                    ),
+                    active = if (clients == null) 0..1 else 2..3,
+                    connected = clients != null && clients > 0,
+                    modifier = Modifier.padding(top = Dimens.md)
+                )
             }
 
             item { SectionHeader(stringResource(R.string.share_access)) }

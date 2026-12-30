@@ -825,6 +825,16 @@
     <string name="share_auto_stop_desc">Stop the server after this long without any request</string>
     <string name="share_minutes">%d min</string>
     <string name="share_never">Never</string>
+    <string name="connect_title">How to connect</string>
+    <string name="connect_done">Connected</string>
+    <string name="connect_share_step_network">Put this phone and the computer on the same Wi-Fi, or join the computer to this phone’s hotspot.</string>
+    <string name="connect_share_step_start">Tap Start sharing.</string>
+    <string name="connect_share_step_address">On the computer, open a web browser and type the address shown above.</string>
+    <string name="connect_share_step_pin">Enter the PIN shown above.</string>
+    <string name="connect_pc_step_network">Put the computer and this phone on the same Wi-Fi.</string>
+    <string name="connect_pc_step_share">Share a folder on the computer. On Windows: right-click the folder, then Properties, Sharing, Share.</string>
+    <string name="connect_pc_step_add">Tap Add server and pick your computer under Nearby servers.</string>
+    <string name="connect_pc_step_login">Enter the share name and your computer’s username and password.</string>
     <string name="share_security_note">Traffic is not encrypted. Share only on networks you trust.</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Copied. Open a folder and tap Paste.</string>
