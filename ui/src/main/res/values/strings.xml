@@ -972,7 +972,7 @@
     <string name="rate_title">How do you like Findex?</string>
 
     <!-- Under the feedback form; %1$s lists the details, e.g. "Android 15 (API 35)" and the phone model -->
-    <string name="feedback_device_note">Sent with your feedback: %1$s</string>
+    <string name="feedback_device_note">Sent with your feedback: Android version, phone model, language, %1$s</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">What would you like to see?</string>

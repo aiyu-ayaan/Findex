@@ -53,16 +53,14 @@ internal fun withDetails(message: String?, details: String): String {
     return if (full.length <= MESSAGE_LIMIT) full else text
 }
 
-/** Technical facts that a bug report needs. Nothing that identifies the person or the phone. Not translated: the developer reads it. */
+/** Technical facts that a bug report needs, beyond the Android version, model and language that Dwell sends itself. Nothing that identifies the person or the phone. Not translated: the developer reads it. */
 private fun deviceDetails(context: Context): String {
     val memory = ActivityManager.MemoryInfo().also { context.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }
     val free = runCatching { Formatter.formatShortFileSize(context, Environment.getExternalStorageDirectory().usableSpace) }.getOrNull()
     return listOfNotNull(
-        "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
-        "${Build.MANUFACTURER} ${Build.MODEL}",
+        "API ${Build.VERSION.SDK_INT}",
         Build.SUPPORTED_ABIS.firstOrNull(),
         "RAM ${Formatter.formatShortFileSize(context, memory.totalMem)}",
-        free?.let { "free storage $it" },
-        context.resources.configuration.locales[0].toLanguageTag()
+        free?.let { "free storage $it" }
     ).joinToString(", ")
 }

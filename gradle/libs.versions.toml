@@ -35,7 +35,7 @@ uiautomator = "2.4.0"
 work = "2.10.1"
 
 # Usage statistics and feedback, sent to the developer's own server.
-dwell = "0.1.0-alpha.2"
+dwell = "0.1.0-alpha.3"
 googleServices = "4.6.0"
 firebaseCrashlyticsGradle = "3.0.8"
 firebaseBom = "35.3.0"
