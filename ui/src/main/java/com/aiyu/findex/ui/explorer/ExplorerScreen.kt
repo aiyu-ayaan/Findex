@@ -149,6 +149,7 @@ import com.aiyu.findex.ui.tags.TagPickerSheet
 import com.aiyu.findex.ui.viewer.InAppViewers
 import androidx.compose.runtime.produceState
 import androidx.compose.material.icons.rounded.EditNote
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
 import com.aiyu.findex.ui.playlist.AddToPlaylistSheet
@@ -179,6 +180,7 @@ private sealed interface ExplorerModal {
 @Composable
 fun ExplorerScreen(
     onBack: () -> Unit,
+    onHome: () -> Unit,
     onOpenTabs: () -> Unit,
     onOpenArchive: (String) -> Unit,
     /** Opens a feature destination (vault, batch rename, image compress, …) through the NavHost. */
@@ -296,7 +298,7 @@ fun ExplorerScreen(
                         onClose = viewModel::closeTab
                     )
                 }
-                if (tab != null) Breadcrumbs(tab = tab, onJump = viewModel::jumpTo)
+                if (tab != null) Breadcrumbs(tab = tab, onHome = onHome, onJump = viewModel::jumpTo)
                 FilterBanner(state.filter, state.items.size, state.allItems.size, onClear = { viewModel.setFilter(FileFilter.NONE) })
             }
         },
@@ -798,7 +800,7 @@ private fun TabStrip(tabs: List<ExplorerTab>, active: Int, onSelect: (Int) -> Un
 }
 
 @Composable
-private fun Breadcrumbs(tab: ExplorerTab, onJump: (String) -> Unit) {
+private fun Breadcrumbs(tab: ExplorerTab, onHome: () -> Unit, onJump: (String) -> Unit) {
     val crumbs = remember(tab.path, tab.root) {
         val relative = tab.path.removePrefix(tab.root).trim('/')
         val parts = if (relative.isEmpty()) emptyList() else relative.split('/')
@@ -806,24 +808,33 @@ private fun Breadcrumbs(tab: ExplorerTab, onJump: (String) -> Unit) {
     }
     val listState = rememberLazyListState()
     LaunchedEffect(crumbs.size) { listState.animateScrollToItem(crumbs.lastIndex) }
-    LazyRow(
-        state = listState,
+    // Home stays put while the path scrolls, so another drive is one tap away.
+    Row(
         verticalAlignment = Alignment.CenterVertically,
-        contentPadding = PaddingValues(horizontal = Dimens.sm),
-        modifier = Modifier.fillMaxWidth().height(Dimens.minTouch)
+        modifier = Modifier.fillMaxWidth().height(Dimens.minTouch).padding(start = Dimens.xs)
     ) {
-        itemsIndexed(crumbs, key = { _, c -> c.second }) { index, (name, path) ->
-            val last = index == crumbs.lastIndex
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.animateItem()) {
-                TextButton(onClick = { onJump(path) }, enabled = !last) {
-                    Text(
-                        name,
-                        maxLines = 1,
-                        style = if (last) MaterialTheme.typography.labelLargeEmphasized else MaterialTheme.typography.labelLarge,
-                        color = if (last) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+        IconButton(onClick = onHome) {
+            Icon(Icons.Rounded.Home, contentDescription = stringResource(R.string.nav_home), tint = MaterialTheme.colorScheme.primary)
+        }
+        LazyRow(
+            state = listState,
+            verticalAlignment = Alignment.CenterVertically,
+            contentPadding = PaddingValues(end = Dimens.sm),
+            modifier = Modifier.weight(1f).fillMaxHeight()
+        ) {
+            itemsIndexed(crumbs, key = { _, c -> c.second }) { index, (name, path) ->
+                val last = index == crumbs.lastIndex
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.animateItem()) {
+                    TextButton(onClick = { onJump(path) }, enabled = !last) {
+                        Text(
+                            name,
+                            maxLines = 1,
+                            style = if (last) MaterialTheme.typography.labelLargeEmphasized else MaterialTheme.typography.labelLarge,
+                            color = if (last) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    if (!last) Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
-                if (!last) Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
             }
         }
     }

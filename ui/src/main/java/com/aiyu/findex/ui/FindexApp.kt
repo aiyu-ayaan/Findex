@@ -382,6 +382,7 @@ private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: N
     composable<ExplorerRoute> {
         ExplorerScreen(
             onBack = back,
+            onHome = { navController.popBackStack(HomeRoute, inclusive = false) },
             onOpenTabs = { navController.navigate(TabsRoute) { launchSingleTop = true } },
             onOpenArchive = openArchive,
             onFeatureRoute = openFile
