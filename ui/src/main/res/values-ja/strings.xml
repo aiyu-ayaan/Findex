@@ -267,6 +267,8 @@
     <string name="settings_show_hidden_desc">ドットで始まるファイルとフォルダーを表示</string>
     <string name="settings_grid">デフォルトでグリッド表示</string>
     <string name="settings_grid_desc">フォルダーをサムネイルのグリッドとして表示</string>
+    <string name="settings_delete_permanently">デフォルトで完全に削除</string>
+    <string name="settings_delete_permanently_desc">ゴミ箱をスキップします。削除前には毎回確認が表示されます</string>
     <string name="settings_about">情報</string>
     <string name="settings_version">バージョン</string>
     <string name="settings_updates">アップデート</string>
@@ -369,6 +371,7 @@
     </plurals>
     <string name="trash_body">ゴミ箱から30日間復元できます。</string>
     <string name="delete_permanently">完全に削除</string>
+    <string name="delete_default_link">設定でデフォルトを変更</string>
     <string name="action_move_to_bin">ゴミ箱へ移動</string>
     <string name="action_restore">復元</string>
     <string name="action_empty_bin">ゴミ箱を空にする</string>
@@ -679,6 +682,7 @@
     <string name="viewer_audio_shuffle">シャッフル</string>
     <string name="viewer_audio_queue">キュー</string>
     <string name="viewer_audio_now_playing">再生中</string>
+    <string name="mini_player_close">停止してプレーヤーを閉じる</string>
     <string name="cleaner_hub_title">クリーナー</string>
     <string name="cleaner_hub_subtitle">空き容量を増やす機能を1か所に</string>
     <string name="cleaner_hub_apps">アプリのメディア</string>
@@ -795,6 +799,16 @@
     <string name="share_auto_stop_desc">リクエストがない状態がこの時間続くとサーバーを停止します</string>
     <string name="share_minutes">%d 分</string>
     <string name="share_never">しない</string>
+    <string name="connect_title">接続方法</string>
+    <string name="connect_done">接続済み</string>
+    <string name="connect_share_step_network">このスマートフォンとパソコンを同じ Wi-Fi に接続するか、パソコンをこのスマートフォンのホットスポットに接続します。</string>
+    <string name="connect_share_step_start">「共有を開始」をタップします。</string>
+    <string name="connect_share_step_address">パソコンで Web ブラウザーを開き、上に表示されているアドレスを入力します。</string>
+    <string name="connect_share_step_pin">上に表示されている PIN を入力します。</string>
+    <string name="connect_pc_step_network">パソコンとこのスマートフォンを同じ Wi-Fi に接続します。</string>
+    <string name="connect_pc_step_share">パソコンでフォルダーを共有します。Windows の場合: フォルダーを右クリックし、「プロパティ」→「共有」→「共有」の順に選択します。</string>
+    <string name="connect_pc_step_add">「サーバーを追加」をタップし、「近くのサーバー」からパソコンを選択します。</string>
+    <string name="connect_pc_step_login">共有名とパソコンのユーザー名・パスワードを入力します。</string>
     <string name="share_security_note">通信は暗号化されません。信頼できるネットワークでのみ共有してください。</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">コピーしました。フォルダを開いて「貼り付け」をタップしてください。</string>
@@ -933,10 +947,13 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">分析とフィードバック</string>
     <string name="settings_analytics">使用状況の統計</string>
-    <string name="settings_analytics_desc">使用された画面や機能と、おおよその都市を送信します。ファイル名や内容は送信されません。</string>
+    <string name="settings_analytics_desc">使用された画面や機能と、おおよその都市を送信します。ファイル名や内容は送信されません。これがオフのときでもクラッシュレポートは送信されます。</string>
     <string name="settings_feedback">フィードバックを送信</string>
     <string name="settings_feedback_desc">アプリを評価したり、アイデアの共有や問題の報告を行ったりします</string>
     <string name="rate_title">Findex の使い心地はいかがですか？</string>
+
+    <!-- Under the feedback form; %1$s lists the details, e.g. "Android 15 (API 35)" and the phone model -->
+    <string name="feedback_device_note">フィードバックと一緒に送信される情報: Android バージョン、端末モデル、言語、%1$s</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">どんな機能がほしいですか？</string>

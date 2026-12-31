@@ -266,6 +266,8 @@
     <string name="settings_show_hidden_desc">显示以点号开头的文件和文件夹</string>
     <string name="settings_grid">默认使用网格视图</string>
     <string name="settings_grid_desc">以缩略图网格形式显示文件夹</string>
+    <string name="settings_delete_permanently">默认永久删除</string>
+    <string name="settings_delete_permanently_desc">跳过回收站。删除任何内容前仍会询问您</string>
     <string name="settings_about">关于</string>
     <string name="settings_version">版本</string>
     <string name="settings_updates">更新</string>
@@ -368,6 +370,7 @@
     </plurals>
     <string name="trash_body">您可以在 30 天内从回收站恢复它们。</string>
     <string name="delete_permanently">永久删除</string>
+    <string name="delete_default_link">在设置中更改默认值</string>
     <string name="action_move_to_bin">移至回收站</string>
     <string name="action_restore">恢复</string>
     <string name="action_empty_bin">清空回收站</string>
@@ -678,6 +681,7 @@
     <string name="viewer_audio_shuffle">随机播放</string>
     <string name="viewer_audio_queue">播放队列</string>
     <string name="viewer_audio_now_playing">正在播放</string>
+    <string name="mini_player_close">停止并关闭播放器</string>
     <string name="cleaner_hub_title">清理</string>
     <string name="cleaner_hub_subtitle">将所有释放空间的工具集中在一处</string>
     <string name="cleaner_hub_apps">应用媒体</string>
@@ -794,6 +798,16 @@
     <string name="share_auto_stop_desc">在此时间内无任何请求后自动停止服务器</string>
     <string name="share_minutes">%d 分钟</string>
     <string name="share_never">从不</string>
+    <string name="connect_title">连接方法</string>
+    <string name="connect_done">已连接</string>
+    <string name="connect_share_step_network">将此手机和电脑连接到同一 Wi-Fi，或让电脑连接此手机的热点。</string>
+    <string name="connect_share_step_start">点击“开始共享”。</string>
+    <string name="connect_share_step_address">在电脑上打开网页浏览器，输入上方显示的地址。</string>
+    <string name="connect_share_step_pin">输入上方显示的 PIN 码。</string>
+    <string name="connect_pc_step_network">将电脑和此手机连接到同一 Wi-Fi。</string>
+    <string name="connect_pc_step_share">在电脑上共享文件夹。在 Windows 上：右键点击该文件夹，然后依次选择“属性”、“共享”、“共享”。</string>
+    <string name="connect_pc_step_add">点击“添加服务器”，然后在“附近的服务器”下选择您的电脑。</string>
+    <string name="connect_pc_step_login">输入共享名以及电脑的用户名和密码。</string>
     <string name="share_security_note">传输未加密。请仅在您信任的网络上共享。</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">已复制。打开一个文件夹并点按“粘贴”。</string>
@@ -932,10 +946,13 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">分析与反馈</string>
     <string name="settings_analytics">使用统计</string>
-    <string name="settings_analytics_desc">发送所使用的界面和功能以及大致城市。绝不发送文件名或内容。</string>
+    <string name="settings_analytics_desc">发送所使用的界面和功能以及大致城市。绝不发送文件名或内容。即使关闭此项，崩溃报告仍会发送。</string>
     <string name="settings_feedback">发送反馈</string>
     <string name="settings_feedback_desc">评价应用、分享想法或报告问题</string>
     <string name="rate_title">您觉得 Findex 怎么样？</string>
+
+    <!-- Under the feedback form; %1$s lists the details, e.g. "Android 15 (API 35)" and the phone model -->
+    <string name="feedback_device_note">随反馈一同发送：Android 版本、手机型号、语言、%1$s</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">您希望看到什么功能？</string>

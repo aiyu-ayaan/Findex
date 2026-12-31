@@ -266,6 +266,8 @@
     <string name="settings_show_hidden_desc">顯示以點號開頭的檔案與資料夾</string>
     <string name="settings_grid">預設使用格狀檢視</string>
     <string name="settings_grid_desc">以縮圖格狀方式顯示資料夾</string>
+    <string name="settings_delete_permanently">預設永久刪除</string>
+    <string name="settings_delete_permanently_desc">跳過資源回收筒。刪除任何內容前仍會詢問您</string>
     <string name="settings_about">關於</string>
     <string name="settings_version">版本</string>
     <string name="settings_updates">更新</string>
@@ -368,6 +370,7 @@
     </plurals>
     <string name="trash_body">您可以在 30 天內從資源回收筒還原它們。</string>
     <string name="delete_permanently">永久刪除</string>
+    <string name="delete_default_link">在設定中變更預設值</string>
     <string name="action_move_to_bin">移至回收筒</string>
     <string name="action_restore">還原</string>
     <string name="action_empty_bin">清空回收筒</string>
@@ -678,6 +681,7 @@
     <string name="viewer_audio_shuffle">隨機播放</string>
     <string name="viewer_audio_queue">播放佇列</string>
     <string name="viewer_audio_now_playing">正在播放</string>
+    <string name="mini_player_close">停止並關閉播放器</string>
     <string name="cleaner_hub_title">清理</string>
     <string name="cleaner_hub_subtitle">將所有釋放空間的工具集中在一處</string>
     <string name="cleaner_hub_apps">應用程式媒體</string>
@@ -794,6 +798,16 @@
     <string name="share_auto_stop_desc">在此時間內沒有任何請求後自動停止伺服器</string>
     <string name="share_minutes">%d 分鐘</string>
     <string name="share_never">永不</string>
+    <string name="connect_title">連線方式</string>
+    <string name="connect_done">已連線</string>
+    <string name="connect_share_step_network">將此手機與電腦連線至同一 Wi-Fi，或讓電腦連線至此手機的熱點。</string>
+    <string name="connect_share_step_start">點選「開始分享」。</string>
+    <string name="connect_share_step_address">在電腦上開啟網頁瀏覽器，輸入上方顯示的位址。</string>
+    <string name="connect_share_step_pin">輸入上方顯示的 PIN 碼。</string>
+    <string name="connect_pc_step_network">將電腦與此手機連線至同一 Wi-Fi。</string>
+    <string name="connect_pc_step_share">在電腦上共用資料夾。在 Windows 上：對資料夾按右鍵，然後依序選擇「內容」、「共用」、「共用」。</string>
+    <string name="connect_pc_step_add">點選「新增伺服器」，然後在「附近的伺服器」下選擇您的電腦。</string>
+    <string name="connect_pc_step_login">輸入共用名稱以及電腦的使用者名稱和密碼。</string>
     <string name="share_security_note">傳輸未加密。請僅在您信任的網路上分享。</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">已複製。開啟資料夾並輕觸「貼上」。</string>
@@ -932,10 +946,13 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">分析與意見回饋</string>
     <string name="settings_analytics">使用統計</string>
-    <string name="settings_analytics_desc">傳送使用的畫面與功能以及約略城市。絕不傳送檔案名稱或內容。</string>
+    <string name="settings_analytics_desc">傳送使用的畫面與功能以及約略城市。絕不傳送檔案名稱或內容。即使關閉此項，當機報告仍會傳送。</string>
     <string name="settings_feedback">傳送意見回饋</string>
     <string name="settings_feedback_desc">為應用程式評分、分享想法或回報問題</string>
     <string name="rate_title">您覺得 Findex 怎麼樣？</string>
+
+    <!-- Under the feedback form; %1$s lists the details, e.g. "Android 15 (API 35)" and the phone model -->
+    <string name="feedback_device_note">隨意見回饋一同傳送：Android 版本、手機型號、語言、%1$s</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
     <string name="dwell_ask_idea">您希望看到什麼功能？</string>
