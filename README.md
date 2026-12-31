@@ -67,13 +67,13 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 ## ✨ Features
 
 ### Explore & organize
-- **Explorer**: list/grid, sort and filter (type, size, date modified, date added, extension), hidden files, thumbnails for images, video, PDF, APK and audio art, predictive back and shared-axis motion.
+- **Explorer**: list/grid, sort and filter (type, size, date modified, date added, extension), hidden files, thumbnails for images, video, PDF, APK and audio art, **New File** creation, a **Home** button next to the path bar, predictive back and shared-axis motion.
 - **Multi-tab multitasking**: open many folders at once, copy/cut/paste across tabs through one clipboard, tabs restored on cold start.
 - **Dual pane**: two folders side by side (stacked on phones). Copy, move and delete across panes. **Folder compare** marks only-here, newer, older, different and same, and can select what the other pane is missing.
 - **Selection like Google Photos**: long-press, swipe to range-select, or tap items after the first. Floating toolbar for copy, cut, compress, delete, share.
 - **Global search** over the MediaStore index, **recent files and folders**, **favorites and colored tags**, shortcuts, recent changes.
 - **Batch rename** with preview and conflict checks.
-- **Recycle Bin**: per-volume `.FindexTrash`, undo, 30-day purge.
+- **Recycle Bin**: per-volume `.FindexTrash`, undo, 30-day purge, and an optional **Delete permanently by default** switch in **Settings → Files**.
 
 ### Storage tools
 - **Storage analyzer**: circular gauge, category breakdown (Photos, Videos, Audio, Documents, Archives; apps and size per app with usage access), growth history.
@@ -91,7 +91,7 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 - 16 KB page-size compliant native binaries for Android 15+.
 
 ### Network & sharing
-- **Network storage**: SMB, WebDAV, FTP, SFTP. Shares open as normal Explorer tabs, with live status, thumbnails and video streaming. Passwords are Keystore-encrypted, or session-only.
+- **Network storage**: SMB, WebDAV, FTP, SFTP. Shares open as normal Explorer tabs, with live status, thumbnails and video streaming, plus a built-in **How to connect** guide. Passwords are Keystore-encrypted, or session-only.
 - **Nearby SMB servers**: the add-server sheet lists SMB servers found on your Wi-Fi (mDNS plus a port 445 scan of your subnet). Tap one to fill the form.
 - **Folder sync**: pair a phone folder with a folder on an SMB share. Two-way, phone → server or server → phone. Conflict rules: newer wins, phone wins, server wins, keep both, or skip. Optional mirrored deletions (phone files go to the Recycle Bin, server files to `.findex-deleted`), hidden-file and glob filters, and a schedule (manual, 6 h, daily, weekly) on Wi-Fi and while charging if you like. Runs through WorkManager; *Sync with network* on any folder starts one.
 - ~~**Computers (Findex Link)**: pair with Findex for desktop, browse each other, send files and text.~~ **❌ Removed**; see [Findex ecosystem](#-findex-ecosystem--removed).
@@ -100,8 +100,8 @@ A modern, native Android file explorer built with **Jetpack Compose** and **Mate
 ### Privacy & viewers
 - **Usage statistics and feedback**: Findex has no ads. It sends which screens and features are used to [Dwell](https://github.com/aiyu-ayaan/Dwell) on the developer's own server, under a random ID, with the app version and an approximate city that the server works out from the connection. The number of visits, screens and basic device facts also go to Google's Firebase Analytics, without an advertising ID. File names, paths, contents and server addresses are never sent. It is on by default; turn it off in **Settings → Analytics & feedback**. Crash reports go to Firebase Crashlytics, also with statistics off. Feedback you write there goes to the developer's server, also with statistics off, together with your Android version, phone model, processor type, memory, free storage and app language, and the app still asks that server for remote settings under a random install ID.
 - **Encrypted Vault**: password and biometric unlock, encrypted at rest, locks when the app leaves the screen.
-- **Audio and video**: background playback with a media notification, resume where you stopped, playlists, video speed and 10-second skips.
-- **Built-in viewers**: image/video gallery, text/code, PDF, a reading view for Word, Excel and PowerPoint (DOC, DOCX, XLS, XLSX, PPT, PPTX; text, tables and pictures, charts as tables, no page layout), CSV and Markdown, plus a file hash calculator and media metadata inspector.
+- **Audio and video**: background playback with a **persistent in-app mini player** and media notification, resume where you stopped, playlists, video speed, 10-second skips, and **landscape-adaptive video controls** on phones.
+- **Built-in viewers**: image/video gallery, text/code (with chunked viewing for large files, line wrap, and safe edit limits), PDF, a reading view for Word, Excel and PowerPoint (DOC, DOCX, XLS, XLSX, PPT, PPTX; text, tables and pictures, charts as tables, no page layout), CSV and Markdown, plus a file hash calculator and media metadata inspector.
 
 ### Platform & design
 - **Material 3 Expressive**: dynamic color, shape morphing (`Cookie`, `Scallop`, `Clover`, `Pill`), wavy progress, push drawer with spring physics.
