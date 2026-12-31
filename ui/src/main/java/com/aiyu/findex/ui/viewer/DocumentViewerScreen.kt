@@ -76,11 +76,13 @@ import com.aiyu.findex.core.viewer.DocBlock
 import com.aiyu.findex.core.viewer.DocSpan
 import com.aiyu.findex.core.viewer.OfficeDocuments
 import com.aiyu.findex.core.viewer.ParsedDocument
+import com.aiyu.findex.core.viewer.TextChunks
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.navigation.DocumentViewerRoute
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.openFileWithChooser
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -89,8 +91,92 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.File
-import java.io.IOException
 import javax.inject.Inject
+
+internal fun loadOfficeDocument(
+    path: String,
+    parser: (File) -> ParsedDocument = { OfficeDocuments.parse(it) }
+): Result<ParsedDocument> = try {
+    Result.success(parser(File(path)))
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Exception) {
+    Result.failure(e)
+}
+
+/** Splits overly long paragraphs into bounded chunks so Compose text layout cannot OOM on multi-MB blocks. */
+internal fun chunkParagraph(
+    block: DocBlock.Paragraph,
+    maxChars: Int = TextChunks.MAX_CHARS
+): List<DocBlock.Paragraph> {
+    if (maxChars <= 0) return listOf(block)
+    val totalLength = block.spans.sumOf { it.text.length }
+    if (totalLength <= maxChars) return listOf(block)
+    if (block.code) {
+        val chunks = TextChunks(block.text)
+        if (chunks.size <= 1) return listOf(block)
+        return List(chunks.size) { index ->
+            block.copy(
+                spans = listOf(DocSpan(chunks[index])),
+                marker = if (index == 0) block.marker else null
+            )
+        }
+    }
+    val result = mutableListOf<DocBlock.Paragraph>()
+    var current = mutableListOf<DocSpan>()
+    var currentLen = 0
+    fun flush() {
+        if (current.isEmpty()) return
+        val first = result.isEmpty()
+        result += block.copy(spans = current, marker = if (first) block.marker else null)
+        current = mutableListOf()
+        currentLen = 0
+    }
+    for (span in block.spans) {
+        var pos = 0
+        val text = span.text
+        while (pos < text.length) {
+            val remaining = maxChars - currentLen
+            if (remaining <= 0) {
+                flush()
+                continue
+            }
+            if (currentLen > 0 && remaining == 1 && text[pos].isHighSurrogate() && pos + 1 < text.length && text[pos + 1].isLowSurrogate()) {
+                flush()
+                continue
+            }
+            val take = minOf(remaining, text.length - pos)
+            var end = pos + take
+            var cutEarly = false
+            if (end < text.length) {
+                // Prefer breaking at a newline or whitespace near the boundary.
+                val searchStart = maxOf(pos + 1, end - minOf(200, take / 2))
+                var breakAt = -1
+                for (i in end - 1 downTo searchStart) {
+                    val ch = text[i]
+                    if (ch == '\n' || ch.isWhitespace()) {
+                        breakAt = i + 1
+                        break
+                    }
+                }
+                if (breakAt > pos) {
+                    end = breakAt
+                    cutEarly = true
+                }
+                if (end < text.length && end > pos + 1 && text[end].isLowSurrogate() && text[end - 1].isHighSurrogate()) {
+                    end--
+                    cutEarly = true
+                }
+            }
+            current += span.copy(text = text.substring(pos, end))
+            currentLen += end - pos
+            pos = end
+            if (currentLen >= maxChars || cutEarly) flush()
+        }
+    }
+    flush()
+    return if (result.isEmpty()) listOf(block) else result
+}
 
 @HiltViewModel
 class DocumentViewerViewModel @Inject constructor(savedStateHandle: SavedStateHandle) : ViewModel() {
@@ -98,7 +184,7 @@ class DocumentViewerViewModel @Inject constructor(savedStateHandle: SavedStateHa
 
     /** Null while loading; a failure when the file is broken or encrypted. */
     val document: StateFlow<Result<ParsedDocument>?> = flow<Result<ParsedDocument>?> {
-        emit(try { Result.success(OfficeDocuments.parse(File(path))) } catch (e: IOException) { Result.failure(e) })
+        emit(loadOfficeDocument(path))
     }.flowOn(Dispatchers.IO).stateIn(viewModelScope, SharingStarted.Eagerly, null)
 }
 
@@ -145,8 +231,8 @@ fun DocumentViewerScreen(onBack: () -> Unit, viewModel: DocumentViewerViewModel 
 private fun Message(text: Int) =
     Text(stringResource(text), Modifier.padding(Dimens.xl), color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-/** One lazy row: a block, or a single row of a table, so a sheet with thousands of rows scrolls well. */
-private class Line(val block: DocBlock, val row: Int = 0, val table: TableLayout? = null)
+/** One lazy row: a block (or chunk of a long paragraph), or a single row of a table, so large files scroll without OOM. */
+private class Line(val block: DocBlock, val row: Int = 0, val table: TableLayout? = null, val continuation: Boolean = false)
 
 private class TableLayout(val widths: List<Dp>) {
     /** Shared by all rows, so the table moves sideways as one. */
@@ -155,8 +241,9 @@ private class TableLayout(val widths: List<Dp>) {
 
 private fun layoutOf(table: DocBlock.Table): TableLayout {
     val sample = table.rows.take(200)
-    return TableLayout(List(table.rows.maxOf { it.size }) { column ->
-        val longest = sample.maxOf { row -> row.getOrNull(column)?.lineSequence()?.maxOf { it.length } ?: 0 }
+    val columnCount = table.rows.maxOfOrNull { it.size } ?: 0
+    return TableLayout(List(columnCount) { column ->
+        val longest = sample.maxOfOrNull { row -> row.getOrNull(column)?.lineSequence()?.maxOfOrNull { it.length } ?: 0 } ?: 0
         (longest.coerceIn(4, 28) * 8 + 24).dp
     })
 }
@@ -171,7 +258,11 @@ fun DocumentBlocks(
 ) {
     val lines = remember(blocks) {
         blocks.flatMap { block ->
-            if (block is DocBlock.Table) layoutOf(block).let { layout -> block.rows.indices.map { Line(block, it, layout) } } else listOf(Line(block))
+            when (block) {
+                is DocBlock.Table -> layoutOf(block).let { layout -> block.rows.indices.map { Line(block, it, layout) } }
+                is DocBlock.Paragraph -> chunkParagraph(block).mapIndexed { index, chunk -> Line(chunk, continuation = index > 0) }
+                else -> listOf(Line(block))
+            }
         }
     }
     val sheets = remember(lines) { lines.mapIndexedNotNull { i, line -> (line.block as? DocBlock.Section)?.sheet?.let { it to i } } }
@@ -184,7 +275,7 @@ fun DocumentBlocks(
         LazyColumn(state = listState, contentPadding = PaddingValues(Dimens.lg), modifier = Modifier.fillMaxSize()) {
             items(lines) { line ->
                 when (val block = line.block) {
-                    is DocBlock.Paragraph -> ParagraphLine(block)
+                    is DocBlock.Paragraph -> ParagraphLine(block, line.continuation)
                     is DocBlock.Table -> TableRow(block, line.row, line.table!!)
                     is DocBlock.Section -> Text(
                         block.sheet ?: stringResource(R.string.viewer_doc_slide, block.slide),
@@ -217,10 +308,10 @@ private fun Picture(block: DocBlock.Image, image: (String) -> ByteArray?) {
 }
 
 @Composable
-private fun ParagraphLine(block: DocBlock.Paragraph) {
+private fun ParagraphLine(block: DocBlock.Paragraph, continuation: Boolean = false) {
     val typography = MaterialTheme.typography
     if (block.code) {
-        Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth().padding(vertical = Dimens.sm)) {
+        Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.medium, modifier = Modifier.fillMaxWidth().padding(top = if (continuation) 0.dp else Dimens.sm, bottom = Dimens.sm)) {
             Text(block.text, Modifier.horizontalScroll(remember { ScrollState(0) }).padding(Dimens.md), style = typography.bodyMedium, fontFamily = FontFamily.Monospace)
         }
         return
@@ -232,7 +323,8 @@ private fun ParagraphLine(block: DocBlock.Paragraph) {
         3 -> typography.titleLargeEmphasized
         else -> typography.titleMediumEmphasized
     }
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(start = Dimens.lg * block.indent, top = if (block.heading > 0) Dimens.md else Dimens.xs, bottom = Dimens.xs)) {
+    val topPadding = if (continuation) 0.dp else if (block.heading > 0) Dimens.md else Dimens.xs
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(start = Dimens.lg * block.indent, top = topPadding, bottom = Dimens.xs)) {
         if (block.quote) Box(Modifier.padding(end = Dimens.md).width(3.dp).fillMaxHeight().background(MaterialTheme.colorScheme.outline))
         block.marker?.let { Text(it, Modifier.padding(end = Dimens.sm), style = style, color = MaterialTheme.colorScheme.primary) }
         Text(annotated(block.spans), style = style, modifier = if (block.heading > 0) Modifier.semantics { heading() } else Modifier)

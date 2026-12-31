@@ -63,6 +63,8 @@ object OfficeDocuments {
         }
     } catch (e: SAXException) {
         throw IOException(e)
+    } catch (e: IllegalArgumentException) {
+        throw IOException("malformed document", e)
     }
 
     /** The data LibreOffice keeps with a chart it saves into an old file: an OpenDocument package. */
@@ -273,7 +275,7 @@ object OfficeDocuments {
         private fun place(found: List<DocBlock>) {
             if (tables > 0) { afterTable += found; return }
             // The text before the picture comes before it.
-            if (spans.isNotEmpty()) endParagraph()
+            if (hasSpans()) endParagraph()
             blocks += found
         }
 
@@ -284,6 +286,9 @@ object OfficeDocuments {
         }
 
         private var spans = mutableListOf<DocSpan>()
+        private val pendingSpan = StringBuilder()
+        private var pendingBold = false
+        private var pendingItalic = false
         private var heading = 0
         private var listLevel = -1
         private var slideTitle = false
@@ -317,7 +322,7 @@ object OfficeDocuments {
                 "chart" -> links[a.named("id")]?.let { place(chart(zip, it.path)) }
                 "ph" -> slideTitle = a.getValue("type") in setOf("title", "ctrTitle")
                 // A text box sits inside a paragraph: keep what that one already said.
-                "p" -> { if (spans.isNotEmpty()) endParagraph(); heading = if (slideTitle) 2 else 0; listLevel = -1 }
+                "p" -> { if (hasSpans()) endParagraph(); heading = if (slideTitle) 2 else 0; listLevel = -1 }
                 "pStyle" -> a.named("val")?.let { style ->
                     heading = HEADING_STYLE.find(style)?.groupValues?.get(1)?.toInt() ?: if (style == "Title") 1 else heading
                 }
@@ -346,12 +351,26 @@ object OfficeDocuments {
             if (inText) text.append(ch, start, length)
         }
 
+        private fun hasSpans(): Boolean = spans.isNotEmpty() || pendingSpan.isNotEmpty()
+
+        private fun flushPendingSpan() {
+            if (pendingSpan.isNotEmpty()) {
+                spans += DocSpan(pendingSpan.toString(), pendingBold, pendingItalic)
+                pendingSpan.clear()
+            }
+        }
+
         private fun addSpan(value: String) {
             if (value.isEmpty()) return
             chars += value.length
-            val last = spans.lastOrNull()
-            if (last != null && last.bold == bold && last.italic == italic) spans[spans.lastIndex] = last.copy(text = last.text + value)
-            else spans += DocSpan(value, bold, italic)
+            if (pendingSpan.isNotEmpty() && (pendingBold != bold || pendingItalic != italic)) {
+                flushPendingSpan()
+            }
+            if (pendingSpan.isEmpty()) {
+                pendingBold = bold
+                pendingItalic = italic
+            }
+            pendingSpan.append(value)
         }
 
         override fun end(name: String) {
@@ -377,6 +396,7 @@ object OfficeDocuments {
         }
 
         private fun endParagraph() {
+            flushPendingSpan()
             val value = spans
             spans = mutableListOf()
             if (value.all { it.text.isBlank() }) return

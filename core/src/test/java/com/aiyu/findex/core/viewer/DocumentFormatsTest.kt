@@ -151,4 +151,19 @@ class DocumentFormatsTest {
         assertEquals(Table(listOf(listOf("a", "b"), listOf("1", "2")), header = true), blocks[7])
         assertEquals(listOf(DocSpan("s", link = "https://e.org"), DocSpan(" snake_case_name")), (blocks[8] as Paragraph).spans)
     }
+
+    @Test fun docxManyRunsMergeInLinearTime() {
+        val runs = buildString {
+            repeat(15_000) { append("<w:r><w:t>a</w:t></w:r>") }
+            append("<w:r><w:rPr><w:b/></w:rPr><w:t>B</w:t></w:r>")
+            append("<w:r><w:rPr><w:b/></w:rPr><w:t>2</w:t></w:r>")
+        }
+        val blocks = OfficeDocuments.parse(word("<w:p>$runs</w:p>")).blocks
+        assertEquals(1, blocks.size)
+        val paragraph = blocks.single() as Paragraph
+        assertEquals(2, paragraph.spans.size)
+        assertEquals(15_000, paragraph.spans[0].text.length)
+        assertFalse(paragraph.spans[0].bold)
+        assertEquals(DocSpan("B2", bold = true), paragraph.spans[1])
+    }
 }

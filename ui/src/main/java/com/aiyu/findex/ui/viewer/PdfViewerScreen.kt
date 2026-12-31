@@ -32,8 +32,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -97,7 +99,7 @@ fun PdfViewerScreen(onBack: () -> Unit, viewModel: PdfViewerViewModel = hiltView
                 PdfState.Failed -> Text(stringResource(R.string.viewer_pdf_error), Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 is PdfState.Protected -> ProtectedPdf(s, onPassword = viewModel::open, onOpenWith = { context.openFileWithChooser(viewModel.route.path) })
                 is PdfState.Ready -> {
-                    var widthPx by remember { mutableStateOf(0) }
+                    var widthPx by remember { mutableIntStateOf(0) }
                     var zoom by remember { mutableFloatStateOf(1f) }
                     var panX by remember { mutableFloatStateOf(0f) }
                     LazyColumn(
@@ -127,13 +129,16 @@ fun PdfViewerScreen(onBack: () -> Unit, viewModel: PdfViewerViewModel = hiltView
                             PdfPage(viewModel, index, widthPx, if (darkPages) InvertColors else null)
                         }
                     }
-                    val current = listState.firstVisibleItemIndex + 1
+                    val current by remember(s.pages) {
+                        derivedStateOf { pdfDisplayPage(listState.firstVisibleItemIndex, s.pages) }
+                    }
                     AssistChip(
-                        onClick = { goTo = true },
+                        onClick = { if (s.pages > 0) goTo = true },
+                        enabled = s.pages > 0,
                         label = { Text(stringResource(R.string.viewer_pdf_page_of, current, s.pages)) },
                         modifier = Modifier.align(Alignment.BottomCenter).padding(Dimens.lg)
                     )
-                    if (goTo) GoToPageDialog(s.pages, onDismiss = { goTo = false }) { page ->
+                    if (goTo && s.pages > 0) GoToPageDialog(s.pages, onDismiss = { goTo = false }) { page ->
                         goTo = false
                         scope.launch { listState.scrollToItem(page - 1) }
                     }
@@ -149,11 +154,12 @@ private fun PdfPage(viewModel: PdfViewerViewModel, index: Int, widthPx: Int, col
     // Rendering is cheap to cancel: leaving the viewport cancels this producer.
     val bitmap by produceState<Bitmap?>(null, index, widthPx) { value = viewModel.page(index, widthPx) }
     val ratio by produceState(1.414f, index) { value = viewModel.ratio(index) }
+    val aspect = remember(ratio) { safePdfAspectRatio(ratio) }
     val bmp = bitmap
     if (bmp != null) {
-        Image(bmp.asImageBitmap(), contentDescription = null, colorFilter = colorFilter, modifier = Modifier.fillMaxWidth().aspectRatio(1f / ratio))
+        Image(bmp.asImageBitmap(), contentDescription = null, colorFilter = colorFilter, modifier = Modifier.fillMaxWidth().aspectRatio(aspect))
     } else {
-        Box(Modifier.fillMaxWidth().aspectRatio(1f / ratio))
+        Box(Modifier.fillMaxWidth().aspectRatio(aspect))
     }
 }
 
