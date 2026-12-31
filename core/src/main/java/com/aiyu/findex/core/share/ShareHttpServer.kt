@@ -74,9 +74,9 @@ internal class ShareHttpServer(
         return try {
             route(session)
         } catch (e: ApiException) {
-            json(e.status, JSONObject().put("error", e.code)).apply { if (session.method == Method.PUT) closeConnection(true) }
+            errorJson(e.status, e.code).apply { if (session.method == Method.PUT) closeConnection(true) }
         } catch (e: Exception) {
-            json(Response.Status.INTERNAL_ERROR, JSONObject().put("error", "internal")).apply { closeConnection(true) }
+            errorJson(Response.Status.INTERNAL_ERROR, "internal").apply { closeConnection(true) }
         } finally {
             lastActivity = System.currentTimeMillis()
         }
@@ -239,7 +239,7 @@ internal class ShareHttpServer(
         require(SharePermission.UPLOAD)
         val dir = resolve(session.param("dir"))
         val name = validName(session.param("name"))
-        val length = session.headers["content-length"]?.toLongOrNull() ?: throw ApiException(Response.Status.LENGTH_REQUIRED, "length")
+        val length = parseContentLength(session.headers["content-length"], required = true)
         if (!dir.isDirectory) throw ApiException(Response.Status.NOT_FOUND, "not_found")
         if (length > dir.usableSpace) throw ApiException(Response.Status.PAYLOAD_TOO_LARGE, "no_space")
         val target = uniqueFile(dir, name)
@@ -350,8 +350,7 @@ internal class ShareHttpServer(
         parameters[name]?.firstOrNull() ?: throw ApiException(Response.Status.BAD_REQUEST, name)
 
     private fun body(session: IHTTPSession): JSONObject {
-        val length = session.headers["content-length"]?.toIntOrNull() ?: 0
-        if (length > MAX_JSON) throw ApiException(Response.Status.PAYLOAD_TOO_LARGE, "body")
+        val length = parseContentLength(session.headers["content-length"], required = false, maxBytes = MAX_JSON.toLong()).toInt()
         val bytes = ByteArray(length)
         var read = 0
         while (read < length) {
@@ -363,6 +362,11 @@ internal class ShareHttpServer(
     }
 
     private fun ok() = json(Response.Status.OK, JSONObject().put("ok", true))
+
+    private fun errorJson(status: Response.Status, code: String): Response =
+        newFixedLengthResponse(status, "application/json; charset=utf-8", """{"error":"$code"}""").apply {
+            addHeader("Cache-Control", "no-store")
+        }
 
     private fun json(status: Response.Status, body: JSONObject): Response =
         newFixedLengthResponse(status, "application/json; charset=utf-8", body.toString()).apply {
@@ -390,13 +394,25 @@ internal class ShareHttpServer(
         }
     }
 
-    private class ApiException(val status: Response.Status, val code: String) : Exception(code)
+    internal class ApiException(val status: Response.Status, val code: String) : Exception(code)
 
     companion object {
         private const val COOKIE = "findex_share"
         private const val THUMB_PX = 320
-        private const val MAX_JSON = 1 shl 20
+        internal const val MAX_JSON = 1 shl 20
         private val SCRIPTABLE = listOf("html", "xml", "svg", "javascript")
         private val BLOCKED_DIRS = setOf(VaultKeyManager.DIR_NAME, FileOperationExecutor.TRASH_DIR)
+
+        internal fun parseContentLength(raw: String?, required: Boolean, maxBytes: Long = Long.MAX_VALUE): Long {
+            if (raw == null) {
+                if (required) throw ApiException(Response.Status.LENGTH_REQUIRED, "length")
+                return 0L
+            }
+            val parsed = raw.trim().toLongOrNull()
+                ?: throw ApiException(Response.Status.BAD_REQUEST, "length")
+            if (parsed < 0L) throw ApiException(Response.Status.BAD_REQUEST, "length")
+            if (parsed > maxBytes) throw ApiException(Response.Status.PAYLOAD_TOO_LARGE, "body")
+            return parsed
+        }
     }
 }

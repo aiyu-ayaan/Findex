@@ -4,12 +4,16 @@ import com.aiyu.findex.core.db.SyncFileEntity
 import com.aiyu.findex.core.db.SyncJobDao
 import com.aiyu.findex.core.db.SyncJobEntity
 import com.aiyu.findex.core.model.FileOperation
+import com.aiyu.findex.core.model.StorageItem
+import com.aiyu.findex.core.network.NetworkServer
 import com.aiyu.findex.core.network.SmbRepository
 import com.aiyu.findex.core.operation.FileOperationExecutor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File
+import java.io.InputStream
+import java.io.OutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -36,30 +40,67 @@ data class FileMeta(val size: Long, val modified: Long)
 
 enum class SyncAction { NONE, RECORD, FORGET, UPLOAD, DOWNLOAD, DELETE_LOCAL, DELETE_REMOTE, KEEP_BOTH, SKIP_CONFLICT }
 
+internal interface SyncRemote {
+    suspend fun server(id: Long): NetworkServer?
+    fun isLocked(server: NetworkServer): Boolean
+    suspend fun list(serverId: Long, inner: String): List<StorageItem>
+    suspend fun stat(serverId: Long, inner: String): StorageItem?
+    suspend fun mkdir(serverId: Long, inner: String)
+    suspend fun delete(serverId: Long, inner: String, isDirectory: Boolean)
+    suspend fun rename(serverId: Long, inner: String, newInner: String)
+    suspend fun <T> read(serverId: Long, inner: String, block: suspend (InputStream) -> T): T
+    suspend fun <T> write(serverId: Long, inner: String, block: suspend (OutputStream) -> T): T
+}
+
+private class SmbSyncRemote(private val smb: SmbRepository) : SyncRemote {
+    override suspend fun server(id: Long): NetworkServer? = smb.server(id)
+    override fun isLocked(server: NetworkServer): Boolean = smb.isLocked(server)
+    override suspend fun list(serverId: Long, inner: String): List<StorageItem> = smb.list(serverId, inner)
+    override suspend fun stat(serverId: Long, inner: String): StorageItem? = smb.stat(serverId, inner)
+    override suspend fun mkdir(serverId: Long, inner: String) = smb.mkdir(serverId, inner)
+    override suspend fun delete(serverId: Long, inner: String, isDirectory: Boolean) = smb.delete(serverId, inner, isDirectory)
+    override suspend fun rename(serverId: Long, inner: String, newInner: String) = smb.rename(serverId, inner, newInner)
+    override suspend fun <T> read(serverId: Long, inner: String, block: suspend (InputStream) -> T): T = smb.read(serverId, inner, block)
+    override suspend fun <T> write(serverId: Long, inner: String, block: suspend (OutputStream) -> T): T = smb.write(serverId, inner, block)
+}
+
 /**
  * Syncs a phone folder with a folder on a saved network server, by the job's rules.
  * Each path is compared with its state at the last sync ([SyncFileEntity]) to tell which side changed.
- * Remote writes go to a [PART_SUFFIX] file first and are swapped in, so a stopped transfer never
- * replaces a good copy. Deletions go to the Recycle Bin on the phone and to [DELETED_DIR] on the server.
+ * Remote writes go to a [PART_SUFFIX] file first and are swapped in via a [BACKUP_SUFFIX] backup,
+ * so a stopped transfer or failed rename never loses the previous remote copy.
+ * Deletions go to the Recycle Bin on the phone and to [DELETED_DIR] on the server.
  */
 @Singleton
-class FolderSync @Inject constructor(
-    private val smb: SmbRepository,
+class FolderSync internal constructor(
+    private val remote: SyncRemote,
     private val dao: SyncJobDao,
-    private val executor: FileOperationExecutor
+    private val trashLocal: suspend (List<String>) -> Unit
 ) {
+    @Inject
+    constructor(
+        smb: SmbRepository,
+        dao: SyncJobDao,
+        executor: FileOperationExecutor
+    ) : this(
+        remote = SmbSyncRemote(smb),
+        dao = dao,
+        trashLocal = { paths -> executor.execute(FileOperation.Trash(paths)) {} }
+    )
 
     suspend fun run(job: SyncJobEntity, onFile: (name: String, done: Int) -> Unit = { _, _ -> }): SyncOutcome {
         val root = File(job.sourceDir)
         if (!root.isDirectory) return SyncOutcome(error = ERROR_SOURCE_MISSING)
-        val server = smb.server(job.serverId) ?: return SyncOutcome(error = ERROR_SERVER_MISSING)
-        if (smb.isLocked(server)) return SyncOutcome(error = ERROR_LOCKED)
+        val server = remote.server(job.serverId) ?: return SyncOutcome(error = ERROR_SERVER_MISSING)
+        if (remote.isLocked(server)) return SyncOutcome(error = ERROR_LOCKED)
         val rules = Rules.of(job)
         val remoteRoot = job.remoteDir.trim('/')
+        // Scoped per sync run so externally deleted remote directories are recreated on the next run.
+        val madeDirs = mutableSetOf<String>()
 
         val local = try { scanLocal(root, rules) } catch (e: Exception) { return SyncOutcome(error = e.message ?: "local") }
-        val remote = try {
-            ensureDir(job.serverId, remoteRoot)
+        val remoteFiles = try {
+            ensureDir(job.serverId, remoteRoot, madeDirs)
             scanRemote(job.serverId, remoteRoot, "", rules)
         } catch (e: CancellationException) {
             throw e
@@ -70,9 +111,9 @@ class FolderSync @Inject constructor(
 
         var up = 0; var down = 0; var deleted = 0; var conflicts = 0; var failed = 0; var done = 0
         val toTrash = mutableListOf<String>()
-        for (path in (local.keys + remote.keys + index.keys).sorted()) {
+        for (path in (local.keys + remoteFiles.keys + index.keys).sorted()) {
             currentCoroutineContext().ensureActive()
-            val l = local[path]; val r = remote[path]; val i = index[path]
+            val l = local[path]; val r = remoteFiles[path]; val i = index[path]
             val action = decide(l, r, i?.let { Indexed(FileMeta(it.localSize, it.localModified), FileMeta(it.remoteSize, it.remoteModified)) }, rules)
             if (action == SyncAction.KEEP_BOTH || action == SyncAction.SKIP_CONFLICT) conflicts++
             val remotePath = join(remoteRoot, path)
@@ -82,18 +123,18 @@ class FolderSync @Inject constructor(
                     SyncAction.NONE, SyncAction.SKIP_CONFLICT -> Unit
                     SyncAction.RECORD -> record(job, path, localFile, remotePath)
                     SyncAction.FORGET -> dao.deleteFile(job.id, path)
-                    SyncAction.UPLOAD -> { upload(job.serverId, localFile, remotePath, replace = r != null); record(job, path, localFile, remotePath); up++ }
+                    SyncAction.UPLOAD -> { upload(job.serverId, localFile, remotePath, replace = r != null, madeDirs = madeDirs); record(job, path, localFile, remotePath); up++ }
                     SyncAction.DOWNLOAD -> { download(job.serverId, remotePath, localFile); record(job, path, localFile, remotePath); down++ }
                     SyncAction.DELETE_LOCAL -> { toTrash += localFile.absolutePath; dao.deleteFile(job.id, path); deleted++ }
-                    SyncAction.DELETE_REMOTE -> { trashRemote(job.serverId, remoteRoot, path); dao.deleteFile(job.id, path); deleted++ }
+                    SyncAction.DELETE_REMOTE -> { trashRemote(job.serverId, remoteRoot, path, madeDirs); dao.deleteFile(job.id, path); deleted++ }
                     SyncAction.KEEP_BOTH -> {
                         // The phone's copy keeps the name; the server's copy comes down beside it, then both go up.
                         val copyPath = conflictName(path)
                         val copyFile = File(root, copyPath)
                         download(job.serverId, remotePath, copyFile)
-                        upload(job.serverId, copyFile, join(remoteRoot, copyPath), replace = false)
+                        upload(job.serverId, copyFile, join(remoteRoot, copyPath), replace = false, madeDirs = madeDirs)
                         record(job, copyPath, copyFile, join(remoteRoot, copyPath))
-                        upload(job.serverId, localFile, remotePath, replace = true)
+                        upload(job.serverId, localFile, remotePath, replace = true, madeDirs = madeDirs)
                         record(job, path, localFile, remotePath)
                         up += 2; down++
                     }
@@ -106,7 +147,7 @@ class FolderSync @Inject constructor(
             if (action != SyncAction.NONE && action != SyncAction.RECORD && action != SyncAction.FORGET) onFile(path.substringAfterLast('/'), ++done)
         }
         if (toTrash.isNotEmpty()) {
-            runCatching { executor.execute(FileOperation.Trash(toTrash)) {} }.onFailure { if (it is CancellationException) throw it; failed += toTrash.size; deleted -= toTrash.size }
+            runCatching { trashLocal(toTrash) }.onFailure { if (it is CancellationException) throw it; failed += toTrash.size; deleted -= toTrash.size }
         }
         return SyncOutcome(up, down, deleted, conflicts, failed)
     }
@@ -125,13 +166,52 @@ class FolderSync @Inject constructor(
 
     private suspend fun scanRemote(serverId: Long, remoteRoot: String, rel: String, rules: Rules): Map<String, FileMeta> {
         val out = HashMap<String, FileMeta>()
-        for (item in smb.list(serverId, join(remoteRoot, rel))) {
+        val entries = remote.list(serverId, join(remoteRoot, rel))
+        val presentNames = entries.mapTo(HashSet()) { it.name }
+
+        // Pass 1: recover or clean up .findex-bak backups left by an interrupted replace.
+        for (item in entries) {
             currentCoroutineContext().ensureActive()
-            val childRel = join(rel, item.name)
-            if (item.name.endsWith(PART_SUFFIX)) {
-                runCatching { smb.delete(serverId, join(remoteRoot, childRel), isDirectory = false) }
-                continue
+            if (!item.name.endsWith(BACKUP_SUFFIX) || item.isDirectory) continue
+            val originalName = item.name.removeSuffix(BACKUP_SUFFIX)
+            val backupRemote = join(remoteRoot, join(rel, item.name))
+            if (originalName in presentNames) {
+                // Replacement already succeeded; remove leftover backup.
+                runCatching { remote.delete(serverId, backupRemote, isDirectory = false) }
+            } else if (originalName.isNotEmpty()) {
+                // Target is missing (interrupted mid-swap); restore backup so the previous remote copy is preserved.
+                val originalRel = join(rel, originalName)
+                val targetRemote = join(remoteRoot, originalRel)
+                val restored = runCatching { remote.rename(serverId, backupRemote, targetRemote) }.isSuccess
+                if (restored) {
+                    presentNames += originalName
+                    if (rules.keeps(originalRel, originalName)) {
+                        val recovered = runCatching { remote.stat(serverId, targetRemote) }.getOrNull()
+                        out[originalRel] = FileMeta(
+                            recovered?.size ?: item.size,
+                            recovered?.lastModified ?: item.lastModified
+                        )
+                    }
+                }
             }
+        }
+
+        // Pass 2: clean up .findex-part files ONLY when their target already exists on the server,
+        // so an in-flight or unrenamed upload is never wiped when target is missing.
+        for (item in entries) {
+            currentCoroutineContext().ensureActive()
+            if (!item.name.endsWith(PART_SUFFIX) || item.isDirectory) continue
+            val originalName = item.name.removeSuffix(PART_SUFFIX)
+            if (originalName in presentNames) {
+                runCatching { remote.delete(serverId, join(remoteRoot, join(rel, item.name)), isDirectory = false) }
+            }
+        }
+
+        // Pass 3: collect real files and recurse into subdirectories.
+        for (item in entries) {
+            currentCoroutineContext().ensureActive()
+            if (item.name.endsWith(PART_SUFFIX) || item.name.endsWith(BACKUP_SUFFIX)) continue
+            val childRel = join(rel, item.name)
             if (rel.isEmpty() && item.name == DELETED_DIR) continue
             if (!rules.keeps(childRel, item.name)) continue
             if (item.isDirectory) out += scanRemote(serverId, remoteRoot, childRel, rules)
@@ -141,34 +221,61 @@ class FolderSync @Inject constructor(
     }
 
     private suspend fun record(job: SyncJobEntity, path: String, local: File, remotePath: String) {
-        val remote = smb.stat(job.serverId, remotePath) ?: return
-        dao.upsertFile(SyncFileEntity(job.id, path, local.length(), local.lastModified(), remote.size, remote.lastModified))
+        val remoteItem = remote.stat(job.serverId, remotePath) ?: return
+        dao.upsertFile(SyncFileEntity(job.id, path, local.length(), local.lastModified(), remoteItem.size, remoteItem.lastModified))
     }
 
-    private val madeDirs = java.util.Collections.newSetFromMap(java.util.concurrent.ConcurrentHashMap<String, Boolean>())
-
-    private suspend fun ensureDir(serverId: Long, inner: String) {
-        if (inner.isEmpty() || "$serverId:$inner" in madeDirs) return
-        if (smb.stat(serverId, inner)?.isDirectory != true) {
-            ensureDir(serverId, inner.substringBeforeLast('/', ""))
-            smb.mkdir(serverId, inner)
+    private suspend fun ensureDir(serverId: Long, inner: String, madeDirs: MutableSet<String>) {
+        if (inner.isEmpty() || inner in madeDirs) return
+        if (remote.stat(serverId, inner)?.isDirectory != true) {
+            ensureDir(serverId, inner.substringBeforeLast('/', ""), madeDirs)
+            remote.mkdir(serverId, inner)
         }
-        madeDirs += "$serverId:$inner"
+        madeDirs += inner
     }
 
-    private suspend fun upload(serverId: Long, file: File, target: String, replace: Boolean) {
-        ensureDir(serverId, target.substringBeforeLast('/', ""))
+    private suspend fun upload(
+        serverId: Long,
+        file: File,
+        target: String,
+        replace: Boolean,
+        madeDirs: MutableSet<String>
+    ) {
+        ensureDir(serverId, target.substringBeforeLast('/', ""), madeDirs)
         val part = target + PART_SUFFIX
         val dest = if (replace) part else target
         try {
-            file.inputStream().use { input -> smb.write(serverId, dest) { input.copyTo(it, BUFFER) } }
+            file.inputStream().use { input -> remote.write(serverId, dest) { input.copyTo(it, BUFFER) } }
         } catch (e: Throwable) {
-            runCatching { smb.delete(serverId, dest, isDirectory = false) }
+            runCatching { remote.delete(serverId, dest, isDirectory = false) }
             throw e
         }
         if (replace) {
-            smb.delete(serverId, target, isDirectory = false)
-            smb.rename(serverId, part, target)
+            val backup = target + BACKUP_SUFFIX
+            val hadTarget = remote.stat(serverId, target) != null
+            if (hadTarget) {
+                if (remote.stat(serverId, backup) != null) {
+                    remote.delete(serverId, backup, isDirectory = false)
+                }
+                try {
+                    remote.rename(serverId, target, backup)
+                } catch (e: Throwable) {
+                    runCatching { remote.delete(serverId, part, isDirectory = false) }
+                    throw e
+                }
+            }
+            try {
+                remote.rename(serverId, part, target)
+            } catch (e: Throwable) {
+                if (hadTarget) {
+                    val rolledBack = runCatching { remote.rename(serverId, backup, target) }.isSuccess
+                    if (rolledBack) runCatching { remote.delete(serverId, part, isDirectory = false) }
+                }
+                throw e
+            }
+            if (hadTarget) {
+                runCatching { remote.delete(serverId, backup, isDirectory = false) }
+            }
         }
     }
 
@@ -177,7 +284,7 @@ class FolderSync @Inject constructor(
         if (!dir.isDirectory && !dir.mkdirs()) throw IllegalStateException("mkdir ${dir.name}")
         val part = File(dir, "." + target.name + PART_SUFFIX)
         try {
-            part.outputStream().use { out -> smb.read(serverId, source) { it.copyTo(out, BUFFER) } }
+            part.outputStream().use { out -> remote.read(serverId, source) { it.copyTo(out, BUFFER) } }
             if (!part.renameTo(target)) throw IllegalStateException("rename ${target.name}")
         } finally {
             part.delete()
@@ -185,11 +292,11 @@ class FolderSync @Inject constructor(
     }
 
     /** Moves a server file into `<remote root>/.findex-deleted/<path>`, replacing an older deleted copy. */
-    private suspend fun trashRemote(serverId: Long, remoteRoot: String, path: String) {
+    private suspend fun trashRemote(serverId: Long, remoteRoot: String, path: String, madeDirs: MutableSet<String>) {
         val target = join(join(remoteRoot, DELETED_DIR), path)
-        ensureDir(serverId, target.substringBeforeLast('/', ""))
-        if (smb.stat(serverId, target) != null) smb.delete(serverId, target, isDirectory = false)
-        smb.rename(serverId, join(remoteRoot, path), target)
+        ensureDir(serverId, target.substringBeforeLast('/', ""), madeDirs)
+        if (remote.stat(serverId, target) != null) remote.delete(serverId, target, isDirectory = false)
+        remote.rename(serverId, join(remoteRoot, path), target)
     }
 
     data class Indexed(val local: FileMeta, val remote: FileMeta)
@@ -203,9 +310,9 @@ class FolderSync @Inject constructor(
     ) {
         private val patterns = excludes.split(',', '\n').map { it.trim() }.filter { it.isNotEmpty() }.map(::globToRegex)
 
-        /** False for hidden names (when skipped), sync temp files and anything an exclude pattern matches. */
+        /** False for hidden names (when skipped), sync temp/backup files and anything an exclude pattern matches. */
         fun keeps(relPath: String, name: String): Boolean =
-            !(skipHidden && name.startsWith('.')) && !name.endsWith(PART_SUFFIX) &&
+            !(skipHidden && name.startsWith('.')) && !name.endsWith(PART_SUFFIX) && !name.endsWith(BACKUP_SUFFIX) &&
                 patterns.none { it.matches(name) || it.matches(relPath) }
 
         companion object {
@@ -235,6 +342,7 @@ class FolderSync @Inject constructor(
 
     companion object {
         const val PART_SUFFIX = ".findex-part"
+        const val BACKUP_SUFFIX = ".findex-bak"
         const val DELETED_DIR = ".findex-deleted"
         const val ERROR_SOURCE_MISSING = "source-missing"
         const val ERROR_SERVER_MISSING = "server-missing"

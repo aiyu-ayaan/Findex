@@ -53,6 +53,7 @@ class ShareServerService : Service() {
         const val ACTION_STOP = "com.aiyu.findex.action.STOP_SHARE"
         private const val SOCKET_TIMEOUT_MS = 30_000
         private const val WATCHDOG_MS = 10_000L
+        private const val WAKELOCK_TIMEOUT_MS = 10 * 60_000L
         private val PORTS = 8080..8090
     }
 
@@ -129,6 +130,7 @@ class ShareServerService : Service() {
             val idleMinutes = settings.value.shareIdleMinutes
             val idle = idleMinutes > 0 && s.idleMillis() > idleMinutes * 60_000L
             if (idle || withContext(Dispatchers.IO) { lanAddress() } != host) return shutdown()
+            wakeLock?.acquire(WAKELOCK_TIMEOUT_MS)
             if (s.clientCount != shown.clients) {
                 shown = shown.copy(clients = s.clientCount)
                 manager.publish(shown)
@@ -167,7 +169,10 @@ class ShareServerService : Service() {
         wifiLock = (applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager)
             .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "findex:share").apply { acquire() }
         wakeLock = (getSystemService(Context.POWER_SERVICE) as PowerManager)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "findex:share").apply { acquire() }
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "findex:share").apply {
+                setReferenceCounted(false)
+                acquire(WAKELOCK_TIMEOUT_MS)
+            }
     }
 
     private fun releaseLocks() {
