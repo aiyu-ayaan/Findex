@@ -11,8 +11,14 @@ class TextChunks(private val text: String) {
             var i = start
             while (i < limit && lines < MAX_LINES) if (text[i++] == '\n') { end = i; lines++ }
             // The rest of the text fits, or a single line is longer than a chunk.
-            if (i == text.length || end == start) end = i
-            if (end < text.length && text[end].isLowSurrogate() && text[end - 1].isHighSurrogate()) end--
+            if (i == text.length) {
+                end = i
+            } else if (end == start) {
+                end = i
+                // A line of exact MAX_CHARS followed by '\n' keeps its separator so the next chunk doesn't start blank.
+                if (end < text.length && text[end] == '\n') end++
+                else if (end < text.length && text[end].isLowSurrogate() && text[end - 1].isHighSurrogate()) end--
+            }
             add(end)
             start = end
         }

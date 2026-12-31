@@ -6,10 +6,13 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
@@ -34,6 +37,7 @@ import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,7 +46,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -62,8 +65,6 @@ import com.aiyu.findex.ui.LocalSnackbarHostState
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.openFileWithChooser
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -84,20 +85,24 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
     BackHandler(enabled = dirty) { confirmLeave = true }
 
     Scaffold(
+        contentWindowInsets = ScaffoldDefaults.contentWindowInsets.union(WindowInsets.ime),
         topBar = {
             TopAppBar(
                 title = { Text(File(viewModel.route.path).name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis) },
                 navigationIcon = { IconButton(onClick = { if (dirty) confirmLeave = true else onBack() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
                 actions = {
-                    if (state is TextViewerState.Ready && viewModel.hasPreview) {
+                    val ready = state as? TextViewerState.Ready
+                    if (ready != null && !ready.doc.readOnly && viewModel.hasPreview) {
                         IconButton(onClick = viewModel::togglePreview) {
                             if (preview != null) Icon(Icons.Rounded.Edit, stringResource(R.string.viewer_text_edit))
                             else Icon(Icons.AutoMirrored.Rounded.MenuBook, stringResource(R.string.viewer_text_preview))
                         }
                     }
-                    if (state is TextViewerState.Ready && preview == null) {
-                        IconButton(onClick = { editor.undoState.undo() }, enabled = editor.undoState.canUndo) { Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.viewer_text_undo)) }
-                        IconButton(onClick = { editor.undoState.redo() }, enabled = editor.undoState.canRedo) { Icon(Icons.AutoMirrored.Rounded.Redo, stringResource(R.string.viewer_text_redo)) }
+                    if (ready != null && preview == null) {
+                        if (!ready.doc.readOnly) {
+                            IconButton(onClick = { editor.undoState.undo() }, enabled = editor.undoState.canUndo) { Icon(Icons.AutoMirrored.Rounded.Undo, stringResource(R.string.viewer_text_undo)) }
+                            IconButton(onClick = { editor.undoState.redo() }, enabled = editor.undoState.canRedo) { Icon(Icons.AutoMirrored.Rounded.Redo, stringResource(R.string.viewer_text_redo)) }
+                        }
                         IconToggleButton(checked = wrap, onCheckedChange = { viewModel.toggleWrap() }) { Icon(Icons.AutoMirrored.Rounded.WrapText, stringResource(R.string.viewer_text_wrap)) }
                     }
                     IconButton(onClick = { context.openFileWithChooser(viewModel.route.path) }) {
@@ -131,13 +136,17 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
                     val shown = preview
                     when {
                         shown != null -> DocumentBlocks(shown.blocks)
-                        s.doc.readOnly -> LargeText(s.doc.text, wrap, style)
+                        s.doc.readOnly -> s.chunks?.let { LargeText(it, wrap, style) }
                         else -> BasicTextField(
                             state = editor,
                             lineLimits = TextFieldLineLimits.MultiLine(),
                             textStyle = style,
                             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).let { if (wrap) it else it.horizontalScroll(rememberScrollState()) }.padding(Dimens.lg)
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .let { if (wrap) it else it.horizontalScroll(rememberScrollState()) }
+                                .padding(start = Dimens.lg, top = Dimens.lg, end = Dimens.lg, bottom = Dimens.xxxl + Dimens.xxl)
                         )
                     }
                     if (s.conflict) {
@@ -172,13 +181,10 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
 
 /** Lays out only the visible part; one text field with a whole large file runs out of memory. */
 @Composable
-private fun LargeText(text: String, wrap: Boolean, style: TextStyle) {
-    val chunks by produceState<TextChunks?>(null, text) { value = withContext(Dispatchers.Default) { TextChunks(text) } }
-    chunks?.let {
-        SelectionContainer {
-            LazyColumn(Modifier.fillMaxSize().let { m -> if (wrap) m else m.horizontalScroll(rememberScrollState()) }, contentPadding = PaddingValues(Dimens.lg)) {
-                items(it.size) { i -> Text(it[i], style = style) }
-            }
+private fun LargeText(chunks: TextChunks, wrap: Boolean, style: TextStyle) {
+    SelectionContainer {
+        LazyColumn(Modifier.fillMaxSize().let { m -> if (wrap) m else m.horizontalScroll(rememberScrollState()) }, contentPadding = PaddingValues(Dimens.lg)) {
+            items(chunks.size) { i -> Text(chunks[i], style = style) }
         }
     }
 }

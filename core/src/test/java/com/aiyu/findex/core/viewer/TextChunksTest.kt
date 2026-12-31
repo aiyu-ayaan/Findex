@@ -25,4 +25,12 @@ class TextChunksTest {
         assertEquals(text, chunks.joinToString(""))
         assertTrue(chunks.all { it.length <= TextChunks.MAX_CHARS && !it.first().isLowSurrogate() })
     }
+
+    @Test fun exactMaxCharsLineFollowedByNewlineHasNoBlankChunk() {
+        val exact = "a".repeat(TextChunks.MAX_CHARS)
+        assertEquals(listOf(exact, "b"), all("$exact\nb"))
+        assertEquals(listOf(exact), all("$exact\n"))
+        assertEquals(listOf(exact, "", "b"), all("$exact\n\nb").flatMap { it.split("\n") })
+        assertEquals(listOf(exact, exact, "b"), all("$exact$exact\nb"))
+    }
 }

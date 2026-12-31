@@ -12,6 +12,7 @@ import com.aiyu.findex.core.viewer.NotTextException
 import com.aiyu.findex.core.viewer.ParsedDocument
 import com.aiyu.findex.core.viewer.PlainFormats
 import com.aiyu.findex.core.viewer.SaveResult
+import com.aiyu.findex.core.viewer.TextChunks
 import com.aiyu.findex.core.viewer.TextDocument
 import com.aiyu.findex.core.viewer.TextDocuments
 import com.aiyu.findex.ui.R
@@ -36,7 +37,31 @@ sealed interface TextViewerState {
     data object Loading : TextViewerState
     /** [errorRes] is a string resource id. */
     data class Failed(val errorRes: Int) : TextViewerState
-    data class Ready(val doc: TextDocument, val baseText: String, val conflict: Boolean = false) : TextViewerState
+    data class Ready(
+        val doc: TextDocument,
+        val baseText: String,
+        val chunks: TextChunks? = null,
+        val conflict: Boolean = false
+    ) : TextViewerState
+}
+
+internal data class LoadedTextViewer(
+    val state: TextViewerState.Ready,
+    val preview: ParsedDocument?
+)
+
+internal suspend fun loadTextViewer(
+    path: String,
+    documents: TextDocuments,
+    parse: (extension: String, text: String) -> ParsedDocument? = PlainFormats::parse
+): LoadedTextViewer {
+    val doc = documents.load(path)
+    val chunks = if (doc.readOnly) withContext(Dispatchers.Default) { TextChunks(doc.text) } else null
+    // Read-only files exceed the single-layout budget, so skip Markdown/CSV block parsing and show chunked text.
+    val preview = if (doc.readOnly) null else withContext(Dispatchers.Default) {
+        parse(File(path).extension, doc.text)
+    }
+    return LoadedTextViewer(TextViewerState.Ready(doc, doc.text, chunks = chunks), preview)
 }
 
 @HiltViewModel
@@ -63,13 +88,13 @@ class TextViewerViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             _state.value = try {
-                val doc = documents.load(route.path)
-                if (!doc.readOnly) {
-                    editor.edit { replace(0, length, doc.text) }
+                val loaded = loadTextViewer(route.path, documents)
+                if (!loaded.state.doc.readOnly) {
+                    editor.edit { replace(0, length, loaded.state.doc.text) }
                     editor.undoState.clearHistory()
                 }
-                _preview.value = parsed(doc.text)
-                TextViewerState.Ready(doc, doc.text)
+                _preview.value = loaded.preview
+                loaded.state
             } catch (e: NotTextException) {
                 TextViewerState.Failed(R.string.viewer_text_not_text)
             } catch (e: Exception) {
@@ -78,21 +103,21 @@ class TextViewerViewModel @Inject constructor(
         }
     }
 
-    fun isDirty(): Boolean = (_state.value as? TextViewerState.Ready)?.let { !it.doc.readOnly && editor.text.toString() != it.baseText } == true
-
     val hasPreview: Boolean = PlainFormats.parse(File(route.path).extension, "") != null
 
     private suspend fun parsed(text: String) = withContext(Dispatchers.Default) { PlainFormats.parse(File(route.path).extension, text) }
 
     fun togglePreview() {
         val doc = (_state.value as? TextViewerState.Ready)?.doc ?: return
-        viewModelScope.launch { _preview.value = if (_preview.value == null) parsed(if (doc.readOnly) doc.text else editor.text.toString()) else null }
+        if (doc.readOnly) return
+        viewModelScope.launch { _preview.value = if (_preview.value == null) parsed(editor.text.toString()) else null }
     }
 
     fun toggleWrap() { viewModelScope.launch { settings.setTextWrap(!wrap.value) } }
 
     fun save(force: Boolean = false, then: () -> Unit = {}) {
         val s = _state.value as? TextViewerState.Ready ?: return
+        if (s.doc.readOnly) return
         val text = editor.text.toString()
         viewModelScope.launch {
             when (val r = documents.save(route.path, text, s.doc, force)) {
