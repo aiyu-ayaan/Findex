@@ -1,3 +1,27 @@
+## v1.0.4 (2026-12-31)
+
+- !fix release(App) : Fix text viewer OOM, network/sync safety, PDF/Office crashes, and mini player
+- docs(README) : Update features for viewers, mini player, and file management
+- fix(Media) : Harden audio queue, playback futures, previews, thumbnails and lint
+- fix(Viewer) : Harden PDF and Office document viewers against OOM and crashes
+- fix(UI) : Fix vault external open, incoming cache, large file chips, name validation and lint
+- fix(Ops) : Harden archive codecs, preview cache key, and recycle bin cleanup
+- fix(Sync,Share) : Make FolderSync replace crash-safe and harden ShareServer
+- fix(Network) : Harden SFTP globbing and concurrency, WebDAV safety, and SMB cache
+- fix(Viewer) : Skip preview for large Markdown/CSV and harden viewer
+- fix(Viewer) : Edit only text files the text field can lay out
+- ui(Viewer) : Lay out only the visible part of large read-only text files
+- core(Viewer) : Cut large text into pieces that can be laid out one at a time
+- ui(L10n) : Translate pending strings for ar, in, ru, th, tr, vi
+- ui(L10n) : Translate pending strings for ja, ko, zh-rCN, zh-rTW
+- ui(L10n) : Translate pending strings for bn, gu, hi, kn, ml, mr, pa, ta, te, ur
+- ui(L10n) : Translate pending strings for de, es, fr, it, pl, pt-rBR
+- ui(Explorer) : Link the delete dialog to the delete setting (#42)
+- ui(Player) : Add a mini player under the open screen (#17)
+- ui(Viewer) : Fit the video player to phones in landscape (#43)
+- ui(Navigation) : Keep the open screen when rotation swaps drawer and rail (#43)
+- ui(Settings) : Add a switch to delete permanently by default (#42)
+
 ## v1.0.3 (2026-12-30)
 
 - !fix release(App) : Add a connection guide and a Home button
