@@ -9,6 +9,12 @@ import com.jcraft.jsch.SftpATTRS
 import com.jcraft.jsch.SftpException
 import com.jcraft.jsch.UIKeyboardInteractive
 import com.jcraft.jsch.UserInfo
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
@@ -18,31 +24,41 @@ import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.util.Locale
 import java.util.Properties
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
 
 /**
  * SFTP (SSH File Transfer Protocol) session backed by [JSch].
  */
-internal class SftpSession private constructor(
+internal class SftpSession internal constructor(
     private val session: Session,
     private val channel: ChannelSftp,
     private val baseDir: String
 ) : NetworkSession {
 
-    private val channelLock = Any()
+    private val channelMutex = Mutex()
+
+    private class PrimaryChannelOwner(val session: SftpSession) : AbstractCoroutineContextElement(Key) {
+        companion object Key : CoroutineContext.Key<PrimaryChannelOwner>
+    }
+
+    private inline fun <T> withChannelLock(crossinline block: () -> T): T =
+        runBlocking { channelMutex.withLock { block() } }
 
     override val isConnected: Boolean
         get() = session.isConnected && channel.isConnected
 
-    override fun list(serverId: Long, inner: String): List<StorageItem> = synchronized(channelLock) {
+    override fun list(serverId: Long, inner: String): List<StorageItem> = withChannelLock {
         try {
             val targetDir = remotePath(inner)
             val cleanInner = inner.trim('/')
-            val entries = channel.ls(targetDir)
+            val entries = channel.ls(escapeGlob(targetDir))
             entries.mapNotNull { entry ->
                 val name = entry.filename
                 if (name.isEmpty() || name == "." || name == "..") return@mapNotNull null
                 val attrs = entry.attrs
-                val isDir = attrs.isDir || (attrs.isLink && isLinkDirectory( "$targetDir/$name"))
+                val childFull = "${targetDir.trimEnd('/')}/$name"
+                val isDir = attrs.isDir || (attrs.isLink && isLinkDirectory(childFull))
                 val childInner = if (cleanInner.isEmpty()) name else "$cleanInner/$name"
                 StorageItem(
                     path = SmbPath.of(serverId, childInner),
@@ -59,14 +75,14 @@ internal class SftpSession private constructor(
     }
 
     // statvfs@openssh.com; servers without the extension throw, and probe() treats that as "unknown".
-    override fun space(): NetworkSpace = synchronized(channelLock) {
-        channel.statVFS(baseDir).let { NetworkSpace(it.fragmentSize * it.blocks, it.fragmentSize * it.availBlocks) }
+    override fun space(): NetworkSpace = withChannelLock {
+        channel.statVFS(escapeGlob(baseDir)).let { NetworkSpace(it.fragmentSize * it.blocks, it.fragmentSize * it.availBlocks) }
     }
 
-    override fun stat(serverId: Long, inner: String): StorageItem? = synchronized(channelLock) {
+    override fun stat(serverId: Long, inner: String): StorageItem? = withChannelLock {
         val cleanInner = inner.trim('/')
         if (cleanInner.isEmpty()) {
-            return StorageItem(
+            return@withChannelLock StorageItem(
                 path = SmbPath.of(serverId, ""),
                 name = "",
                 isDirectory = true
@@ -74,7 +90,7 @@ internal class SftpSession private constructor(
         }
         try {
             val target = remotePath(cleanInner)
-            val attrs = channel.stat(target) ?: return null
+            val attrs = channel.stat(escapeGlob(target)) ?: return@withChannelLock null
             val name = cleanInner.substringAfterLast('/')
             val isDir = attrs.isDir
             StorageItem(
@@ -92,7 +108,8 @@ internal class SftpSession private constructor(
         }
     }
 
-    override fun mkdir(inner: String) = synchronized(channelLock) {
+    // JSch ChannelSftp.mkdir sends the raw path directly without glob_remote or Util.unquote, so do not escape.
+    override fun mkdir(inner: String) = withChannelLock {
         try {
             channel.mkdir(remotePath(inner))
         } catch (e: Exception) {
@@ -101,21 +118,23 @@ internal class SftpSession private constructor(
     }
 
     /** Opened in APPEND mode, which creates a missing file and never truncates an existing one. */
-    override suspend fun createFile(inner: String) = synchronized(channelLock) {
+    override suspend fun createFile(inner: String) = channelMutex.withLock {
         try {
-            channel.put(remotePath(inner), ChannelSftp.APPEND).close()
+            channel.put(escapeGlob(remotePath(inner)), ChannelSftp.APPEND).close()
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             throw mapSftpException(e)
         }
     }
 
-    override fun delete(inner: String, isDirectory: Boolean) = synchronized(channelLock) {
+    override fun delete(inner: String, isDirectory: Boolean) = withChannelLock {
         try {
             val target = remotePath(inner)
             if (isDirectory) {
                 deleteDirectoryRecursive(target)
             } else {
-                channel.rm(target)
+                channel.rm(escapeGlob(target))
             }
         } catch (e: Exception) {
             throw mapSftpException(e)
@@ -123,7 +142,7 @@ internal class SftpSession private constructor(
     }
 
     private fun deleteDirectoryRecursive(dirPath: String) {
-        val entries = channel.ls(dirPath)
+        val entries = channel.ls(escapeGlob(dirPath))
         for (entry in entries) {
             val name = entry.filename
             if (name == "." || name == "..") continue
@@ -131,70 +150,98 @@ internal class SftpSession private constructor(
             if (entry.attrs.isDir) {
                 deleteDirectoryRecursive(childPath)
             } else {
-                channel.rm(childPath)
+                channel.rm(escapeGlob(childPath))
             }
         }
-        channel.rmdir(dirPath)
+        channel.rmdir(escapeGlob(dirPath))
     }
 
-    override fun rename(inner: String, newInner: String) = synchronized(channelLock) {
+    override fun rename(inner: String, newInner: String) = withChannelLock {
         try {
-            channel.rename(remotePath(inner), remotePath(newInner))
+            channel.rename(escapeGlob(remotePath(inner)), escapeGlob(remotePath(newInner)))
         } catch (e: Exception) {
             throw mapSftpException(e)
         }
     }
 
     override suspend fun <T> read(inner: String, block: suspend (InputStream) -> T): T {
-        val target = remotePath(inner)
+        val escapedTarget = escapeGlob(remotePath(inner))
         val dedicated = openDedicatedChannel()
         if (dedicated != null) {
             try {
-                return dedicated.get(target).use { block(it) }
+                return dedicated.get(escapedTarget).use { block(it) }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 throw mapSftpException(e)
             } finally {
                 runCatching { dedicated.disconnect() }
             }
         }
-        // Fallback when server restricts MaxSessions to 1: open stream via primary channel.
-        val stream = synchronized(channelLock) {
-            try {
-                channel.get(target)
-            } catch (e: Exception) {
-                throw mapSftpException(e)
-            }
+        // Fallback when server restricts MaxSessions to 1: serialize primary-channel stream use.
+        if (currentCoroutineContext()[PrimaryChannelOwner]?.session === this) {
+            throw NetworkException(
+                NetworkError.UNKNOWN,
+                IOException("SFTP server allows only one channel; concurrent stream on primary channel is not supported")
+            )
         }
-        return try {
-            stream.use { block(it) }
-        } catch (e: Exception) {
-            throw mapSftpException(e)
+        return channelMutex.withLock {
+            withContext(PrimaryChannelOwner(this)) {
+                val stream = try {
+                    channel.get(escapedTarget)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    throw mapSftpException(e)
+                }
+                try {
+                    stream.use { block(it) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    throw mapSftpException(e)
+                }
+            }
         }
     }
 
     override suspend fun <T> write(inner: String, block: suspend (OutputStream) -> T): T {
-        val target = remotePath(inner)
+        val escapedTarget = escapeGlob(remotePath(inner))
         val dedicated = openDedicatedChannel()
         if (dedicated != null) {
             try {
-                return dedicated.put(target, ChannelSftp.OVERWRITE).use { block(it) }
+                return dedicated.put(escapedTarget, ChannelSftp.OVERWRITE).use { block(it) }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 throw mapSftpException(e)
             } finally {
                 runCatching { dedicated.disconnect() }
             }
         }
-        val stream = synchronized(channelLock) {
-            try {
-                channel.put(target, ChannelSftp.OVERWRITE)
-            } catch (e: Exception) {
-                throw mapSftpException(e)
-            }
+        if (currentCoroutineContext()[PrimaryChannelOwner]?.session === this) {
+            throw NetworkException(
+                NetworkError.UNKNOWN,
+                IOException("SFTP server allows only one channel; concurrent stream on primary channel is not supported")
+            )
         }
-        return try {
-            stream.use { block(it) }
-        } catch (e: Exception) {
-            throw mapSftpException(e)
+        return channelMutex.withLock {
+            withContext(PrimaryChannelOwner(this)) {
+                val stream = try {
+                    channel.put(escapedTarget, ChannelSftp.OVERWRITE)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    throw mapSftpException(e)
+                }
+                try {
+                    stream.use { block(it) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    throw mapSftpException(e)
+                }
+            }
         }
     }
 
@@ -220,15 +267,15 @@ internal class SftpSession private constructor(
     }
 
     private fun createHandle(inner: String, size: Long): RandomAccessHandle {
-        val target = remotePath(inner)
+        val escapedTarget = escapeGlob(remotePath(inner))
         return object : RandomAccessHandle {
             override val size: Long = size
 
             override fun readChunk(position: Long, buffer: ByteArray, offset: Int, length: Int): Int {
                 if (length <= 0 || position >= size) return -1
-                return synchronized(channelLock) {
+                return withChannelLock {
                     try {
-                        channel.get(target, null, position).use { input ->
+                        channel.get(escapedTarget, null, position).use { input ->
                             readFullyUpTo(input, buffer, offset, length)
                         }
                     } catch (e: Exception) {
@@ -253,7 +300,7 @@ internal class SftpSession private constructor(
     }
 
     private fun isLinkDirectory(path: String): Boolean = try {
-        channel.stat(path)?.isDir == true
+        channel.stat(escapeGlob(path))?.isDir == true
     } catch (_: Exception) {
         false
     }
@@ -313,13 +360,27 @@ internal class SftpSession private constructor(
             }
             for (candidate in candidates) {
                 val attrs: SftpATTRS? = try {
-                    channel.stat(candidate)
+                    channel.stat(escapeGlob(candidate))
                 } catch (_: SftpException) {
                     null
                 }
                 if (attrs != null && attrs.isDir) return candidate
             }
             throw NetworkException(NetworkError.SHARE_NOT_FOUND)
+        }
+
+        /**
+         * Escapes JSch glob metacharacters (`\`, `*`, `?`) so literal filenames are never expanded
+         * as wildcards by JSch `ChannelSftp` methods that invoke `glob_remote` / `Util.unquote`.
+         */
+        internal fun escapeGlob(path: String): String {
+            if (path.none { it == '\\' || it == '*' || it == '?' }) return path
+            val sb = StringBuilder(path.length + 8)
+            for (c in path) {
+                if (c == '\\' || c == '*' || c == '?') sb.append('\\')
+                sb.append(c)
+            }
+            return sb.toString()
         }
 
         internal fun mapSftpException(e: Exception): NetworkException {

@@ -37,6 +37,7 @@ import java.net.ConnectException
 import java.net.NoRouteToHostException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
+import java.security.MessageDigest
 import java.util.EnumSet
 import java.util.Locale
 import java.util.concurrent.TimeUnit
@@ -397,16 +398,37 @@ class SmbRepository @Inject constructor(
         withSession(serverId) { session -> session.list(serverId, inner) }
     }
 
-    /** Copies one remote file into the cache; a cached copy with the same size is reused. */
-    suspend fun download(serverId: Long, inner: String, size: Long): File = withContext(Dispatchers.IO) {
-        val target = File(File(cacheRoot, serverId.toString()), inner.trim('/'))
-        // Remote names come from the server; never let "..\\" escape the cache folder.
-        if (!target.canonicalPath.startsWith(cacheRoot.canonicalPath + File.separator)) throw NetworkException(NetworkError.ACCESS_DENIED)
-        if (target.isFile && target.length() == size) return@withContext target
+    /**
+     * Copies one remote file into the cache. The cache key includes path, size and [lastModified]
+     * so a remote file edited to the same size never serves a stale cached copy.
+     */
+    suspend fun download(
+        serverId: Long,
+        inner: String,
+        size: Long,
+        lastModified: Long = -1L
+    ): File = withContext(Dispatchers.IO) {
+        val cleanInner = inner.trim('/')
+        val serverDir = File(cacheRoot, serverId.toString())
+        val logicalTarget = File(serverDir, cleanInner)
+        // Remote names come from the server; never let "..\\" escape this server's cache folder.
+        if (cleanInner.isEmpty() || !logicalTarget.canonicalPath.startsWith(serverDir.canonicalPath + File.separator)) {
+            throw NetworkException(NetworkError.ACCESS_DENIED)
+        }
+        val remoteMeta = if (lastModified < 0L) runCatching { stat(serverId, cleanInner) }.getOrNull() else null
+        val effectiveSize = remoteMeta?.size ?: size
+        val effectiveMtime = if (lastModified >= 0L) lastModified else (remoteMeta?.lastModified ?: 0L)
+        val key = downloadCacheKey(cleanInner, effectiveSize, effectiveMtime)
+        val target = File(File(serverDir, key), logicalTarget.name)
+        if (!target.canonicalPath.startsWith(serverDir.canonicalPath + File.separator)) {
+            throw NetworkException(NetworkError.ACCESS_DENIED)
+        }
+        val hasKnownMtime = lastModified >= 0L || remoteMeta != null
+        if (hasKnownMtime && target.isFile && target.length() == effectiveSize) return@withContext target
         target.parentFile?.mkdirs()
         val partial = File(target.path + ".part")
         try {
-            read(serverId, inner) { input ->
+            read(serverId, cleanInner) { input ->
                 partial.outputStream().use { out ->
                     val buffer = ByteArray(256 * 1024)
                     while (true) {
@@ -583,7 +605,13 @@ class SmbRepository @Inject constructor(
     )
 }
 
-private class SmbSession(
+internal fun downloadCacheKey(inner: String, size: Long, lastModified: Long): String {
+    val payload = "${inner.trim('/')}\u0000$size\u0000$lastModified"
+    val digest = MessageDigest.getInstance("SHA-256").digest(payload.toByteArray(Charsets.UTF_8))
+    return digest.take(16).joinToString("") { "%02x".format(it) }
+}
+
+internal class SmbSession(
     private val client: SMBClient,
     private val share: DiskShare,
     private val baseSubPath: String
@@ -649,8 +677,9 @@ private class SmbSession(
         share.mkdir(resolveSmbPath(inner))
     }
 
-    // write opens with FILE_CREATE, which fails when the name is taken.
-    override suspend fun createFile(inner: String) = write(inner) { }
+    // FILE_CREATE fails when the name is taken, so createFile never truncates an existing file.
+    override suspend fun createFile(inner: String) =
+        openForWrite(inner, CREATE_DISPOSITION) { }
 
     override fun delete(inner: String, isDirectory: Boolean) {
         val path = resolveSmbPath(inner)
@@ -679,13 +708,25 @@ private class SmbSession(
         ).use { remote -> remote.inputStream.use { block(it) } }
     }
 
-    override suspend fun <T> write(inner: String, block: suspend (OutputStream) -> T): T {
+    override suspend fun <T> write(inner: String, block: suspend (OutputStream) -> T): T =
+        openForWrite(inner, WRITE_DISPOSITION, block)
+
+    companion object {
+        internal val CREATE_DISPOSITION = SMB2CreateDisposition.FILE_CREATE
+        internal val WRITE_DISPOSITION = SMB2CreateDisposition.FILE_OVERWRITE_IF
+    }
+
+    private suspend fun <T> openForWrite(
+        inner: String,
+        disposition: SMB2CreateDisposition,
+        block: suspend (OutputStream) -> T
+    ): T {
         return share.openFile(
             resolveSmbPath(inner),
             EnumSet.of(AccessMask.GENERIC_WRITE),
             null,
             SMB2ShareAccess.ALL,
-            SMB2CreateDisposition.FILE_CREATE,
+            disposition,
             null
         ).use { remote -> remote.outputStream.use { block(it) } }
     }

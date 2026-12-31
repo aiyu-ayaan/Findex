@@ -58,7 +58,8 @@ internal object WebDavXml {
     fun propfindPayload(): ByteArray = PROPFIND_BODY
 
     /**
-     * Encodes each segment of a slash-separated path according to RFC 3986 (spaces as `%20`).
+     * Encodes each segment of a slash-separated raw path according to RFC 3986 (spaces as `%20`).
+     * Literal `%XX` sequences in filenames are encoded as `%25XX` rather than decoded first.
      */
     fun encodePath(path: String): String {
         val trimmed = path.trim('/')
@@ -66,8 +67,7 @@ internal object WebDavXml {
         return trimmed.split('/')
             .filter { it.isNotEmpty() }
             .joinToString("/") { segment ->
-                val raw = decodePath(segment)
-                URLEncoder.encode(raw, Charsets.UTF_8.name())
+                URLEncoder.encode(segment, Charsets.UTF_8.name())
                     .replace("+", "%20")
                     .replace("%21", "!")
                     .replace("%27", "'")
@@ -363,8 +363,12 @@ internal class WebDavSession(
         }
     }
 
-    /** `If-None-Match: *` makes the server refuse (412) when the file already exists. */
+    /**
+     * Verifies the target does not already exist (protecting against servers that ignore
+     * `If-None-Match`), then creates an empty file with `If-None-Match: *` for race safety.
+     */
     override suspend fun createFile(inner: String) {
+        if (resourceExists(inner)) throw NetworkException(NetworkError.UNKNOWN)
         val conn = openStandardConnection(buildUrl(inner, trailingSlash = false), "PUT")
         try {
             conn.doOutput = true
@@ -376,6 +380,23 @@ internal class WebDavSession(
             if (code !in 200..299) throw mapStatusToException(code)
         } finally {
             conn.disconnect()
+        }
+    }
+
+    private fun resourceExists(inner: String): Boolean {
+        val url = buildUrl(inner, trailingSlash = false)
+        val conn = openStandardConnection(url, "HEAD")
+        val code = try {
+            conn.responseCode
+        } finally {
+            conn.disconnect()
+        }
+        return when (code) {
+            in 200..299, HttpURLConnection.HTTP_NOT_MODIFIED -> true
+            HttpURLConnection.HTTP_NOT_FOUND, HttpURLConnection.HTTP_GONE -> false
+            HttpURLConnection.HTTP_BAD_METHOD, HttpURLConnection.HTTP_NOT_IMPLEMENTED ->
+                propfind(inner, depth = 0, trailingSlash = false) != null
+            else -> throw mapStatusToException(code)
         }
     }
 
@@ -548,7 +569,8 @@ internal class WebDavSession(
         method: String,
         headers: Map<String, String> = emptyMap(),
         body: ByteArray? = null,
-        redirectsRemaining: Int = 5
+        redirectsRemaining: Int = 5,
+        sendAuth: Boolean = true
     ): RawHttpResponse {
         val isHttps = url.protocol.equals("https", ignoreCase = true)
         val defaultPort = if (isHttps) 443 else 80
@@ -585,7 +607,7 @@ internal class WebDavSession(
                 append("User-Agent: Findex/1.0\r\n")
                 append("Accept: */*\r\n")
                 append("Connection: close\r\n")
-                authHeader?.let { append("Authorization: $it\r\n") }
+                if (sendAuth) authHeader?.let { append("Authorization: $it\r\n") }
                 for ((k, v) in headers) {
                     append("$k: $v\r\n")
                 }
@@ -620,7 +642,8 @@ internal class WebDavSession(
                 val location = respHeaders["location"]
                 if (!location.isNullOrEmpty()) {
                     val nextUrl = URL(url, location)
-                    return executeDavVerb(nextUrl, method, headers, body, redirectsRemaining - 1)
+                    val keepAuth = sendAuth && isSameOrigin(url, nextUrl)
+                    return executeDavVerb(nextUrl, method, headers, body, redirectsRemaining - 1, sendAuth = keepAuth)
                 }
             }
 
@@ -682,6 +705,20 @@ internal class WebDavSession(
         HttpURLConnection.HTTP_NOT_FOUND, HttpURLConnection.HTTP_GONE -> NetworkException(NetworkError.SHARE_NOT_FOUND)
         else -> NetworkException(NetworkError.UNKNOWN)
     }
+}
+
+internal fun isSameOrigin(a: URL, b: URL): Boolean {
+    if (!a.protocol.equals(b.protocol, ignoreCase = true)) return false
+    if (!a.host.equals(b.host, ignoreCase = true)) return false
+    val portA = if (a.port > 0) a.port else defaultWebDavPort(a.protocol)
+    val portB = if (b.port > 0) b.port else defaultWebDavPort(b.protocol)
+    return portA == portB
+}
+
+private fun defaultWebDavPort(protocol: String): Int = when (protocol.lowercase(Locale.ROOT)) {
+    "https" -> 443
+    "http" -> 80
+    else -> -1
 }
 
 internal fun readFullyUpTo(input: InputStream, buffer: ByteArray, offset: Int, length: Int): Int {

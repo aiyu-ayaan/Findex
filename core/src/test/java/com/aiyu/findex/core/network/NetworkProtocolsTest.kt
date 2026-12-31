@@ -1,9 +1,11 @@
 package com.aiyu.findex.core.network
 
+import com.hierynomus.mssmb2.SMB2CreateDisposition
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -13,6 +15,7 @@ import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.net.ServerSocket
 import java.net.Socket
+import java.net.URL
 import kotlin.concurrent.thread
 
 class NetworkProtocolsTest {
@@ -89,6 +92,31 @@ class NetworkProtocolsTest {
         val encoded = WebDavXml.encodePath(raw)
         assertEquals("folder%20name/my%2Bfile%20(2026).mp4", encoded)
         assertEquals(raw, WebDavXml.decodePath(encoded))
+    }
+
+    @Test
+    fun `WebDavXml encodePath preserves literal percent sequences without double-decoding`() {
+        val cases = listOf(
+            "100%25.txt" to "100%2525.txt",
+            "report%20final.pdf" to "report%2520final.pdf",
+            "dir/50% off.txt" to "dir/50%25%20off.txt",
+            "dir/a%2Bb.txt" to "dir/a%252Bb.txt"
+        )
+        for ((raw, expectedEncoded) in cases) {
+            val encoded = WebDavXml.encodePath(raw)
+            assertEquals("encodePath($raw)", expectedEncoded, encoded)
+            assertEquals("round-trip($raw)", raw, WebDavXml.decodePath(encoded))
+        }
+    }
+
+    @Test
+    fun `WebDav isSameOrigin checks scheme host and effective port`() {
+        assertTrue(isSameOrigin(URL("http://nas.local/a"), URL("http://NAS.LOCAL:80/b")))
+        assertTrue(isSameOrigin(URL("https://nas.local:443/a"), URL("https://nas.local/b")))
+        assertTrue(isSameOrigin(URL("https://nas.local:5006/a"), URL("https://nas.local:5006/b")))
+        assertFalse(isSameOrigin(URL("https://nas.local/a"), URL("http://nas.local/a")))
+        assertFalse(isSameOrigin(URL("http://nas.local:8080/a"), URL("http://nas.local:9090/a")))
+        assertFalse(isSameOrigin(URL("https://nas.local/a"), URL("https://evil.example/a")))
     }
 
     @Test
@@ -235,25 +263,189 @@ class NetworkProtocolsTest {
 
     @Test
     fun `WebDavSession createFile asks the server not to overwrite`() {
-        val headers = mutableListOf<String>()
-        var request = ""
+        val putHeaders = mutableListOf<String>()
+        val requests = mutableListOf<String>()
         ServerSocket(0).use { server ->
-            thread {
-                server.accept().use { client ->
-                    val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
-                    request = reader.readLine().orEmpty()
-                    while (true) headers += reader.readLine()?.ifEmpty { null } ?: break
-                    client.getOutputStream().apply {
-                        write("HTTP/1.1 412 Precondition Failed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
-                        flush()
+            val serverThread = thread {
+                repeat(2) {
+                    server.accept().use { client ->
+                        val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                        val reqLine = reader.readLine().orEmpty()
+                        requests += reqLine
+                        val hdrs = mutableListOf<String>()
+                        while (true) hdrs += reader.readLine()?.ifEmpty { null } ?: break
+                        val out = client.getOutputStream()
+                        if (reqLine.startsWith("HEAD ")) {
+                            out.write("HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                        } else {
+                            putHeaders += hdrs
+                            out.write("HTTP/1.1 412 Precondition Failed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                        }
+                        out.flush()
                     }
                 }
             }
             val session = WebDavSession("127.0.0.1", server.localPort, https = false, basePath = "dav", username = "", password = "")
             assertThrows(NetworkException::class.java) { runBlocking { session.createFile(".hidden") } }
+            serverThread.join(5_000)
         }
-        assertEquals("PUT /dav/.hidden HTTP/1.1", request)
-        assertTrue(headers.any { it.equals("If-None-Match: *", ignoreCase = true) })
+        assertEquals(listOf("HEAD /dav/.hidden HTTP/1.1", "PUT /dav/.hidden HTTP/1.1"), requests)
+        assertTrue(putHeaders.any { it.equals("If-None-Match: *", ignoreCase = true) })
+    }
+
+    @Test
+    fun `WebDavSession createFile refuses to overwrite when server ignores If-None-Match`() {
+        val seenMethods = mutableListOf<String>()
+        var fileContent = "important existing data"
+        ServerSocket(0).use { server ->
+            val serverThread = thread {
+                server.accept().use { client ->
+                    val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                    val reqLine = reader.readLine().orEmpty()
+                    val method = reqLine.substringBefore(' ')
+                    seenMethods += method
+                    while (true) if (reader.readLine().isNullOrEmpty()) break
+                    val out = client.getOutputStream()
+                    if (method == "HEAD") {
+                        out.write("HTTP/1.1 200 OK\r\nContent-Length: ${fileContent.length}\r\nConnection: close\r\n\r\n".toByteArray())
+                    } else if (method == "PUT") {
+                        // Simulates a server that ignores If-None-Match and truncates on PUT.
+                        fileContent = ""
+                        out.write("HTTP/1.1 204 No Content\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                    }
+                    out.flush()
+                }
+            }
+            val session = WebDavSession("127.0.0.1", server.localPort, https = false, basePath = "dav", username = "", password = "")
+            assertThrows(NetworkException::class.java) { runBlocking { session.createFile("existing.txt") } }
+            serverThread.join(5_000)
+        }
+        assertEquals(listOf("HEAD"), seenMethods)
+        assertEquals("important existing data", fileContent)
+    }
+
+    @Test
+    fun `WebDavSession createFile falls back to PROPFIND when HEAD returns 405`() {
+        val propfindXml = """
+            <?xml version="1.0" encoding="utf-8"?>
+            <D:multistatus xmlns:D="DAV:">
+              <D:response>
+                <D:href>/dav/existing.txt</D:href>
+                <D:propstat>
+                  <D:prop><D:resourcetype/><D:getcontentlength>5</D:getcontentlength></D:prop>
+                  <D:status>HTTP/1.1 200 OK</D:status>
+                </D:propstat>
+              </D:response>
+            </D:multistatus>
+        """.trimIndent().toByteArray(Charsets.UTF_8)
+        val seenMethods = mutableListOf<String>()
+        ServerSocket(0).use { server ->
+            val serverThread = thread {
+                repeat(2) {
+                    server.accept().use { client ->
+                        val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                        val reqLine = reader.readLine().orEmpty()
+                        val method = reqLine.substringBefore(' ')
+                        seenMethods += method
+                        while (true) if (reader.readLine().isNullOrEmpty()) break
+                        val out = client.getOutputStream()
+                        when (method) {
+                            "HEAD" -> out.write("HTTP/1.1 405 Method Not Allowed\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                            "PROPFIND" -> {
+                                out.write("HTTP/1.1 207 Multi-Status\r\nContent-Length: ${propfindXml.size}\r\nConnection: close\r\n\r\n".toByteArray())
+                                out.write(propfindXml)
+                            }
+                        }
+                        out.flush()
+                    }
+                }
+            }
+            val session = WebDavSession("127.0.0.1", server.localPort, https = false, basePath = "dav", username = "", password = "")
+            assertThrows(NetworkException::class.java) { runBlocking { session.createFile("existing.txt") } }
+            serverThread.join(5_000)
+        }
+        assertEquals(listOf("HEAD", "PROPFIND"), seenMethods)
+    }
+
+    @Test
+    fun `WebDavSession executeDavVerb strips Authorization on cross-origin redirect and keeps it on same-origin`() {
+        val origin1Headers = mutableListOf<String>()
+        val origin2Headers = mutableListOf<String>()
+        ServerSocket(0).use { server1 ->
+            ServerSocket(0).use { server2 ->
+                val port1 = server1.localPort
+                val port2 = server2.localPort
+                val t1 = thread {
+                    // Request 1: same-origin redirect (port1 -> port1)
+                    server1.accept().use { client ->
+                        val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                        reader.readLine()
+                        while (true) if (reader.readLine().isNullOrEmpty()) break
+                        client.getOutputStream().apply {
+                            write("HTTP/1.1 307 Temporary Redirect\r\nLocation: http://127.0.0.1:$port1/dav/final/\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                            flush()
+                        }
+                    }
+                    // Request 2: final same-origin destination (should still have Authorization)
+                    server1.accept().use { client ->
+                        val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                        reader.readLine()
+                        while (true) origin1Headers += reader.readLine()?.ifEmpty { null } ?: break
+                        client.getOutputStream().apply {
+                            write("HTTP/1.1 201 Created\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                            flush()
+                        }
+                    }
+                    // Request 3: cross-origin redirect (port1 -> port2)
+                    server1.accept().use { client ->
+                        val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                        reader.readLine()
+                        while (true) if (reader.readLine().isNullOrEmpty()) break
+                        client.getOutputStream().apply {
+                            write("HTTP/1.1 307 Temporary Redirect\r\nLocation: http://127.0.0.1:$port2/other/\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                            flush()
+                        }
+                    }
+                }
+                val t2 = thread {
+                    // Request 4: cross-origin destination on port2 (must NOT receive Authorization)
+                    server2.accept().use { client ->
+                        val reader = client.getInputStream().bufferedReader(Charsets.ISO_8859_1)
+                        reader.readLine()
+                        while (true) origin2Headers += reader.readLine()?.ifEmpty { null } ?: break
+                        client.getOutputStream().apply {
+                            write("HTTP/1.1 201 Created\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray())
+                            flush()
+                        }
+                    }
+                }
+
+                val session = WebDavSession("127.0.0.1", port1, https = false, basePath = "dav", username = "aiyu", password = "secret")
+                session.mkdir("same_origin")
+                session.mkdir("cross_origin")
+                t1.join(5_000)
+                t2.join(5_000)
+            }
+        }
+        assertTrue("same-origin redirect should preserve Authorization", origin1Headers.any { it.startsWith("Authorization: Basic ", ignoreCase = true) })
+        assertFalse("cross-origin redirect must not leak Authorization", origin2Headers.any { it.startsWith("Authorization:", ignoreCase = true) })
+    }
+
+    @Test
+    fun `SMB downloadCacheKey varies with lastModified size and path and dispositions protect createFile`() {
+        val k1 = downloadCacheKey("docs/report.txt", size = 1024L, lastModified = 1_000L)
+        val k2 = downloadCacheKey("docs/report.txt", size = 1024L, lastModified = 2_000L)
+        val k3 = downloadCacheKey("docs/report.txt", size = 2048L, lastModified = 1_000L)
+        val k4 = downloadCacheKey("other/report.txt", size = 1024L, lastModified = 1_000L)
+        val k1Dup = downloadCacheKey("/docs/report.txt/", size = 1024L, lastModified = 1_000L)
+
+        assertEquals(k1, k1Dup)
+        assertNotEquals("same size with different lastModified must invalidate cache", k1, k2)
+        assertNotEquals("different size must invalidate cache", k1, k3)
+        assertNotEquals("different path must not collide", k1, k4)
+
+        assertEquals(SMB2CreateDisposition.FILE_OVERWRITE_IF, SmbSession.WRITE_DISPOSITION)
+        assertEquals(SMB2CreateDisposition.FILE_CREATE, SmbSession.CREATE_DISPOSITION)
     }
 
     @Test
