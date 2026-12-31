@@ -25,16 +25,21 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -127,6 +132,8 @@ import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.core.network.SmbPath
 import com.aiyu.findex.ui.LocalSnackbarHostState
 import com.aiyu.findex.ui.R
+import com.aiyu.findex.ui.components.isShortWindow
+import com.aiyu.findex.ui.components.LocalHideNavigation
 import com.aiyu.findex.ui.components.CategoryShape
 import com.aiyu.findex.ui.components.FileThumbnail
 import com.aiyu.findex.ui.components.ShapeIcon
@@ -295,6 +302,13 @@ fun MediaViewerDialog(
 
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val hideNavigation = LocalHideNavigation.current
+    DisposableEffect(Unit) {
+        hideNavigation.value = true
+        onDispose { hideNavigation.value = false }
+    }
+    // A phone in landscape has no room for the action pill and filmstrip above the video controls; the top bar has the same actions.
+    val showBottomBar = !(isVideo && isShortWindow())
     var showChrome by remember { mutableStateOf(true) }
     var bottomBarHeight by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
@@ -370,7 +384,7 @@ fun MediaViewerDialog(
                         item = pageItem,
                         isCurrentPage = isCurrentPage,
                         showControls = showChrome,
-                        bottomInset = bottomBarHeight,
+                        bottomInset = if (showBottomBar) bottomBarHeight else 0.dp,
                         onToggleChrome = { showChrome = !showChrome },
                         onOpenExternal = { context.openFile(pageItem.path, pageItem.size) },
                         onOpenInAnotherApp = { context.openFileWithChooser(pageItem.path, pageItem.size) }
@@ -403,6 +417,7 @@ fun MediaViewerDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .statusBarsPadding()
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                             .padding(horizontal = Dimens.sm, vertical = Dimens.xs)
                     ) {
                         IconButton(onClick = onDismiss) {
@@ -546,7 +561,7 @@ fun MediaViewerDialog(
 
             // Bottom Action Pill + Thumbnail Filmstrip (image-only thumbnails, no names)
             AnimatedVisibility(
-                visible = showChrome,
+                visible = showChrome && showBottomBar,
                 enter = fadeIn(effectsSpec) + slideInVertically(spatialSpec) { it / 2 },
                 exit = fadeOut(effectsSpec) + slideOutVertically(spatialSpec) { it / 2 },
                 modifier = Modifier.align(Alignment.BottomCenter).onSizeChanged { bottomBarHeight = with(density) { it.height.toDp() } }

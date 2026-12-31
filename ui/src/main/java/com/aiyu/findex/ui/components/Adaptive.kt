@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -28,6 +30,13 @@ fun ProvideContentWidth(modifier: Modifier = Modifier, content: @Composable () -
 
 @Composable
 fun windowWidth(): Dp = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+
+/** Phones in landscape: too short for stacked bars over a picture. */
+@Composable
+fun isShortWindow(): Boolean = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 480.dp
+
+/** Set while a full-screen viewer is open, so the navigation rail or side drawer makes room for it. */
+val LocalHideNavigation = staticCompositionLocalOf { mutableStateOf(false) }
 
 /** Expanded windows get a permanent drawer and the explorer's tab rail. */
 @Composable

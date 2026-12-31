@@ -56,6 +56,7 @@ import com.aiyu.findex.core.model.OperationResult
 import coil3.compose.setSingletonImageLoaderFactory
 import com.aiyu.findex.ui.components.FindexDrawerSheet
 import com.aiyu.findex.ui.components.findexImageLoader
+import com.aiyu.findex.ui.components.LocalHideNavigation
 import com.aiyu.findex.ui.components.PushDrawer
 import com.aiyu.findex.ui.components.FindexNavRail
 import com.aiyu.findex.ui.components.windowWidth
@@ -269,7 +270,8 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
 
     // MD3 navigation by window width: modal drawer < 600dp, rail < 1200dp, standard drawer beyond.
     val width = windowWidth()
-    val showNav = backStackEntry?.destination?.hasRoute(OnboardingRoute::class) != true
+    val hideNavigation = remember { mutableStateOf(false) }
+    val showNav = !hideNavigation.value && backStackEntry?.destination?.hasRoute(OnboardingRoute::class) != true
     val useRail = showNav && width >= 600.dp && width < 1200.dp
     val permanentDrawer = showNav && width >= 1200.dp
     val isCurrent: (Any) -> Boolean = { route -> backStackEntry?.destination?.hasRoute(route::class) == true }
@@ -339,6 +341,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
             )
         }
     ) {
+        CompositionLocalProvider(LocalHideNavigation provides hideNavigation) {
         val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         NavHost(
@@ -365,6 +368,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
                 )
             }
             appDestinations(navController)
+        }
         }
     }
 }

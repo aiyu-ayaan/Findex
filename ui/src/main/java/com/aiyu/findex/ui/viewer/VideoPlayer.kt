@@ -8,10 +8,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Forward10
@@ -59,6 +62,7 @@ import androidx.media3.ui.compose.ContentFrame
 import androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.ui.R
+import com.aiyu.findex.ui.components.isShortWindow
 import com.aiyu.findex.ui.playback.connectPlayback
 import com.aiyu.findex.ui.playback.playbackItem
 import com.aiyu.findex.ui.theme.Dimens
@@ -156,47 +160,80 @@ private fun VideoControls(c: MediaController, playing: Boolean, background: Bool
             delay(300)
         }
     }
+    val seekBar: @Composable (Modifier) -> Unit = { m ->
+        val seekLabel = stringResource(R.string.video_seek)
+        // Seeks on release: every seek on a network share is a new read.
+        Slider(
+            value = dragged ?: position.toFloat(),
+            onValueChange = { dragged = it },
+            onValueChangeFinished = { dragged?.let { position = it.toLong(); c.seekTo(position) }; dragged = null },
+            valueRange = 0f..duration.coerceAtLeast(1).toFloat(),
+            enabled = duration > 0,
+            modifier = m.semantics { contentDescription = seekLabel }
+        )
+    }
+    val elapsed: @Composable () -> Unit = { Text(clock((dragged?.toLong() ?: position).toInt()), style = MaterialTheme.typography.labelMedium) }
+    val total: @Composable () -> Unit = { Text(clock(duration.toInt()), style = MaterialTheme.typography.labelMedium) }
+    val speedButton: @Composable () -> Unit = {
+        Box {
+            var menu by remember { mutableStateOf(false) }
+            val label = stringResource(R.string.video_speed)
+            TextButton(onClick = { menu = true }, modifier = Modifier.semantics { contentDescription = "$label ${speedLabel(speed)}" }) { Text(speedLabel(speed)) }
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.large) {
+                SPEEDS.forEach { s ->
+                    DropdownMenuItem(
+                        text = { Text(speedLabel(s), color = if (s == speed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) },
+                        onClick = { menu = false; speed = s; c.setPlaybackSpeed(s) }
+                    )
+                }
+            }
+        }
+    }
+    val transport: @Composable (Dp) -> Unit = { playSize ->
+        FilledTonalIconButton(onClick = c::seekBack) { Icon(Icons.Rounded.Replay10, stringResource(R.string.video_back_10)) }
+        FilledIconButton(onClick = { if (playing) c.pause() else c.play() }, modifier = Modifier.size(playSize)) {
+            Icon(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, stringResource(if (playing) R.string.action_pause else R.string.action_play))
+        }
+        FilledTonalIconButton(onClick = c::seekForward) { Icon(Icons.Rounded.Forward10, stringResource(R.string.video_forward_10)) }
+    }
+    val backgroundButton: @Composable () -> Unit = {
+        FilledTonalIconToggleButton(checked = background, onCheckedChange = onBackground) {
+            Icon(Icons.Rounded.Headphones, stringResource(R.string.video_background))
+        }
+    }
+    val short = isShortWindow()
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.94f),
         shape = MaterialTheme.shapes.extraLarge,
-        modifier = modifier.padding(Dimens.md).widthIn(max = 560.dp)
+        modifier = if (short) modifier.safeDrawingPadding().padding(horizontal = Dimens.md, vertical = Dimens.xs)
+        else modifier.padding(Dimens.md).widthIn(max = 560.dp)
     ) {
-        Column(Modifier.padding(horizontal = Dimens.lg, vertical = Dimens.sm)) {
-            val seekLabel = stringResource(R.string.video_seek)
-            // Seeks on release: every seek on a network share is a new read.
-            Slider(
-                value = dragged ?: position.toFloat(),
-                onValueChange = { dragged = it },
-                onValueChangeFinished = { dragged?.let { position = it.toLong(); c.seekTo(position) }; dragged = null },
-                valueRange = 0f..duration.coerceAtLeast(1).toFloat(),
-                enabled = duration > 0,
-                modifier = Modifier.semantics { contentDescription = seekLabel }
-            )
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(clock((dragged?.toLong() ?: position).toInt()), style = MaterialTheme.typography.labelMedium)
-                Text(clock(duration.toInt()), style = MaterialTheme.typography.labelMedium)
+        if (short) {
+            // One row, so a phone in landscape keeps its picture.
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = Dimens.sm),
+                horizontalArrangement = Arrangement.spacedBy(Dimens.xs),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                transport(Dimens.minTouch)
+                Spacer(Modifier.width(Dimens.xs))
+                elapsed()
+                seekBar(Modifier.weight(1f))
+                total()
+                speedButton()
+                backgroundButton()
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Box {
-                    var menu by remember { mutableStateOf(false) }
-                    val label = stringResource(R.string.video_speed)
-                    TextButton(onClick = { menu = true }, modifier = Modifier.semantics { contentDescription = "$label ${speedLabel(speed)}" }) { Text(speedLabel(speed)) }
-                    DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.large) {
-                        SPEEDS.forEach { s ->
-                            DropdownMenuItem(
-                                text = { Text(speedLabel(s), color = if (s == speed) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) },
-                                onClick = { menu = false; speed = s; c.setPlaybackSpeed(s) }
-                            )
-                        }
-                    }
+        } else {
+            Column(Modifier.padding(horizontal = Dimens.lg, vertical = Dimens.sm)) {
+                seekBar(Modifier)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    elapsed()
+                    total()
                 }
-                FilledTonalIconButton(onClick = c::seekBack) { Icon(Icons.Rounded.Replay10, stringResource(R.string.video_back_10)) }
-                FilledIconButton(onClick = { if (playing) c.pause() else c.play() }, modifier = Modifier.size(56.dp)) {
-                    Icon(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, stringResource(if (playing) R.string.action_pause else R.string.action_play))
-                }
-                FilledTonalIconButton(onClick = c::seekForward) { Icon(Icons.Rounded.Forward10, stringResource(R.string.video_forward_10)) }
-                FilledTonalIconToggleButton(checked = background, onCheckedChange = onBackground) {
-                    Icon(Icons.Rounded.Headphones, stringResource(R.string.video_background))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    speedButton()
+                    transport(56.dp)
+                    backgroundButton()
                 }
             }
         }
