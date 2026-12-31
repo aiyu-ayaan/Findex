@@ -12,10 +12,12 @@ import com.aiyu.findex.core.model.OperationProgress
 import com.aiyu.findex.core.network.NetworkException
 import com.aiyu.findex.core.network.SmbPath
 import com.aiyu.findex.core.network.SmbRepository
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import net.lingala.zip4j.ZipFile
 import net.lingala.zip4j.exception.ZipException
 import net.lingala.zip4j.model.ZipParameters
@@ -442,17 +444,9 @@ class FileOperationExecutor @Inject constructor(
                 continue
             }
             val target = uniqueTarget(bin, src.name)
-            // Row first: if the process dies mid-move the file is still findable from the bin.
-            val rowId = trashDao.insert(
-                TrashEntity(
-                    originalPath = src.absolutePath, trashPath = target.absolutePath, name = src.name,
-                    size = src.totalSize(), isDirectory = src.isDirectory, batchId = operation.id
-                )
-            )
             src.walkTopDown().mapTo(touched) { it.absolutePath }
-            if (!moveFile(src, target, tracker)) {
-                if (!target.exists()) trashDao.delete(rowId)
-                throw FileOperationException(FailureReason.ACCESS_DENIED)
+            moveToTrashWithCleanup(trashDao, src, target, src.totalSize(), operation.id) {
+                moveFile(src, target, tracker)
             }
         }
         if (alreadyInBin.isNotEmpty()) {
@@ -498,7 +492,7 @@ class FileOperationExecutor @Inject constructor(
     /** `<volume root>/.FindexTrash`, so trashing stays a cheap rename on the same volume. */
     private fun trashDirFor(file: File): File {
         val roots = context.getExternalFilesDirs(null).filterNotNull().map { it.absolutePath.substringBefore("/Android/data/") }
-        val root = roots.filter { file.absolutePath.startsWith(it + File.separator) }.maxByOrNull { it.length } ?: roots.first()
+        val root = selectTrashRoot(roots, file)
         val dir = File(root, TRASH_DIR)
         if (!dir.exists() && !dir.mkdirs()) throw FileOperationException(FailureReason.ACCESS_DENIED)
         File(dir, ".nomedia").createNewFile()
@@ -649,4 +643,41 @@ fun uniqueTarget(dir: File, name: String): File {
     var i = 1
     while (candidate.exists()) candidate = File(dir, "$base (${i++})$ext")
     return candidate
+}
+
+internal fun selectTrashRoot(roots: List<String>, file: File): String =
+    roots.filter { file.absolutePath.startsWith(it + File.separator) }.maxByOrNull { it.length }
+        ?: roots.firstOrNull()
+        ?: throw IOException("No external storage root available for recycle bin")
+
+internal suspend fun moveToTrashWithCleanup(
+    trashDao: TrashDao,
+    src: File,
+    target: File,
+    size: Long,
+    batchId: String,
+    move: suspend () -> Boolean
+) {
+    // Row first: if the process dies mid-move the file is still findable from the bin.
+    val rowId = trashDao.insert(
+        TrashEntity(
+            originalPath = src.absolutePath,
+            trashPath = target.absolutePath,
+            name = src.name,
+            size = size,
+            isDirectory = src.isDirectory,
+            batchId = batchId
+        )
+    )
+    val moved = try {
+        move()
+    } catch (t: Throwable) {
+        if (src.exists()) runCatching { target.deleteRecursively() }
+        if (!target.exists()) withContext(NonCancellable) { runCatching { trashDao.delete(rowId) } }
+        throw t
+    }
+    if (!moved) {
+        if (!target.exists()) trashDao.delete(rowId)
+        throw FileOperationException(FailureReason.ACCESS_DENIED)
+    }
 }

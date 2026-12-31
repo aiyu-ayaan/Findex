@@ -4,6 +4,7 @@ import com.aiyu.findex.core.model.ArchiveEntry
 import com.aiyu.findex.core.model.ArchiveFormat
 import com.aiyu.findex.core.model.FailureReason
 import com.aiyu.findex.core.model.FileOperationException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -17,6 +18,8 @@ import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream
 import org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream
 import org.apache.commons.compress.compressors.xz.XZCompressorInputStream
 import net.sf.sevenzipjbinding.ExtractOperationResult
+import net.sf.sevenzipjbinding.IArchiveOpenCallback
+import net.sf.sevenzipjbinding.ICryptoGetTextPassword
 import net.sf.sevenzipjbinding.IInArchive
 import net.sf.sevenzipjbinding.SevenZip
 import net.sf.sevenzipjbinding.SevenZipException
@@ -36,6 +39,8 @@ import java.io.RandomAccessFile
 internal object ArchiveCodecs {
 
     private const val BUFFER_SIZE = 256 * 1024
+    private const val CANCELLED_MESSAGE = "cancelled"
+    private const val PASSWORD_REQUIRED_MESSAGE = "password required"
 
     // region Write
 
@@ -160,44 +165,39 @@ internal object ArchiveCodecs {
      */
     private suspend fun readNative(archive: File, dest: File, password: String?, onTotal: (Long) -> Unit, onBytes: (String, Long) -> Unit) {
         val job = currentCoroutineContext()[Job]
-        RandomAccessFile(archive, "r").use { raf ->
-            val opened = try {
-                // Null format = autodetect from the content, not the file name.
-                SevenZip.openInArchive(null, RandomAccessFileInStream(raf), password)
-            } catch (e: SevenZipException) {
-                // Encrypted headers (RAR -hp, 7z -mhe) fail to open without the right password.
-                throw FileOperationException(if (password != null) FailureReason.WRONG_PASSWORD else FailureReason.UNSUPPORTED_ARCHIVE, e)
-            }
-            opened.use { inArchive ->
-                val items = inArchive.simpleInterface.archiveItems
-                onTotal(items.sumOf { it.size ?: 0L })
-                for (item in items) {
-                    currentCoroutineContext().ensureActive()
-                    val name = item.path.replace('\\', '/')
-                    val target = safeTarget(dest, name)
-                    if (item.isFolder) {
-                        target.mkdirs()
-                        continue
-                    }
-                    if (item.isEncrypted && password == null) throw FileOperationException(FailureReason.WRONG_PASSWORD)
-                    target.parentFile?.mkdirs()
-                    val result = target.outputStream().buffered().use { out ->
+        openNative(archive, password).use { inArchive ->
+            val items = inArchive.simpleInterface.archiveItems
+            onTotal(items.sumOf { it.size ?: 0L })
+            for (item in items) {
+                currentCoroutineContext().ensureActive()
+                val name = normalizeEntryPath(item.path) ?: continue
+                val target = safeTarget(dest, name)
+                if (item.isFolder) {
+                    target.mkdirs()
+                    continue
+                }
+                if (item.isEncrypted && password == null) throw FileOperationException(FailureReason.WRONG_PASSWORD)
+                target.parentFile?.mkdirs()
+                val result = try {
+                    target.outputStream().buffered().use { out ->
                         item.extractSlow({ data ->
                             // Throwing from the callback is the only way to stop the native loop mid-file.
-                            if (job?.isActive == false) throw SevenZipException("cancelled")
+                            if (job?.isActive == false) throw SevenZipException(CANCELLED_MESSAGE)
                             out.write(data)
                             onBytes(name, data.size.toLong())
                             data.size
                         }, password)
                     }
-                    currentCoroutineContext().ensureActive()
-                    when (result) {
-                        ExtractOperationResult.OK -> Unit
-                        ExtractOperationResult.WRONG_PASSWORD -> throw FileOperationException(FailureReason.WRONG_PASSWORD)
-                        ExtractOperationResult.UNSUPPORTEDMETHOD -> throw FileOperationException(FailureReason.UNSUPPORTED_ARCHIVE)
-                        // A bad key on an encrypted entry shows up as a data or CRC error.
-                        else -> throw FileOperationException(if (item.isEncrypted) FailureReason.WRONG_PASSWORD else FailureReason.UNKNOWN)
-                    }
+                } catch (e: SevenZipException) {
+                    throw mapExtractException(e, jobActive = job?.isActive != false, isEncrypted = item.isEncrypted)
+                }
+                currentCoroutineContext().ensureActive()
+                when (result) {
+                    ExtractOperationResult.OK -> Unit
+                    ExtractOperationResult.WRONG_PASSWORD -> throw FileOperationException(FailureReason.WRONG_PASSWORD)
+                    ExtractOperationResult.UNSUPPORTEDMETHOD -> throw FileOperationException(FailureReason.UNSUPPORTED_ARCHIVE)
+                    // A bad key on an encrypted entry shows up as a data or CRC error.
+                    else -> throw FileOperationException(if (item.isEncrypted) FailureReason.WRONG_PASSWORD else FailureReason.UNKNOWN)
                 }
             }
         }
@@ -215,8 +215,9 @@ internal object ArchiveCodecs {
                     .toList()
             }
             else -> openNative(archive, null).use { inArchive ->
-                inArchive.simpleInterface.archiveItems.map {
-                    ArchiveEntry(it.path.replace('\\', '/').trim('/'), it.isFolder, it.size ?: 0L, it.lastWriteTime?.time ?: 0L)
+                inArchive.simpleInterface.archiveItems.mapNotNull {
+                    val path = normalizeEntryPath(it.path) ?: return@mapNotNull null
+                    ArchiveEntry(path, it.isFolder, it.size ?: 0L, it.lastWriteTime?.time ?: 0L)
                 }
             }
         }
@@ -245,15 +246,19 @@ internal object ArchiveCodecs {
             else -> {
                 val job = currentCoroutineContext()[Job]
                 openNative(archive, password).use { inArchive ->
-                    val item = inArchive.simpleInterface.archiveItems.firstOrNull { it.path.replace('\\', '/').trim('/') == entryPath }
+                    val item = inArchive.simpleInterface.archiveItems.firstOrNull { normalizeEntryPath(it.path) == entryPath }
                         ?: throw FileOperationException(FailureReason.UNKNOWN)
                     if (item.isEncrypted && password == null) throw FileOperationException(FailureReason.WRONG_PASSWORD)
-                    val result = target.outputStream().buffered().use { out ->
-                        item.extractSlow({ data ->
-                            if (job?.isActive == false) throw SevenZipException("cancelled")
-                            out.write(data)
-                            data.size
-                        }, password)
+                    val result = try {
+                        target.outputStream().buffered().use { out ->
+                            item.extractSlow({ data ->
+                                if (job?.isActive == false) throw SevenZipException(CANCELLED_MESSAGE)
+                                out.write(data)
+                                data.size
+                            }, password)
+                        }
+                    } catch (e: SevenZipException) {
+                        throw mapExtractException(e, jobActive = job?.isActive != false, isEncrypted = item.isEncrypted)
                     }
                     currentCoroutineContext().ensureActive()
                     if (result != ExtractOperationResult.OK) {
@@ -279,17 +284,78 @@ internal object ArchiveCodecs {
     /** Opens with native 7-Zip; the returned archive also closes its file when closed. */
     private fun openNative(archive: File, password: String?): IInArchive {
         val raf = RandomAccessFile(archive, "r")
+        val callback = NativeOpenCallback(password)
         val inArchive = try {
-            SevenZip.openInArchive(null, RandomAccessFileInStream(raf), password)
+            // Null format = autodetect from the content, not the file name.
+            SevenZip.openInArchive(null, RandomAccessFileInStream(raf), callback)
         } catch (e: SevenZipException) {
             raf.close()
-            throw FileOperationException(if (password != null) FailureReason.WRONG_PASSWORD else FailureReason.UNSUPPORTED_ARCHIVE, e)
+            throw mapOpenFailure(password, callback.passwordRequested, e)
         }
         return object : IInArchive by inArchive {
             override fun close() {
                 try { inArchive.close() } finally { raf.close() }
             }
         }
+    }
+
+    /**
+     * Open callback implementing [ICryptoGetTextPassword] even when [password] is null so native 7-Zip
+     * signals encrypted headers (RAR5 `-hp`, 7z `-mhe`) instead of failing as an unsupported archive.
+     */
+    internal class NativeOpenCallback(private val password: String?) : IArchiveOpenCallback, ICryptoGetTextPassword {
+        var passwordRequested: Boolean = false
+            private set
+
+        override fun setTotal(files: Long?, bytes: Long?) = Unit
+        override fun setCompleted(files: Long?, bytes: Long?) = Unit
+
+        override fun cryptoGetTextPassword(): String {
+            passwordRequested = true
+            return password ?: throw SevenZipException(PASSWORD_REQUIRED_MESSAGE)
+        }
+    }
+
+    internal fun normalizeEntryPath(rawPath: String?): String? =
+        rawPath?.replace('\\', '/')?.trim('/')?.takeIf { it.isNotEmpty() }
+
+    internal fun mapOpenFailure(password: String?, passwordRequested: Boolean, e: SevenZipException): FileOperationException {
+        val reason = if (password != null || passwordRequested || isPasswordError(e)) {
+            FailureReason.WRONG_PASSWORD
+        } else {
+            FailureReason.UNSUPPORTED_ARCHIVE
+        }
+        return FileOperationException(reason, e)
+    }
+
+    internal fun mapExtractException(e: SevenZipException, jobActive: Boolean, isEncrypted: Boolean): Throwable {
+        if (!jobActive || isCancelledNativeException(e)) {
+            return CancellationException("Archive extraction cancelled", e)
+        }
+        return FileOperationException(if (isEncrypted) FailureReason.WRONG_PASSWORD else FailureReason.UNKNOWN, e)
+    }
+
+    private fun isCancelledNativeException(e: SevenZipException): Boolean =
+        collectCauses(e).any { it.message?.contains(CANCELLED_MESSAGE, ignoreCase = true) == true }
+
+    private fun isPasswordError(e: SevenZipException): Boolean =
+        collectCauses(e).any { it.message?.contains("password", ignoreCase = true) == true }
+
+    private fun collectCauses(root: SevenZipException): List<Throwable> {
+        val seen = LinkedHashSet<Throwable>()
+        val queue = ArrayDeque<Throwable>()
+        fun enqueue(t: Throwable?) { if (t != null && seen.add(t)) queue.add(t) }
+        enqueue(root)
+        while (queue.isNotEmpty()) {
+            val cur = queue.removeFirst()
+            enqueue(cur.cause)
+            if (cur is SevenZipException) {
+                enqueue(cur.causeLastThrown)
+                enqueue(cur.causeFirstPotentialThrown)
+                enqueue(cur.causeLastPotentialThrown)
+            }
+        }
+        return seen.toList()
     }
 
     // endregion

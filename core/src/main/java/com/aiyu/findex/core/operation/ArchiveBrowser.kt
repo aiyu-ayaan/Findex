@@ -36,7 +36,7 @@ class ArchiveBrowser @Inject constructor(
         // Previews from earlier sessions are throwaway; keep recent ones a viewer might still be reading.
         val cutoff = System.currentTimeMillis() - 60 * 60 * 1000L
         previewDir.listFiles()?.filter { it.lastModified() < cutoff }?.forEach { it.deleteRecursively() }
-        val slot = File(previewDir, "${archivePath.hashCode().toUInt()}-${entryPath.hashCode().toUInt()}")
+        val slot = File(previewDir, previewSlotName(archivePath, archive.lastModified(), archive.length(), entryPath))
         val target = ArchiveCodecs.safeTarget(slot, entryPath.substringAfterLast('/'))
         if (!target.isFile) {
             try {
@@ -47,5 +47,10 @@ class ArchiveBrowser @Inject constructor(
             }
         }
         target
+    }
+
+    internal companion object {
+        fun previewSlotName(archivePath: String, lastModified: Long, length: Long, entryPath: String): String =
+            "${archivePath.hashCode().toUInt()}-${lastModified.toULong()}-${length.toULong()}-${entryPath.hashCode().toUInt()}"
     }
 }
