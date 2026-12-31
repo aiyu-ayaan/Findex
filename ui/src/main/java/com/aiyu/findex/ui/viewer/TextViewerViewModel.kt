@@ -64,8 +64,10 @@ class TextViewerViewModel @Inject constructor(
         viewModelScope.launch {
             _state.value = try {
                 val doc = documents.load(route.path)
-                editor.edit { replace(0, length, doc.text) }
-                editor.undoState.clearHistory()
+                if (!doc.readOnly) {
+                    editor.edit { replace(0, length, doc.text) }
+                    editor.undoState.clearHistory()
+                }
                 _preview.value = parsed(doc.text)
                 TextViewerState.Ready(doc, doc.text)
             } catch (e: NotTextException) {
@@ -83,7 +85,8 @@ class TextViewerViewModel @Inject constructor(
     private suspend fun parsed(text: String) = withContext(Dispatchers.Default) { PlainFormats.parse(File(route.path).extension, text) }
 
     fun togglePreview() {
-        viewModelScope.launch { _preview.value = if (_preview.value == null) parsed(editor.text.toString()) else null }
+        val doc = (_state.value as? TextViewerState.Ready)?.doc ?: return
+        viewModelScope.launch { _preview.value = if (_preview.value == null) parsed(if (doc.readOnly) doc.text else editor.text.toString()) else null }
     }
 
     fun toggleWrap() { viewModelScope.launch { settings.setTextWrap(!wrap.value) } }
@@ -95,7 +98,8 @@ class TextViewerViewModel @Inject constructor(
             when (val r = documents.save(route.path, text, s.doc, force)) {
                 SaveResult.Saved -> {
                     val fresh = runCatching { documents.load(route.path) }.getOrNull()
-                    _state.value = TextViewerState.Ready(fresh ?: s.doc, text)
+                    // A file that grew past the edit limit stays editable until it is opened again.
+                    _state.value = TextViewerState.Ready(fresh?.copy(readOnly = false) ?: s.doc, text)
                     _messages.send(R.string.viewer_text_saved)
                     then()
                 }

@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -39,12 +42,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.animation.AnimatedVisibility
@@ -52,10 +57,13 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.aiyu.findex.core.viewer.TextChunks
 import com.aiyu.findex.ui.LocalSnackbarHostState
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.openFileWithChooser
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -119,15 +127,19 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
                             Text(stringResource(note), Modifier.padding(Dimens.lg, Dimens.sm), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSecondaryContainer)
                         }
                     }
-                    val body = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).let { if (wrap) it else it.horizontalScroll(rememberScrollState()) }
-                    preview?.let { DocumentBlocks(it.blocks) } ?: BasicTextField(
-                        state = editor,
-                        readOnly = s.doc.readOnly,
-                        lineLimits = TextFieldLineLimits.MultiLine(),
-                        textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface),
-                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                        modifier = body.padding(Dimens.lg)
-                    )
+                    val style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace, color = MaterialTheme.colorScheme.onSurface)
+                    val shown = preview
+                    when {
+                        shown != null -> DocumentBlocks(shown.blocks)
+                        s.doc.readOnly -> LargeText(s.doc.text, wrap, style)
+                        else -> BasicTextField(
+                            state = editor,
+                            lineLimits = TextFieldLineLimits.MultiLine(),
+                            textStyle = style,
+                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).let { if (wrap) it else it.horizontalScroll(rememberScrollState()) }.padding(Dimens.lg)
+                        )
+                    }
                     if (s.conflict) {
                         AlertDialog(
                             onDismissRequest = viewModel::dismissConflict,
@@ -155,6 +167,19 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
                 )
             }
         )
+    }
+}
+
+/** Lays out only the visible part; one text field with a whole large file runs out of memory. */
+@Composable
+private fun LargeText(text: String, wrap: Boolean, style: TextStyle) {
+    val chunks by produceState<TextChunks?>(null, text) { value = withContext(Dispatchers.Default) { TextChunks(text) } }
+    chunks?.let {
+        SelectionContainer {
+            LazyColumn(Modifier.fillMaxSize().let { m -> if (wrap) m else m.horizontalScroll(rememberScrollState()) }, contentPadding = PaddingValues(Dimens.lg)) {
+                items(it.size) { i -> Text(it[i], style = style) }
+            }
+        }
     }
 }
 
