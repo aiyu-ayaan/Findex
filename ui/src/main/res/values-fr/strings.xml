@@ -957,7 +957,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Analyses et commentaires</string>
     <string name="settings_analytics">Statistiques d\'utilisation</string>
-    <string name="settings_analytics_desc">Envoie les écrans et fonctionnalités utilisés, avec une ville approximative. Jamais les noms ou le contenu des fichiers.</string>
+    <string name="settings_analytics_desc">Envoie les écrans et fonctionnalités utilisés, avec une ville approximative. Jamais les noms ou le contenu des fichiers. Les rapports de plantage sont envoyés même lorsque cette option est désactivée.</string>
     <string name="settings_feedback">Envoyer un commentaire</string>
     <string name="settings_feedback_desc">Notez l\'application, partagez une idée ou signalez un problème</string>
     <string name="rate_title">Que pensez-vous de Findex ?</string>
@@ -988,4 +988,19 @@
     <string name="dwell_thanks">Merci</string>
     <string name="dwell_title">Envoyer un avis</string>
     <string name="dwell_too_long">Trop long. Caractères à supprimer : %1$d</string>
+    <string name="feedback_device_note">Envoyé avec votre retour : version d\'Android, modèle de téléphone, langue, %1$s</string>
+    <string name="settings_delete_permanently">Supprimer définitivement par défaut</string>
+    <string name="settings_delete_permanently_desc">Ignorer la corbeille. Une confirmation vous sera toujours demandée avant toute suppression</string>
+    <string name="delete_default_link">Modifier le paramètre par défaut dans Paramètres</string>
+    <string name="mini_player_close">Arrêter et fermer le lecteur</string>
+    <string name="connect_title">Comment se connecter</string>
+    <string name="connect_done">Connecté</string>
+    <string name="connect_share_step_network">Connectez ce téléphone et l\'ordinateur au même réseau Wi-Fi, ou connectez l\'ordinateur au point d\'accès de ce téléphone.</string>
+    <string name="connect_share_step_start">Appuyez sur Démarrer le partage.</string>
+    <string name="connect_share_step_address">Sur l\'ordinateur, ouvrez un navigateur web et saisissez l\'adresse affichée ci-dessus.</string>
+    <string name="connect_share_step_pin">Saisissez le code PIN affiché ci-dessus.</string>
+    <string name="connect_pc_step_network">Connectez l\'ordinateur et ce téléphone au même réseau Wi-Fi.</string>
+    <string name="connect_pc_step_share">Partagez un dossier sur l\'ordinateur. Sous Windows : faites un clic droit sur le dossier, puis Propriétés, Partage, Partager.</string>
+    <string name="connect_pc_step_add">Appuyez sur Ajouter un serveur et sélectionnez votre ordinateur sous Serveurs à proximité.</string>
+    <string name="connect_pc_step_login">Saisissez le nom du partage ainsi que le nom d\'utilisateur et le mot de passe de votre ordinateur.</string>
 </resources>

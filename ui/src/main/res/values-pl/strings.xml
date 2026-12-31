@@ -1000,7 +1000,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Analityka i opinie</string>
     <string name="settings_analytics">Statystyki użycia</string>
-    <string name="settings_analytics_desc">Wysyłaj informacje o używanych ekranach i funkcjach wraz z przybliżonym miastem. Nigdy nazwy ani zawartość plików.</string>
+    <string name="settings_analytics_desc">Wysyłaj informacje o używanych ekranach i funkcjach wraz z przybliżonym miastem. Nigdy nazwy ani zawartość plików. Raporty o awariach są wysyłane nawet wtedy, gdy ta opcja jest wyłączona.</string>
     <string name="settings_feedback">Prześlij opinię</string>
     <string name="settings_feedback_desc">Oceń aplikację, podziel się pomysłem lub zgłoś problem</string>
     <string name="rate_title">Jak oceniasz Findex?</string>
@@ -1031,4 +1031,19 @@
     <string name="dwell_thanks">Dziękujemy</string>
     <string name="dwell_title">Wyślij opinię</string>
     <string name="dwell_too_long">Za długie. Liczba znaków do usunięcia: %1$d</string>
+    <string name="feedback_device_note">Wysłano z Twoją opinią: wersja Androida, model telefonu, język, %1$s</string>
+    <string name="settings_delete_permanently">Domyślnie usuwaj trwale</string>
+    <string name="settings_delete_permanently_desc">Pomiń Kosz. Nadal otrzymasz pytanie przed usunięciem czegokolwiek</string>
+    <string name="delete_default_link">Zmień ustawienie domyślne w Ustawieniach</string>
+    <string name="mini_player_close">Zatrzymaj i zamknij odtwarzacz</string>
+    <string name="connect_title">Jak się połączyć</string>
+    <string name="connect_done">Połączono</string>
+    <string name="connect_share_step_network">Podłącz ten telefon i komputer do tej samej sieci Wi-Fi lub połącz komputer z hotspotem tego telefonu.</string>
+    <string name="connect_share_step_start">Stuknij Rozpocznij udostępnianie.</string>
+    <string name="connect_share_step_address">Na komputerze otwórz przeglądarkę internetową i wpisz adres pokazany powyżej.</string>
+    <string name="connect_share_step_pin">Wpisz kod PIN pokazany powyżej.</string>
+    <string name="connect_pc_step_network">Podłącz komputer i ten telefon do tej samej sieci Wi-Fi.</string>
+    <string name="connect_pc_step_share">Udostępnij folder na komputerze. W systemie Windows: kliknij folder prawym przyciskiem myszy, a następnie Właściwości, Udostępnianie, Udostępnij.</string>
+    <string name="connect_pc_step_add">Stuknij Dodaj serwer i wybierz swój komputer w sekcji Serwery w pobliżu.</string>
+    <string name="connect_pc_step_login">Wpisz nazwę udziału oraz nazwę użytkownika i hasło komputera.</string>
 </resources>

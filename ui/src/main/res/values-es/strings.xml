@@ -957,7 +957,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Análisis y comentarios</string>
     <string name="settings_analytics">Estadísticas de uso</string>
-    <string name="settings_analytics_desc">Envía qué pantallas y funciones se usan, con una ciudad aproximada. Nunca nombres ni contenido de archivos.</string>
+    <string name="settings_analytics_desc">Envía qué pantallas y funciones se usan, con una ciudad aproximada. Nunca nombres ni contenido de archivos. Los informes de fallos se envían incluso cuando esto está desactivado.</string>
     <string name="settings_feedback">Enviar comentarios</string>
     <string name="settings_feedback_desc">Califica la app, comparte una idea o informa un problema</string>
     <string name="rate_title">¿Qué te parece Findex?</string>
@@ -988,4 +988,19 @@
     <string name="dwell_thanks">Gracias</string>
     <string name="dwell_title">Enviar comentarios</string>
     <string name="dwell_too_long">Demasiado largo. Caracteres que sobran: %1$d</string>
+    <string name="feedback_device_note">Enviado con tus comentarios: versión de Android, modelo de teléfono, idioma, %1$s</string>
+    <string name="settings_delete_permanently">Eliminar permanentemente por defecto</string>
+    <string name="settings_delete_permanently_desc">Omitir la papelera de reciclaje. Se te seguirá preguntando antes de eliminar nada</string>
+    <string name="delete_default_link">Cambiar el valor predeterminado en Ajustes</string>
+    <string name="mini_player_close">Detener y cerrar el reproductor</string>
+    <string name="connect_title">Cómo conectar</string>
+    <string name="connect_done">Conectado</string>
+    <string name="connect_share_step_network">Conecta este teléfono y el ordenador a la misma red Wi-Fi, o conecta el ordenador al punto de acceso de este teléfono.</string>
+    <string name="connect_share_step_start">Toca Empezar a compartir.</string>
+    <string name="connect_share_step_address">En el ordenador, abre un navegador web y escribe la dirección que se muestra arriba.</string>
+    <string name="connect_share_step_pin">Introduce el PIN que se muestra arriba.</string>
+    <string name="connect_pc_step_network">Conecta el ordenador y este teléfono a la misma red Wi-Fi.</string>
+    <string name="connect_pc_step_share">Comparte una carpeta en el ordenador. En Windows: haz clic derecho en la carpeta, luego Propiedades, Uso compartido, Compartir.</string>
+    <string name="connect_pc_step_add">Toca Añadir servidor y elige tu ordenador en Servidores cercanos.</string>
+    <string name="connect_pc_step_login">Introduce el nombre del recurso compartido y el nombre de usuario y la contraseña de tu ordenador.</string>
 </resources>

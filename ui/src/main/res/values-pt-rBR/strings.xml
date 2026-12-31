@@ -957,7 +957,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Análises e feedback</string>
     <string name="settings_analytics">Estatísticas de uso</string>
-    <string name="settings_analytics_desc">Enviar quais telas e recursos são usados, com uma cidade aproximada. Nunca nomes ou conteúdos de arquivos.</string>
+    <string name="settings_analytics_desc">Enviar quais telas e recursos são usados, com uma cidade aproximada. Nunca nomes ou conteúdos de arquivos. Os relatórios de falhas são enviados mesmo quando esta opção está desativada.</string>
     <string name="settings_feedback">Enviar feedback</string>
     <string name="settings_feedback_desc">Avalie o app, compartilhe uma ideia ou relate um problema</string>
     <string name="rate_title">O que você está achando do Findex?</string>
@@ -988,4 +988,19 @@
     <string name="dwell_thanks">Obrigado</string>
     <string name="dwell_title">Enviar feedback</string>
     <string name="dwell_too_long">Longo demais. Caracteres a remover: %1$d</string>
+    <string name="feedback_device_note">Enviado com o seu feedback: versão do Android, modelo do telefone, idioma, %1$s</string>
+    <string name="settings_delete_permanently">Excluir permanentemente por padrão</string>
+    <string name="settings_delete_permanently_desc">Ignorar a Lixeira. Você ainda será perguntado antes de qualquer exclusão</string>
+    <string name="delete_default_link">Alterar o padrão em Configurações</string>
+    <string name="mini_player_close">Parar e fechar o player</string>
+    <string name="connect_title">Como conectar</string>
+    <string name="connect_done">Conectado</string>
+    <string name="connect_share_step_network">Conecte este telefone e o computador ao mesmo Wi-Fi ou conecte o computador ao ponto de acesso deste telefone.</string>
+    <string name="connect_share_step_start">Toque em Iniciar compartilhamento.</string>
+    <string name="connect_share_step_address">No computador, abra um navegador web e digite o endereço mostrado acima.</string>
+    <string name="connect_share_step_pin">Digite o PIN mostrado acima.</string>
+    <string name="connect_pc_step_network">Conecte o computador e este telefone ao mesmo Wi-Fi.</string>
+    <string name="connect_pc_step_share">Compartilhe uma pasta no computador. No Windows: clique com o botão direito na pasta, depois em Propriedades, Compartilhamento, Compartilhar.</string>
+    <string name="connect_pc_step_add">Toque em Adicionar servidor e escolha seu computador em Servidores próximos.</string>
+    <string name="connect_pc_step_login">Digite o nome do compartilhamento e o nome de usuário e a senha do seu computador.</string>
 </resources>

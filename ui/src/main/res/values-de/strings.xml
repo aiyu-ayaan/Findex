@@ -956,7 +956,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Analyse &amp; Feedback</string>
     <string name="settings_analytics">Nutzungsstatistiken</string>
-    <string name="settings_analytics_desc">Sendet, welche Bildschirme und Funktionen genutzt werden, samt ungefährer Stadt. Niemals Dateinamen oder Inhalte.</string>
+    <string name="settings_analytics_desc">Sendet, welche Bildschirme und Funktionen genutzt werden, samt ungefährer Stadt. Niemals Dateinamen oder Inhalte. Absturzberichte werden auch gesendet, wenn dies deaktiviert ist.</string>
     <string name="settings_feedback">Feedback senden</string>
     <string name="settings_feedback_desc">App bewerten, eine Idee teilen oder ein Problem melden</string>
     <string name="rate_title">Wie gefällt dir Findex?</string>
@@ -987,4 +987,19 @@
     <string name="dwell_thanks">Danke</string>
     <string name="dwell_title">Feedback senden</string>
     <string name="dwell_too_long">Zu lang. Zu entfernende Zeichen: %1$d</string>
+    <string name="feedback_device_note">Mit deinem Feedback gesendet: Android-Version, Telefonmodell, Sprache, %1$s</string>
+    <string name="settings_delete_permanently">Standardmäßig dauerhaft löschen</string>
+    <string name="settings_delete_permanently_desc">Papierkorb überspringen. Du wirst vor dem Löschen weiterhin gefragt</string>
+    <string name="delete_default_link">Standard in den Einstellungen ändern</string>
+    <string name="mini_player_close">Player stoppen und schließen</string>
+    <string name="connect_title">So verbindest du dich</string>
+    <string name="connect_done">Verbunden</string>
+    <string name="connect_share_step_network">Verbinde dieses Telefon und den Computer mit demselben WLAN oder verbinde den Computer mit dem Hotspot dieses Telefons.</string>
+    <string name="connect_share_step_start">Tippe auf „Teilen starten“.</string>
+    <string name="connect_share_step_address">Öffne auf dem Computer einen Webbrowser und gib die oben angezeigte Adresse ein.</string>
+    <string name="connect_share_step_pin">Gib die oben angezeigte PIN ein.</string>
+    <string name="connect_pc_step_network">Verbinde den Computer und dieses Telefon mit demselben WLAN.</string>
+    <string name="connect_pc_step_share">Gib einen Ordner auf dem Computer frei. Unter Windows: Rechtsklick auf den Ordner, dann Eigenschaften, Freigabe, Freigeben.</string>
+    <string name="connect_pc_step_add">Tippe auf „Server hinzufügen“ und wähle deinen Computer unter „Server in der Nähe“ aus.</string>
+    <string name="connect_pc_step_login">Gib den Freigabenamen sowie den Benutzernamen und das Passwort deines Computers ein.</string>
 </resources>
