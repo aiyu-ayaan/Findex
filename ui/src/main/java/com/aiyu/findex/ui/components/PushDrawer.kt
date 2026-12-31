@@ -13,7 +13,6 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -87,64 +86,58 @@ fun PushDrawer(
     rail: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
-    if (rail != null) {
-        // Medium/expanded windows: a navigation rail replaces the drawer (MD3 navigation by window size).
-        Row(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
-            rail()
-            ProvideContentWidth(Modifier.weight(1f).fillMaxHeight()) { content() }
-        }
-        return
-    }
-    if (permanent) {
-        // Expanded windows: the drawer is a fixed side panel and the content keeps its own surface.
-        Row(modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerLow)) {
-            Box(Modifier.width(PermanentDrawerWidth).fillMaxHeight()) {
-                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) { drawerContent() }
-            }
-            ProvideContentWidth(Modifier.weight(1f).fillMaxHeight()) { content() }
-        }
-        return
-    }
     val scope = rememberCoroutineScope()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val cardShape = MaterialTheme.shapes.extraLarge
     val scrim = MaterialTheme.colorScheme.scrim
+    val docked = rail != null || permanent
 
-    BackHandler(enabled = state.isOpen) { scope.launch { state.close() } }
+    BackHandler(enabled = !docked && state.isOpen) { scope.launch { state.close() } }
 
-    BoxWithConstraints(
+    // One call site for [content] in every mode: rotating between drawer and rail must not reset the open screen.
+    Row(
         modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(if (rail != null) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerLow)
     ) {
-        val drawerWidth = min(maxWidth * 0.82f, 360.dp)
-        val widthPx = with(LocalDensity.current) { drawerWidth.toPx() }
-        val sign = if (rtl) -1f else 1f
-
-        // Hidden from accessibility while the card covers it.
-        val hidden = if (state.fraction == 0f) Modifier.clearAndSetSemantics {} else Modifier
-        Box(Modifier.width(drawerWidth).fillMaxHeight().then(hidden)) {
-            // No Surface here, so set the content color a drawer sheet would have provided.
-            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) { drawerContent() }
-        }
-
-        SideEffect {
-            if (state.widthPx != widthPx) {
-                state.widthPx = widthPx
-                state.anchored.updateAnchors(DraggableAnchors {
-                    DrawerAnchor.Closed at 0f
-                    DrawerAnchor.Open at widthPx
-                })
+        if (rail != null) {
+            // Medium/expanded windows: a navigation rail replaces the drawer (MD3 navigation by window size).
+            rail()
+        } else if (permanent) {
+            // Expanded windows: the drawer is a fixed side panel and the content keeps its own surface.
+            Box(Modifier.width(PermanentDrawerWidth).fillMaxHeight()) {
+                CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) { drawerContent() }
             }
         }
-        val fling = AnchoredDraggableDefaults.flingBehavior(
-            state = state.anchored,
-            positionalThreshold = { distance -> distance * 0.4f },
-            animationSpec = state.spec
-        )
-        Box(
-            Modifier
-                .fillMaxSize()
+        Box(Modifier.weight(1f).fillMaxHeight()) {
+            val drawerWidth = min(windowWidth() * 0.82f, 360.dp)
+            val widthPx = with(LocalDensity.current) { drawerWidth.toPx() }
+            val sign = if (rtl) -1f else 1f
+
+            if (!docked) {
+                // Hidden from accessibility while the card covers it.
+                val hidden = if (state.fraction == 0f) Modifier.clearAndSetSemantics {} else Modifier
+                Box(Modifier.width(drawerWidth).fillMaxHeight().then(hidden)) {
+                    // No Surface here, so set the content color a drawer sheet would have provided.
+                    CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) { drawerContent() }
+                }
+            }
+
+            SideEffect {
+                if (state.widthPx != widthPx) {
+                    state.widthPx = widthPx
+                    state.anchored.updateAnchors(DraggableAnchors {
+                        DrawerAnchor.Closed at 0f
+                        DrawerAnchor.Open at widthPx
+                    })
+                }
+            }
+            val fling = AnchoredDraggableDefaults.flingBehavior(
+                state = state.anchored,
+                positionalThreshold = { distance -> distance * 0.4f },
+                animationSpec = state.spec
+            )
+            val card = if (docked) Modifier else Modifier
                 .graphicsLayer {
                     val p = state.fraction
                     translationX = sign * p * widthPx
@@ -162,18 +155,19 @@ fun PushDrawer(
                     enabled = gesturesEnabled || state.isOpen,
                     flingBehavior = fling
                 )
-        ) {
-            content()
-            if (state.fraction > 0f) {
-                // Dims the card and swallows taps so the first tap only closes the drawer.
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .background(scrim.copy(alpha = 0.24f * state.fraction))
-                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
-                            scope.launch { state.close() }
-                        }
-                )
+            Box(Modifier.fillMaxSize().then(card)) {
+                ProvideContentWidth(Modifier.fillMaxSize()) { content() }
+                if (!docked && state.fraction > 0f) {
+                    // Dims the card and swallows taps so the first tap only closes the drawer.
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .background(scrim.copy(alpha = 0.24f * state.fraction))
+                            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                                scope.launch { state.close() }
+                            }
+                    )
+                }
             }
         }
     }
