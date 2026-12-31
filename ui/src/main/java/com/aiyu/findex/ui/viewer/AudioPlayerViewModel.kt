@@ -96,8 +96,9 @@ class AudioPlayerViewModel @Inject constructor(
         val opened = savedStateHandle.get<Boolean>(KEY_OPENED) == true
         savedStateHandle[KEY_OPENED] = true
         if (opened && c.mediaItemCount > 0) return
-        val queue = if (route.playlistId != 0L) playlists.tracks(route.playlistId).first().filter { it.exists }.map { it.path } else folderOf(route.path!!)
-        val path = route.path ?: queue.firstOrNull() ?: return
+        val rawQueue = if (route.playlistId != 0L) playlists.tracks(route.playlistId).first().filter { it.exists }.map { it.path } else folderOf(route.path!!)
+        val path = route.path ?: rawQueue.firstOrNull() ?: return
+        val queue = windowQueue(rawQueue, path)
         val same = c.currentMediaItem?.mediaId == path && c.playerError == null
         if (!same || List(c.mediaItemCount) { c.getMediaItemAt(it).mediaId } != queue) {
             val start = if (same) c.currentPosition else C.TIME_UNSET // the service resumes it
@@ -109,9 +110,10 @@ class AudioPlayerViewModel @Inject constructor(
     }
 
     private suspend fun folderOf(path: String): List<String> = withContext(Dispatchers.IO) {
-        File(path).parentFile?.listFiles { f -> f.isFile && f.extension.lowercase() in InAppViewers.AUDIO }
+        val all = File(path).parentFile?.listFiles { f -> f.isFile && f.extension.lowercase() in InAppViewers.AUDIO }
             ?.sortedBy { it.name.lowercase() }?.map { it.path }
-            ?.takeIf { path in it } ?: listOf(path)
+            ?.takeIf { path in it } ?: return@withContext listOf(path)
+        windowQueue(all, path)
     }
 
     private fun sync(p: Player, queueChanged: Boolean) {
@@ -220,4 +222,26 @@ class AudioPlayerViewModel @Inject constructor(
         const val ART_PX = 1024
         const val KEY_OPENED = "opened"
     }
+}
+
+internal const val MAX_AUDIO_QUEUE_ITEMS = 200
+
+/**
+ * Keeps at most [maxItems] tracks centered around [targetPath] so a single Binder IPC
+ * `setMediaItems` transaction never throws `TransactionTooLargeException` on huge folders.
+ */
+internal fun windowQueue(
+    allPaths: List<String>,
+    targetPath: String?,
+    maxItems: Int = MAX_AUDIO_QUEUE_ITEMS
+): List<String> {
+    if (maxItems <= 0) return emptyList()
+    if (allPaths.size <= maxItems) return allPaths
+    val idx = if (targetPath != null) allPaths.indexOf(targetPath) else 0
+    if (idx < 0) return allPaths.take(maxItems)
+    val half = maxItems / 2
+    var start = (idx - half).coerceAtLeast(0)
+    val end = (start + maxItems).coerceAtMost(allPaths.size)
+    start = (end - maxItems).coerceAtLeast(0)
+    return allPaths.subList(start, end)
 }

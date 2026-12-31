@@ -280,7 +280,8 @@ fun MediaViewerDialog(
     items: List<StorageItem>,
     initialPath: String,
     onDismiss: () -> Unit,
-    onDelete: ((StorageItem) -> Unit)? = null
+    onDelete: ((StorageItem) -> Unit)? = null,
+    autoPlayVideo: Boolean = false
 ) {
     val mediaItems = remember(items, initialPath) {
         val filtered = items.filter { !it.isDirectory && isMediaExtension(it.extension) }
@@ -385,6 +386,7 @@ fun MediaViewerDialog(
                         isCurrentPage = isCurrentPage,
                         showControls = showChrome,
                         bottomInset = if (showBottomBar) bottomBarHeight else 0.dp,
+                        autoPlay = autoPlayVideo && isCurrentPage,
                         onToggleChrome = { showChrome = !showChrome },
                         onOpenExternal = { context.openFile(pageItem.path, pageItem.size) },
                         onOpenInAnotherApp = { context.openFileWithChooser(pageItem.path, pageItem.size) }
@@ -475,14 +477,16 @@ fun MediaViewerDialog(
                             }
                         }
 
-                        IconButton(
-                            onClick = { context.openFileWithChooser(currentItem.path, currentItem.size) }
-                        ) {
-                            Icon(
-                                Icons.AutoMirrored.Rounded.OpenInNew,
-                                contentDescription = stringResource(R.string.action_open_in_another_app),
-                                tint = MaterialTheme.colorScheme.onSurface
-                            )
+                        if (!showBottomBar) {
+                            IconButton(
+                                onClick = { context.openFileWithChooser(currentItem.path, currentItem.size) }
+                            ) {
+                                Icon(
+                                    Icons.AutoMirrored.Rounded.OpenInNew,
+                                    contentDescription = stringResource(R.string.action_open_in_another_app),
+                                    tint = MaterialTheme.colorScheme.onSurface
+                                )
+                            }
                         }
 
                         Box {
@@ -913,11 +917,12 @@ private fun MediaVideoSlide(
     isCurrentPage: Boolean,
     showControls: Boolean,
     bottomInset: Dp,
+    autoPlay: Boolean = false,
     onToggleChrome: () -> Unit,
     onOpenExternal: () -> Unit,
     onOpenInAnotherApp: () -> Unit
 ) {
-    var playingInline by remember(item.path) { mutableStateOf(false) }
+    var playingInline by remember(item.path) { mutableStateOf(autoPlay) }
     LaunchedEffect(isCurrentPage) { if (!isCurrentPage) playingInline = false }
 
     Box(
@@ -1038,7 +1043,7 @@ fun VideoPreviewCard(
     val isRemote = remember(item.path) { SmbPath.parse(item.path) != null }
     val file = remember(item.path) { File(item.path) }
     val model = remember(item.path, item.lastModified) {
-        if (isRemote) Thumb(item.path, item.lastModified, isVideo = true) else file
+        Thumb(item.path, item.lastModified, isVideo = true)
     }
     val meta by produceState<VideoMeta?>(null, item.path) {
         if (!isRemote) value = FileInspector.inspectVideo(file)
@@ -1147,37 +1152,61 @@ fun AudioPreviewCard(
         value = FileInspector.inspectAudio(file)
     }
 
-    var isPlaying by remember { mutableStateOf(false) }
-    var currentPos by remember { mutableIntStateOf(0) }
-    var duration by remember { mutableIntStateOf(0) }
-    val player = remember { MediaPlayer() }
+    var isPlaying by remember(item.path) { mutableStateOf(false) }
+    var isPrepared by remember(item.path) { mutableStateOf(false) }
+    var currentPos by remember(item.path) { mutableIntStateOf(0) }
+    var duration by remember(item.path) { mutableIntStateOf(0) }
+    var player by remember(item.path) { mutableStateOf<MediaPlayer?>(null) }
 
     DisposableEffect(item.path) {
+        var disposed = false
+        val mp = MediaPlayer()
+        player = mp
         try {
-            player.reset()
-            player.setDataSource(file.absolutePath)
-            player.prepare()
-            duration = player.duration
-            player.setOnCompletionListener {
+            mp.setOnPreparedListener { ready ->
+                if (disposed) return@setOnPreparedListener
+                isPrepared = true
+                duration = ready.duration.coerceAtLeast(0)
+            }
+            mp.setOnCompletionListener {
+                if (disposed) return@setOnCompletionListener
                 isPlaying = false
                 currentPos = 0
             }
+            mp.setOnErrorListener { _, _, _ ->
+                if (!disposed) {
+                    isPrepared = false
+                    isPlaying = false
+                    duration = 0
+                }
+                true
+            }
+            mp.setDataSource(file.absolutePath)
+            mp.prepareAsync()
         } catch (_: Exception) {
+            isPrepared = false
             duration = 0
         }
 
         onDispose {
+            disposed = true
+            player = null
+            isPlaying = false
+            isPrepared = false
             try {
-                if (player.isPlaying) player.stop()
-                player.release()
+                if (mp.isPlaying) mp.stop()
+            } catch (_: Exception) {}
+            try {
+                mp.release()
             } catch (_: Exception) {}
         }
     }
 
-    LaunchedEffect(isPlaying) {
+    LaunchedEffect(isPlaying, player) {
+        val mp = player ?: return@LaunchedEffect
         while (isPlaying) {
             try {
-                if (player.isPlaying) currentPos = player.currentPosition
+                if (mp.isPlaying) currentPos = mp.currentPosition
             } catch (_: Exception) {}
             delay(250)
         }
@@ -1235,16 +1264,21 @@ fun AudioPreviewCard(
 
                 FilledIconButton(
                     onClick = {
+                        val mp = player ?: return@FilledIconButton
+                        if (!isPrepared) return@FilledIconButton
                         try {
                             if (isPlaying) {
-                                player.pause()
+                                mp.pause()
                                 isPlaying = false
                             } else {
-                                player.start()
+                                mp.start()
                                 isPlaying = true
                             }
-                        } catch (_: Exception) {}
+                        } catch (_: Exception) {
+                            isPlaying = false
+                        }
                     },
+                    enabled = isPrepared,
                     modifier = Modifier.size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = tone.container,
@@ -1301,6 +1335,7 @@ fun TextPreviewCard(
     val context = LocalContext.current
     val snackbar = LocalSnackbarHostState.current
     val scope = rememberCoroutineScope()
+    val copiedMessage = stringResource(R.string.preview_text_copied)
 
     Box(
         modifier = modifier
@@ -1352,7 +1387,7 @@ fun TextPreviewCard(
                                 val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
                                 cm?.setPrimaryClip(android.content.ClipData.newPlainText("code", s.content))
                                 scope.launch {
-                                    snackbar.showSnackbar(context.getString(R.string.preview_text_copied))
+                                    snackbar.showSnackbar(copiedMessage)
                                 }
                             }
                         },

@@ -103,6 +103,7 @@ private class ThumbFetcher(
             try {
                 cache.fileSystem.write(editor.data) { bitmap.compress(webp, 80, outputStream()) }
                 editor.commitAndOpenSnapshot()?.let { snapshot ->
+                    if (!bitmap.isRecycled) bitmap.recycle()
                     return SourceFetchResult(ImageSource(snapshot.data, cache.fileSystem, key, snapshot), "image/webp", DataSource.DISK)
                 }
             } catch (e: IOException) {

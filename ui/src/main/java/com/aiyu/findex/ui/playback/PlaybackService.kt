@@ -12,12 +12,15 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
+import com.aiyu.findex.core.repository.PlaybackRepository
+import com.aiyu.findex.ui.components.isVideoExtension
 import com.aiyu.findex.ui.navigation.LaunchRequests
+import com.aiyu.findex.ui.viewer.InAppViewers
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
-import com.aiyu.findex.core.repository.PlaybackRepository
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -77,6 +80,7 @@ class PlaybackService : MediaSessionService() {
         }
         session = null
         _nowPlaying.value = null
+        _activeMedia.value = null
         super.onDestroy()
     }
 
@@ -107,12 +111,18 @@ class PlaybackService : MediaSessionService() {
             val index = startIndex.coerceAtLeast(0) // INDEX_UNSET for a single file; Media3 then ignores the position
             val resume = mediaItems.getOrNull(index)?.takeIf { startPositionMs == C.TIME_UNSET }
                 ?: return super.onSetMediaItems(mediaSession, controller, mediaItems, startIndex, startPositionMs)
-            val result = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
-            scope.launch {
-                val start = positions.startPosition(resume.mediaId)
-                result.setFuture(super@Callback.onSetMediaItems(mediaSession, controller, mediaItems, index, start))
+            // If reopening the same item already playing in background (e.g. video from MiniPlayer), keep its live position.
+            val currentPlayer = mediaSession.player
+            if (currentPlayer.currentMediaItem?.mediaId == resume.mediaId &&
+                currentPlayer.playerError == null &&
+                currentPlayer.playbackState != Player.STATE_ENDED
+            ) {
+                return super.onSetMediaItems(mediaSession, controller, mediaItems, index, currentPlayer.currentPosition)
             }
-            return result
+            return scope.futureFrom {
+                val start = positions.startPosition(resume.mediaId)
+                super@Callback.onSetMediaItems(mediaSession, controller, mediaItems, index, start)
+            }
         }
     }
 
@@ -154,23 +164,84 @@ class PlaybackService : MediaSessionService() {
 
     private object NowPlayingPublisher : Player.Listener {
         override fun onEvents(player: Player, events: Player.Events) {
-            _nowPlaying.value = player.currentMediaItem?.let {
+            val item = player.currentMediaItem
+            _nowPlaying.value = item?.let {
                 NowPlaying(
                     title = player.mediaMetadata.title?.toString()?.ifBlank { null } ?: File(it.mediaId).nameWithoutExtension,
                     artist = player.mediaMetadata.artist?.toString()?.ifBlank { null },
                     playing = player.playWhenReady && (player.playbackState == Player.STATE_READY || player.playbackState == Player.STATE_BUFFERING)
                 )
             }
+            _activeMedia.value = item?.let {
+                val mimeType = it.localConfiguration?.mimeType
+                val hasVideoTrack = player.currentTracks.containsType(C.TRACK_TYPE_VIDEO)
+                val size = it.localConfiguration?.uri?.getQueryParameter("size")?.toLongOrNull() ?: -1L
+                ActiveMedia(
+                    path = it.mediaId,
+                    isVideo = isVideoMedia(it.mediaId, mimeType, hasVideoTrack),
+                    size = size
+                )
+            }
         }
     }
+
+    /** Metadata of the item loaded in [PlaybackService], used to route MiniPlayer/notification taps to the right viewer. */
+    data class ActiveMedia(val path: String, val isVideo: Boolean, val size: Long = -1L)
 
     companion object {
         private const val SAVE_EVERY_MS = 5_000L
         private const val SKIP_MS = 10_000L
 
         private val _nowPlaying = MutableStateFlow<NowPlaying?>(null)
+        private val _activeMedia = MutableStateFlow<ActiveMedia?>(null)
 
         /** Null while nothing is loaded. Readable without connecting, which would start the service. */
         val nowPlaying: StateFlow<NowPlaying?> = _nowPlaying.asStateFlow()
+
+        /** Path and media type of the currently loaded item, or null while idle. */
+        val activeMedia: StateFlow<ActiveMedia?> = _activeMedia.asStateFlow()
     }
+}
+
+/**
+ * Bridges a suspending [ListenableFuture] producer into a [SettableFuture] that is guaranteed
+ * to complete with an exception or cancellation even if [block] throws or the scope is cancelled.
+ */
+internal fun <T> CoroutineScope.futureFrom(block: suspend () -> ListenableFuture<T>): SettableFuture<T> {
+    val result = SettableFuture.create<T>()
+    if (!isActive) {
+        result.cancel(false)
+        return result
+    }
+    var delegated = false
+    val job = launch {
+        try {
+            val inner = block()
+            delegated = true
+            result.setFuture(inner)
+        } catch (e: CancellationException) {
+            result.cancel(false)
+            throw e
+        } catch (t: Throwable) {
+            result.setException(t)
+        }
+    }
+    job.invokeOnCompletion { cause ->
+        if (!delegated && !result.isDone) {
+            when (cause) {
+                null, is CancellationException -> result.cancel(false)
+                else -> result.setException(cause)
+            }
+        }
+    }
+    return result
+}
+
+/** Determines whether a loaded media item represents a video rather than audio-only playback. */
+internal fun isVideoMedia(mediaId: String, mimeType: String?, hasVideoTrack: Boolean): Boolean {
+    if (mimeType?.startsWith("video/", ignoreCase = true) == true) return true
+    val ext = mediaId.substringAfterLast('/').substringAfterLast('.', "").lowercase()
+    if (isVideoExtension(ext)) return true
+    if (ext in InAppViewers.AUDIO) return false
+    return hasVideoTrack
 }

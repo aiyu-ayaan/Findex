@@ -45,10 +45,11 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -64,6 +65,7 @@ import androidx.navigation.compose.rememberNavController
 import com.aiyu.findex.core.analytics.Track
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.OperationResult
+import com.aiyu.findex.core.model.StorageItem
 import coil3.compose.setSingletonImageLoaderFactory
 import com.aiyu.findex.ui.components.FindexDrawerSheet
 import com.aiyu.findex.ui.components.findexImageLoader
@@ -76,6 +78,7 @@ import com.aiyu.findex.ui.di.failureRes
 import com.aiyu.findex.ui.di.operationCount
 import com.aiyu.findex.ui.di.operationDoneRes
 import com.aiyu.findex.ui.explorer.ExplorerScreen
+import com.aiyu.findex.ui.explorer.MediaViewerDialog
 import com.aiyu.findex.ui.home.HomeScreen
 import com.aiyu.findex.ui.archive.ArchiveScreen
 import com.aiyu.findex.ui.navigation.ArchiveRoute
@@ -170,6 +173,7 @@ import com.aiyu.findex.ui.util.IncomingFiles
 import com.aiyu.findex.ui.shortcuts.AppShortcut
 import com.aiyu.findex.ui.viewer.InAppViewers
 import kotlinx.coroutines.launch
+import java.io.File
 
 /** App-wide snackbar so results of background operations show on whatever screen is visible. */
 val LocalSnackbarHostState = staticCompositionLocalOf { SnackbarHostState() }
@@ -198,15 +202,15 @@ fun FindexApp(
 
     FindexTheme(darkTheme = current.themeMode.isDark(), dynamicColor = current.dynamicColor, amoled = current.amoled) {
         val snackbarHostState = remember { SnackbarHostState() }
-        val context = LocalContext.current
+        val resources by rememberUpdatedState(LocalResources.current)
         LaunchedEffect(Unit) {
             viewModel.operationResults.collect { result ->
                 val trash = (result as? OperationResult.Success)?.operation as? FileOperation.Trash
                 if (trash != null) {
                     val count = trash.targets.size
                     val undo = snackbarHostState.showSnackbar(
-                        message = context.resources.getQuantityString(R.plurals.moved_to_bin, count, count),
-                        actionLabel = context.getString(R.string.undo),
+                        message = resources.getQuantityString(R.plurals.moved_to_bin, count, count),
+                        actionLabel = resources.getString(R.string.undo),
                         // With an action the default is Indefinite, which would block later results.
                         duration = SnackbarDuration.Long
                     )
@@ -215,11 +219,11 @@ fun FindexApp(
                 }
                 val message = when (result) {
                     is OperationResult.Success -> {
-                        val done = context.getString(operationDoneRes(result.operation), operationCount(result.operation))
-                        if (result.skipped > 0) done + " · " + context.resources.getQuantityString(R.plurals.imgc_skipped, result.skipped, result.skipped) else done
+                        val done = resources.getString(operationDoneRes(result.operation), operationCount(result.operation))
+                        if (result.skipped > 0) done + " · " + resources.getQuantityString(R.plurals.imgc_skipped, result.skipped, result.skipped) else done
                     }
-                    is OperationResult.Cancelled -> context.getString(R.string.operation_cancelled)
-                    is OperationResult.Failed -> context.getString(failureRes(result.reason))
+                    is OperationResult.Cancelled -> resources.getString(R.string.operation_cancelled)
+                    is OperationResult.Failed -> resources.getString(failureRes(result.reason))
                 }
                 snackbarHostState.showSnackbar(message)
             }
@@ -290,6 +294,15 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
     val useRail = showNav && width >= 600.dp && width < 1200.dp
     val permanentDrawer = showNav && width >= 1200.dp
     val isCurrent: (Any) -> Boolean = { route -> backStackEntry?.destination?.hasRoute(route::class) == true }
+    var activeVideoPath by rememberSaveable { mutableStateOf<String?>(null) }
+    val openNowPlaying: () -> Unit = {
+        val media = PlaybackService.activeMedia.value
+        if (media?.isVideo == true) {
+            activeVideoPath = media.path
+        } else if (navController.currentDestination?.hasRoute(AudioPlayerRoute::class) != true) {
+            navController.navigate(AudioPlayerRoute()) { launchSingleTop = true }
+        }
+    }
     val navigate: (Any) -> Unit = { route ->
         scope.launch { drawerState.close() }
         // Home is the root: go back to it instead of stacking another copy.
@@ -303,7 +316,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
             externalIntents.filterNotNull().collect { intent ->
                 externalIntents.value = null
                 if (intent.action == LaunchRequests.ACTION_OPEN_PLAYER) {
-                    if (navController.currentDestination?.hasRoute(AudioPlayerRoute::class) != true) navController.navigate(AudioPlayerRoute())
+                    openNowPlaying()
                     return@collect
                 }
                 // Pinned folder shortcuts.
@@ -359,38 +372,68 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
         val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
         val nowPlaying by PlaybackService.nowPlaying.collectAsStateWithLifecycle()
+        val activeMedia by PlaybackService.activeMedia.collectAsStateWithLifecycle()
         val onPlayer = backStackEntry?.destination?.hasRoute(AudioPlayerRoute::class) == true
-        val showMini = nowPlaying != null && showNav && !onPlayer && !WindowInsets.isImeVisible
+        val showMini = nowPlaying != null && showNav && !onPlayer && activeVideoPath == null && !WindowInsets.isImeVisible
         CompositionLocalProvider(LocalHideNavigation provides hideNavigation, LocalOpenSettings provides { navController.navigate(SettingsRoute) { launchSingleTop = true } }) {
-            Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
-                NavHost(
-                    navController = navController,
-                    startDestination = startDestination,
-                    enterTransition = { sharedAxisEnter(spatial, effects, forward = true) },
-                    exitTransition = { sharedAxisExit(spatial, effects, forward = true) },
-                    popEnterTransition = { sharedAxisEnter(spatial, effects, forward = false) },
-                    // Predictive back: the outgoing screen shrinks while the gesture is dragged.
-                    popExitTransition = { scaleOut(targetScale = 0.9f, animationSpec = effects) + fadeOut(effects) },
-                    // The bar already sits above the navigation bar.
-                    modifier = Modifier.weight(1f).then(if (showMini) Modifier.consumeWindowInsets(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier),
-                ) {
-                    composable<OnboardingRoute> {
-                        OnboardingScreen(onFinished = {
-                            onOnboardingFinished()
-                            navController.navigate(HomeRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
-                        })
+            Box(Modifier.fillMaxSize()) {
+                Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+                    NavHost(
+                        navController = navController,
+                        startDestination = startDestination,
+                        enterTransition = { sharedAxisEnter(spatial, effects, forward = true) },
+                        exitTransition = { sharedAxisExit(spatial, effects, forward = true) },
+                        popEnterTransition = { sharedAxisEnter(spatial, effects, forward = false) },
+                        // Predictive back: the outgoing screen shrinks while the gesture is dragged.
+                        popExitTransition = { scaleOut(targetScale = 0.9f, animationSpec = effects) + fadeOut(effects) },
+                        // The bar already sits above the navigation bar.
+                        modifier = Modifier.weight(1f).then(if (showMini) Modifier.consumeWindowInsets(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier),
+                    ) {
+                        composable<OnboardingRoute> {
+                            OnboardingScreen(onFinished = {
+                                onOnboardingFinished()
+                                navController.navigate(HomeRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
+                            })
+                        }
+                        composable<HomeRoute> {
+                            HomeScreen(
+                                // A permanent drawer or rail is always visible, so Home has no menu button then.
+                                onOpenDrawer = if (permanentDrawer || useRail) null else ({ scope.launch { drawerState.open() } }),
+                                drawerProgress = { drawerState.fraction },
+                                onNavigate = { if (it is ExplorerRoute) navController.openExplorer(it.path) else navController.navigate(it) }
+                            )
+                        }
+                        appDestinations(navController)
                     }
-                    composable<HomeRoute> {
-                        HomeScreen(
-                            // A permanent drawer or rail is always visible, so Home has no menu button then.
-                            onOpenDrawer = if (permanentDrawer || useRail) null else ({ scope.launch { drawerState.open() } }),
-                            drawerProgress = { drawerState.fraction },
-                            onNavigate = { if (it is ExplorerRoute) navController.openExplorer(it.path) else navController.navigate(it) }
+                    MiniPlayer(visible = showMini, onOpen = openNowPlaying)
+                }
+                activeVideoPath?.let { videoPath ->
+                    val mediaSize = activeMedia?.takeIf { it.path == videoPath }?.size ?: -1L
+                    val item = remember(videoPath, mediaSize) {
+                        val isRemote = SmbPath.parse(videoPath) != null
+                        val name = videoPath.substringAfterLast('/')
+                        val file = if (isRemote) null else File(videoPath)
+                        val size = when {
+                            !isRemote -> file?.length() ?: 0L
+                            mediaSize >= 0L -> mediaSize
+                            else -> 0L
+                        }
+                        StorageItem(
+                            path = videoPath,
+                            name = name,
+                            size = size,
+                            lastModified = file?.lastModified() ?: 0L,
+                            isDirectory = false,
+                            extension = name.substringAfterLast('.', "")
                         )
                     }
-                    appDestinations(navController)
+                    MediaViewerDialog(
+                        items = listOf(item),
+                        initialPath = videoPath,
+                        onDismiss = { activeVideoPath = null },
+                        autoPlayVideo = true
+                    )
                 }
-                MiniPlayer(visible = showMini, onOpen = { navController.navigate(AudioPlayerRoute()) { launchSingleTop = true } })
             }
         }
     }
