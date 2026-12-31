@@ -307,6 +307,8 @@
     <string name="settings_show_hidden_desc">إظهار الملفات والمجلدات التي تبدأ بنقطة</string>
     <string name="settings_grid">عرض الشبكة افتراضيًا</string>
     <string name="settings_grid_desc">عرض المجلدات كشبكة من الصور المصغّرة</string>
+    <string name="settings_delete_permanently">الحذف النهائي افتراضيًا</string>
+    <string name="settings_delete_permanently_desc">تخطي سلة المحذوفات. سيُطلب منك التأكيد قبل حذف أي شيء</string>
     <string name="settings_about">حول</string>
     <string name="settings_version">الإصدار</string>
     <string name="settings_updates">التحديثات</string>
@@ -419,6 +421,7 @@
     </plurals>
     <string name="trash_body">يمكنك استعادتها من سلة المحذوفات لمدة 30 يومًا.</string>
     <string name="delete_permanently">حذف نهائي</string>
+    <string name="delete_default_link">تغيير الإعداد الافتراضي في الإعدادات</string>
     <string name="action_move_to_bin">نقل إلى السلة</string>
     <string name="action_restore">استعادة</string>
     <string name="action_empty_bin">إفراغ السلة</string>
@@ -869,11 +872,22 @@
     <string name="share_auto_stop_desc">إيقاف الخادم بعد هذه المدة دون أي طلب</string>
     <string name="share_minutes">%d د</string>
     <string name="share_never">أبدًا</string>
+    <string name="connect_title">كيفية الاتصال</string>
+    <string name="connect_done">تم الاتصال</string>
+    <string name="connect_share_step_network">وصّل هذا الهاتف والكمبيوتر بنفس شبكة Wi-Fi، أو وصّل الكمبيوتر بنقطة اتصال هذا الهاتف.</string>
+    <string name="connect_share_step_start">اضغط على بدء المشاركة.</string>
+    <string name="connect_share_step_address">على الكمبيوتر، افتح متصفح ويب واكتب العنوان الموضح أعلاه.</string>
+    <string name="connect_share_step_pin">أدخل رمز PIN الموضح أعلاه.</string>
+    <string name="connect_pc_step_network">وصّل الكمبيوتر وهذا الهاتف بنفس شبكة Wi-Fi.</string>
+    <string name="connect_pc_step_share">شارك مجلدًا على الكمبيوتر. في Windows: انقر بزر الماوس الأيمن على المجلد، ثم خصائص (Properties)، مشاركة (Sharing)، مشاركة (Share).</string>
+    <string name="connect_pc_step_add">اضغط على إضافة خادم واختر جهاز الكمبيوتر ضمن خوادم قريبة.</string>
+    <string name="connect_pc_step_login">أدخل اسم المشاركة واسم المستخدم وكلمة المرور لجهاز الكمبيوتر.</string>
     <string name="share_security_note">حركة البيانات غير مشفّرة. شارك فقط على الشبكات التي تثق بها.</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">تم النسخ. افتح مجلدًا واضغط لصق.</string>
     <string name="clipboard_cut_hint">تم القص. افتح مجلدًا واضغط نقل هنا.</string>
     <string name="viewer_audio_now_playing">يُشغَّل الآن</string>
+    <string name="mini_player_close">إيقاف المشغّل وإغلاقه</string>
     <string name="cleaner_hub_title">المنظّف</string>
     <string name="cleaner_hub_subtitle">كل ما يوفّر المساحة في مكان واحد</string>
     <string name="cleaner_hub_apps">وسائط التطبيقات</string>
@@ -1047,9 +1061,10 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">التحليلات والملاحظات</string>
     <string name="settings_analytics">إحصائيات الاستخدام</string>
-    <string name="settings_analytics_desc">إرسال الشاشات والميزات المستخدمة مع المدينة التقريبية، دون أسماء الملفات أو محتواها إطلاقًا.</string>
+    <string name="settings_analytics_desc">إرسال الشاشات والميزات المستخدمة مع المدينة التقريبية. لا تُرسل أسماء الملفات أو محتواها أبدًا. تُرسل تقارير الأعطال حتى عند إيقاف هذا الخيار.</string>
     <string name="settings_feedback">إرسال ملاحظات</string>
     <string name="settings_feedback_desc">قيّم التطبيق أو شارك فكرة أو أبلغ عن مشكلة</string>
+    <string name="feedback_device_note">يُرسل مع ملاحظاتك: إصدار Android، طراز الهاتف، اللغة، %1$s</string>
     <string name="rate_title">ما رأيك في Findex؟</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->

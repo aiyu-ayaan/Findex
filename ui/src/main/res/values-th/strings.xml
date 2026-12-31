@@ -269,6 +269,8 @@
     <string name="settings_show_hidden_desc">แสดงไฟล์และโฟลเดอร์ที่ขึ้นต้นด้วยจุด</string>
     <string name="settings_grid">มุมมองตารางเป็นค่าเริ่มต้น</string>
     <string name="settings_grid_desc">แสดงโฟลเดอร์เป็นตารางภาพขนาดย่อ</string>
+    <string name="settings_delete_permanently">ลบอย่างถาวรเป็นค่าเริ่มต้น</string>
+    <string name="settings_delete_permanently_desc">ข้ามถังรีไซเคิล คุณจะยังคงถูกถามยืนยันก่อนลบทุกครั้ง</string>
     <string name="settings_about">เกี่ยวกับ</string>
     <string name="settings_version">เวอร์ชัน</string>
     <string name="settings_updates">การอัปเดต</string>
@@ -371,6 +373,7 @@
     </plurals>
     <string name="trash_body">คุณสามารถกู้คืนได้จากถังรีไซเคิลภายใน 30 วัน</string>
     <string name="delete_permanently">ลบอย่างถาวร</string>
+    <string name="delete_default_link">เปลี่ยนค่าเริ่มต้นในการตั้งค่า</string>
     <string name="action_move_to_bin">ย้ายไปถังขยะ</string>
     <string name="action_restore">กู้คืน</string>
     <string name="action_empty_bin">ล้างถังขยะ</string>
@@ -681,6 +684,7 @@
     <string name="viewer_audio_shuffle">สุ่ม</string>
     <string name="viewer_audio_queue">คิว</string>
     <string name="viewer_audio_now_playing">กำลังเล่น</string>
+    <string name="mini_player_close">หยุดและปิดเครื่องเล่น</string>
     <string name="cleaner_hub_title">ตัวล้าง</string>
     <string name="cleaner_hub_subtitle">ทุกอย่างที่ช่วยเพิ่มพื้นที่ว่าง รวมไว้ในที่เดียว</string>
     <string name="cleaner_hub_apps">สื่อของแอป</string>
@@ -797,6 +801,16 @@
     <string name="share_auto_stop_desc">หยุดเซิร์ฟเวอร์หลังจากไม่มีคำขอเป็นเวลานานเท่านี้</string>
     <string name="share_minutes">%d นาที</string>
     <string name="share_never">ไม่เลย</string>
+    <string name="connect_title">วิธีเชื่อมต่อ</string>
+    <string name="connect_done">เชื่อมต่อแล้ว</string>
+    <string name="connect_share_step_network">เชื่อมต่อโทรศัพท์เครื่องนี้และคอมพิวเตอร์เข้ากับ Wi-Fi เดียวกัน หรือเชื่อมต่อคอมพิวเตอร์เข้ากับฮอตสปอตของโทรศัพท์เครื่องนี้</string>
+    <string name="connect_share_step_start">แตะ เริ่มแชร์</string>
+    <string name="connect_share_step_address">บนคอมพิวเตอร์ เปิดเว็บเบราว์เซอร์แล้วพิมพ์ที่อยู่ที่แสดงด้านบน</string>
+    <string name="connect_share_step_pin">ป้อน PIN ที่แสดงด้านบน</string>
+    <string name="connect_pc_step_network">เชื่อมต่อคอมพิวเตอร์และโทรศัพท์เครื่องนี้เข้ากับ Wi-Fi เดียวกัน</string>
+    <string name="connect_pc_step_share">แชร์โฟลเดอร์บนคอมพิวเตอร์ บน Windows: คลิกขวาที่โฟลเดอร์ จากนั้นเลือก Properties, Sharing, Share</string>
+    <string name="connect_pc_step_add">แตะ เพิ่มเซิร์ฟเวอร์ แล้วเลือกคอมพิวเตอร์ของคุณใต้ เซิร์ฟเวอร์ใกล้เคียง</string>
+    <string name="connect_pc_step_login">ป้อนชื่อแชร์ รวมถึงชื่อผู้ใช้และรหัสผ่านของคอมพิวเตอร์ของคุณ</string>
     <string name="share_security_note">การรับส่งข้อมูลไม่ได้เข้ารหัส โปรดแชร์เฉพาะบนเครือข่ายที่คุณไว้วางใจ</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">คัดลอกแล้ว เปิดโฟลเดอร์แล้วแตะวาง</string>
@@ -935,9 +949,10 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">การวิเคราะห์และข้อเสนอแนะ</string>
     <string name="settings_analytics">สถิติการใช้งาน</string>
-    <string name="settings_analytics_desc">ส่งข้อมูลหน้าจอและฟีเจอร์ที่ใช้งาน พร้อมเมืองโดยประมาณ ไม่รวมชื่อไฟล์หรือเนื้อหา</string>
+    <string name="settings_analytics_desc">ส่งข้อมูลหน้าจอและฟีเจอร์ที่ใช้งาน พร้อมเมืองโดยประมาณ ไม่รวมชื่อไฟล์หรือเนื้อหา รายงานข้อขัดข้องจะยังคงถูกส่งแม้ปิดตัวเลือกนี้ไว้</string>
     <string name="settings_feedback">ส่งข้อเสนอแนะ</string>
     <string name="settings_feedback_desc">ให้คะแนนแอป แบ่งปันไอเดีย หรือแจ้งปัญหา</string>
+    <string name="feedback_device_note">ส่งพร้อมข้อเสนอแนะของคุณ: เวอร์ชัน Android, รุ่นโทรศัพท์, ภาษา, %1$s</string>
     <string name="rate_title">คุณชอบ Findex แค่ไหน?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->

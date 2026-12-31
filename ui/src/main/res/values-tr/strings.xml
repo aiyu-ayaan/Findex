@@ -277,6 +277,8 @@
     <string name="settings_show_hidden_desc">Nokta ile başlayan dosya ve klasörleri göster</string>
     <string name="settings_grid">Varsayılan olarak ızgara görünümü</string>
     <string name="settings_grid_desc">Klasörleri küçük resim ızgarası olarak göster</string>
+    <string name="settings_delete_permanently">Varsayılan olarak kalıcı sil</string>
+    <string name="settings_delete_permanently_desc">Geri dönüşüm kutusunu atla. Herhangi bir şey silinmeden önce yine de onayınız istenir</string>
     <string name="settings_about">Hakkında</string>
     <string name="settings_version">Sürüm</string>
     <string name="settings_updates">Güncellemeler</string>
@@ -381,6 +383,7 @@
     </plurals>
     <string name="trash_body">30 gün boyunca Geri dönüşüm kutusundan geri yükleyebilirsiniz.</string>
     <string name="delete_permanently">Kalıcı olarak sil</string>
+    <string name="delete_default_link">Varsayılanı Ayarlar\'da değiştirin</string>
     <string name="action_move_to_bin">Çöp kutusuna taşı</string>
     <string name="action_restore">Geri yükle</string>
     <string name="action_empty_bin">Çöp kutusunu boşalt</string>
@@ -807,11 +810,22 @@
     <string name="share_auto_stop_desc">Herhangi bir istek gelmeden bu kadar süre geçtikten sonra sunucuyu durdur</string>
     <string name="share_minutes">%d dk</string>
     <string name="share_never">Asla</string>
+    <string name="connect_title">Nasıl bağlanılır</string>
+    <string name="connect_done">Bağlandı</string>
+    <string name="connect_share_step_network">Bu telefonu ve bilgisayarı aynı Wi-Fi ağına bağlayın veya bilgisayarı bu telefonun erişim noktasına bağlayın.</string>
+    <string name="connect_share_step_start">Paylaşımı başlat\'a dokunun.</string>
+    <string name="connect_share_step_address">Bilgisayarda bir web tarayıcısı açın ve yukarıda gösterilen adresi yazın.</string>
+    <string name="connect_share_step_pin">Yukarıda gösterilen PIN\'i girin.</string>
+    <string name="connect_pc_step_network">Bilgisayarı ve bu telefonu aynı Wi-Fi ağına bağlayın.</string>
+    <string name="connect_pc_step_share">Bilgisayarda bir klasörü paylaşın. Windows\'ta: klasöre sağ tıklayın, ardından Özellikler (Properties), Paylaşım (Sharing), Paylaş (Share) adımlarını izleyin.</string>
+    <string name="connect_pc_step_add">Sunucu ekle\'ye dokunun ve Yakındaki sunucular altında bilgisayarınızı seçin.</string>
+    <string name="connect_pc_step_login">Paylaşım adını ve bilgisayarınızın kullanıcı adı ile parolasını girin.</string>
     <string name="share_security_note">Trafik şifrelenmez. Yalnızca güvendiğiniz ağlarda paylaşın.</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Kopyalandı. Bir klasör açıp Yapıştır\'a dokunun.</string>
     <string name="clipboard_cut_hint">Kesildi. Bir klasör açıp Buraya taşı\'ya dokunun.</string>
     <string name="viewer_audio_now_playing">Şimdi çalınıyor</string>
+    <string name="mini_player_close">Oynatıcıyı durdur ve kapat</string>
     <string name="cleaner_hub_title">Temizleyici</string>
     <string name="cleaner_hub_subtitle">Yer açan her şey tek bir yerde</string>
     <string name="cleaner_hub_apps">Uygulama medyası</string>
@@ -957,9 +971,10 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Analiz ve geri bildirim</string>
     <string name="settings_analytics">Kullanım istatistikleri</string>
-    <string name="settings_analytics_desc">Kullanılan ekranları ve özellikleri yaklaşık şehir bilgisiyle gönderir. Dosya adlarını veya içeriklerini asla göndermez.</string>
+    <string name="settings_analytics_desc">Kullanılan ekranları ve özellikleri yaklaşık şehir bilgisiyle gönderir. Dosya adlarını veya içeriklerini asla göndermez. Kilitlenme raporları bu ayar kapalıyken bile gönderilir.</string>
     <string name="settings_feedback">Geri bildirim gönder</string>
     <string name="settings_feedback_desc">Uygulamayı değerlendirin, fikir paylaşın veya sorun bildirin</string>
+    <string name="feedback_device_note">Geri bildiriminizle gönderilir: Android sürümü, telefon modeli, dil, %1$s</string>
     <string name="rate_title">Findex\'i nasıl buldunuz?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->

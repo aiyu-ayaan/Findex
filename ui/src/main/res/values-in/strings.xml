@@ -267,6 +267,8 @@
     <string name="settings_show_hidden_desc">Tampilkan file dan folder yang diawali tanda titik</string>
     <string name="settings_grid">Tampilan kisi secara default</string>
     <string name="settings_grid_desc">Tampilkan folder sebagai kisi gambar mini</string>
+    <string name="settings_delete_permanently">Hapus permanen secara default</string>
+    <string name="settings_delete_permanently_desc">Lewati keranjang sampah. Anda tetap akan ditanya sebelum apa pun dihapus</string>
     <string name="settings_about">Tentang</string>
     <string name="settings_version">Versi</string>
     <string name="settings_updates">Pembaruan</string>
@@ -369,6 +371,7 @@
     </plurals>
     <string name="trash_body">Anda dapat memulihkannya dari Keranjang sampah selama 30 hari.</string>
     <string name="delete_permanently">Hapus permanen</string>
+    <string name="delete_default_link">Ubah default di Pengaturan</string>
     <string name="action_move_to_bin">Pindah ke sampah</string>
     <string name="action_restore">Pulihkan</string>
     <string name="action_empty_bin">Kosongkan sampah</string>
@@ -679,6 +682,7 @@
     <string name="viewer_audio_shuffle">Acak</string>
     <string name="viewer_audio_queue">Antrean</string>
     <string name="viewer_audio_now_playing">Sedang diputar</string>
+    <string name="mini_player_close">Hentikan dan tutup pemutar</string>
     <string name="cleaner_hub_title">Pembersih</string>
     <string name="cleaner_hub_subtitle">Semua yang mengosongkan ruang, di satu tempat</string>
     <string name="cleaner_hub_apps">Media aplikasi</string>
@@ -795,6 +799,16 @@
     <string name="share_auto_stop_desc">Hentikan server setelah sekian lama tanpa permintaan</string>
     <string name="share_minutes">%d mnt</string>
     <string name="share_never">Tidak pernah</string>
+    <string name="connect_title">Cara menghubungkan</string>
+    <string name="connect_done">Terhubung</string>
+    <string name="connect_share_step_network">Hubungkan ponsel ini dan komputer ke Wi-Fi yang sama, atau sambungkan komputer ke hotspot ponsel ini.</string>
+    <string name="connect_share_step_start">Ketuk Mulai berbagi.</string>
+    <string name="connect_share_step_address">Di komputer, buka browser web dan ketik alamat yang ditampilkan di atas.</string>
+    <string name="connect_share_step_pin">Masukkan PIN yang ditampilkan di atas.</string>
+    <string name="connect_pc_step_network">Hubungkan komputer dan ponsel ini ke Wi-Fi yang sama.</string>
+    <string name="connect_pc_step_share">Bagikan folder di komputer. Di Windows: klik kanan folder, lalu Properties, Sharing, Share.</string>
+    <string name="connect_pc_step_add">Ketuk Tambah server dan pilih komputer Anda di bawah Server di sekitar.</string>
+    <string name="connect_pc_step_login">Masukkan nama berbagi serta nama pengguna dan kata sandi komputer Anda.</string>
     <string name="share_security_note">Lalu lintas tidak dienkripsi. Bagikan hanya di jaringan yang Anda percaya.</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Disalin. Buka folder lalu ketuk Tempel.</string>
@@ -933,9 +947,10 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Analitik &amp; masukan</string>
     <string name="settings_analytics">Statistik penggunaan</string>
-    <string name="settings_analytics_desc">Kirim layar dan fitur yang digunakan, beserta perkiraan kota. Tidak pernah mengirim nama atau isi file.</string>
+    <string name="settings_analytics_desc">Kirim layar dan fitur yang digunakan, beserta perkiraan kota. Tidak pernah mengirim nama atau isi file. Laporan kerusakan tetap dikirim meski fitur ini nonaktif.</string>
     <string name="settings_feedback">Kirim masukan</string>
     <string name="settings_feedback_desc">Beri nilai aplikasi, bagikan ide, atau laporkan masalah</string>
+    <string name="feedback_device_note">Dikirim bersama masukan Anda: versi Android, model ponsel, bahasa, %1$s</string>
     <string name="rate_title">Bagaimana pendapat Anda tentang Findex?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->

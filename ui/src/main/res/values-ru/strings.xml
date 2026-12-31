@@ -291,6 +291,8 @@
     <string name="settings_show_hidden_desc">Показывать файлы и папки, начинающиеся с точки</string>
     <string name="settings_grid">Сетка по умолчанию</string>
     <string name="settings_grid_desc">Показывать папки в виде сетки миниатюр</string>
+    <string name="settings_delete_permanently">Удалять навсегда по умолчанию</string>
+    <string name="settings_delete_permanently_desc">Пропускать Корзину. Перед удалением всё равно будет запрашиваться подтверждение</string>
     <string name="settings_about">О приложении</string>
     <string name="settings_version">Версия</string>
     <string name="settings_updates">Обновления</string>
@@ -399,6 +401,7 @@
     </plurals>
     <string name="trash_body">Его можно восстановить из Корзины в течение 30 дней.</string>
     <string name="delete_permanently">Удалить навсегда</string>
+    <string name="delete_default_link">Изменить настройку по умолчанию в Настройках</string>
     <string name="action_move_to_bin">В корзину</string>
     <string name="action_restore">Восстановить</string>
     <string name="action_empty_bin">Очистить корзину</string>
@@ -837,11 +840,22 @@
     <string name="share_auto_stop_desc">Останавливать сервер после такого времени без запросов</string>
     <string name="share_minutes">%d мин</string>
     <string name="share_never">Никогда</string>
+    <string name="connect_title">Как подключиться</string>
+    <string name="connect_done">Подключено</string>
+    <string name="connect_share_step_network">Подключите телефон и компьютер к одной сети Wi-Fi или подключите компьютер к точке доступа этого телефона.</string>
+    <string name="connect_share_step_start">Нажмите «Начать обмен».</string>
+    <string name="connect_share_step_address">На компьютере откройте веб-браузер и введите адрес, указанный выше.</string>
+    <string name="connect_share_step_pin">Введите PIN-код, указанный выше.</string>
+    <string name="connect_pc_step_network">Подключите компьютер и этот телефон к одной сети Wi-Fi.</string>
+    <string name="connect_pc_step_share">Откройте общий доступ к папке на компьютере. В Windows: щёлкните папку правой кнопкой мыши, затем «Свойства» → «Доступ» → «Поделиться».</string>
+    <string name="connect_pc_step_add">Нажмите «Добавить сервер» и выберите компьютер в разделе «Серверы поблизости».</string>
+    <string name="connect_pc_step_login">Введите имя общего ресурса, а также имя пользователя и пароль компьютера.</string>
     <string name="share_security_note">Трафик не шифруется. Делитесь только в доверенных сетях.</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Скопировано. Откройте папку и нажмите «Вставить».</string>
     <string name="clipboard_cut_hint">Вырезано. Откройте папку и нажмите «Переместить сюда».</string>
     <string name="viewer_audio_now_playing">Сейчас играет</string>
+    <string name="mini_player_close">Остановить и закрыть плеер</string>
     <string name="cleaner_hub_title">Очистка</string>
     <string name="cleaner_hub_subtitle">Всё, что освобождает место, в одном месте</string>
     <string name="cleaner_hub_apps">Медиа приложений</string>
@@ -1001,9 +1015,10 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Аналитика и отзывы</string>
     <string name="settings_analytics">Статистика использования</string>
-    <string name="settings_analytics_desc">Отправлять сведения об используемых экранах и функциях с приблизительным городом. Имена и содержимое файлов никогда не отправляются.</string>
+    <string name="settings_analytics_desc">Отправлять сведения об используемых экранах и функциях с приблизительным городом. Имена и содержимое файлов никогда не отправляются. Отчёты о сбоях отправляются, даже если этот параметр выключен.</string>
     <string name="settings_feedback">Отправить отзыв</string>
     <string name="settings_feedback_desc">Оцените приложение, поделитесь идеей или сообщите о проблеме</string>
+    <string name="feedback_device_note">Отправляется с отзывом: версия Android, модель телефона, язык, %1$s</string>
     <string name="rate_title">Как вам Findex?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->

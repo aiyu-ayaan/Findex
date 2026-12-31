@@ -269,6 +269,8 @@
     <string name="settings_show_hidden_desc">Hiển thị tệp và thư mục bắt đầu bằng dấu chấm</string>
     <string name="settings_grid">Mặc định xem dạng lưới</string>
     <string name="settings_grid_desc">Hiển thị thư mục dưới dạng lưới hình thu nhỏ</string>
+    <string name="settings_delete_permanently">Mặc định xóa vĩnh viễn</string>
+    <string name="settings_delete_permanently_desc">Bỏ qua thùng rác. Bạn vẫn sẽ được hỏi xác nhận trước khi xóa bất kỳ mục nào</string>
     <string name="settings_about">Giới thiệu</string>
     <string name="settings_version">Phiên bản</string>
     <string name="settings_updates">Cập nhật</string>
@@ -371,6 +373,7 @@
     </plurals>
     <string name="trash_body">Bạn có thể khôi phục từ Thùng rác trong vòng 30 ngày.</string>
     <string name="delete_permanently">Xóa vĩnh viễn</string>
+    <string name="delete_default_link">Thay đổi mặc định trong Cài đặt</string>
     <string name="action_move_to_bin">Chuyển vào thùng rác</string>
     <string name="action_restore">Khôi phục</string>
     <string name="action_empty_bin">Dọn sạch thùng rác</string>
@@ -681,6 +684,7 @@
     <string name="viewer_audio_shuffle">Trộn bài</string>
     <string name="viewer_audio_queue">Hàng đợi</string>
     <string name="viewer_audio_now_playing">Đang phát</string>
+    <string name="mini_player_close">Dừng và đóng trình phát</string>
     <string name="cleaner_hub_title">Dọn dẹp</string>
     <string name="cleaner_hub_subtitle">Mọi công cụ giải phóng dung lượng, ở cùng một nơi</string>
     <string name="cleaner_hub_apps">Phương tiện ứng dụng</string>
@@ -797,6 +801,16 @@
     <string name="share_auto_stop_desc">Dừng máy chủ sau khoảng thời gian này nếu không có yêu cầu nào</string>
     <string name="share_minutes">%d phút</string>
     <string name="share_never">Không bao giờ</string>
+    <string name="connect_title">Cách kết nối</string>
+    <string name="connect_done">Đã kết nối</string>
+    <string name="connect_share_step_network">Đưa điện thoại này và máy tính vào cùng một mạng Wi-Fi, hoặc kết nối máy tính với điểm phát sóng của điện thoại này.</string>
+    <string name="connect_share_step_start">Nhấn Bắt đầu chia sẻ.</string>
+    <string name="connect_share_step_address">Trên máy tính, mở trình duyệt web và nhập địa chỉ hiển thị ở trên.</string>
+    <string name="connect_share_step_pin">Nhập mã PIN hiển thị ở trên.</string>
+    <string name="connect_pc_step_network">Đưa máy tính và điện thoại này vào cùng một mạng Wi-Fi.</string>
+    <string name="connect_pc_step_share">Chia sẻ một thư mục trên máy tính. Trên Windows: nhấp chuột phải vào thư mục, sau đó chọn Properties, Sharing, Share.</string>
+    <string name="connect_pc_step_add">Nhấn Thêm máy chủ và chọn máy tính của bạn trong mục Máy chủ lân cận.</string>
+    <string name="connect_pc_step_login">Nhập tên chia sẻ cùng tên người dùng và mật khẩu máy tính của bạn.</string>
     <string name="share_security_note">Lưu lượng không được mã hóa. Chỉ chia sẻ trên các mạng bạn tin cậy.</string>
     <!-- END share-phone -->
     <string name="clipboard_copied_hint">Đã sao chép. Mở một thư mục rồi nhấn Dán.</string>
@@ -935,9 +949,10 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">Phân tích &amp; phản hồi</string>
     <string name="settings_analytics">Thống kê sử dụng</string>
-    <string name="settings_analytics_desc">Gửi thông tin màn hình và tính năng đã dùng cùng thành phố gần đúng. Không bao giờ gửi tên hoặc nội dung tệp.</string>
+    <string name="settings_analytics_desc">Gửi thông tin màn hình và tính năng đã dùng cùng thành phố gần đúng. Không bao giờ gửi tên hoặc nội dung tệp. Báo cáo sự cố vẫn được gửi ngay cả khi tắt tùy chọn này.</string>
     <string name="settings_feedback">Gửi phản hồi</string>
     <string name="settings_feedback_desc">Đánh giá ứng dụng, chia sẻ ý tưởng hoặc báo cáo sự cố</string>
+    <string name="feedback_device_note">Được gửi kèm phản hồi của bạn: phiên bản Android, mẫu điện thoại, ngôn ngữ, %1$s</string>
     <string name="rate_title">Bạn thấy Findex thế nào?</string>
 
     <!-- Dwell feedback dialog, overriding the library's texts -->
