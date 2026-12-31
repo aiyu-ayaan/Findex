@@ -30,4 +30,13 @@ class TextDocumentsTest {
         f.setLastModified(d.lastModified + 5000)
         assertEquals(SaveResult.Conflict, docs.save(f.path, "b", d))
     }
+
+    @Test fun heavyTextOpensReadOnly() = runBlocking {
+        suspend fun readOnly(text: String) = docs.load(temp(text.toByteArray()).path).readOnly
+        assertTrue(!readOnly("a\n".repeat(TextDocuments.EDIT_LINES - 1)))
+        assertTrue(readOnly("a\n".repeat(TextDocuments.EDIT_LINES + 1)))
+        assertTrue(!readOnly("a".repeat(TextDocuments.EDIT_LINE_CHARS)))
+        assertTrue(readOnly("x\n" + "a".repeat(TextDocuments.EDIT_LINE_CHARS + 1)))
+        assertTrue(readOnly(("a".repeat(99) + "\n").repeat(TextDocuments.EDIT_LIMIT.toInt() / 100 + 1)))
+    }
 }

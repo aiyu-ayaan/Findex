@@ -44,12 +44,13 @@ class TextDocuments @Inject constructor() {
         val charset = detectCharset(body, cut = length > viewLimit)
         val raw = String(body, charset)
         val ending = if ("\r\n" in raw) "\r\n" else "\n"
+        val text = if (ending == "\r\n") raw.replace("\r\n", "\n") else raw
         TextDocument(
-            text = if (ending == "\r\n") raw.replace("\r\n", "\n") else raw,
+            text = text,
             charset = charset, bom = bom, lineEnding = ending,
             lastModified = file.lastModified(),
             truncated = length > viewLimit,
-            readOnly = length > editLimit
+            readOnly = length > editLimit || !fitsEditor(text)
         )
     }
 
@@ -73,8 +74,21 @@ class TextDocuments @Inject constructor() {
         }
     }
 
+    // One text field lays out all of its text at once, and again on every keystroke.
+    private fun fitsEditor(text: String): Boolean {
+        var lines = 0
+        var width = 0
+        for (c in text) {
+            if (c == '\n') { lines++; width = 0 } else width++
+            if (lines > EDIT_LINES || width > EDIT_LINE_CHARS) return false
+        }
+        return true
+    }
+
     companion object {
-        const val EDIT_LIMIT = 2L * 1024 * 1024
+        const val EDIT_LIMIT = 256L * 1024
+        const val EDIT_LINES = 10_000
+        const val EDIT_LINE_CHARS = 20_000
         const val VIEW_LIMIT = 8L * 1024 * 1024
         private const val BINARY_SCAN = 8192
 
