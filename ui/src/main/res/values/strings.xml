@@ -392,6 +392,7 @@
     </plurals>
     <string name="trash_body">You can restore it from the Recycle bin for 30 days.</string>
     <string name="delete_permanently">Delete permanently</string>
+    <string name="delete_default_link">Change the default in Settings</string>
     <string name="action_move_to_bin">Move to bin</string>
     <string name="action_restore">Restore</string>
     <string name="action_empty_bin">Empty bin</string>

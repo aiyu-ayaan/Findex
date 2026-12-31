@@ -101,7 +101,9 @@ import com.aiyu.findex.core.model.SortSpec
 import com.aiyu.findex.core.model.ArchiveFormat
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.ui.LocalDeletePermanently
+import com.aiyu.findex.ui.LocalOpenSettings
 import com.aiyu.findex.ui.R
+import androidx.compose.ui.text.style.TextDecoration
 import com.aiyu.findex.ui.components.FileThumbnail
 import com.aiyu.findex.ui.components.groupedShape
 import com.aiyu.findex.ui.components.isImageExtension
@@ -628,6 +630,7 @@ private fun PasswordField(
 /** Starts on the Recycle bin, or on permanent when Settings says so; [permanentOnly] skips the bin (e.g. deleting from the bin itself). */
 fun DeleteDialog(count: Int, onConfirm: (permanent: Boolean) -> Unit, onDismiss: () -> Unit, permanentOnly: Boolean = false) {
     val byDefault = LocalDeletePermanently.current
+    val openSettings = LocalOpenSettings.current
     var permanent by rememberSaveable { mutableStateOf(permanentOnly || byDefault) }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -647,6 +650,9 @@ fun DeleteDialog(count: Int, onConfirm: (permanent: Boolean) -> Unit, onDismiss:
                         Checkbox(checked = permanent, onCheckedChange = null)
                         Spacer(Modifier.width(Dimens.sm))
                         Text(stringResource(R.string.delete_permanently))
+                    }
+                    TextButton(onClick = { onDismiss(); openSettings() }, contentPadding = PaddingValues(0.dp)) {
+                        Text(stringResource(R.string.delete_default_link), textDecoration = TextDecoration.Underline)
                     }
                 }
             }

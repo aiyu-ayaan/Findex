@@ -177,6 +177,9 @@ val LocalSnackbarHostState = staticCompositionLocalOf { SnackbarHostState() }
 /** Settings > "Delete permanently by default", for every delete dialog. */
 val LocalDeletePermanently = staticCompositionLocalOf { false }
 
+/** Lets a dialog send the user to Settings. */
+val LocalOpenSettings = staticCompositionLocalOf<() -> Unit> { {} }
+
 @Composable
 /**
  * [externalIntents] carries intents from outside the app: VIEW ("Open with"), SEND ("Save to Findex"), folder
@@ -358,7 +361,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
         val nowPlaying by PlaybackService.nowPlaying.collectAsStateWithLifecycle()
         val onPlayer = backStackEntry?.destination?.hasRoute(AudioPlayerRoute::class) == true
         val showMini = nowPlaying != null && showNav && !onPlayer && !WindowInsets.isImeVisible
-        CompositionLocalProvider(LocalHideNavigation provides hideNavigation) {
+        CompositionLocalProvider(LocalHideNavigation provides hideNavigation, LocalOpenSettings provides { navController.navigate(SettingsRoute) { launchSingleTop = true } }) {
             Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
                 NavHost(
                     navController = navController,
