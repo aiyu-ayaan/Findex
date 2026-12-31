@@ -281,6 +281,8 @@
     <string name="settings_show_hidden_desc">Show files and folders starting with a dot</string>
     <string name="settings_grid">Grid view by default</string>
     <string name="settings_grid_desc">Show folders as a grid of thumbnails</string>
+    <string name="settings_delete_permanently">Delete permanently by default</string>
+    <string name="settings_delete_permanently_desc">Skip the recycle bin. You are still asked before anything is deleted</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version</string>
     <string name="settings_updates">Updates</string>

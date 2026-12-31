@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Preview
@@ -89,6 +90,7 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
     fun setHidden(on: Boolean) = viewModelScope.launch { repo.setShowHidden(on) }
     fun setStorageHistory(on: Boolean) = viewModelScope.launch { repo.setStorageHistory(on) }
     fun setGrid(on: Boolean) = viewModelScope.launch { repo.setGridView(on) }
+    fun setDeletePermanently(on: Boolean) = viewModelScope.launch { repo.setDeletePermanently(on) }
     fun setBuiltInViewers(on: Boolean) = viewModelScope.launch { repo.setBuiltInViewers(on) }
     fun setCleanupReminder(on: Boolean) = viewModelScope.launch { repo.setCleanupReminder(on) }
     fun rated() = viewModelScope.launch { repo.setRated() }
@@ -193,11 +195,12 @@ fun SettingsScreen(
                 )
             }
             item { SectionHeader(stringResource(R.string.settings_files)) }
-            item { SwitchRow(Icons.Rounded.Visibility, R.string.show_hidden_files, R.string.settings_show_hidden_desc, settings.showHidden, viewModel::setHidden, groupedShape(0, 5)) }
-            item { SwitchRow(Icons.Rounded.GridView, R.string.settings_grid, R.string.settings_grid_desc, settings.gridView, viewModel::setGrid, groupedShape(1, 5)) }
-            item { SwitchRow(Icons.Rounded.Preview, R.string.settings_builtin_viewers, R.string.settings_builtin_viewers_desc, settings.builtInViewers, viewModel::setBuiltInViewers, groupedShape(2, 5)) }
-            item { SwitchRow(Icons.Rounded.History, R.string.settings_storage_history, R.string.settings_storage_history_desc, settings.storageHistory, viewModel::setStorageHistory, groupedShape(3, 5)) }
-            item { SwitchRow(Icons.Rounded.CleaningServices, R.string.settings_cleanup_reminder, R.string.settings_cleanup_reminder_desc, settings.cleanupReminder, viewModel::setCleanupReminder, groupedShape(4, 5)) }
+            item { SwitchRow(Icons.Rounded.Visibility, R.string.show_hidden_files, R.string.settings_show_hidden_desc, settings.showHidden, viewModel::setHidden, groupedShape(0, 6)) }
+            item { SwitchRow(Icons.Rounded.GridView, R.string.settings_grid, R.string.settings_grid_desc, settings.gridView, viewModel::setGrid, groupedShape(1, 6)) }
+            item { SwitchRow(Icons.Rounded.Preview, R.string.settings_builtin_viewers, R.string.settings_builtin_viewers_desc, settings.builtInViewers, viewModel::setBuiltInViewers, groupedShape(2, 6)) }
+            item { SwitchRow(Icons.Rounded.DeleteForever, R.string.settings_delete_permanently, R.string.settings_delete_permanently_desc, settings.deletePermanently, viewModel::setDeletePermanently, groupedShape(3, 6)) }
+            item { SwitchRow(Icons.Rounded.History, R.string.settings_storage_history, R.string.settings_storage_history_desc, settings.storageHistory, viewModel::setStorageHistory, groupedShape(4, 6)) }
+            item { SwitchRow(Icons.Rounded.CleaningServices, R.string.settings_cleanup_reminder, R.string.settings_cleanup_reminder_desc, settings.cleanupReminder, viewModel::setCleanupReminder, groupedShape(5, 6)) }
             item { SectionHeader(stringResource(R.string.settings_updates)) }
             item {
                 SettingItem(

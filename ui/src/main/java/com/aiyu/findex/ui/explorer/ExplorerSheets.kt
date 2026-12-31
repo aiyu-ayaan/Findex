@@ -100,6 +100,7 @@ import com.aiyu.findex.core.model.SortBy
 import com.aiyu.findex.core.model.SortSpec
 import com.aiyu.findex.core.model.ArchiveFormat
 import com.aiyu.findex.core.model.StorageItem
+import com.aiyu.findex.ui.LocalDeletePermanently
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.components.FileThumbnail
 import com.aiyu.findex.ui.components.groupedShape
@@ -624,9 +625,10 @@ private fun PasswordField(
 }
 
 @Composable
-/** Defaults to moving into the Recycle bin; [permanentOnly] skips the bin (e.g. deleting from the bin itself). */
+/** Starts on the Recycle bin, or on permanent when Settings says so; [permanentOnly] skips the bin (e.g. deleting from the bin itself). */
 fun DeleteDialog(count: Int, onConfirm: (permanent: Boolean) -> Unit, onDismiss: () -> Unit, permanentOnly: Boolean = false) {
-    var permanent by rememberSaveable { mutableStateOf(permanentOnly) }
+    val byDefault = LocalDeletePermanently.current
+    var permanent by rememberSaveable { mutableStateOf(permanentOnly || byDefault) }
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },

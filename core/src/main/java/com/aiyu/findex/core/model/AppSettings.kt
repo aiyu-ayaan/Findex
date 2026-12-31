@@ -29,6 +29,8 @@ data class AppSettings(
     val amoled: Boolean = false,
     val showHidden: Boolean = false,
     val gridView: Boolean = false,
+    /** Delete dialogs start on "Delete permanently" instead of the recycle bin. */
+    val deletePermanently: Boolean = false,
     val sort: SortSpec = SortSpec(),
     /** Set once the user leaves onboarding, so a declined notification prompt isn't shown again. */
     val onboardingDone: Boolean = false,

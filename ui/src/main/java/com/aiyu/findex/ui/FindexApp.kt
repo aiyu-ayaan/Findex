@@ -162,6 +162,9 @@ import kotlinx.coroutines.launch
 /** App-wide snackbar so results of background operations show on whatever screen is visible. */
 val LocalSnackbarHostState = staticCompositionLocalOf { SnackbarHostState() }
 
+/** Settings > "Delete permanently by default", for every delete dialog. */
+val LocalDeletePermanently = staticCompositionLocalOf { false }
+
 @Composable
 /**
  * [externalIntents] carries intents from outside the app: VIEW ("Open with"), SEND ("Save to Findex"), folder
@@ -206,7 +209,7 @@ fun FindexApp(
                 snackbarHostState.showSnackbar(message)
             }
         }
-        CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState) {
+        CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState, LocalDeletePermanently provides current.deletePermanently) {
             Box(Modifier.fillMaxSize()) {
                 val tabCount by viewModel.tabCount.collectAsStateWithLifecycle()
                 val updateState by viewModel.updateState.collectAsStateWithLifecycle()

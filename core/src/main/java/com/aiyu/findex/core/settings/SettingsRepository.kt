@@ -33,6 +33,7 @@ class SettingsRepository @Inject constructor(
         val amoled = booleanPreferencesKey("amoled")
         val showHidden = booleanPreferencesKey("show_hidden")
         val gridView = booleanPreferencesKey("grid_view")
+        val deletePermanently = booleanPreferencesKey("delete_permanently")
         val sortBy = stringPreferencesKey("sort_by")
         val sortAscending = booleanPreferencesKey("sort_ascending")
         val onboardingDone = booleanPreferencesKey("onboarding_done")
@@ -61,6 +62,7 @@ class SettingsRepository @Inject constructor(
             amoled = p[Keys.amoled] ?: false,
             showHidden = p[Keys.showHidden] ?: false,
             gridView = p[Keys.gridView] ?: false,
+            deletePermanently = p[Keys.deletePermanently] ?: false,
             sort = SortSpec(p[Keys.sortBy].toEnum(SortBy.NAME), p[Keys.sortAscending] ?: true),
             onboardingDone = p[Keys.onboardingDone] ?: false,
             autoUpdate = p[Keys.autoUpdate] ?: true,
@@ -90,6 +92,7 @@ class SettingsRepository @Inject constructor(
     suspend fun setAmoled(enabled: Boolean) = edit { it[Keys.amoled] = enabled }
     suspend fun setShowHidden(enabled: Boolean) = edit { it[Keys.showHidden] = enabled }
     suspend fun setGridView(enabled: Boolean) = edit { it[Keys.gridView] = enabled }
+    suspend fun setDeletePermanently(enabled: Boolean) = edit { it[Keys.deletePermanently] = enabled }
     suspend fun setAutoUpdate(enabled: Boolean) = edit { it[Keys.autoUpdate] = enabled }
     suspend fun setUpdateChannel(channel: UpdateChannel) = edit { it[Keys.updateChannel] = channel.name }
     suspend fun setLastNotifiedUpdateVersion(version: String) = edit { it[Keys.lastNotifiedUpdateVersion] = version }
