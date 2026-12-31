@@ -103,12 +103,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -189,10 +191,11 @@ fun ExplorerScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources by rememberUpdatedState(LocalResources.current)
     val snackbar = LocalSnackbarHostState.current
     val scope = rememberCoroutineScope()
     var modal by remember { mutableStateOf<ExplorerModal?>(null) }
-    val say: (Int) -> Unit = { scope.launch { snackbar.showSnackbar(context.getString(it)) } }
+    val say: (Int) -> Unit = { scope.launch { snackbar.showSnackbar(resources.getString(it)) } }
     var fabMenuOpen by rememberSaveable { mutableStateOf(false) }
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
     val fastEffects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
@@ -200,7 +203,7 @@ fun ExplorerScreen(
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
 
     LaunchedEffect(Unit) {
-        viewModel.messages.collect { snackbar.showSnackbar(context.getString(it)) }
+        viewModel.messages.collect { snackbar.showSnackbar(resources.getString(it)) }
     }
     LaunchedEffect(Unit) {
         viewModel.remoteReady.collect { (file, share) ->

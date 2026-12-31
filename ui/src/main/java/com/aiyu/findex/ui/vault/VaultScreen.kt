@@ -70,7 +70,6 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -442,7 +441,6 @@ private fun idToStoragePath(id: String): String? {
 @Composable
 private fun UnlockedScreen(state: VaultUiState, viewModel: VaultViewModel, onBack: () -> Unit) {
     val items by viewModel.items.collectAsStateWithLifecycle()
-    val autoLock by viewModel.autoLockMinutes.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val activity = context.findActivity()
     val view = LocalView.current
@@ -484,7 +482,7 @@ private fun UnlockedScreen(state: VaultUiState, viewModel: VaultViewModel, onBac
                     navigationIcon = { IconButton(onClick = { selected = emptySet() }) { Icon(Icons.Rounded.Close, stringResource(R.string.cd_clear_selection)) } },
                     actions = {
                         IconButton(onClick = { dialog = "restore" }) { Icon(Icons.Rounded.Restore, stringResource(R.string.vault_export_original)) }
-                        IconButton(onClick = { viewModel.beginExternalFlow(); folderPicker.launch(null) }) { Icon(Icons.Rounded.SaveAlt, stringResource(R.string.vault_export_choose_folder)) }
+                        IconButton(onClick = { launchVaultExternalFlow(viewModel::beginExternalFlow, viewModel::endExternalFlow) { folderPicker.launch(null) } }) { Icon(Icons.Rounded.SaveAlt, stringResource(R.string.vault_export_choose_folder)) }
                         IconButton(onClick = { dialog = "delete" }) { Icon(Icons.Rounded.Delete, stringResource(R.string.action_delete)) }
                     }
                 )
@@ -513,7 +511,7 @@ private fun UnlockedScreen(state: VaultUiState, viewModel: VaultViewModel, onBac
         },
         floatingActionButton = {
             if (!selection) ExtendedFloatingActionButton(
-                onClick = { viewModel.beginExternalFlow(); filePicker.launch(arrayOf("*/*")) },
+                onClick = { launchVaultExternalFlow(viewModel::beginExternalFlow, viewModel::endExternalFlow) { filePicker.launch(arrayOf("*/*")) } },
                 icon = { Icon(Icons.Rounded.NoteAdd, null) },
                 text = { Text(stringResource(R.string.vault_add_files)) }
             )
@@ -579,24 +577,6 @@ private fun UnlockedScreen(state: VaultUiState, viewModel: VaultViewModel, onBac
             text = { Text(stringResource(R.string.vault_add_files_hint)) },
             confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.confirm)) } }
         )
-        "autolock" -> AlertDialog(
-            onDismissRequest = { dialog = null },
-            title = { Text(stringResource(R.string.vault_menu_auto_lock)) },
-            text = {
-                Column {
-                    listOf(0 to R.string.vault_auto_lock_immediately, 1 to R.string.vault_auto_lock_1min, 5 to R.string.vault_auto_lock_5min).forEach { (minutes, label) ->
-                        Row(
-                            Modifier.fillMaxWidth().combinedClickable(onClick = { viewModel.setAutoLock(minutes); dialog = null }),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            RadioButton(selected = autoLock == minutes, onClick = { viewModel.setAutoLock(minutes); dialog = null })
-                            Text(stringResource(label))
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.cancel)) } }
-        )
         "password" -> ChangePasswordDialog(onDismiss = { dialog = null }) { old, new -> viewModel.changePassword(old, new); dialog = null }
     }
 
@@ -611,11 +591,32 @@ private fun UnlockedScreen(state: VaultUiState, viewModel: VaultViewModel, onBac
                     val intent = Intent(Intent.ACTION_VIEW)
                         .setDataAndType(VaultContentProvider.uri(context, entry.id), entry.mimeType)
                         .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    runCatching { context.startActivity(Intent.createChooser(intent, entry.name)) }
+                    launchVaultExternalFlow(viewModel::beginExternalFlow, viewModel::endExternalFlow) {
+                        context.startActivity(Intent.createChooser(intent, entry.name))
+                    }
                 }) { Text(stringResource(R.string.action_open)) }
             },
             dismissButton = { TextButton(onClick = { opening = null }) { Text(stringResource(R.string.cancel)) } }
         )
+    }
+}
+
+/**
+ * Marks an external flow active before launching another Activity so [com.aiyu.findex.core.vault.VaultSession]
+ * stays unlocked while the external app reads from [VaultContentProvider], clearing the flag if launch fails.
+ */
+internal fun launchVaultExternalFlow(
+    beginExternalFlow: () -> Unit,
+    endExternalFlow: () -> Unit,
+    launch: () -> Unit
+): Boolean {
+    beginExternalFlow()
+    return try {
+        launch()
+        true
+    } catch (_: Throwable) {
+        endExternalFlow()
+        false
     }
 }
 

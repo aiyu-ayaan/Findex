@@ -60,6 +60,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -220,6 +221,7 @@ private fun ItemDetail(
     val categoryTone = category?.tone
 
     val context = LocalContext.current
+    val resources = LocalResources.current
     val snackbar = LocalSnackbarHostState.current
     val scope = rememberCoroutineScope()
     val file = remember(item.path) { File(item.path) }
@@ -238,7 +240,7 @@ private fun ItemDetail(
     val copy: (String, String, Int) -> Unit = { label, text, message ->
         val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
         cm?.setPrimaryClip(android.content.ClipData.newPlainText(label, text))
-        scope.launch { snackbar.showSnackbar(context.getString(message)) }
+        scope.launch { snackbar.showSnackbar(resources.getString(message)) }
     }
     val openPrimary = if (item.isDirectory) {
         { actions.onOpenFolder?.invoke(item.path) ?: actions.onOpen() }

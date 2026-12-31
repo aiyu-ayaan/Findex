@@ -47,10 +47,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -75,12 +77,13 @@ fun TextViewerScreen(onBack: () -> Unit, viewModel: TextViewerViewModel = hiltVi
     val preview by viewModel.preview.collectAsStateWithLifecycle()
     val snackbar = LocalSnackbarHostState.current
     val context = androidx.compose.ui.platform.LocalContext.current
+    val resources by rememberUpdatedState(LocalResources.current)
     var confirmLeave by remember { mutableStateOf(false) }
     val editor = viewModel.editor
     // Reading the text here makes the guard and FAB follow every keystroke.
     val dirty = (state as? TextViewerState.Ready)?.let { !it.doc.readOnly && editor.text.toString() != it.baseText } == true
 
-    LaunchedEffect(Unit) { viewModel.messages.collect { snackbar.showSnackbar(context.getString(it)) } }
+    LaunchedEffect(Unit) { viewModel.messages.collect { snackbar.showSnackbar(resources.getString(it)) } }
     // Predictive back stays enabled when clean: the handler only exists while there is something to lose.
     BackHandler(enabled = dirty) { confirmLeave = true }
 

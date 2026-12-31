@@ -184,7 +184,8 @@ fun HomeScreen(
                 subtitle = { Text(stringResource(R.string.home_subtitle)) },
                 navigationIcon = {
                     if (onOpenDrawer != null) IconButton(onClick = onOpenDrawer) {
-                        MenuIcon(drawerProgress, Modifier.semantics { contentDescription = context.getString(R.string.cd_open_drawer) })
+                        val openDrawerDesc = stringResource(R.string.cd_open_drawer)
+                        MenuIcon(drawerProgress, Modifier.semantics { contentDescription = openDrawerDesc })
                     }
                 },
                 actions = {

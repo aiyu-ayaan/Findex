@@ -41,11 +41,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -75,6 +77,7 @@ import com.aiyu.findex.ui.util.shareFiles
 fun ArchiveScreen(onBack: () -> Unit, viewModel: ArchiveViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources by rememberUpdatedState(LocalResources.current)
     val snackbar = LocalSnackbarHostState.current
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var actionsFor by remember { mutableStateOf<StorageItem?>(null) }
@@ -91,7 +94,7 @@ fun ArchiveScreen(onBack: () -> Unit, viewModel: ArchiveViewModel = hiltViewMode
         }
     }
     LaunchedEffect(Unit) {
-        viewModel.errors.collect { snackbar.showSnackbar(context.getString(failureRes(it))) }
+        viewModel.errors.collect { snackbar.showSnackbar(resources.getString(failureRes(it))) }
     }
 
     BackHandler(enabled = state.dir.isNotEmpty()) { viewModel.up() }

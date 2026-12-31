@@ -32,8 +32,9 @@ data class LargeFilesUiState(
     val selectedBytes: Long get() = items.filter { it.path in selected }.sumOf { it.size }
 }
 
-private const val MB = 1024L * 1024L
-val LARGE_FILE_SIZES = listOf(10 * MB, 50 * MB, 100 * MB, 500 * MB, 1024 * MB)
+// Decimal SI units match Android's Formatter.formatShortFileSize so chip labels read ≥ 10 MB, ≥ 50 MB, ≥ 100 MB, ≥ 500 MB, ≥ 1 GB.
+private const val MB = 1_000_000L
+val LARGE_FILE_SIZES = listOf(10 * MB, 50 * MB, 100 * MB, 500 * MB, 1_000 * MB)
 val LARGE_FILE_AGES: List<Int?> = listOf(null, 30, 90, 180, 365)
 
 @HiltViewModel

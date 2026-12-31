@@ -461,7 +461,19 @@ internal fun DetailLine(labelRes: Int, value: String) {
     }
 }
 
-/** Single text field dialog for rename / new folder. Pre-selects the name without its extension. */
+internal enum class NameValidationError { BLANK, SLASH, RESERVED }
+
+internal fun validateEntryName(input: String): NameValidationError? {
+    val trimmed = input.trim()
+    return when {
+        trimmed.isEmpty() -> NameValidationError.BLANK
+        '/' in trimmed || '\u0000' in trimmed -> NameValidationError.SLASH
+        trimmed == "." || trimmed == ".." -> NameValidationError.RESERVED
+        else -> null
+    }
+}
+
+/** Single text field dialog for rename / new folder / new file. Pre-selects the name without its extension. */
 @Composable
 fun NameDialog(
     title: String,
@@ -476,7 +488,13 @@ fun NameDialog(
     }
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
-    val valid = value.text.isNotBlank() && '/' !in value.text
+    val error = validateEntryName(value.text)
+    val valid = error == null
+    val errorRes = when (error) {
+        NameValidationError.SLASH -> R.string.error_invalid_name
+        NameValidationError.RESERVED -> R.string.error_op_invalid_name
+        NameValidationError.BLANK, null -> null
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
@@ -485,10 +503,8 @@ fun NameDialog(
                 value = value,
                 onValueChange = { value = it },
                 singleLine = true,
-                isError = value.text.isNotEmpty() && !valid,
-                supportingText = if (value.text.isNotEmpty() && !valid) {
-                    { Text(stringResource(R.string.error_invalid_name)) }
-                } else null,
+                isError = errorRes != null,
+                supportingText = errorRes?.let { res -> { Text(stringResource(res)) } },
                 label = { Text(stringResource(R.string.label_name)) },
                 modifier = Modifier.focusRequester(focus)
             )

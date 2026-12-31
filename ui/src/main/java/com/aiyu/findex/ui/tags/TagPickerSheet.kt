@@ -73,9 +73,9 @@ fun TagPickerSheet(
     var creating by rememberSaveable { mutableStateOf(false) }
     // A tag made here is meant for this selection: tick it once it shows up in [tags].
     var awaitingNew by rememberSaveable { mutableStateOf(false) }
-    var knownIds by remember { mutableStateOf(tags.mapTo(HashSet()) { it.id }) }
+    var knownIds by remember { mutableStateOf<Set<Long>>(tags.map { it.id }.toSet()) }
     LaunchedEffect(tags) {
-        val ids = tags.mapTo(HashSet()) { it.id }
+        val ids = tags.map { it.id }.toSet()
         val fresh = ids - knownIds
         if (awaitingNew && fresh.isNotEmpty()) { checked = (checked + fresh).distinct(); awaitingNew = false }
         knownIds = ids

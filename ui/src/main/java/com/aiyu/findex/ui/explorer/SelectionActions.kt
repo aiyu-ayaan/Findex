@@ -7,9 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -121,6 +123,7 @@ fun SelectionActions(
     viewModel: SelectionActionsViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
+    val resources by rememberUpdatedState(LocalResources.current)
     val snackbar = LocalSnackbarHostState.current
     val scope = rememberCoroutineScope()
     var modal by remember { mutableStateOf<SelectionModal?>(null) }
@@ -128,7 +131,7 @@ fun SelectionActions(
     val single = selected.singleOrNull()
 
     LaunchedEffect(Unit) {
-        viewModel.messages.collect { scope.launch { snackbar.showSnackbar(context.getString(it)) } }
+        viewModel.messages.collect { scope.launch { snackbar.showSnackbar(resources.getString(it)) } }
     }
 
     SelectionToolbar(

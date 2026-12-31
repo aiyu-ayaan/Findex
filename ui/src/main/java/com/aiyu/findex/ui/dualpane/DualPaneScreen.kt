@@ -50,10 +50,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -75,12 +77,13 @@ import com.aiyu.findex.ui.util.openFile
 fun DualPaneScreen(onBack: () -> Unit, viewModel: DualPaneViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val resources by rememberUpdatedState(LocalResources.current)
     val snackbar = LocalSnackbarHostState.current
     var confirmDelete by remember { mutableStateOf(false) }
     val fastEffects = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
     val inSelection = state.selection.isNotEmpty()
 
-    LaunchedEffect(Unit) { viewModel.messages.collect { snackbar.showSnackbar(context.getString(it)) } }
+    LaunchedEffect(Unit) { viewModel.messages.collect { snackbar.showSnackbar(resources.getString(it)) } }
 
     // Back: clear selection → active pane goes up → leave the screen.
     PredictiveBackHandler(enabled = inSelection || state.activePane.canGoUp) { events ->
