@@ -23,6 +23,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.io.File
@@ -51,6 +54,7 @@ class PlaybackService : MediaSessionService() {
             .build()
         player.addListener(TitleFallback(player))
         player.addListener(PositionSaver(player))
+        player.addListener(NowPlayingPublisher)
         scope.launch {
             while (isActive) {
                 delay(SAVE_EVERY_MS)
@@ -72,6 +76,7 @@ class PlaybackService : MediaSessionService() {
             release()
         }
         session = null
+        _nowPlaying.value = null
         super.onDestroy()
     }
 
@@ -147,8 +152,25 @@ class PlaybackService : MediaSessionService() {
         }
     }
 
-    private companion object {
-        const val SAVE_EVERY_MS = 5_000L
-        const val SKIP_MS = 10_000L
+    private object NowPlayingPublisher : Player.Listener {
+        override fun onEvents(player: Player, events: Player.Events) {
+            _nowPlaying.value = player.currentMediaItem?.let {
+                NowPlaying(
+                    title = player.mediaMetadata.title?.toString()?.ifBlank { null } ?: File(it.mediaId).nameWithoutExtension,
+                    artist = player.mediaMetadata.artist?.toString()?.ifBlank { null },
+                    playing = player.playWhenReady && (player.playbackState == Player.STATE_READY || player.playbackState == Player.STATE_BUFFERING)
+                )
+            }
+        }
+    }
+
+    companion object {
+        private const val SAVE_EVERY_MS = 5_000L
+        private const val SKIP_MS = 10_000L
+
+        private val _nowPlaying = MutableStateFlow<NowPlaying?>(null)
+
+        /** Null while nothing is loaded. Readable without connecting, which would start the service. */
+        val nowPlaying: StateFlow<NowPlaying?> = _nowPlaying.asStateFlow()
     }
 }

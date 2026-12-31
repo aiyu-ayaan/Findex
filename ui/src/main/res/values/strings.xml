@@ -708,6 +708,7 @@
     <string name="viewer_audio_shuffle">Shuffle</string>
     <string name="viewer_audio_queue">Queue</string>
     <string name="viewer_audio_now_playing">Now playing</string>
+    <string name="mini_player_close">Stop and close player</string>
     <string name="cleaner_hub_title">Cleaner</string>
     <string name="cleaner_hub_subtitle">Everything that frees up space, in one place</string>
     <string name="cleaner_hub_apps">App media</string>

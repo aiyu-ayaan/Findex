@@ -18,7 +18,18 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
+import com.aiyu.findex.ui.playback.MiniPlayer
+import com.aiyu.findex.ui.playback.PlaybackService
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -241,6 +252,7 @@ fun FindexApp(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRatingClosed: () -> Unit, onRated: () -> Unit, onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
     val navController = rememberNavController()
@@ -341,34 +353,42 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
             )
         }
     ) {
-        CompositionLocalProvider(LocalHideNavigation provides hideNavigation) {
         val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
         val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-        NavHost(
-            navController = navController,
-            startDestination = startDestination,
-            enterTransition = { sharedAxisEnter(spatial, effects, forward = true) },
-            exitTransition = { sharedAxisExit(spatial, effects, forward = true) },
-            popEnterTransition = { sharedAxisEnter(spatial, effects, forward = false) },
-            // Predictive back: the outgoing screen shrinks while the gesture is dragged.
-            popExitTransition = { scaleOut(targetScale = 0.9f, animationSpec = effects) + fadeOut(effects) },
-        ) {
-            composable<OnboardingRoute> {
-                OnboardingScreen(onFinished = {
-                    onOnboardingFinished()
-                    navController.navigate(HomeRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
-                })
+        val nowPlaying by PlaybackService.nowPlaying.collectAsStateWithLifecycle()
+        val onPlayer = backStackEntry?.destination?.hasRoute(AudioPlayerRoute::class) == true
+        val showMini = nowPlaying != null && showNav && !onPlayer && !WindowInsets.isImeVisible
+        CompositionLocalProvider(LocalHideNavigation provides hideNavigation) {
+            Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
+                NavHost(
+                    navController = navController,
+                    startDestination = startDestination,
+                    enterTransition = { sharedAxisEnter(spatial, effects, forward = true) },
+                    exitTransition = { sharedAxisExit(spatial, effects, forward = true) },
+                    popEnterTransition = { sharedAxisEnter(spatial, effects, forward = false) },
+                    // Predictive back: the outgoing screen shrinks while the gesture is dragged.
+                    popExitTransition = { scaleOut(targetScale = 0.9f, animationSpec = effects) + fadeOut(effects) },
+                    // The bar already sits above the navigation bar.
+                    modifier = Modifier.weight(1f).then(if (showMini) Modifier.consumeWindowInsets(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier),
+                ) {
+                    composable<OnboardingRoute> {
+                        OnboardingScreen(onFinished = {
+                            onOnboardingFinished()
+                            navController.navigate(HomeRoute) { popUpTo<OnboardingRoute> { inclusive = true } }
+                        })
+                    }
+                    composable<HomeRoute> {
+                        HomeScreen(
+                            // A permanent drawer or rail is always visible, so Home has no menu button then.
+                            onOpenDrawer = if (permanentDrawer || useRail) null else ({ scope.launch { drawerState.open() } }),
+                            drawerProgress = { drawerState.fraction },
+                            onNavigate = { if (it is ExplorerRoute) navController.openExplorer(it.path) else navController.navigate(it) }
+                        )
+                    }
+                    appDestinations(navController)
+                }
+                MiniPlayer(visible = showMini, onOpen = { navController.navigate(AudioPlayerRoute()) { launchSingleTop = true } })
             }
-            composable<HomeRoute> {
-                HomeScreen(
-                    // A permanent drawer or rail is always visible, so Home has no menu button then.
-                    onOpenDrawer = if (permanentDrawer || useRail) null else ({ scope.launch { drawerState.open() } }),
-                    drawerProgress = { drawerState.fraction },
-                    onNavigate = { if (it is ExplorerRoute) navController.openExplorer(it.path) else navController.navigate(it) }
-                )
-            }
-            appDestinations(navController)
-        }
         }
     }
 }
