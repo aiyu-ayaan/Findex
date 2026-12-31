@@ -955,7 +955,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਫ਼ੀਡਬੈਕ</string>
     <string name="settings_analytics">ਵਰਤੋਂ ਦੇ ਅੰਕੜੇ</string>
-    <string name="settings_analytics_desc">ਅੰਦਾਜ਼ਨ ਸ਼ਹਿਰ ਦੇ ਨਾਲ ਇਹ ਭੇਜੋ ਕਿ ਕਿਹੜੀਆਂ ਸਕ੍ਰੀਨਾਂ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਫ਼ਾਈਲ ਦੇ ਨਾਮ ਜਾਂ ਸਮੱਗਰੀ ਕਦੇ ਨਹੀਂ।</string>
+    <string name="settings_analytics_desc">ਅੰਦਾਜ਼ਨ ਸ਼ਹਿਰ ਦੇ ਨਾਲ ਇਹ ਭੇਜੋ ਕਿ ਕਿਹੜੀਆਂ ਸਕ੍ਰੀਨਾਂ ਅਤੇ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਫ਼ਾਈਲ ਦੇ ਨਾਮ ਜਾਂ ਸਮੱਗਰੀ ਕਦੇ ਨਹੀਂ। ਇਹ ਬੰਦ ਹੋਣ \'ਤੇ ਵੀ ਕਰੈਸ਼ ਰਿਪੋਰਟਾਂ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।</string>
     <string name="settings_feedback">ਫ਼ੀਡਬੈਕ ਭੇਜੋ</string>
     <string name="settings_feedback_desc">ਐਪ ਨੂੰ ਰੇਟ ਕਰੋ, ਕੋਈ ਵਿਚਾਰ ਸਾਂਝਾ ਕਰੋ ਜਾਂ ਸਮੱਸਿਆ ਦੀ ਰਿਪੋਰਟ ਕਰੋ</string>
     <string name="rate_title">ਤੁਹਾਨੂੰ Findex ਕਿਵੇਂ ਲੱਗਾ?</string>
@@ -986,4 +986,19 @@
     <string name="dwell_thanks">ਧੰਨਵਾਦ</string>
     <string name="dwell_title">ਫੀਡਬੈਕ ਭੇਜੋ</string>
     <string name="dwell_too_long">ਬਹੁਤ ਲੰਮਾ ਹੈ। ਹਟਾਉਣ ਵਾਲੇ ਅੱਖਰ: %1$d</string>
+    <string name="feedback_device_note">ਤੁਹਾਡੇ ਫੀਡਬੈਕ ਨਾਲ ਭੇਜਿਆ ਜਾਵੇਗਾ: Android ਵਰਜ਼ਨ, ਫ਼ੋਨ ਮਾਡਲ, ਭਾਸ਼ਾ, %1$s</string>
+    <string name="settings_delete_permanently">ਡਿਫੌਲਟ ਤੌਰ \'ਤੇ ਪੱਕੇ ਤੌਰ \'ਤੇ ਮਿਟਾਓ</string>
+    <string name="settings_delete_permanently_desc">ਰੀਸਾਈਕਲ ਬਿਨ ਛੱਡੋ। ਕੁਝ ਵੀ ਮਿਟਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਤੁਹਾਨੂੰ ਅਜੇ ਵੀ ਪੁੱਛਿਆ ਜਾਵੇਗਾ</string>
+    <string name="delete_default_link">ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਡਿਫੌਲਟ ਬਦਲੋ</string>
+    <string name="mini_player_close">ਪਲੇਅਰ ਰੋਕੋ ਅਤੇ ਬੰਦ ਕਰੋ</string>
+    <string name="connect_title">ਕਨੈਕਟ ਕਿਵੇਂ ਕਰੀਏ</string>
+    <string name="connect_done">ਕਨੈਕਟ ਹੋ ਗਿਆ</string>
+    <string name="connect_share_step_network">ਇਸ ਫ਼ੋਨ ਅਤੇ ਕੰਪਿਊਟਰ ਨੂੰ ਇੱਕੋ Wi-Fi \'ਤੇ ਰੱਖੋ, ਜਾਂ ਕੰਪਿਊਟਰ ਨੂੰ ਇਸ ਫ਼ੋਨ ਦੇ ਹੌਟਸਪੌਟ ਨਾਲ ਜੋੜੋ।</string>
+    <string name="connect_share_step_start">ਸਾਂਝਾ ਕਰਨਾ ਸ਼ੁਰੂ ਕਰੋ \'ਤੇ ਟੈਪ ਕਰੋ।</string>
+    <string name="connect_share_step_address">ਕੰਪਿਊਟਰ \'ਤੇ ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਖੋਲ੍ਹੋ ਅਤੇ ਉੱਪਰ ਦਿਖਾਇਆ ਪਤਾ ਟਾਈਪ ਕਰੋ।</string>
+    <string name="connect_share_step_pin">ਉੱਪਰ ਦਿਖਾਇਆ PIN ਦਰਜ ਕਰੋ।</string>
+    <string name="connect_pc_step_network">ਕੰਪਿਊਟਰ ਅਤੇ ਇਸ ਫ਼ੋਨ ਨੂੰ ਇੱਕੋ Wi-Fi \'ਤੇ ਰੱਖੋ।</string>
+    <string name="connect_pc_step_share">ਕੰਪਿਊਟਰ \'ਤੇ ਇੱਕ ਫੋਲਡਰ ਸਾਂਝਾ ਕਰੋ। Windows \'ਤੇ: ਫੋਲਡਰ \'ਤੇ ਰਾਈਟ-ਕਲਿੱਕ ਕਰੋ, ਫਿਰ Properties, Sharing, Share।</string>
+    <string name="connect_pc_step_add">ਸਰਵਰ ਸ਼ਾਮਲ ਕਰੋ \'ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ ਨੇੜਲੇ ਸਰਵਰ ਹੇਠਾਂ ਆਪਣਾ ਕੰਪਿਊਟਰ ਚੁਣੋ।</string>
+    <string name="connect_pc_step_login">ਸ਼ੇਅਰ ਨਾਮ ਅਤੇ ਆਪਣੇ ਕੰਪਿਊਟਰ ਦਾ ਵਰਤੋਂਕਾਰ ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ।</string>
 </resources>

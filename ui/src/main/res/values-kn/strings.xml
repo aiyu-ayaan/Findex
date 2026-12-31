@@ -956,7 +956,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ</string>
     <string name="settings_analytics">ಬಳಕೆಯ ಅಂಕಿಅಂಶಗಳು</string>
-    <string name="settings_analytics_desc">ಯಾವ ಪರದೆಗಳು ಮತ್ತು ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಲಾಗಿದೆ ಎಂಬುದನ್ನು ಅಂದಾಜು ನಗರದೊಂದಿಗೆ ಕಳುಹಿಸಿ. ಫೈಲ್ ಹೆಸರುಗಳು ಅಥವಾ ವಿಷಯಗಳನ್ನು ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.</string>
+    <string name="settings_analytics_desc">ಯಾವ ಪರದೆಗಳು ಮತ್ತು ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಬಳಸಲಾಗಿದೆ ಎಂಬುದನ್ನು ಅಂದಾಜು ನಗರದೊಂದಿಗೆ ಕಳುಹಿಸಿ. ಫೈಲ್ ಹೆಸರುಗಳು ಅಥವಾ ವಿಷಯಗಳನ್ನು ಎಂದಿಗೂ ಕಳುಹಿಸುವುದಿಲ್ಲ. ಇದು ಆಫ್ ಆಗಿರುವಾಗಲೂ ಕ್ರ್ಯಾಶ್ ವರದಿಗಳನ್ನು ಕಳುಹಿಸಲಾಗುತ್ತದೆ.</string>
     <string name="settings_feedback">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
     <string name="settings_feedback_desc">ಆ್ಯಪ್ ಅನ್ನು ರೇಟ್ ಮಾಡಿ, ಕಲ್ಪನೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ಸಮಸ್ಯೆಯನ್ನು ವರದಿ ಮಾಡಿ</string>
     <string name="rate_title">ನಿಮಗೆ Findex ಹೇಗೆ ಅನಿಸುತ್ತಿದೆ?</string>
@@ -987,4 +987,20 @@
     <string name="dwell_thanks">ಧನ್ಯವಾದಗಳು</string>
     <string name="dwell_title">ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ</string>
     <string name="dwell_too_long">ತುಂಬಾ ಉದ್ದವಾಗಿದೆ. ತೆಗೆಯಬೇಕಾದ ಅಕ್ಷರಗಳು: %1$d</string>
+
+    <string name="feedback_device_note">ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆಯೊಂದಿಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ: Android ಆವೃತ್ತಿ, ಫೋನ್ ಮಾದರಿ, ಭಾಷೆ, %1$s</string>
+    <string name="settings_delete_permanently">ಡೀಫಾಲ್ಟ್ ಆಗಿ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿ</string>
+    <string name="settings_delete_permanently_desc">ರಿಸೈಕಲ್ ಬಿನ್ ಅನ್ನು ಬಿಟ್ಟುಬಿಡಿ. ಏನನ್ನಾದರೂ ಅಳಿಸುವ ಮೊದಲು ನಿಮ್ಮನ್ನು ಕೇಳಲಾಗುತ್ತದೆ</string>
+    <string name="delete_default_link">ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಡೀಫಾಲ್ಟ್ ಅನ್ನು ಬದಲಾಯಿಸಿ</string>
+    <string name="mini_player_close">ಪ್ಲೇಯರ್ ಅನ್ನು ನಿಲ್ಲಿಸಿ ಮುಚ್ಚಿ</string>
+    <string name="connect_title">ಸಂಪರ್ಕಿಸುವುದು ಹೇಗೆ</string>
+    <string name="connect_done">ಸಂಪರ್ಕಗೊಂಡಿದೆ</string>
+    <string name="connect_share_step_network">ಈ ಫೋನ್ ಮತ್ತು ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಒಂದೇ Wi-Fi ಗೆ ಸಂಪರ್ಕಿಸಿ, ಅಥವಾ ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಈ ಫೋನ್‌ನ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗೆ ಸೇರಿಸಿ.</string>
+    <string name="connect_share_step_start">ಹಂಚಿಕೆ ಪ್ರಾರಂಭಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="connect_share_step_address">ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ, ವೆಬ್ ಬ್ರೌಸರ್ ತೆರೆದು ಮೇಲೆ ತೋರಿಸಿರುವ ವಿಳಾಸವನ್ನು ಟೈಪ್ ಮಾಡಿ.</string>
+    <string name="connect_share_step_pin">ಮೇಲೆ ತೋರಿಸಿರುವ PIN ಅನ್ನು ನಮೂದಿಸಿ.</string>
+    <string name="connect_pc_step_network">ಕಂಪ್ಯೂಟರ್ ಮತ್ತು ಈ ಫೋನ್ ಅನ್ನು ಒಂದೇ Wi-Fi ಗೆ ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="connect_pc_step_share">ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಫೋಲ್ಡರ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. Windows ನಲ್ಲಿ: ಫೋಲ್ಡರ್ ಮೇಲೆ ರೈಟ್-ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ Properties, Sharing, Share ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="connect_pc_step_add">ಸರ್ವರ್ ಸೇರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಹತ್ತಿರದ ಸರ್ವರ್‌ಗಳು ಅಡಿಯಲ್ಲಿ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="connect_pc_step_login">ಹಂಚಿಕೆ ಹೆಸರು ಮತ್ತು ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನ ಬಳಕೆದಾರಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
 </resources>

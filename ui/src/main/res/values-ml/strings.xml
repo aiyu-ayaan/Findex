@@ -955,7 +955,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">അനലിറ്റിക്സും ഫീഡ്‌ബാക്കും</string>
     <string name="settings_analytics">ഉപയോഗ സ്ഥിതിവിവരക്കണക്കുകൾ</string>
-    <string name="settings_analytics_desc">ഏതൊക്കെ സ്ക്രീനുകളും ഫീച്ചറുകളും ഉപയോഗിക്കുന്നു എന്ന് ഏകദേശ നഗരത്തോടൊപ്പം അയയ്ക്കുക. ഫയൽ പേരുകളോ ഉള്ളടക്കമോ ഒരിക്കലും അയയ്ക്കില്ല.</string>
+    <string name="settings_analytics_desc">ഏതൊക്കെ സ്ക്രീനുകളും ഫീച്ചറുകളും ഉപയോഗിക്കുന്നു എന്ന് ഏകദേശ നഗരത്തോടൊപ്പം അയയ്ക്കുക. ഫയൽ പേരുകളോ ഉള്ളടക്കമോ ഒരിക്കലും അയയ്ക്കില്ല. ഇത് ഓഫായിരിക്കുമ്പോൾ പോലും ക്രാഷ് റിപ്പോർട്ടുകൾ അയയ്ക്കും.</string>
     <string name="settings_feedback">ഫീഡ്‌ബാക്ക് അയയ്ക്കുക</string>
     <string name="settings_feedback_desc">ആപ്പ് റേറ്റ് ചെയ്യുക, ആശയം പങ്കിടുക അല്ലെങ്കിൽ പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക</string>
     <string name="rate_title">Findex നിങ്ങൾക്ക് എത്രത്തോളം ഇഷ്ടപ്പെട്ടു?</string>
@@ -986,4 +986,20 @@
     <string name="dwell_thanks">നന്ദി</string>
     <string name="dwell_title">അഭിപ്രായം അയയ്ക്കുക</string>
     <string name="dwell_too_long">വളരെ നീളം കൂടി. നീക്കേണ്ട അക്ഷരങ്ങൾ: %1$d</string>
+
+    <string name="feedback_device_note">നിങ്ങളുടെ ഫീഡ്‌ബാക്കിനൊപ്പം അയയ്ക്കുന്നത്: Android പതിപ്പ്, ഫോൺ മോഡൽ, ഭാಷ, %1$s</string>
+    <string name="settings_delete_permanently">ഡിഫോൾട്ടായി ശാശ്വതമായി ഇല്ലാതാക്കുക</string>
+    <string name="settings_delete_permanently_desc">റീസൈക്കിൾ ബിൻ ഒഴിവാക്കുക. എന്തെങ്കിലും ഇല്ലാതാക്കുന്നതിന് മുമ്പ് നിങ്ങളോട് ചോദിക്കും</string>
+    <string name="delete_default_link">ക്രമീകരണങ്ങളിൽ ഡിഫോൾട്ട് മാറ്റുക</string>
+    <string name="mini_player_close">പ്ലെയർ നിർത്തി അടയ്ക്കുക</string>
+    <string name="connect_title">കണക്റ്റ് ചെയ്യുന്നതെങ്ങനെ</string>
+    <string name="connect_done">കണക്റ്റ് ചെയ്തു</string>
+    <string name="connect_share_step_network">ഈ ഫോണും കമ്പ്യൂട്ടറും ഒരേ Wi-Fi-യിൽ ആക്കുക, അല്ലെങ്കിൽ കമ്പ്യൂട്ടറിനെ ഈ ഫോണിന്റെ ഹോട്ട്‌സ്‌പോട്ടിലേക്ക് കണക്റ്റ് ചെയ്യുക.</string>
+    <string name="connect_share_step_start">പങ്കിടൽ തുടങ്ങുക ടാപ്പ് ചെയ്യുക.</string>
+    <string name="connect_share_step_address">കമ്പ്യൂട്ടറിൽ, ഒരു വെബ് ബ്രൗസർ തുറന്ന് മുകളിൽ കാണിച്ചിരിക്കുന്ന വിലാസം ടൈപ്പ് ചെയ്യുക.</string>
+    <string name="connect_share_step_pin">മുകളിൽ കാണിച്ചിരിക്കുന്ന PIN നൽകുക.</string>
+    <string name="connect_pc_step_network">കമ്പ്യൂട്ടറും ഈ ഫോണും ഒരേ Wi-Fi-യിൽ ആക്കുക.</string>
+    <string name="connect_pc_step_share">കമ്പ്യൂട്ടറിൽ ഒരു ഫോൾഡർ പങ്കിടുക. Windows-ൽ: ഫോൾഡറിൽ റൈറ്റ്-ക്ലിക്ക് ചെയ്യുക, തുടർന്ന് Properties, Sharing, Share.</string>
+    <string name="connect_pc_step_add">സെർവർ ചേർക്കുക ടാപ്പ് ചെയ്ത് സമീപത്തുള്ള സെർവറുകൾ എന്നതിന് കീഴിൽ നിങ്ങളുടെ കമ്പ്യൂട്ടർ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="connect_pc_step_login">ഷെയർ പേരും നിങ്ങളുടെ കമ്പ്യൂട്ടറിന്റെ ഉപയോക്തൃനാമവും പാസ്‌വേഡും നൽകുക.</string>
 </resources>

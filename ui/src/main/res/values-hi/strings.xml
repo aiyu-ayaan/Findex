@@ -956,7 +956,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">विश्लेषण और फ़ीडबैक</string>
     <string name="settings_analytics">उपयोग के आंकड़े</string>
-    <string name="settings_analytics_desc">अनुमानित शहर के साथ यह भेजें कि कौन-सी स्क्रीन और सुविधाएँ उपयोग की जाती हैं। फ़ाइल के नाम या सामग्री कभी नहीं।</string>
+    <string name="settings_analytics_desc">अनुमानित शहर के साथ यह भेजें कि कौन-सी स्क्रीन और सुविधाएँ उपयोग की जाती हैं। फ़ाइल के नाम या सामग्री कभी नहीं। इसके बंद होने पर भी क्रैश रिपोर्ट भेजी जाती हैं।</string>
     <string name="settings_feedback">फ़ीडबैक भेजें</string>
     <string name="settings_feedback_desc">ऐप को रेट करें, कोई सुझाव साझा करें या समस्या की रिपोर्ट करें</string>
     <string name="rate_title">आपको Findex कैसा लगा?</string>
@@ -987,4 +987,19 @@
     <string name="dwell_thanks">धन्यवाद</string>
     <string name="dwell_title">फ़ीडबैक भेजें</string>
     <string name="dwell_too_long">बहुत लंबा है। हटाने वाले अक्षर: %1$d</string>
+    <string name="feedback_device_note">आपके फ़ीडबैक के साथ भेजा जाएगा: Android संस्करण, फ़ोन मॉडल, भाषा, %1$s</string>
+    <string name="settings_delete_permanently">डिफ़ॉल्ट रूप से स्थायी रूप से हटाएं</string>
+    <string name="settings_delete_permanently_desc">रीसायकल बिन छोड़ें। कुछ भी हटाने से पहले आपसे फिर भी पूछा जाएगा</string>
+    <string name="delete_default_link">सेटिंग्स में डिफ़ॉल्ट बदलें</string>
+    <string name="mini_player_close">प्लेयर रोकें और बंद करें</string>
+    <string name="connect_title">कनेक्ट कैसे करें</string>
+    <string name="connect_done">कनेक्ट हो गया</string>
+    <string name="connect_share_step_network">इस फ़ोन और कंप्यूटर को एक ही Wi-Fi पर रखें, या कंप्यूटर को इस फ़ोन के हॉटस्पॉट से जोड़ें।</string>
+    <string name="connect_share_step_start">साझा करना शुरू करें पर टैप करें।</string>
+    <string name="connect_share_step_address">कंप्यूटर पर वेब ब्राउज़र खोलें और ऊपर दिखाया गया पता टाइप करें।</string>
+    <string name="connect_share_step_pin">ऊपर दिखाया गया PIN दर्ज करें।</string>
+    <string name="connect_pc_step_network">कंप्यूटर और इस फ़ोन को एक ही Wi-Fi पर रखें।</string>
+    <string name="connect_pc_step_share">कंप्यूटर पर कोई फ़ोल्डर साझा करें। Windows पर: फ़ोल्डर पर राइट-क्लिक करें, फिर Properties, Sharing, Share चुनें।</string>
+    <string name="connect_pc_step_add">सर्वर जोड़ें पर टैप करें और आस-पास के सर्वर के अंतर्गत अपना कंप्यूटर चुनें।</string>
+    <string name="connect_pc_step_login">शेयर का नाम और अपने कंप्यूटर का उपयोगकर्ता नाम व पासवर्ड दर्ज करें।</string>
 </resources>

@@ -956,7 +956,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">విశ్లేషణ &amp; అభిప్రాయం</string>
     <string name="settings_analytics">వినియోగ గణాంకాలు</string>
-    <string name="settings_analytics_desc">ఏ స్క్రీన్‌లు మరియు ఫీచర్‌లు ఉపయోగించబడుతున్నాయో సుమారు నగరంతో సహా పంపండి. ఫైల్ పేర్లు లేదా కంటెంట్‌లు ఎప్పుడూ పంపబడవు.</string>
+    <string name="settings_analytics_desc">ఏ స్క్రీన్‌లు మరియు ఫీచర్‌లు ఉపయోగించబడుతున్నాయో సుమారు నగరంతో సహా పంపండి. ఫైల్ పేర్లు లేదా కంటెంట్‌లు ఎప్పుడూ పంపబడవు. ఇది ఆఫ్‌లో ఉన్నప్పుడు కూడా క్రాష్ నివేదికలు పంపబడతాయి.</string>
     <string name="settings_feedback">అభిప్రాయం పంపండి</string>
     <string name="settings_feedback_desc">యాప్‌ను రేట్ చేయండి, ఆలోచనను పంచుకోండి లేదా సమస్యను నివేదించండి</string>
     <string name="rate_title">Findex మీకు ఎలా అనిపిస్తోంది?</string>
@@ -987,4 +987,20 @@
     <string name="dwell_thanks">ధన్యవాదాలు</string>
     <string name="dwell_title">అభిప్రాయం పంపు</string>
     <string name="dwell_too_long">చాలా పొడవుగా ఉంది. తీసివేయవలసిన అక్షరాలు: %1$d</string>
+
+    <string name="feedback_device_note">మీ అభిప్రాయంతో పాటు పంపబడేవి: Android వెర్షన్, ఫోన్ మోడల్, భాష, %1$s</string>
+    <string name="settings_delete_permanently">డిఫాల్ట్‌గా శాశ్వతంగా తొలగించు</string>
+    <string name="settings_delete_permanently_desc">రీసైకిల్ బిన్‌ను దాటవేయండి. ఏదైనా తొలగించే ముందు మిమ్మల్ని అడుగుతుంది</string>
+    <string name="delete_default_link">సెట్టింగ్‌లలో డిఫాల్ట్‌ను మార్చండి</string>
+    <string name="mini_player_close">ప్లేయర్‌ను ఆపి మూసివేయండి</string>
+    <string name="connect_title">ఎలా కనెక్ట్ చేయాలి</string>
+    <string name="connect_done">కనెక్ట్ అయింది</string>
+    <string name="connect_share_step_network">ఈ ఫోన్ మరియు కంప్యూటర్‌ను ఒకే Wi-Fiలో ఉంచండి, లేదా కంప్యూటర్‌ను ఈ ఫోన్ హాట్‌స్పాట్‌కు కనెక్ట్ చేయండి.</string>
+    <string name="connect_share_step_start">భాగస్వామ్యం ప్రారంభించండిపై నొక్కండి.</string>
+    <string name="connect_share_step_address">కంప్యూటర్‌లో, వెబ్ బ్రౌజర్‌ను తెరిచి పైన చూపిన చిరునామాను టైప్ చేయండి.</string>
+    <string name="connect_share_step_pin">పైన చూపిన PINను నమోదు చేయండి.</string>
+    <string name="connect_pc_step_network">కంప్యూటర్ మరియు ఈ ఫోన్‌ను ఒకే Wi-Fiలో ఉంచండి.</string>
+    <string name="connect_pc_step_share">కంప్యూటర్‌లో ఒక ఫోల్డర్‌ను షేర్ చేయండి. Windowsలో: ఫోల్డర్‌పై రైట్-క్లిక్ చేసి, ఆపై Properties, Sharing, Share.</string>
+    <string name="connect_pc_step_add">సర్వర్‌ను జోడించండిపై నొక్కి, సమీపంలోని సర్వర్‌లు కింద మీ కంప్యూటర్‌ను ఎంచుకోండి.</string>
+    <string name="connect_pc_step_login">షేర్ పేరు మరియు మీ కంప్యూటర్ వినియోగదారు పేరు, పాస్‌వర్డ్‌ను నమోదు చేయండి.</string>
 </resources>

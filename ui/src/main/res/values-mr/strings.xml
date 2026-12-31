@@ -955,7 +955,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">विश्लेषण आणि अभिप्राय</string>
     <string name="settings_analytics">वापर आकडेवारी</string>
-    <string name="settings_analytics_desc">कोणत्या स्क्रीन आणि वैशिष्ट्यांचा वापर केला जातो हे अंदाजे शहरासह पाठवा. फाइलची नावे किंवा मजकूर कधीही पाठवला जात नाही.</string>
+    <string name="settings_analytics_desc">कोणत्या स्क्रीन आणि वैशिष्ट्यांचा वापर केला जातो हे अंदाजे शहरासह पाठवा. फाइलची नावे किंवा मजकूर कधीही पाठवला जात नाही. हे बंद असतानाही क्रॅश अहवाल पाठवले जातात.</string>
     <string name="settings_feedback">अभिप्राय पाठवा</string>
     <string name="settings_feedback_desc">अ‍ॅपला रेटिंग द्या, कल्पना शेअर करा किंवा समस्येची तक्रार करा</string>
     <string name="rate_title">तुम्हाला Findex कसे वाटते?</string>
@@ -986,4 +986,19 @@
     <string name="dwell_thanks">धन्यवाद</string>
     <string name="dwell_title">अभिप्राय पाठवा</string>
     <string name="dwell_too_long">खूप मोठे आहे. काढायची अक्षरे: %1$d</string>
+    <string name="feedback_device_note">तुमच्या अभिप्रायासह पाठवले जाईल: Android आवृत्ती, फोन मॉडेल, भाषा, %1$s</string>
+    <string name="settings_delete_permanently">डीफॉल्टनुसार कायमचे हटवा</string>
+    <string name="settings_delete_permanently_desc">रिसायकल बिन वगळा. काहीही हटवण्यापूर्वी तुम्हाला अजूनही विचारले जाईल</string>
+    <string name="delete_default_link">सेटिंग्जमध्ये डीफॉल्ट बदला</string>
+    <string name="mini_player_close">प्लेअर थांबवा आणि बंद करा</string>
+    <string name="connect_title">कनेक्ट कसे करावे</string>
+    <string name="connect_done">कनेक्ट झाले</string>
+    <string name="connect_share_step_network">हा फोन आणि संगणक एकाच Wi-Fi वर ठेवा, किंवा संगणक या फोनच्या हॉटस्पॉटशी जोडा.</string>
+    <string name="connect_share_step_start">शेअरिंग सुरू करा वर टॅप करा.</string>
+    <string name="connect_share_step_address">संगणकावर वेब ब्राउझर उघडा आणि वर दाखवलेला पत्ता टाइप करा.</string>
+    <string name="connect_share_step_pin">वर दाखवलेला PIN प्रविष्ट करा.</string>
+    <string name="connect_pc_step_network">संगणक आणि हा फोन एकाच Wi-Fi वर ठेवा.</string>
+    <string name="connect_pc_step_share">संगणकावर एक फोल्डर शेअर करा. Windows वर: फोल्डरवर राईट-क्लिक करा, नंतर Properties, Sharing, Share निवडा.</string>
+    <string name="connect_pc_step_add">सर्व्हर जोडा वर टॅप करा आणि जवळचे सर्व्हर अंतर्गत तुमचा संगणक निवडा.</string>
+    <string name="connect_pc_step_login">शेअर नाव आणि तुमच्या संगणकाचे वापरकर्तानाव व पासवर्ड प्रविष्ट करा.</string>
 </resources>

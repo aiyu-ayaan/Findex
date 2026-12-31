@@ -956,7 +956,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">பகுப்பாய்வு மற்றும் கருத்து</string>
     <string name="settings_analytics">பயன்பாட்டு புள்ளிவிவரங்கள்</string>
-    <string name="settings_analytics_desc">எந்தத் திரைகளும் அம்சங்களும் பயன்படுத்தப்படுகின்றன என்பதைத் தோராயமான நகரத்துடன் அனுப்பவும். கோப்புப் பெயர்கள் அல்லது உள்ளடக்கங்கள் ஒருபோதும் அனுப்பப்படாது.</string>
+    <string name="settings_analytics_desc">எந்தத் திரைகளும் அம்சங்களும் பயன்படுத்தப்படுகின்றன என்பதைத் தோராயமான நகரத்துடன் அனுப்பவும். கோப்புப் பெயர்கள் அல்லது உள்ளடக்கங்கள் ஒருபோதும் அனுப்பப்படாது. இது முடக்கப்பட்டிருக்கும்போது கூட செயலிழப்பு அறிக்கைகள் அனுப்பப்படும்.</string>
     <string name="settings_feedback">கருத்து அனுப்பு</string>
     <string name="settings_feedback_desc">ஆப்ஸை மதிப்பிடவும், யோசனையைப் பகிரவும் அல்லது சிக்கலைப் புகாரளிக்கவும்</string>
     <string name="rate_title">Findex உங்களுக்கு எப்படி உள்ளது?</string>
@@ -987,4 +987,20 @@
     <string name="dwell_thanks">நன்றி</string>
     <string name="dwell_title">கருத்தை அனுப்பு</string>
     <string name="dwell_too_long">மிக நீளமாக உள்ளது. நீக்க வேண்டிய எழுத்துகள்: %1$d</string>
+
+    <string name="feedback_device_note">உங்கள் கருத்துடன் அனுப்பப்படுவது: Android பதிப்பு, ஃபோன் மாடல், மொழி, %1$s</string>
+    <string name="settings_delete_permanently">இயல்பாக நிரந்தரமாக நீக்கு</string>
+    <string name="settings_delete_permanently_desc">மறுசுழற்சிக் கூடையைத் தவிர்க்கவும். எதையும் நீக்கும் முன் உங்களிடம் கேட்கப்படும்</string>
+    <string name="delete_default_link">அமைப்புகளில் இயல்புநிலையை மாற்றவும்</string>
+    <string name="mini_player_close">பிளேயரை நிறுத்தி மூடு</string>
+    <string name="connect_title">எவ்வாறு இணைப்பது</string>
+    <string name="connect_done">இணைக்கப்பட்டது</string>
+    <string name="connect_share_step_network">இந்த ஃபோனையும் கணினியையும் ஒரே Wi-Fi-இல் வைக்கவும், அல்லது கணினியை இந்த ஃபோனின் ஹாட்ஸ்பாட்டில் இணைக்கவும்.</string>
+    <string name="connect_share_step_start">பகிர்வதைத் தொடங்கு என்பதைத் தட்டவும்.</string>
+    <string name="connect_share_step_address">கணினியில், ஒரு வலை உலாவியைத் திறந்து மேலே காட்டப்பட்டுள்ள முகவரியை உள்ளிடவும்.</string>
+    <string name="connect_share_step_pin">மேலே காட்டப்பட்டுள்ள PIN-ஐ உள்ளிடவும்.</string>
+    <string name="connect_pc_step_network">கணினியையும் இந்த ஃபோனையும் ஒரே Wi-Fi-இல் வைக்கவும்.</string>
+    <string name="connect_pc_step_share">கணினியில் ஒரு கோப்புறையைப் பகிரவும். Windows-இல்: கோப்புறையை வலது கிளிக் செய்து, பின்னர் Properties, Sharing, Share.</string>
+    <string name="connect_pc_step_add">சேவையகத்தைச் சேர் என்பதைத் தட்டி, அருகிலுள்ள சர்வர்கள் என்பதன் கீழ் உங்கள் கணினியைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="connect_pc_step_login">பகிர்வுப் பெயர் மற்றும் உங்கள் கணினியின் பயனர்பெயர் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.</string>
 </resources>

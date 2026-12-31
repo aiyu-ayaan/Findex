@@ -956,7 +956,7 @@
     <!-- Analytics & feedback -->
     <string name="settings_analytics_section">অ্যানালিটিক্স ও মতামত</string>
     <string name="settings_analytics">ব্যবহারের পরিসংখ্যান</string>
-    <string name="settings_analytics_desc">কোন স্ক্রিন ও ফিচার ব্যবহার হচ্ছে তা আনুমানিক শহরের তথ্যসহ পাঠান। ফাইলের নাম বা বিষয়বস্তু কখনোই নয়।</string>
+    <string name="settings_analytics_desc">কোন স্ক্রিন ও ফিচার ব্যবহার হচ্ছে তা আনুমানিক শহরের তথ্যসহ পাঠান। ফাইলের নাম বা বিষয়বস্তু কখনোই নয়। এটি বন্ধ থাকলেও ক্র্যাশ রিপোর্ট পাঠানো হয়।</string>
     <string name="settings_feedback">মতামত পাঠান</string>
     <string name="settings_feedback_desc">অ্যাপটি রেট করুন, কোনো ধারণা জানান বা সমস্যার রিপোর্ট করুন</string>
     <string name="rate_title">Findex আপনার কেমন লাগছে?</string>
@@ -987,4 +987,19 @@
     <string name="dwell_thanks">ধন্যবাদ</string>
     <string name="dwell_title">মতামত পাঠান</string>
     <string name="dwell_too_long">খুব বড়। যত অক্ষর মুছতে হবে: %1$d</string>
+    <string name="feedback_device_note">আপনার মতামতের সাথে পাঠানো হবে: Android সংস্করণ, ফোনের মডেল, ভাষা, %1$s</string>
+    <string name="settings_delete_permanently">ডিফল্টভাবে স্থায়ীভাবে মুছুন</string>
+    <string name="settings_delete_permanently_desc">রিসাইকেল বিন এড়িয়ে যান। কোনো কিছু মুছে ফেলার আগে আপনাকে এখনো জিজ্ঞাসা করা হবে</string>
+    <string name="delete_default_link">সেটিংস-এ ডিফল্ট পরিবর্তন করুন</string>
+    <string name="mini_player_close">প্লেয়ার বন্ধ ও ক্লোজ করুন</string>
+    <string name="connect_title">কীভাবে সংযোগ করবেন</string>
+    <string name="connect_done">সংযুক্ত</string>
+    <string name="connect_share_step_network">এই ফোন এবং কম্পিউটারকে একই Wi-Fi-এ রাখুন, অথবা কম্পিউটারটিকে এই ফোনের হটস্পটে যুক্ত করুন।</string>
+    <string name="connect_share_step_start">শেয়ার করা শুরু করুন-এ ট্যাপ করুন।</string>
+    <string name="connect_share_step_address">কম্পিউটারে একটি ওয়েব ব্রাউজার খুলুন এবং উপরে দেখানো ঠিকানাটি টাইপ করুন।</string>
+    <string name="connect_share_step_pin">উপরে দেখানো PIN লিখুন।</string>
+    <string name="connect_pc_step_network">কম্পিউটার এবং এই ফোনটিকে একই Wi-Fi-এ রাখুন।</string>
+    <string name="connect_pc_step_share">কম্পিউটারে একটি ফোল্ডার শেয়ার করুন। Windows-এ: ফোল্ডারে রাইট-ক্লিক করুন, তারপর Properties, Sharing, Share।</string>
+    <string name="connect_pc_step_add">সার্ভার যোগ করুন-এ ট্যাপ করুন এবং কাছাকাছি সার্ভার-এর অধীনে আপনার কম্পিউটার বেছে নিন।</string>
+    <string name="connect_pc_step_login">শেয়ারের নাম এবং আপনার কম্পিউটারের ব্যবহারকারীর নাম ও পাসওয়ার্ড লিখুন।</string>
 </resources>
