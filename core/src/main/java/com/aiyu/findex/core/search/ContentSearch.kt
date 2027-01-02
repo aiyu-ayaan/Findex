@@ -25,6 +25,7 @@ import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flatMapMerge
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.merge
 import java.io.File
 import javax.inject.Inject
 
@@ -38,14 +39,18 @@ data class ContentMatch(val item: StorageItem, val snippet: String)
 class ContentSearch @Inject constructor(@param:ApplicationContext private val context: Context) {
 
     /** Emits each match as soon as it is found. */
-    @OptIn(ExperimentalCoroutinesApi::class)
     fun search(query: String): Flow<ContentMatch> = flow {
         val term = query.trim()
         if (term.isEmpty()) return@flow
-        emitAll(candidates().asFlow().flatMapMerge(PARALLEL) { path ->
-            flow { match(File(path), term)?.let { emit(ContentMatch(File(path).toStorageItem(), it)) } }.flowOn(Dispatchers.IO)
-        })
+        val (office, other) = candidates().partition { it.substringAfterLast('.').lowercase() in OfficeDocuments.EXTENSIONS }
+        // One Office file at a time, they take much memory and time; next to the others, so their hits don't wait.
+        emitAll(merge(matches(other, term, parallel = 2), matches(office, term, parallel = 1)))
     }.flowOn(Dispatchers.IO)
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun matches(paths: List<String>, term: String, parallel: Int): Flow<ContentMatch> = paths.asFlow().flatMapMerge(parallel) { path ->
+        flow { match(File(path), term)?.let { emit(ContentMatch(File(path).toStorageItem(), it)) } }.flowOn(Dispatchers.IO)
+    }
 
     private fun candidates(): List<String> = buildList {
         val extensions = TEXT_EXTENSIONS + OfficeDocuments.EXTENSIONS + if (canReadPdf) setOf("pdf") else emptySet()
@@ -70,6 +75,8 @@ class ContentSearch @Inject constructor(@param:ApplicationContext private val co
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (_: Exception) {
+            null
+        } catch (_: OutOfMemoryError) {
             null
         }
     }
@@ -98,7 +105,6 @@ class ContentSearch @Inject constructor(@param:ApplicationContext private val co
             get() = Build.VERSION.SDK_INT >= 35 ||
                 (Build.VERSION.SDK_INT >= 30 && SdkExtensions.getExtensionVersion(Build.VERSION_CODES.S) >= 13)
 
-        private const val PARALLEL = 3
         private const val MAX_TEXT_BYTES = 8 * 1024 * 1024
         private const val MAX_OFFICE_BYTES = 32L * 1024 * 1024
         private const val BEFORE = 30
