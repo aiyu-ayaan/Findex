@@ -1,3 +1,34 @@
+## v1.1.0 (2027-01-02)
+
+- !feat release(App) : Add the features and fixes users asked for, and update the README
+- fix(Search) : Read one Office file at a time, next to the other files
+- fix(Viewer) : Limit the cells of a whole workbook, not only of each sheet
+- ui(Strings) : Translate pending strings for pl, ru, tr, in, vi
+- ui(Strings) : Translate pending strings for ja, ko, th, zh-rCN, zh-rTW
+- ui(Strings) : Translate pending strings for ar, ur, hi, bn, mr
+- ui(Strings) : Translate pending strings for gu, kn, ml, pa, ta, te
+- ui(Strings) : Translate pending strings for de, es, fr, it, pt-rBR
+- fix(Duplicates) : Correct the subtitle for similar photos and the text for a taken name
+- ui(Explorer) : Drag files to folders, tabs, the other pane and other apps
+- ui(Duplicates) : Find similar photos and burst shots
+- core(Search) : Search inside text, Office and PDF files
+- ui(Settings) : Add a switch that turns tab browsing off
+- ui(Home) : Let the user drag categories and quick tools into order
+- ui(Category) : Let the user hide the names in the photo grid
+- ui(Explorer) : Refresh an open folder when another app changes it
+- core(Transfer) : Ask to merge, replace, keep both or skip when a name is taken
+- fix(Sort) : Order names by their numbers, 2 before 10
+- docs(Claude) : Tick feedback items when the fix is built
+- ui(Home) : Let the user choose the categories and quick tools shown
+- ui(Home) : Shrink the storage card and add folder shortcuts to it
+- ui(Explorer) : Put Rename in the selection bar instead of Create archive
+- fix(Explorer) : Let Back retrace one visit, then return to the previous screen
+- fix(Navigation) : Measure the window so the rail goes away in portrait
+- fix(Files) : Open APKs with the chosen installer app
+- fix(Navigation) : Return to the calling app on Back from an opened file
+- docs(Claude) : Add the user feedback routine
+- fix(Player) : Queue the folder's tracks when a file is opened from another app
+
 ## v1.0.4 (2026-12-31)
 
 - !fix release(App) : Fix text viewer OOM, network/sync safety, PDF/Office crashes, and mini player
