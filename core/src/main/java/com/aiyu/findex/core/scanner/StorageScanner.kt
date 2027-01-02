@@ -7,6 +7,13 @@ import com.aiyu.findex.core.vault.VaultKeyManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.asFlow
+import kotlinx.coroutines.flow.flatMapMerge
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.MessageDigest
@@ -33,10 +40,10 @@ enum class MediaApp(val folders: List<String>) {
     INSTAGRAM(listOf("Pictures/Instagram", "Movies/Instagram", "DCIM/Instagram", "Android/media/com.instagram.android"))
 }
 
-/** Files with identical content; [wastedBytes] is what deleting all but one copy frees. */
+/** Files with identical content, or photos that look alike; [wastedBytes] is what deleting all but the largest frees. */
 data class DuplicateSet(val hash: String, val files: List<StorageItem>) {
     val size: Long get() = files.first().size
-    val wastedBytes: Long get() = size * (files.size - 1)
+    val wastedBytes: Long get() = files.sumOf { it.size } - files.maxOf { it.size }
 }
 
 /** A cleanable group of files with their total size. */
@@ -54,6 +61,9 @@ class StorageScanner @Inject constructor() {
 
     companion object {
         private const val HEAD_BYTES = 64L * 1024
+        /** Smaller pictures are icons and cached thumbnails. */
+        private const val MIN_PHOTO_BYTES = 10L * 1024
+        private const val PHOTO_WORKERS = 4
         private val TEMP_EXTENSIONS = setOf("tmp", "temp", "log", "bak", "old", "crdownload", "part")
         private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png", "gif", "webp", "heic", "heif", "bmp", "avif")
         private val VIDEO_EXTENSIONS = setOf("mp4", "mkv", "webm", "avi", "mov", "3gp", "m4v")
@@ -223,6 +233,27 @@ class StorageScanner @Inject constructor() {
             }
             .filter { (hash, files) -> hash.isNotEmpty() && files.size > 1 }
             .map { (hash, files) -> DuplicateSet(hash, files.map { it.toStorageItem() }.sortedBy { it.lastModified }) }
+            .sortedByDescending { it.wastedBytes }
+    }
+
+    /**
+     * Photos that look alike, oldest first in each set: resized or edited copies and burst shots.
+     * [onProgress] gets the share of photos looked at.
+     * shortcut: decodes every photo on every scan; keep the prints in Room if libraries get so large that this is slow.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    suspend fun findSimilarPhotos(onProgress: (Float) -> Unit = {}): List<DuplicateSet> = withContext(Dispatchers.IO) {
+        val files = walk().filter { it.extension.lowercase() in IMAGE_EXTENSIONS && it.isFile && it.length() >= MIN_PHOTO_BYTES }.toList()
+        var done = 0
+        val prints = files.asFlow()
+            .flatMapMerge(PHOTO_WORKERS) { file ->
+                // An unreadable photo is left out.
+                flow { emit(file to runCatching { PhotoPrint.of(file) }.getOrNull()) }.flowOn(Dispatchers.Default)
+            }
+            .onEach { onProgress(++done / files.size.toFloat()) }
+            .toList()
+        groupSimilar(prints.mapNotNull { (file, print) -> print?.let { file.toStorageItem() to it } })
+            .map { DuplicateSet(it.first().path, it) }
             .sortedByDescending { it.wastedBytes }
     }
 

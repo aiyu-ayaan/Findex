@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
@@ -36,6 +38,9 @@ import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -46,10 +51,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -78,17 +86,28 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            MediumFlexibleTopAppBar(
-                title = { Text(stringResource(R.string.dup_title)) },
-                subtitle = { Text(stringResource(R.string.dup_desc)) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
-                actions = {
-                    IconButton(onClick = viewModel::rescan, enabled = !state.isScanning) {
-                        Icon(Icons.Rounded.Refresh, stringResource(R.string.tool_rescan))
+            Column {
+                MediumFlexibleTopAppBar(
+                    title = { Text(stringResource(R.string.dup_title)) },
+                    subtitle = { Text(stringResource(R.string.dup_desc)) },
+                    navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
+                    actions = {
+                        IconButton(onClick = viewModel::rescan, enabled = !state.isScanning) {
+                            Icon(Icons.Rounded.Refresh, stringResource(R.string.tool_rescan))
+                        }
+                    },
+                    scrollBehavior = scrollBehavior
+                )
+                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = readableGutter()).padding(bottom = Dimens.sm)) {
+                    listOf(R.string.dup_mode_identical, R.string.dup_mode_similar).forEachIndexed { i, label ->
+                        SegmentedButton(
+                            selected = state.similar == (i == 1),
+                            onClick = { viewModel.setSimilar(i == 1) },
+                            shape = SegmentedButtonDefaults.itemShape(i, 2)
+                        ) { Text(stringResource(label)) }
                     }
-                },
-                scrollBehavior = scrollBehavior
-            )
+                }
+            }
         },
         floatingActionButton = {
             AnimatedVisibility(visible = !state.isScanning && state.selected.isNotEmpty()) {
@@ -109,7 +128,8 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
             ) {
                 LoadingIndicator(Modifier.size(96.dp))
                 Spacer(Modifier.height(Dimens.lg))
-                Text(stringResource(R.string.dup_hashing), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    if (state.similar) stringResource(R.string.dup_looking, (state.progress * 100).toInt()) else stringResource(R.string.dup_hashing), style = MaterialTheme.typography.titleMedium)
             }
             state.sets.isEmpty() -> Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -126,7 +146,7 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
                 )
                 Spacer(Modifier.height(Dimens.xl))
                 Text(stringResource(R.string.tool_all_clean_title), style = MaterialTheme.typography.headlineSmallEmphasized)
-                Text(stringResource(R.string.dup_none), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(if (state.similar) R.string.dup_similar_none else R.string.dup_none), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             else -> LazyColumn(
                 contentPadding = PaddingValues(
@@ -153,12 +173,13 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
                                 stringResource(R.string.tool_selected_of, selectedSize, formatSize(state.wastedBytes)),
                                 style = MaterialTheme.typography.bodyMedium
                             )
-                            Text(stringResource(R.string.dup_keep_hint), style = MaterialTheme.typography.bodySmall)
+                            Text(stringResource(if (state.similar) R.string.dup_similar_hint else R.string.dup_keep_hint), style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
                 items(state.sets, key = { it.hash }) { set ->
-                    DuplicateSetCard(
+                    if (state.similar) SimilarSetCard(set, state.selected, onToggle = { viewModel.toggle(set, it) }, onPreview = preview::open)
+                    else DuplicateSetCard(
                         set = set,
                         selected = state.selected,
                         onToggle = { viewModel.toggle(set, it) },
@@ -170,7 +191,7 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
         }
     }
 
-    preview.Viewer(state.sets.map { it.files.first() })
+    preview.Viewer(if (state.similar) state.sets.flatMap { it.files } else state.sets.map { it.files.first() })
     if (confirm) {
         DeleteDialog(
             count = state.selected.size,
@@ -179,6 +200,39 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
         )
     }
 }
+
+/** Large previews side by side, to compare the shots; a tap opens one, the checkbox marks it. */
+@Composable
+private fun SimilarSetCard(set: DuplicateSet, selected: Set<String>, onToggle: (String) -> Unit, onPreview: (StorageItem) -> Unit) {
+    val keptCount = set.files.count { it.path !in selected }
+    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+        LazyRow(contentPadding = PaddingValues(Dimens.md), horizontalArrangement = Arrangement.spacedBy(Dimens.sm)) {
+            items(set.files, key = { it.path }) { file ->
+                val marked = file.path in selected
+                Column(Modifier.width(PHOTO_SIZE)) {
+                    Box(Modifier.clip(MaterialTheme.shapes.large).clickable(onClickLabel = file.name) { onPreview(file) }) {
+                        FileThumbnail(file.path, false, file.extension, size = PHOTO_SIZE, lastModified = file.lastModified)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(
+                            checked = marked,
+                            // The last kept photo can't be marked.
+                            enabled = marked || keptCount > 1,
+                            onCheckedChange = { onToggle(file.path) },
+                            modifier = Modifier.semantics { contentDescription = file.name }
+                        )
+                        Column {
+                            Text(formatSize(file.size), style = MaterialTheme.typography.labelLarge)
+                            Text(formatDate(file.lastModified), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private val PHOTO_SIZE = 156.dp
 
 @Composable
 private fun DuplicateSetCard(

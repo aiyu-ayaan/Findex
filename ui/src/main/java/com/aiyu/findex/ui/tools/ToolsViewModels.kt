@@ -164,7 +164,11 @@ data class DuplicatesUiState(
     val isScanning: Boolean = true,
     val sets: List<DuplicateSet> = emptyList(),
     /** Paths marked for deletion. */
-    val selected: Set<String> = emptySet()
+    val selected: Set<String> = emptySet(),
+    /** Photos that look alike instead of identical files. */
+    val similar: Boolean = false,
+    /** Share of the photos looked at. */
+    val progress: Float = 0f
 ) {
     val selectedBytes: Long get() = sets.sumOf { set -> set.files.filter { it.path in selected }.sumOf { it.size } }
     val wastedBytes: Long get() = sets.sumOf { it.wastedBytes }
@@ -192,12 +196,19 @@ class DuplicatesViewModel @Inject constructor(
     fun rescan() {
         scanJob?.cancel()
         scanJob = viewModelScope.launch {
-            _uiState.update { it.copy(isScanning = true) }
-            val sets = scanner.findDuplicates()
-            // Keep the oldest copy (first, sets are sorted by date); mark the rest.
-            val selected = sets.flatMapTo(HashSet()) { set -> set.files.drop(1).map { it.path } }
-            _uiState.update { DuplicatesUiState(isScanning = false, sets = sets, selected = selected) }
+            _uiState.update { it.copy(isScanning = true, progress = 0f) }
+            val similar = _uiState.value.similar
+            val sets = if (similar) scanner.findSimilarPhotos { p -> _uiState.update { it.copy(progress = p) } } else scanner.findDuplicates()
+            // Keep the oldest copy (first, sets are sorted by date); mark the rest. Which of several similar photos is best, only the user knows.
+            val selected = if (similar) emptySet() else sets.flatMapTo(HashSet()) { set -> set.files.drop(1).map { it.path } }
+            _uiState.update { DuplicatesUiState(isScanning = false, sets = sets, selected = selected, similar = similar) }
         }
+    }
+
+    fun setSimilar(similar: Boolean) {
+        if (similar == _uiState.value.similar) return
+        _uiState.update { DuplicatesUiState(similar = similar) }
+        rescan()
     }
 
     /** Never lets every copy of a set be marked: one always survives. */

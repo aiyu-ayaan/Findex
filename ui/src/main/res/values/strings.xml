@@ -476,6 +476,11 @@
     <string name="dup_none">No duplicate files found</string>
     <string name="dup_keep_hint">The oldest copy of each file is kept. At least one copy always stays.</string>
     <string name="dup_delete_button">Delete %1$s</string>
+    <string name="dup_mode_identical">Identical files</string>
+    <string name="dup_mode_similar">Similar photos</string>
+    <string name="dup_looking">Comparing photos… %1$d%%</string>
+    <string name="dup_similar_none">No similar photos found</string>
+    <string name="dup_similar_hint">Mark the shots you don\'t need. At least one photo of each group always stays.</string>
     <string name="dup_hashing">Comparing file contents…</string>
     <plurals name="dup_copies">
         <item quantity="one">%d copy</item>
