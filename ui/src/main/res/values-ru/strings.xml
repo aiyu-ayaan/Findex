@@ -78,12 +78,10 @@
     <string name="storage_scanning">Сканирование памяти…</string>
     <string name="storage_no_network_drives">Нет подключённых сетевых дисков. Нажмите +, чтобы подключиться по SMB / WebDAV / FTP.</string>
     <string name="storage_add_network">Добавить сетевой диск</string>
-    <string name="storage_used_label">занято</string>
 
     <!-- Home -->
     <string name="home_subtitle">Ваши файлы в порядке</string>
     <string name="section_categories">Категории</string>
-    <string name="section_bookmarks">Закладки</string>
     <string name="section_recents">Недавние файлы</string>
     <string name="cd_open_drawer">Открыть меню навигации</string>
     <string name="cd_browse_drive">Открыть хранилище</string>

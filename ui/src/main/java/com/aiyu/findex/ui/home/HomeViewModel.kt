@@ -9,6 +9,7 @@ import com.aiyu.findex.core.network.NetworkStatus
 import com.aiyu.findex.ui.network.unlockOrError
 import com.aiyu.findex.core.network.SmbRepository
 import com.aiyu.findex.core.model.OperationResult
+import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.repository.LibraryRepository
 import com.aiyu.findex.core.repository.StorageRepository
@@ -104,6 +105,13 @@ class HomeViewModel @Inject constructor(
     fun onRecentOpened(path: String) {
         viewModelScope.launch { libraryRepository.recordOpened(File(path)) }
     }
+
+    fun addBookmark(path: String, name: String) {
+        viewModelScope.launch { libraryRepository.toggleBookmark(path, name, bookmarked = false) }
+    }
+
+    suspend fun folders(path: String): List<StorageItem> =
+        storageRepository.getFilesInDirectory(path).filter { it.isDirectory }.sortedBy { it.name.lowercase() }
 
     fun removeBookmark(path: String) {
         viewModelScope.launch { libraryRepository.removeBookmark(path) }

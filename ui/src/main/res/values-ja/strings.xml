@@ -75,12 +75,10 @@
     <string name="storage_scanning">ストレージをスキャン中…</string>
     <string name="storage_no_network_drives">ネットワークドライブが接続されていません。+ をタップして SMB / WebDAV / FTP で接続します。</string>
     <string name="storage_add_network">ネットワークドライブを追加</string>
-    <string name="storage_used_label">使用済み</string>
 
     <!-- Home -->
     <string name="home_subtitle">ファイルをすっきりと整理</string>
     <string name="section_categories">カテゴリー</string>
-    <string name="section_bookmarks">ブックマーク</string>
     <string name="section_recents">最近のファイル</string>
     <string name="cd_open_drawer">ナビゲーションドロワーを開く</string>
     <string name="cd_browse_drive">ストレージを参照</string>

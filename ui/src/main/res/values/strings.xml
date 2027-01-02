@@ -79,12 +79,10 @@
     <string name="storage_no_network_drives">No network drives connected. Tap + to connect via SMB / WebDAV / FTP.</string>
     <string name="storage_add_network">Add Network Drive</string>
 
-    <string name="storage_used_label">used</string>
 
     <!-- Home -->
     <string name="home_subtitle">Your files, organised</string>
     <string name="section_categories">Categories</string>
-    <string name="section_bookmarks">Bookmarks</string>
     <string name="section_recents">Recent files</string>
     <string name="section_recent_folders">Recent folders</string>
     <string name="cd_open_drawer">Open navigation drawer</string>
@@ -104,6 +102,9 @@
     <string name="category_apks">APKs</string>
 
     <!-- Quick Suggestions & Tools -->
+    <string name="home_add_folder">Add folder</string>
+    <string name="home_add_this_folder">Add this folder</string>
+    <string name="folder_up">Up one folder</string>
     <string name="section_suggestions">Quick Tools</string>
     <string name="cleaner_title">Storage Cleaner</string>
     <string name="cleaner_desc">Free up space by clearing junk and temporary cache</string>

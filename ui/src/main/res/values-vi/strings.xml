@@ -75,12 +75,10 @@
     <string name="storage_scanning">Đang quét bộ nhớ…</string>
     <string name="storage_no_network_drives">Chưa kết nối ổ mạng nào. Nhấn + để kết nối qua SMB / WebDAV / FTP.</string>
     <string name="storage_add_network">Thêm ổ mạng</string>
-    <string name="storage_used_label">đã dùng</string>
 
     <!-- Home -->
     <string name="home_subtitle">Tệp của bạn, luôn ngăn nắp</string>
     <string name="section_categories">Danh mục</string>
-    <string name="section_bookmarks">Dấu trang</string>
     <string name="section_recents">Tệp gần đây</string>
     <string name="cd_open_drawer">Mở ngăn điều hướng</string>
     <string name="cd_browse_drive">Duyệt bộ nhớ</string>

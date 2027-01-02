@@ -76,12 +76,10 @@
     <string name="storage_scanning">اسٹوریج اسکین ہو رہی ہے…</string>
     <string name="storage_no_network_drives">کوئی نیٹ ورک ڈرائیو منسلک نہیں ہے۔ SMB / WebDAV / FTP کے ذریعے جڑنے کے لیے + پر ٹیپ کریں۔</string>
     <string name="storage_add_network">نیٹ ورک ڈرائیو شامل کریں</string>
-    <string name="storage_used_label">استعمال شدہ</string>
 
     <!-- Home -->
     <string name="home_subtitle">آپ کی فائلیں، منظم</string>
     <string name="section_categories">زمرے</string>
-    <string name="section_bookmarks">بک مارکس</string>
     <string name="section_recents">حالیہ فائلیں</string>
     <string name="cd_open_drawer">نیویگیشن ڈراؤر کھولیں</string>
     <string name="cd_browse_drive">اسٹوریج براؤز کریں</string>

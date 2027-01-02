@@ -76,12 +76,10 @@
     <string name="storage_scanning">Depolama taranıyor…</string>
     <string name="storage_no_network_drives">Bağlı ağ sürücüsü yok. SMB / WebDAV / FTP üzerinden bağlanmak için + simgesine dokunun.</string>
     <string name="storage_add_network">Ağ Sürücüsü Ekle</string>
-    <string name="storage_used_label">kullanılan</string>
 
     <!-- Home -->
     <string name="home_subtitle">Dosyalarınız düzenli</string>
     <string name="section_categories">Kategoriler</string>
-    <string name="section_bookmarks">Yer imleri</string>
     <string name="section_recents">Son dosyalar</string>
     <string name="cd_open_drawer">Gezinme çekmecesini aç</string>
     <string name="cd_browse_drive">Depolamaya göz at</string>

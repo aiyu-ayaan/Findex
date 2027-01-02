@@ -76,12 +76,10 @@
     <string name="storage_scanning">Scansione archiviazione…</string>
     <string name="storage_no_network_drives">Nessuna unità di rete connessa. Tocca + per connetterti tramite SMB / WebDAV / FTP.</string>
     <string name="storage_add_network">Aggiungi unità di rete</string>
-    <string name="storage_used_label">usati</string>
 
     <!-- Home -->
     <string name="home_subtitle">I tuoi file, organizzati</string>
     <string name="section_categories">Categorie</string>
-    <string name="section_bookmarks">Segnalibri</string>
     <string name="section_recents">File recenti</string>
     <string name="cd_open_drawer">Apri riquadro di navigazione</string>
     <string name="cd_browse_drive">Sfoglia archiviazione</string>

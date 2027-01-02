@@ -74,12 +74,10 @@
     <string name="storage_scanning">正在掃描儲存空間…</string>
     <string name="storage_no_network_drives">尚未連線網路磁碟機。輕觸 + 透過 SMB / WebDAV / FTP 連線。</string>
     <string name="storage_add_network">新增網路磁碟機</string>
-    <string name="storage_used_label">已使用</string>
 
     <!-- Home -->
     <string name="home_subtitle">您的檔案，井然有序</string>
     <string name="section_categories">分類</string>
-    <string name="section_bookmarks">書籤</string>
     <string name="section_recents">最近檔案</string>
     <string name="cd_open_drawer">開啟導覽列</string>
     <string name="cd_browse_drive">瀏覽儲存空間</string>

@@ -75,12 +75,10 @@
     <string name="storage_scanning">स्टोरेज स्कॅन करत आहे…</string>
     <string name="storage_no_network_drives">कोणतेही नेटवर्क ड्राइव्ह कनेक्ट केलेले नाहीत. SMB / WebDAV / FTP द्वारे कनेक्ट करण्यासाठी + वर टॅप करा.</string>
     <string name="storage_add_network">नेटवर्क ड्राइव्ह जोडा</string>
-    <string name="storage_used_label">वापरलेले</string>
 
     <!-- Home -->
     <string name="home_subtitle">तुमच्या फाइल्स, व्यवस्थित</string>
     <string name="section_categories">श्रेण्या</string>
-    <string name="section_bookmarks">बुकमार्क</string>
     <string name="section_recents">अलीकडील फाइल्स</string>
     <string name="cd_open_drawer">नेव्हिगेशन ड्रॉवर उघडा</string>
     <string name="cd_browse_drive">स्टोरेज ब्राउझ करा</string>

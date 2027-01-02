@@ -76,12 +76,10 @@
     <string name="storage_scanning">சேமிப்பகம் வருடப்படுகிறது…</string>
     <string name="storage_no_network_drives">பிணைய இயக்ககங்கள் எதுவும் இணைக்கப்படவில்லை. SMB / WebDAV / FTP வழியாக இணைக்க + ஐத் தட்டவும்.</string>
     <string name="storage_add_network">பிணைய இயக்ககத்தைச் சேர்</string>
-    <string name="storage_used_label">பயன்படுத்தப்பட்டது</string>
 
     <!-- Home -->
     <string name="home_subtitle">உங்கள் கோப்புகள், ஒழுங்கமைக்கப்பட்டுள்ளன</string>
     <string name="section_categories">வகைகள்</string>
-    <string name="section_bookmarks">புத்தகக்குறிகள்</string>
     <string name="section_recents">சமீபத்திய கோப்புகள்</string>
     <string name="cd_open_drawer">வழிசெலுத்தல் பலகத்தைத் திற</string>
     <string name="cd_browse_drive">சேமிப்பகத்தை உலாவு</string>

@@ -75,12 +75,10 @@
     <string name="storage_scanning">Memindai penyimpanan…</string>
     <string name="storage_no_network_drives">Tidak ada drive jaringan terhubung. Ketuk + untuk terhubung melalui SMB / WebDAV / FTP.</string>
     <string name="storage_add_network">Tambah Drive Jaringan</string>
-    <string name="storage_used_label">terpakai</string>
 
     <!-- Home -->
     <string name="home_subtitle">File Anda, tertata rapi</string>
     <string name="section_categories">Kategori</string>
-    <string name="section_bookmarks">Penanda</string>
     <string name="section_recents">File terbaru</string>
     <string name="cd_open_drawer">Buka panel navigasi</string>
     <string name="cd_browse_drive">Jelajahi penyimpanan</string>

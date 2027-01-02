@@ -75,12 +75,10 @@
     <string name="storage_scanning">저장소 스캔 중…</string>
     <string name="storage_no_network_drives">연결된 네트워크 드라이브가 없습니다. +를 탭하여 SMB / WebDAV / FTP로 연결하세요.</string>
     <string name="storage_add_network">네트워크 드라이브 추가</string>
-    <string name="storage_used_label">사용됨</string>
 
     <!-- Home -->
     <string name="home_subtitle">정돈된 나의 파일</string>
     <string name="section_categories">카테고리</string>
-    <string name="section_bookmarks">북마크</string>
     <string name="section_recents">최근 파일</string>
     <string name="cd_open_drawer">탐색 창 열기</string>
     <string name="cd_browse_drive">저장소 탐색</string>

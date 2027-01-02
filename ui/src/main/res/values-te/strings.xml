@@ -76,12 +76,10 @@
     <string name="storage_scanning">నిల్వను స్కాన్ చేస్తోంది…</string>
     <string name="storage_no_network_drives">నెట్‌వర్క్ డ్రైవ్‌లు ఏవీ కనెక్ట్ కాలేదు. SMB / WebDAV / FTP ద్వారా కనెక్ట్ చేయడానికి + పై ట్యాప్ చేయండి.</string>
     <string name="storage_add_network">నెట్‌వర్క్ డ్రైవ్‌ను జోడించండి</string>
-    <string name="storage_used_label">ఉపయోగించబడింది</string>
 
     <!-- Home -->
     <string name="home_subtitle">మీ ఫైళ్లు, క్రమబద్ధంగా</string>
     <string name="section_categories">వర్గాలు</string>
-    <string name="section_bookmarks">బుక్‌మార్క్‌లు</string>
     <string name="section_recents">ఇటీవలి ఫైళ్లు</string>
     <string name="cd_open_drawer">నావిగేషన్ డ్రాయర్‌ను తెరవండి</string>
     <string name="cd_browse_drive">నిల్వను బ్రౌజ్ చేయండి</string>

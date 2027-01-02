@@ -76,12 +76,10 @@
     <string name="storage_scanning">ಸಂಗ್ರಹಣೆಯನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
     <string name="storage_no_network_drives">ಯಾವುದೇ ನೆಟ್‌ವರ್ಕ್ ಡ್ರೈವ್‌ಗಳು ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ. SMB / WebDAV / FTP ಮೂಲಕ ಸಂಪರ್ಕಿಸಲು + ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
     <string name="storage_add_network">ನೆಟ್‌ವರ್ಕ್ ಡ್ರೈವ್ ಸೇರಿಸಿ</string>
-    <string name="storage_used_label">ಬಳಸಲಾಗಿದೆ</string>
 
     <!-- Home -->
     <string name="home_subtitle">ನಿಮ್ಮ ಫೈಲ್‌ಗಳು, ವ್ಯವಸ್ಥಿತವಾಗಿ</string>
     <string name="section_categories">ವರ್ಗಗಳು</string>
-    <string name="section_bookmarks">ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು</string>
     <string name="section_recents">ಇತ್ತೀಚಿನ ಫೈಲ್‌ಗಳು</string>
     <string name="cd_open_drawer">ನ್ಯಾವಿಗೇಷನ್ ಡ್ರಾಯರ್ ತೆರೆಯಿರಿ</string>
     <string name="cd_browse_drive">ಸಂಗ್ರಹಣೆ ಬ್ರೌಸ್ ಮಾಡಿ</string>

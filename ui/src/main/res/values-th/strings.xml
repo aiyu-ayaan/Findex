@@ -75,12 +75,10 @@
     <string name="storage_scanning">กำลังสแกนพื้นที่เก็บข้อมูล…</string>
     <string name="storage_no_network_drives">ยังไม่มีไดรฟ์เครือข่ายที่เชื่อมต่อ แตะ + เพื่อเชื่อมต่อผ่าน SMB / WebDAV / FTP</string>
     <string name="storage_add_network">เพิ่มไดรฟ์เครือข่าย</string>
-    <string name="storage_used_label">ใช้ไป</string>
 
     <!-- Home -->
     <string name="home_subtitle">ไฟล์ของคุณ จัดระเบียบอย่างลงตัว</string>
     <string name="section_categories">หมวดหมู่</string>
-    <string name="section_bookmarks">บุ๊กมาร์ก</string>
     <string name="section_recents">ไฟล์ล่าสุด</string>
     <string name="cd_open_drawer">เปิดลิ้นชักการนำทาง</string>
     <string name="cd_browse_drive">เรียกดูพื้นที่เก็บข้อมูล</string>

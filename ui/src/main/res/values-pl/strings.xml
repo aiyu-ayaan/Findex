@@ -77,12 +77,10 @@
     <string name="storage_scanning">Skanowanie pamięci…</string>
     <string name="storage_no_network_drives">Brak podłączonych dysków sieciowych. Dotknij +, aby połączyć przez SMB / WebDAV / FTP.</string>
     <string name="storage_add_network">Dodaj dysk sieciowy</string>
-    <string name="storage_used_label">zajęte</string>
 
     <!-- Home -->
     <string name="home_subtitle">Twoje pliki, uporządkowane</string>
     <string name="section_categories">Kategorie</string>
-    <string name="section_bookmarks">Zakładki</string>
     <string name="section_recents">Ostatnie pliki</string>
     <string name="cd_open_drawer">Otwórz panel nawigacji</string>
     <string name="cd_browse_drive">Przeglądaj pamięć</string>

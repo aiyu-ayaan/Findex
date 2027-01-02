@@ -76,12 +76,10 @@
     <string name="storage_scanning">স্টোরেজ স্ক্যান করা হচ্ছে…</string>
     <string name="storage_no_network_drives">কোনো নেটওয়ার্ক ড্রাইভ সংযুক্ত নেই। SMB / WebDAV / FTP-এর মাধ্যমে সংযুক্ত হতে + ট্যাপ করুন।</string>
     <string name="storage_add_network">নেটওয়ার্ক ড্রাইভ যোগ করুন</string>
-    <string name="storage_used_label">ব্যবহৃত</string>
 
     <!-- Home -->
     <string name="home_subtitle">আপনার ফাইল, গোছানো</string>
     <string name="section_categories">বিভাগসমূহ</string>
-    <string name="section_bookmarks">বুকমার্ক</string>
     <string name="section_recents">সাম্প্রতিক ফাইল</string>
     <string name="cd_open_drawer">নেভিগেশন ড্রয়ার খুলুন</string>
     <string name="cd_browse_drive">স্টোরেজ ব্রাউজ করুন</string>

@@ -76,12 +76,10 @@
     <string name="storage_scanning">Speicher wird gescannt…</string>
     <string name="storage_no_network_drives">Keine Netzlaufwerke verbunden. Tippe auf +, um über SMB / WebDAV / FTP zu verbinden.</string>
     <string name="storage_add_network">Netzlaufwerk hinzufügen</string>
-    <string name="storage_used_label">belegt</string>
 
     <!-- Home -->
     <string name="home_subtitle">Deine Dateien, organisiert</string>
     <string name="section_categories">Kategorien</string>
-    <string name="section_bookmarks">Lesezeichen</string>
     <string name="section_recents">Zuletzt verwendet</string>
     <string name="cd_open_drawer">Navigationsleiste öffnen</string>
     <string name="cd_browse_drive">Speicher durchsuchen</string>

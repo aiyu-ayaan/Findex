@@ -80,12 +80,10 @@
     <string name="storage_scanning">جارٍ فحص التخزين…</string>
     <string name="storage_no_network_drives">لا توجد محركات شبكة متصلة. انقر على + للاتصال عبر SMB / WebDAV / FTP.</string>
     <string name="storage_add_network">إضافة محرك شبكة</string>
-    <string name="storage_used_label">مستخدم</string>
 
     <!-- Home -->
     <string name="home_subtitle">ملفاتك، منظّمة</string>
     <string name="section_categories">الفئات</string>
-    <string name="section_bookmarks">الإشارات المرجعية</string>
     <string name="section_recents">الملفات الأخيرة</string>
     <string name="cd_open_drawer">فتح قائمة التنقل</string>
     <string name="cd_browse_drive">تصفح التخزين</string>

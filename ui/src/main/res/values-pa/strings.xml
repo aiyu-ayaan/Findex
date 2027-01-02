@@ -75,12 +75,10 @@
     <string name="storage_scanning">ਸਟੋਰੇਜ ਸਕੈਨ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…</string>
     <string name="storage_no_network_drives">ਕੋਈ ਨੈੱਟਵਰਕ ਡਰਾਈਵ ਕਨੈਕਟ ਨਹੀਂ ਹੈ। SMB / WebDAV / FTP ਰਾਹੀਂ ਕਨੈਕਟ ਕਰਨ ਲਈ + \'ਤੇ ਟੈਪ ਕਰੋ।</string>
     <string name="storage_add_network">ਨੈੱਟਵਰਕ ਡਰਾਈਵ ਸ਼ਾਮਲ ਕਰੋ</string>
-    <string name="storage_used_label">ਵਰਤੀ ਗਈ</string>
 
     <!-- Home -->
     <string name="home_subtitle">ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ, ਵਿਵਸਥਿਤ</string>
     <string name="section_categories">ਸ਼੍ਰੇਣੀਆਂ</string>
-    <string name="section_bookmarks">ਬੁੱਕਮਾਰਕ</string>
     <string name="section_recents">ਹਾਲੀਆ ਫ਼ਾਈਲਾਂ</string>
     <string name="cd_open_drawer">ਨੈਵੀਗੇਸ਼ਨ ਡ੍ਰਾਅਰ ਖੋਲ੍ਹੋ</string>
     <string name="cd_browse_drive">ਸਟੋਰੇਜ ਬ੍ਰਾਊਜ਼ ਕਰੋ</string>

@@ -32,12 +32,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CleaningServices
+import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import com.aiyu.findex.ui.components.MenuIcon
 import androidx.compose.material.icons.rounded.PieChart
@@ -49,10 +50,10 @@ import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Usb
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LargeFlexibleTopAppBar
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.ListItem
@@ -65,7 +66,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -87,18 +87,17 @@ import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.aiyu.findex.core.model.Bookmark
 import com.aiyu.findex.core.model.CategoryStat
 import com.aiyu.findex.core.model.DriveType
 import com.aiyu.findex.core.model.FileCategory
@@ -165,6 +164,7 @@ fun HomeScreen(
     var editingServer by remember { androidx.compose.runtime.mutableStateOf<NetworkServer?>(null) }
     var addingServer by remember { androidx.compose.runtime.mutableStateOf(false) }
     var removingServer by remember { androidx.compose.runtime.mutableStateOf<NetworkServer?>(null) }
+    var addingFolder by remember { mutableStateOf(false) }
     val networkViewModel: NetworkViewModel = hiltViewModel()
     LaunchedEffect(Unit) {
         networkViewModel.added.collect {
@@ -285,7 +285,23 @@ fun HomeScreen(
                 item(key = "hero") {
                     StorageHeroCard(
                         drive = primary,
+                        shortcuts = uiState.bookmarks,
                         onOpen = { onNavigate(ExplorerRoute(primary.path)) },
+                        onOpenShortcut = { bookmark ->
+                            val file = File(bookmark.path)
+                            // Bookmarked files open like recents; folders and smb paths browse.
+                            if (!bookmark.path.startsWith("smb://") && file.isFile) {
+                                val ext = file.extension
+                                if (com.aiyu.findex.ui.viewer.InAppViewers.opensMedia(ext)) recentViewerPath = bookmark.path
+                                else com.aiyu.findex.ui.viewer.InAppViewers.routeFor(
+                                    com.aiyu.findex.core.model.StorageItem(path = bookmark.path, name = bookmark.name, size = file.length(), extension = ext.lowercase())
+                                )?.let(onNavigate) ?: context.openFile(bookmark.path, file.length())
+                            } else {
+                                onNavigate(ExplorerRoute(bookmark.path))
+                            }
+                        },
+                        onRemoveShortcut = { viewModel.removeBookmark(it.path) },
+                        onAddShortcut = { addingFolder = true },
                         modifier = Modifier.staggeredEnter(stagger, "hero", 0)
                     )
                 }
@@ -304,29 +320,6 @@ fun HomeScreen(
                     },
                     modifier = Modifier.staggeredEnter(stagger, "categories", 1)
                 )
-            }
-
-            if (uiState.bookmarks.isNotEmpty()) {
-                item(key = "bookmarksHeader") { SectionHeader(stringResource(R.string.section_bookmarks)) }
-                item(key = "bookmarks") {
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimens.sm)) {
-                        items(uiState.bookmarks, key = { it.path }) { bookmark ->
-                            BookmarkChip(bookmark.name, onClick = {
-                                val file = java.io.File(bookmark.path)
-                                // Bookmarked files open like recents; folders and smb paths browse.
-                                if (!bookmark.path.startsWith("smb://") && file.isFile) {
-                                    val ext = file.extension
-                                    if (com.aiyu.findex.ui.viewer.InAppViewers.opensMedia(ext)) recentViewerPath = bookmark.path
-                                    else com.aiyu.findex.ui.viewer.InAppViewers.routeFor(
-                                        com.aiyu.findex.core.model.StorageItem(path = bookmark.path, name = bookmark.name, size = file.length(), extension = ext.lowercase())
-                                    )?.let(onNavigate) ?: context.openFile(bookmark.path, file.length())
-                                } else {
-                                    onNavigate(ExplorerRoute(bookmark.path))
-                                }
-                            })
-                        }
-                    }
-                }
             }
 
             item(key = "toolsHeader") { SectionHeader(stringResource(R.string.section_suggestions)) }
@@ -379,6 +372,14 @@ fun HomeScreen(
         }
     }
 
+    if (addingFolder) {
+        FolderPickerDialog(
+            drives = uiState.drives,
+            folders = viewModel::folders,
+            onPick = { path, name -> addingFolder = false; viewModel.addBookmark(path, name) },
+            onDismiss = { addingFolder = false }
+        )
+    }
     serverMenu?.let { server ->
         ServerActionsSheet(
             server = server,
@@ -425,14 +426,23 @@ fun HomeScreen(
     }
 }
 
+/** The main volume in one short card, with the user's folder shortcuts (bookmarks) under it. */
 @Composable
-private fun StorageHeroCard(drive: StorageDrive, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+private fun StorageHeroCard(
+    drive: StorageDrive,
+    shortcuts: List<Bookmark>,
+    onOpen: () -> Unit,
+    onOpenShortcut: (Bookmark) -> Unit,
+    onRemoveShortcut: (Bookmark) -> Unit,
+    onAddShortcut: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val progress by animateFloatAsState(
         targetValue = drive.usedPercentage,
         animationSpec = MaterialTheme.motionScheme.slowSpatialSpec(),
         label = "heroProgress"
     )
-    val stroke = with(LocalDensity.current) { Stroke(width = 10.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round) }
+    val browse = stringResource(R.string.cd_browse_drive)
     Card(
         onClick = onOpen,
         shape = MaterialTheme.shapes.extraLargeIncreased,
@@ -440,21 +450,21 @@ private fun StorageHeroCard(drive: StorageDrive, onOpen: () -> Unit, modifier: M
             containerColor = MaterialTheme.colorScheme.primaryContainer,
             contentColor = MaterialTheme.colorScheme.onPrimaryContainer
         ),
-        modifier = modifier.fillMaxWidth()
+        modifier = modifier.fillMaxWidth().semantics { onClick(browse) { onOpen(); true } }
     ) {
         Box {
             // Decorative expressive shape bleeding off the top-right corner.
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
-                    .offset(x = 56.dp, y = (-48).dp)
-                    .size(200.dp)
+                    .offset(x = 40.dp, y = (-40).dp)
+                    .size(120.dp)
                     .graphicsLayer { rotationZ = 18f }
                     .clip(MaterialShapes.Cookie12Sided.toShape())
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
             )
-            Column(Modifier.padding(Dimens.xl)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.padding(vertical = Dimens.lg), verticalArrangement = Arrangement.spacedBy(Dimens.md)) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = Dimens.lg)) {
                     Icon(driveIcon(drive.type), contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(Dimens.sm))
                     Text(
@@ -464,50 +474,31 @@ private fun StorageHeroCard(drive: StorageDrive, onOpen: () -> Unit, modifier: M
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
                     )
+                    Text("${(drive.usedPercentage * 100).toInt()}%", style = MaterialTheme.typography.headlineSmallEmphasized)
                 }
-                Spacer(Modifier.height(Dimens.lg))
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        text = "${(drive.usedPercentage * 100).toInt()}%",
-                        style = MaterialTheme.typography.displayLargeEmphasized
-                    )
-                    Spacer(Modifier.width(Dimens.sm))
-                    Text(
-                        text = stringResource(R.string.storage_used_label),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(bottom = Dimens.md)
-                    )
-                }
-                Spacer(Modifier.height(Dimens.md))
                 LinearWavyProgressIndicator(
                     progress = { progress },
                     color = MaterialTheme.colorScheme.primary,
                     trackColor = MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.5f),
-                    stroke = stroke,
-                    trackStroke = stroke,
-                    wavelength = WavyProgressIndicatorDefaults.LinearDeterminateWavelength,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(20.dp)
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = Dimens.lg)
                 )
-                Spacer(Modifier.height(Dimens.lg))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.storage_used_of, formatSize(drive.usedBytes), formatSize(drive.totalBytes)),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Text(
-                            text = stringResource(R.string.storage_free_space, formatSize(drive.freeBytes)),
-                            style = MaterialTheme.typography.labelLarge
+                Text(
+                    text = stringResource(R.string.storage_used_of, formatSize(drive.usedBytes), formatSize(drive.totalBytes)) +
+                        " · " + stringResource(R.string.storage_free_space, formatSize(drive.freeBytes)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(horizontal = Dimens.lg)
+                )
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), contentPadding = PaddingValues(horizontal = Dimens.lg)) {
+                    items(shortcuts, key = { it.path }) { shortcut ->
+                        BookmarkChip(
+                            shortcut.name,
+                            onClick = { onOpenShortcut(shortcut) },
+                            onRemove = { onRemoveShortcut(shortcut) },
+                            color = MaterialTheme.colorScheme.surface
                         )
                     }
-                    FilledIconButton(
-                        onClick = onOpen,
-                        shapes = IconButtonDefaults.shapes(),
-                        modifier = Modifier.size(IconButtonDefaults.mediumContainerSize())
-                    ) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = stringResource(R.string.cd_browse_drive))
+                    item(key = "add") {
+                        BookmarkChip(stringResource(R.string.home_add_folder), onClick = onAddShortcut, icon = Icons.Rounded.Add, color = MaterialTheme.colorScheme.surface)
                     }
                 }
             }
@@ -835,17 +826,39 @@ private fun ToolTile(
 }
 
 @Composable
-private fun BookmarkChip(name: String, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        modifier = Modifier.widthIn(max = 200.dp)
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = Dimens.md, vertical = Dimens.md)) {
-            Icon(Icons.Rounded.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(Dimens.sm))
-            Text(name, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+private fun BookmarkChip(
+    name: String,
+    onClick: () -> Unit,
+    icon: ImageVector = Icons.Rounded.Folder,
+    color: androidx.compose.ui.graphics.Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    /** Offered on long press. */
+    onRemove: (() -> Unit)? = null
+) {
+    val haptics = LocalHapticFeedback.current
+    var menu by remember { mutableStateOf(false) }
+    Box {
+        Surface(shape = MaterialTheme.shapes.large, color = color, modifier = Modifier.widthIn(max = 200.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .combinedClickable(
+                        onClick = onClick,
+                        onLongClickLabel = onRemove?.let { stringResource(R.string.action_remove_bookmark) },
+                        onLongClick = onRemove?.let { { haptics.performHapticFeedback(HapticFeedbackType.LongPress); menu = true } }
+                    )
+                    .padding(Dimens.md)
+            ) {
+                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                Spacer(Modifier.width(Dimens.sm))
+                Text(name, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (onRemove != null) DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.large) {
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.action_remove_bookmark)) },
+                leadingIcon = { Icon(Icons.Rounded.Delete, null) },
+                onClick = { menu = false; onRemove() }
+            )
         }
     }
 }

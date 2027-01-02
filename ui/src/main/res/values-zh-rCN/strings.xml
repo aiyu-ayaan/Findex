@@ -74,12 +74,10 @@
     <string name="storage_scanning">正在扫描存储…</string>
     <string name="storage_no_network_drives">未连接网络驱动器。点击 + 通过 SMB / WebDAV / FTP 连接。</string>
     <string name="storage_add_network">添加网络驱动器</string>
-    <string name="storage_used_label">已使用</string>
 
     <!-- Home -->
     <string name="home_subtitle">您的文件，井井有条</string>
     <string name="section_categories">分类</string>
-    <string name="section_bookmarks">书签</string>
     <string name="section_recents">最近文件</string>
     <string name="cd_open_drawer">打开导航抽屉</string>
     <string name="cd_browse_drive">浏览存储</string>

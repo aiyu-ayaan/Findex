@@ -76,12 +76,10 @@
     <string name="storage_scanning">Analyse du stockage…</string>
     <string name="storage_no_network_drives">Aucun lecteur réseau connecté. Appuyez sur + pour vous connecter via SMB / WebDAV / FTP.</string>
     <string name="storage_add_network">Ajouter un lecteur réseau</string>
-    <string name="storage_used_label">utilisés</string>
 
     <!-- Home -->
     <string name="home_subtitle">Vos fichiers, organisés</string>
     <string name="section_categories">Catégories</string>
-    <string name="section_bookmarks">Favoris</string>
     <string name="section_recents">Fichiers récents</string>
     <string name="cd_open_drawer">Ouvrir le menu de navigation</string>
     <string name="cd_browse_drive">Parcourir le stockage</string>

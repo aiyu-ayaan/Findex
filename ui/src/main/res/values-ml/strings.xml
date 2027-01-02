@@ -75,12 +75,10 @@
     <string name="storage_scanning">സ്റ്റോറേജ് സ്കാൻ ചെയ്യുന്നു…</string>
     <string name="storage_no_network_drives">നെറ്റ്‌വർക്ക് ഡ്രൈവുകളൊന്നും കണക്റ്റ് ചെയ്തിട്ടില്ല. SMB / WebDAV / FTP വഴി കണക്റ്റ് ചെയ്യാൻ + ടാപ്പ് ചെയ്യുക.</string>
     <string name="storage_add_network">നെറ്റ്‌വർക്ക് ഡ്രൈവ് ചേർക്കുക</string>
-    <string name="storage_used_label">ഉപയോഗിച്ചു</string>
 
     <!-- Home -->
     <string name="home_subtitle">നിങ്ങളുടെ ഫയലുകൾ, ക്രമീകരിച്ചിരിക്കുന്നു</string>
     <string name="section_categories">വിഭാഗങ്ങൾ</string>
-    <string name="section_bookmarks">ബുക്ക്‌മാർക്കുകൾ</string>
     <string name="section_recents">സമീപകാല ഫയലുകൾ</string>
     <string name="cd_open_drawer">നാവിഗേഷൻ ഡ്രോയർ തുറക്കുക</string>
     <string name="cd_browse_drive">സ്റ്റോറേജ് ബ്രൗസ് ചെയ്യുക</string>
