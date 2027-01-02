@@ -10,19 +10,20 @@ import com.aiyu.findex.core.model.sortedBy
 import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.repository.LibraryRepository
 import com.aiyu.findex.core.repository.StorageRepository
+import com.aiyu.findex.core.search.ContentSearch
 import com.aiyu.findex.ui.explorer.FileFilter
 import com.aiyu.findex.ui.explorer.filteredBy
 import com.aiyu.findex.ui.explorer.keepVisible
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -37,15 +38,20 @@ data class SearchUiState(
     val sort: SortSpec = SortSpec(SortBy.DATE, ascending = false),
     val filter: FileFilter = FileFilter.NONE,
     val isSearching: Boolean = false,
-    val selection: Set<String> = emptySet()
+    val selection: Set<String> = emptySet(),
+    /** Looks inside the files instead of at their names. */
+    val inContents: Boolean = false,
+    /** The text around the hit by file path, for a search in contents. */
+    val snippets: Map<String, String> = emptyMap()
 )
 
-@OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
+@OptIn(FlowPreview::class)
 @HiltViewModel
 class SearchViewModel @Inject constructor(
     private val storageRepository: StorageRepository,
     private val libraryRepository: LibraryRepository,
-    private val operationManager: OperationManager
+    private val operationManager: OperationManager,
+    private val contentSearch: ContentSearch
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SearchUiState())
@@ -57,13 +63,30 @@ class SearchViewModel @Inject constructor(
         viewModelScope.launch {
             // Re-run the current query after a delete or move so stale rows disappear.
             val refresh = operationManager.results.map { query.value }
-            merge(query.debounce(250).distinctUntilChanged(), refresh)
-                .mapLatest { q -> q to storageRepository.search(q) }
-                .collect { (q, items) ->
-                    if (q != query.value) return@collect
-                    _uiState.update { it.copy(allResults = items, isSearching = false).arranged() }
+            val inContents = _uiState.map { it.inContents }.distinctUntilChanged()
+            merge(query.debounce(250).distinctUntilChanged(), refresh, inContents.drop(1).map { query.value })
+                .collectLatest { q ->
+                    if (_uiState.value.inContents) searchContents(q) else {
+                        val items = storageRepository.search(q)
+                        if (q == query.value) _uiState.update { it.copy(allResults = items, snippets = emptyMap(), isSearching = false).arranged() }
+                    }
                 }
         }
+    }
+
+    /** Hits show up while the search goes on. */
+    private suspend fun searchContents(q: String) {
+        _uiState.update { it.copy(isSearching = q.isNotBlank(), allResults = emptyList(), snippets = emptyMap()).arranged() }
+        contentSearch.search(q).collect { hit ->
+            if (q == query.value) _uiState.update {
+                it.copy(allResults = it.allResults + hit.item, snippets = it.snippets + (hit.item.path to hit.snippet)).arranged()
+            }
+        }
+        if (q == query.value) _uiState.update { it.copy(isSearching = false) }
+    }
+
+    fun setInContents(on: Boolean) = _uiState.update {
+        it.copy(inContents = on, isSearching = it.query.isNotBlank(), allResults = emptyList(), snippets = emptyMap(), selection = emptySet()).arranged()
     }
 
     fun onQueryChange(text: String) {
@@ -74,7 +97,7 @@ class SearchViewModel @Inject constructor(
     /** Re-runs the current query; a rename is not an operation, so [OperationManager.results] never reports it. */
     fun refresh() {
         val q = query.value
-        if (q.isBlank()) return
+        if (q.isBlank() || _uiState.value.inContents) return
         viewModelScope.launch {
             val items = storageRepository.search(q)
             if (q == query.value) _uiState.update { it.copy(allResults = items).arranged() }

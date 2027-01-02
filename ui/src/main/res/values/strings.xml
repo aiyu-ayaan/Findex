@@ -464,6 +464,9 @@
     <!-- Search -->
     <string name="search_hint">Search files and folders</string>
     <string name="search_prompt">Find anything on your storage by name</string>
+    <string name="search_in_contents">Search inside files</string>
+    <string name="search_contents_prompt">Find words inside text, PDF and Office files</string>
+    <string name="search_contents_prompt_no_pdf">Find words inside text and Office files. PDF files need Android 15 or current Google Play system updates</string>
     <string name="search_no_results">No files match “%1$s”</string>
     <string name="cd_clear_search">Clear search</string>
     <!-- Duplicate finder -->

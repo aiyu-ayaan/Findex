@@ -3,6 +3,7 @@ package com.aiyu.findex.ui.search
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingToolbarDefaults
 import com.aiyu.findex.ui.explorer.SelectionActions
 import androidx.compose.foundation.layout.Arrangement
@@ -20,11 +21,14 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Sort
+import androidx.compose.material.icons.automirrored.rounded.Article
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aiyu.findex.core.model.StorageItem
+import com.aiyu.findex.core.search.ContentSearch
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.components.ShapeIcon
 import com.aiyu.findex.ui.components.isMediaExtension
@@ -151,13 +156,30 @@ fun SearchScreen(
                     }
                     IconButton(onClick = { keyboard?.hide(); showSort = true }) { Icon(Icons.AutoMirrored.Rounded.Sort, stringResource(R.string.sort_title)) }
                 }
+                FilterChip(
+                    selected = state.inContents,
+                    onClick = { viewModel.setInContents(!state.inContents) },
+                    label = { Text(stringResource(R.string.search_in_contents)) },
+                    leadingIcon = { Icon(if (state.inContents) Icons.Rounded.Check else Icons.AutoMirrored.Rounded.Article, null) },
+                    modifier = Modifier.padding(horizontal = readableGutter())
+                )
+                if (state.isSearching && state.results.isNotEmpty()) LinearWavyProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = readableGutter()))
                 FilterBanner(state.filter, state.results.size, state.allResults.size, onClear = { viewModel.setFilter(FileFilter.NONE) })
             }
         }
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(top = padding.calculateTopPadding())) {
             when {
-                state.query.isBlank() -> SearchMessage(Icons.Rounded.Search, stringResource(R.string.search_prompt))
+                state.query.isBlank() -> SearchMessage(
+                    Icons.Rounded.Search,
+                    stringResource(
+                        when {
+                            !state.inContents -> R.string.search_prompt
+                            ContentSearch.canReadPdf -> R.string.search_contents_prompt
+                            else -> R.string.search_contents_prompt_no_pdf
+                        }
+                    )
+                )
                 state.isSearching && state.results.isEmpty() -> LoadingIndicator(Modifier.align(Alignment.Center))
                 state.results.isEmpty() && state.allResults.isNotEmpty() -> SearchMessage(Icons.Rounded.SearchOff, stringResource(R.string.bigfiles_empty))
                 state.results.isEmpty() -> SearchMessage(Icons.Rounded.SearchOff, stringResource(R.string.search_no_results, state.query.trim()))
@@ -174,7 +196,7 @@ fun SearchScreen(
                     onMore = { keyboard?.hide(); actionsFor = it },
                     onSelectionChange = viewModel::setSelection,
                     header = {},
-                    subtitle = { File(it.path).parent.orEmpty() }
+                    subtitle = { state.snippets[it.path] ?: File(it.path).parent.orEmpty() }
                 )
             }
             SelectionActions(
