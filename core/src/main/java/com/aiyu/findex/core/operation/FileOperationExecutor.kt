@@ -5,6 +5,7 @@ import com.aiyu.findex.core.db.PathIndexDao
 import com.aiyu.findex.core.db.TrashDao
 import com.aiyu.findex.core.db.TrashEntity
 import com.aiyu.findex.core.model.ArchiveFormat
+import com.aiyu.findex.core.model.Conflict
 import com.aiyu.findex.core.model.FailureReason
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.FileOperationException
@@ -49,6 +50,8 @@ class FileOperationExecutor @Inject constructor(
     internal companion object {
         const val BUFFER_SIZE = 256 * 1024
         const val REPORT_INTERVAL_MS = 120L
+        /** A copy that will replace a file, until it is complete. */
+        const val PART_SUFFIX = ".findexpart"
         const val TRASH_DIR = ".FindexTrash"
         const val CONTENT_SCHEME = "content://"
     }
@@ -65,8 +68,8 @@ class FileOperationExecutor @Inject constructor(
                 remote && (operation is FileOperation.Compress || operation is FileOperation.Extract || operation is FileOperation.Restore ||
                     operation is FileOperation.ImageTransform || operation is FileOperation.VaultImport || operation is FileOperation.VaultExport) ->
                     throw FileOperationException(FailureReason.NOT_SUPPORTED)
-                remote && operation is FileOperation.Copy -> remoteTransfer(operation.id, operation.sources, operation.destinationDir, move = false, touched, report)
-                remote && operation is FileOperation.Move -> remoteTransfer(operation.id, operation.sources, operation.destinationDir, move = true, touched, report)
+                remote && operation is FileOperation.Copy -> remoteTransfer(operation.id, operation.sources, operation.destinationDir, operation.conflicts, move = false, touched, report)
+                remote && operation is FileOperation.Move -> remoteTransfer(operation.id, operation.sources, operation.destinationDir, operation.conflicts, move = true, touched, report)
                 // Network shares have no recycle bin: removing from one is always permanent.
                 remote && operation is FileOperation.Trash -> remoteDelete(operation.id, operation.targets, touched, report)
                 remote && operation is FileOperation.Delete -> remoteDelete(operation.id, operation.targets, touched, report)
@@ -87,8 +90,8 @@ class FileOperationExecutor @Inject constructor(
 
     private suspend fun executeLocal(operation: FileOperation, touched: MutableList<String>, report: (OperationProgress) -> Unit) {
         when (operation) {
-            is FileOperation.Copy -> transfer(operation.id, operation.sources, operation.destinationDir, move = false, touched, report)
-            is FileOperation.Move -> transfer(operation.id, operation.sources, operation.destinationDir, move = true, touched, report)
+            is FileOperation.Copy -> transfer(operation.id, operation.sources, operation.destinationDir, operation.conflicts, move = false, touched, report)
+            is FileOperation.Move -> transfer(operation.id, operation.sources, operation.destinationDir, operation.conflicts, move = true, touched, report)
             is FileOperation.Delete -> delete(operation.id, operation.targets, touched, report)
                 .also { trashDao.deleteByTrashPaths(operation.targets) }
             is FileOperation.Trash -> trash(operation, touched, report)
@@ -195,11 +198,13 @@ class FileOperationExecutor @Inject constructor(
         id: String,
         sources: List<String>,
         destinationDir: String,
+        conflicts: Map<String, Conflict>,
         move: Boolean,
         touched: MutableList<String>,
         report: (OperationProgress) -> Unit
     ) {
         val dest = nodeOf(destinationDir)
+        val choices = sources.associate { nodeOf(it) to (conflicts[it] ?: Conflict.KEEP_BOTH) }
         val nodes = sources.map(::nodeOf).filter { it.exists() }
         for (src in nodes) {
             val intoItself = when {
@@ -219,6 +224,12 @@ class FileOperationExecutor @Inject constructor(
                 is SmbNode -> SmbNode(src.id, src.inner.substringBeforeLast('/', ""))
             }
             if (move && parent == dest) continue
+            val choice = choices[src] ?: Conflict.KEEP_BOTH
+            val taken = dest.child(src.name)
+            if (choice != Conflict.KEEP_BOTH && parent != dest && taken.exists()) {
+                mergeNode(src, srcIsDir, taken, choice, move, tracker, touched)
+                continue
+            }
             val target = dest.uniqueChild(src.name)
             // Same share: let the server move it instead of streaming every byte down and back up.
             if (move && src is SmbNode && target is SmbNode && src.id == target.id) {
@@ -234,6 +245,66 @@ class FileOperationExecutor @Inject constructor(
             }
         }
         tracker.finish()
+    }
+
+    /** [src] goes onto [target], which exists. */
+    private suspend fun mergeNode(
+        src: Node, isDir: Boolean, target: Node, choice: Conflict, move: Boolean, tracker: ProgressTracker, touched: MutableList<String>
+    ) {
+        currentCoroutineContext().ensureActive()
+        val targetIsDir = target.isDir()
+        when {
+            choice == Conflict.SKIP || (!isDir && !targetIsDir && choice == Conflict.MERGE) ->
+                return tracker.addItems(src.name, items = 1, bytes = src.totalSize())
+            isDir && targetIsDir -> {
+                tracker.addItems(src.name, items = 1, bytes = 0)
+                for (child in src.children()) {
+                    val childIsDir = child.isDir()
+                    val childTarget = target.child(child.name)
+                    if (childTarget.exists()) mergeNode(child, childIsDir, childTarget, choice, move, tracker, touched)
+                    else {
+                        copyNode(child, childIsDir, childTarget, tracker)
+                        if (childTarget is LocalNode) childTarget.file.walkTopDown().mapTo(touched) { it.absolutePath }
+                        if (move) child.removeMoved(childIsDir, touched)
+                    }
+                }
+                // What was skipped stays in the source folder.
+                if (move && src.children().isEmpty()) src.removeMoved(isDir = true, touched)
+                return
+            }
+            // A file never replaces a folder, nor the other way round: both stay.
+            isDir != targetIsDir -> {
+                val parent = when (target) {
+                    is LocalNode -> LocalNode(target.file.parentFile!!)
+                    is SmbNode -> SmbNode(target.id, target.inner.substringBeforeLast('/', ""))
+                }
+                val free = parent.uniqueChild(src.name)
+                copyNode(src, isDir, free, tracker)
+                if (free is LocalNode) free.file.walkTopDown().mapTo(touched) { it.absolutePath }
+            }
+            else -> {
+                // The old file goes only once the new one is complete.
+                val part = when (target) {
+                    is LocalNode -> LocalNode(partFile(target.file))
+                    is SmbNode -> SmbNode(target.id, target.inner + PART_SUFFIX)
+                }
+                copyNode(src, isDir = false, part, tracker)
+                when (target) {
+                    is LocalNode -> swapIn((part as LocalNode).file, target.file)
+                    is SmbNode -> {
+                        smb.delete(target.id, target.inner, isDirectory = false)
+                        smb.rename(target.id, (part as SmbNode).inner, target.inner)
+                    }
+                }
+                if (target is LocalNode) touched += target.file.absolutePath
+            }
+        }
+        if (move) src.removeMoved(isDir, touched)
+    }
+
+    private suspend fun Node.removeMoved(isDir: Boolean, touched: MutableList<String>) {
+        if (this is LocalNode) file.walkTopDown().mapTo(touched) { it.absolutePath }
+        remove(isDir)
     }
 
     private suspend fun copyNode(src: Node, isDir: Boolean, target: Node, tracker: ProgressTracker) {
@@ -287,6 +358,7 @@ class FileOperationExecutor @Inject constructor(
         id: String,
         sources: List<String>,
         destinationDir: String,
+        conflicts: Map<String, Conflict>,
         move: Boolean,
         touched: MutableList<String>,
         report: (OperationProgress) -> Unit
@@ -308,19 +380,72 @@ class FileOperationExecutor @Inject constructor(
             // Moving within the same volume is a cheap rename: try that before copying bytes.
             // Moving into the folder the file already lives in is a no-op.
             if (move && src.parentFile?.canonicalPath == destDir.canonicalPath) continue
-            val target = uniqueTarget(destDir, src.name)
-            if (move) src.walkTopDown().mapTo(touched) { it.absolutePath }
-            if (move && src.renameTo(target)) {
-                pathIndex.onMoved(src.absolutePath, target.absolutePath)
-                target.walkTopDown().mapTo(touched) { it.absolutePath }
-                tracker.addItems(src.name, items = target.walkTopDown().count(), bytes = target.totalSize())
+            val choice = conflicts[src.path] ?: Conflict.KEEP_BOTH
+            val taken = File(destDir, src.name)
+            if (choice != Conflict.KEEP_BOTH && taken.exists() && src.parentFile?.canonicalPath != destDir.canonicalPath) {
+                merge(src, taken, choice, move, tracker, touched)
                 continue
             }
-            copyRecursively(src, target, tracker)
-            target.walkTopDown().mapTo(touched) { it.absolutePath }
-            if (move && src.deleteRecursively()) pathIndex.onMoved(src.absolutePath, target.absolutePath)
+            place(src, uniqueTarget(destDir, src.name), move, tracker, touched)
         }
         tracker.finish()
+    }
+
+    /** [src] goes onto [target], which exists. */
+    private suspend fun merge(src: File, target: File, choice: Conflict, move: Boolean, tracker: ProgressTracker, touched: MutableList<String>) {
+        currentCoroutineContext().ensureActive()
+        when {
+            choice == Conflict.SKIP || (src.isFile && target.isFile && choice == Conflict.MERGE) ->
+                tracker.addItems(src.name, items = src.walkTopDown().count(), bytes = src.totalSize())
+            src.isDirectory && target.isDirectory -> {
+                tracker.addItems(src.name, items = 1, bytes = 0)
+                src.listFiles()?.forEach { child ->
+                    val childTarget = File(target, child.name)
+                    if (childTarget.exists()) merge(child, childTarget, choice, move, tracker, touched)
+                    else place(child, childTarget, move, tracker, touched)
+                }
+                // delete() leaves a folder that still holds skipped files.
+                if (move && src.delete()) touched += src.absolutePath
+            }
+            // A file never replaces a folder, nor the other way round: both stay.
+            src.isDirectory != target.isDirectory -> place(src, uniqueTarget(target.parentFile!!, src.name), move, tracker, touched)
+            else -> {
+                val size = src.length()
+                touched += target.absolutePath
+                if (move) touched += src.absolutePath
+                // On the same volume a rename swaps the file in one step.
+                if (move && src.renameTo(target)) tracker.addItems(src.name, items = 1, bytes = size)
+                else {
+                    val part = partFile(target)
+                    copyRecursively(src, part, tracker)
+                    swapIn(part, target)
+                    if (move && !src.delete()) throw FileOperationException(FailureReason.ACCESS_DENIED)
+                }
+                if (move) pathIndex.onMoved(src.absolutePath, target.absolutePath)
+            }
+        }
+    }
+
+    /** Copies or moves [src] to [target], which is free. */
+    private suspend fun place(src: File, target: File, move: Boolean, tracker: ProgressTracker, touched: MutableList<String>) {
+        if (move) src.walkTopDown().mapTo(touched) { it.absolutePath }
+        if (move && src.renameTo(target)) {
+            pathIndex.onMoved(src.absolutePath, target.absolutePath)
+            tracker.addItems(src.name, items = target.walkTopDown().count(), bytes = target.totalSize())
+        } else {
+            copyRecursively(src, target, tracker)
+            if (move && src.deleteRecursively()) pathIndex.onMoved(src.absolutePath, target.absolutePath)
+        }
+        target.walkTopDown().mapTo(touched) { it.absolutePath }
+    }
+
+    private fun partFile(target: File) = uniqueTarget(target.parentFile!!, target.name + PART_SUFFIX)
+
+    /** The finished copy takes the old file's place in one step, so a failure never loses the old file. */
+    private fun swapIn(part: File, target: File) {
+        if (part.renameTo(target)) return
+        part.delete()
+        throw FileOperationException(FailureReason.ACCESS_DENIED)
     }
 
     /**

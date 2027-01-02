@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.aiyu.findex.core.db.FindexDatabase
 import com.aiyu.findex.core.model.ArchiveFormat
+import com.aiyu.findex.core.model.Conflict
 import com.aiyu.findex.core.model.FailureReason
 import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.model.FileOperationException
@@ -70,6 +71,59 @@ class FileOperationExecutorTest {
         try { run(op) } catch (e: FileOperationException) { return e.reason }
         fail("expected a failure"); error("unreachable")
     }
+
+    // region Name conflicts
+
+    private fun tree() {
+        file("a/tree/same.txt", "new"); file("a/tree/only-new.txt"); file("a/tree/sub/deep.txt", "new deep")
+        file("b/tree/same.txt", "old"); file("b/tree/only-old.txt"); file("b/tree/sub/deep.txt", "old deep")
+    }
+    private fun text(path: String) = File(volume, path).readText()
+    private fun choose(choice: Conflict) = mapOf(File(volume, "a/tree").path to choice)
+
+    @Test fun copyMergesAndKeepsExistingFiles() {
+        tree()
+        run(FileOperation.Copy(listOf(File(volume, "a/tree").path), dir("b").path, choose(Conflict.MERGE)))
+        assertEquals("old", text("b/tree/same.txt")); assertEquals("old deep", text("b/tree/sub/deep.txt"))
+        assertTrue(File(volume, "b/tree/only-new.txt").exists()); assertTrue(File(volume, "b/tree/only-old.txt").exists())
+        assertEquals(listOf("tree"), File(volume, "b").list()!!.toList())
+    }
+
+    @Test fun moveMergesAndReplacesFiles() {
+        tree()
+        run(FileOperation.Move(listOf(File(volume, "a/tree").path), dir("b").path, choose(Conflict.REPLACE)))
+        assertEquals("new", text("b/tree/same.txt")); assertEquals("new deep", text("b/tree/sub/deep.txt"))
+        assertTrue(File(volume, "b/tree/only-old.txt").exists())
+        assertFalse(File(volume, "a/tree").exists())
+    }
+
+    @Test fun moveLeavesSkippedFilesInTheSource() {
+        tree()
+        run(FileOperation.Move(listOf(File(volume, "a/tree").path), dir("b").path, choose(Conflict.MERGE)))
+        assertEquals("old", text("b/tree/same.txt")); assertEquals("new", text("a/tree/same.txt"))
+        assertFalse(File(volume, "a/tree/only-new.txt").exists())
+    }
+
+    @Test fun copyReplacesAFileAndLeavesNoPart() {
+        val src = file("a/x.txt", "new"); file("b/x.txt", "old")
+        run(FileOperation.Copy(listOf(src.path), dir("b").path, mapOf(src.path to Conflict.REPLACE)))
+        assertEquals("new", text("b/x.txt")); assertEquals(listOf("x.txt"), File(volume, "b").list()!!.toList())
+        assertTrue(src.exists())
+    }
+
+    @Test fun aFileNeverReplacesAFolder() {
+        val src = file("a/x", "file"); file("b/x/inside.txt")
+        run(FileOperation.Move(listOf(src.path), dir("b").path, mapOf(src.path to Conflict.REPLACE)))
+        assertTrue(File(volume, "b/x/inside.txt").exists()); assertEquals("file", text("b/x (1)"))
+    }
+
+    @Test fun replacingInTheSameFolderNumbersTheCopy() {
+        val src = file("a/x.txt", "only")
+        run(FileOperation.Copy(listOf(src.path), src.parent!!, mapOf(src.path to Conflict.REPLACE)))
+        assertEquals("only", text("a/x.txt")); assertEquals("only", text("a/x (1).txt"))
+    }
+
+    // endregion
 
     // region Copy
 

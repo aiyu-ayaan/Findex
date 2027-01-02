@@ -9,6 +9,7 @@ import com.aiyu.findex.core.model.AppSettings
 import com.aiyu.findex.core.model.OperationResult
 import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.operation.FileClipboard
+import com.aiyu.findex.core.operation.TransferGate
 import com.aiyu.findex.ui.reminder.CleanupReminderScheduler
 import com.aiyu.findex.core.repository.TrashRepository
 import com.aiyu.findex.ui.explorer.TabSession
@@ -44,6 +45,7 @@ class AppViewModel @Inject constructor(
     private val updateCheckScheduler: UpdateCheckScheduler,
     private val storageHistoryScheduler: StorageHistoryScheduler,
     private val clipboard: FileClipboard,
+    val transferGate: TransferGate,
     private val cleanupReminderScheduler: CleanupReminderScheduler,
     libraryRepository: LibraryRepository,
     @ApplicationContext context: Context

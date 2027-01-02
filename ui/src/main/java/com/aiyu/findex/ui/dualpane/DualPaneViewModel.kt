@@ -17,6 +17,7 @@ import com.aiyu.findex.core.network.NetworkException
 import com.aiyu.findex.core.network.SmbPath
 import com.aiyu.findex.core.network.SmbRepository
 import com.aiyu.findex.core.operation.OperationManager
+import com.aiyu.findex.core.operation.TransferGate
 import com.aiyu.findex.core.repository.StorageRepository
 import com.aiyu.findex.core.settings.SettingsRepository
 import com.aiyu.findex.ui.navigation.DualPaneRoute
@@ -69,7 +70,8 @@ class DualPaneViewModel @Inject constructor(
     private val storageRepository: StorageRepository,
     private val smbRepository: SmbRepository,
     private val settingsRepository: SettingsRepository,
-    private val operationManager: OperationManager
+    private val operationManager: OperationManager,
+    private val transferGate: TransferGate
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DualPaneUiState())
@@ -222,8 +224,7 @@ class DualPaneViewModel @Inject constructor(
         val sources = s.selection.toList()
         if (sources.isEmpty()) return
         val dest = s.otherPane.path
-        operationManager.enqueue(if (move) FileOperation.Move(sources, dest) else FileOperation.Copy(sources, dest))
-        clearSelection()
+        transferGate.submit(sources, dest, move) { clearSelection() }
     }
 
     fun delete(permanent: Boolean) {

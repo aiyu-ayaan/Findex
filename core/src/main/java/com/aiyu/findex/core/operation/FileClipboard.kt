@@ -3,7 +3,6 @@ package com.aiyu.findex.core.operation
 import com.aiyu.findex.core.db.ClipboardDao
 import com.aiyu.findex.core.db.ClipboardEntity
 import com.aiyu.findex.core.model.ClipboardContent
-import com.aiyu.findex.core.model.FileOperation
 import com.aiyu.findex.core.network.SmbPath
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +18,7 @@ import javax.inject.Singleton
 /** App-wide cut/copy buffer, shared by every explorer tab. Saved in Room so it outlives the process. */
 @Singleton
 class FileClipboard @Inject constructor(
-    private val operationManager: OperationManager,
+    private val gate: TransferGate,
     private val dao: ClipboardDao
 ) {
     private val _content = MutableStateFlow<ClipboardContent?>(null)
@@ -54,11 +53,9 @@ class FileClipboard @Inject constructor(
 
     fun paste(destinationDir: String) {
         val clip = _content.value ?: return
-        operationManager.enqueue(
-            if (clip.isCut) FileOperation.Move(clip.paths, destinationDir)
-            else FileOperation.Copy(clip.paths, destinationDir)
-        )
-        // A cut or a shared import can only be pasted once; a copy stays available for more pastes.
-        if (clip.isCut || clip.isImport) clear()
+        gate.submit(clip.paths, destinationDir, move = clip.isCut) {
+            // A cut or a shared import can only be pasted once; a copy stays available for more pastes.
+            if (clip.isCut || clip.isImport) _content.compareAndSet(clip, null)
+        }
     }
 }

@@ -348,6 +348,26 @@
     <!-- Notifications & Services -->
     <string name="notification_channel_name">File Operations</string>
     <string name="notification_channel_description">Progress and results of copy, move, delete and archive tasks</string>
+    <string name="conflict_title">“%1$s” already exists</string>
+    <string name="conflict_body_file">A file with this name is already in this folder.</string>
+    <string name="conflict_body_folder">A folder with this name is already here. Merging puts the contents of both in one folder.</string>
+    <string name="conflict_new">New</string>
+    <string name="conflict_existing">Already here</string>
+    <string name="conflict_replace">Replace</string>
+    <string name="conflict_keep_both">Keep both</string>
+    <string name="conflict_skip">Skip</string>
+    <string name="conflict_merge">Merge, keep existing files</string>
+    <string name="conflict_merge_replace">Merge, replace existing files</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">Do the same for %1$d more</item>
+        <item quantity="other">Do the same for the other %1$d</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">Copy or move %1$d item?</item>
+        <item quantity="other">Copy or move %1$d items?</item>
+    </plurals>
+    <string name="drop_body">To “%1$s”</string>
+    <string name="drop_move">Move</string>
     <string name="operation_in_progress">Operation in progress…</string>
     <string name="operation_completed">Operation completed</string>
     <string name="operation_failed">Operation failed</string>

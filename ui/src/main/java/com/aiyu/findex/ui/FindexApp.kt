@@ -128,6 +128,7 @@ import com.aiyu.findex.ui.trash.RecycleBinScreen
 import com.aiyu.findex.ui.onboarding.OnboardingScreen
 import com.aiyu.findex.ui.theme.FindexTheme
 import com.aiyu.findex.ui.theme.isDark
+import com.aiyu.findex.ui.components.TransferDialog
 import com.aiyu.findex.ui.update.UpdateDialog
 import com.aiyu.findex.ui.about.AboutScreen
 import com.aiyu.findex.ui.about.AcknowledgementsScreen
@@ -242,6 +243,8 @@ fun FindexApp(
                     onInstall = viewModel::installUpdate,
                     onDismiss = viewModel::dismissUpdate
                 )
+                val transfer by viewModel.transferGate.pending.collectAsStateWithLifecycle()
+                transfer?.let { TransferDialog(it, viewModel.transferGate) }
                 // Counted once for each launch, not again after a rotation.
                 var counted by rememberSaveable { mutableStateOf(false) }
                 LaunchedEffect(Unit) {

@@ -8,12 +8,16 @@ sealed interface FileOperation {
     data class Copy(
         val sources: List<String>,
         val destinationDir: String,
+        /** What to do when a source's name is taken, by source path; [Conflict.KEEP_BOTH] when missing. */
+        val conflicts: Map<String, Conflict> = emptyMap(),
         override val id: String = UUID.randomUUID().toString()
     ) : FileOperation
 
     data class Move(
         val sources: List<String>,
         val destinationDir: String,
+        /** What to do when a source's name is taken, by source path; [Conflict.KEEP_BOTH] when missing. */
+        val conflicts: Map<String, Conflict> = emptyMap(),
         override val id: String = UUID.randomUUID().toString()
     ) : FileOperation
 
@@ -84,6 +88,18 @@ sealed interface FileOperation {
         val itemIds: List<Long>,
         override val id: String = UUID.randomUUID().toString()
     ) : FileOperation
+}
+
+/** What a copy or move does with a name that is taken in the destination. */
+enum class Conflict {
+    /** The new one gets a number: "name (1)". */
+    KEEP_BOTH,
+    /** Leaves the source where it is. */
+    SKIP,
+    /** Files are overwritten; folders are merged and their files overwritten. */
+    REPLACE,
+    /** Folders are merged and files already there stay. */
+    MERGE
 }
 
 data class RenameEntry(val path: String, val newName: String)
