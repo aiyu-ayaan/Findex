@@ -150,7 +150,6 @@ fun SelectionActions(
         onOpenInNewTab = { single?.let { onClear(); onOpenFolder(it.path) } },
         onExtract = { single?.let { onClear(); modal = SelectionModal.Extract(it) } },
         onBrowse = { single?.let { onClear(); onOpenArchive(it.path) } },
-        selectionCount = selected.size,
         canShare = selected.any { !it.isDirectory },
         allImages = selected.isNotEmpty() && selected.all { !it.isDirectory && isImageExtension(it.extension) },
         allAudio = selected.isNotEmpty() && selected.all { it.isLocalAudio },

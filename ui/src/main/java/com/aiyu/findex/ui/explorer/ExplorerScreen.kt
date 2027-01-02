@@ -469,7 +469,6 @@ fun ExplorerScreen(
                 onOpenInNewTab = { state.selectedItems.singleOrNull()?.let { viewModel.openInNewTab(it.path) } },
                 onExtract = { state.selectedItems.singleOrNull()?.let { viewModel.clearSelection(); modal = ExplorerModal.Extract(it) } },
                 onBrowse = { state.selectedItems.singleOrNull()?.let { viewModel.clearSelection(); onOpenArchive(it.path) } },
-                selectionCount = state.selection.size,
                 canShare = state.selectedItems.any { !it.isDirectory },
                 allImages = state.selectedItems.isNotEmpty() && state.selectedItems.all { !it.isDirectory && isImageExtension(it.extension) },
                 allAudio = state.selectedItems.isNotEmpty() && state.selectedItems.all { it.isLocalAudio },
@@ -956,7 +955,6 @@ internal fun SelectionToolbar(
     onOpenInNewTab: () -> Unit,
     onExtract: () -> Unit,
     onBrowse: () -> Unit,
-    selectionCount: Int,
     allImages: Boolean,
     allAudio: Boolean,
     canShare: Boolean,
@@ -985,12 +983,10 @@ internal fun SelectionToolbar(
         ) {
             IconButton(onClick = onCopy) { Icon(Icons.Rounded.ContentCopy, stringResource(R.string.action_copy)) }
             IconButton(onClick = onCut) { Icon(Icons.Rounded.ContentCut, stringResource(R.string.action_cut)) }
-            // A single archive is extracted, not zipped again; compressing it stays in the overflow.
-            if (network) Unit
-            else if (singleSelected?.isArchive == true) {
-                IconButton(onClick = onExtract) { Icon(Icons.Rounded.Unarchive, stringResource(R.string.action_extract)) }
+            if (singleSelected != null) {
+                IconButton(onClick = onRename) { Icon(Icons.Rounded.DriveFileRenameOutline, stringResource(R.string.action_rename)) }
             } else {
-                IconButton(onClick = onCompress) { Icon(Icons.Rounded.FolderZip, stringResource(R.string.action_compress)) }
+                IconButton(onClick = { onFeature(ItemAction.BATCH_RENAME) }) { Icon(Icons.Rounded.EditNote, stringResource(R.string.action_batch_rename)) }
             }
             // Folders can't be shared as attachments; network files stream through SmbContentProvider.
             if (canShare) {
@@ -1014,27 +1010,21 @@ internal fun SelectionToolbar(
                     }
                     if (singleSelected?.isArchive == true && !network) {
                         DropdownMenuItem(
+                            text = { Text(stringResource(R.string.action_extract)) },
+                            leadingIcon = { Icon(Icons.Rounded.Unarchive, null) },
+                            onClick = { more = false; onExtract() }
+                        )
+                        DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_browse)) },
                             leadingIcon = { Icon(Icons.Rounded.FolderOpen, null) },
                             onClick = { more = false; onBrowse() }
                         )
+                    }
+                    if (!network) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_compress)) },
                             leadingIcon = { Icon(Icons.Rounded.FolderZip, null) },
                             onClick = { more = false; onCompress() }
-                        )
-                    }
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.action_rename)) },
-                        leadingIcon = { Icon(Icons.Rounded.DriveFileRenameOutline, null) },
-                        enabled = singleSelected != null,
-                        onClick = { more = false; onRename() }
-                    )
-                    if (selectionCount >= 2) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.action_batch_rename)) },
-                            leadingIcon = { Icon(Icons.Rounded.EditNote, null) },
-                            onClick = { more = false; onFeature(ItemAction.BATCH_RENAME) }
                         )
                     }
                     if (allAudio) {
