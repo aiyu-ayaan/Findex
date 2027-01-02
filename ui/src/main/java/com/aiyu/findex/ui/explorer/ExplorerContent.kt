@@ -61,6 +61,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -250,7 +251,8 @@ fun FileGrid(
     header: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     focused: String? = null,
-    tags: Map<String, List<Tag>> = emptyMap()
+    tags: Map<String, List<Tag>> = emptyMap(),
+    showNames: Boolean = true
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(104.dp),
@@ -271,6 +273,7 @@ fun FileGrid(
                 onClick = { onClick(item) },
                 onLongClick = { }, // selection starts in dragToSelect, which also gives the haptic
                 tags = tags[item.path].orEmpty(),
+                showName = showNames,
                 modifier = Modifier.animateItem()
             )
         }
@@ -385,7 +388,8 @@ private fun FileCell(
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
     focused: Boolean = false,
-    tags: List<Tag> = emptyList()
+    tags: List<Tag> = emptyList(),
+    showName: Boolean = true
 ) {
     val highlight by animateColorAsState(
         when {
@@ -406,7 +410,10 @@ private fun FileCell(
             .background(highlight)
             .then(if (focused && !selected) Modifier.border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.7f), MaterialTheme.shapes.large) else Modifier)
             .combinedClickable(onClick = onClick, onLongClick = onLongClick, hapticFeedbackEnabled = false)
-            .semantics { this.selected = selected }
+            .semantics {
+                this.selected = selected
+                if (!showName) contentDescription = item.name
+            }
     ) {
         BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1f).padding(inset.coerceAtLeast(0.dp)), contentAlignment = Alignment.Center) {
             FileThumbnail(item.path, item.isDirectory, item.extension, size = maxWidth, lastModified = item.lastModified)
@@ -424,7 +431,7 @@ private fun FileCell(
                 )
             }
         }
-        Text(
+        if (showName) Text(
             item.name,
             style = MaterialTheme.typography.bodyMedium,
             maxLines = 2,

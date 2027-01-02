@@ -25,6 +25,8 @@ import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.SelectAll
+import androidx.compose.material.icons.rounded.SpeakerNotes
+import androidx.compose.material.icons.rounded.SpeakerNotesOff
 import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -142,6 +144,12 @@ fun CategoryScreen(
                             navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
                             actions = {
                                 IconButton(onClick = { showSort = true }) { Icon(Icons.AutoMirrored.Rounded.Sort, stringResource(R.string.sort_title)) }
+                                if (state.isMedia && state.gridView) IconButton(onClick = viewModel::togglePhotoNames) {
+                                    Icon(
+                                        if (state.photoNames) Icons.Rounded.SpeakerNotesOff else Icons.Rounded.SpeakerNotes,
+                                        stringResource(if (state.photoNames) R.string.photo_names_hide else R.string.photo_names_show)
+                                    )
+                                }
                                 IconButton(onClick = viewModel::toggleGrid) {
                                     Icon(
                                         if (state.gridView) Icons.Rounded.ViewAgenda else Icons.Rounded.GridView,
@@ -192,7 +200,8 @@ fun CategoryScreen(
                 contentPadding = contentPadding,
                 onClick = ::open,
                 onSelectionChange = viewModel::setSelection,
-                header = {}
+                header = {},
+                showNames = state.photoNames || !state.isMedia
             )
             else -> FileList(
                 items = state.items,

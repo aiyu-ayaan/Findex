@@ -18,6 +18,7 @@ import com.aiyu.findex.ui.explorer.FileFilter
 import com.aiyu.findex.ui.explorer.filteredBy
 import com.aiyu.findex.ui.explorer.keepVisible
 import com.aiyu.findex.ui.navigation.CategoryRoute
+import com.aiyu.findex.core.settings.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,8 +39,10 @@ data class CategoryUiState(
     val filter: FileFilter = FileFilter.NONE,
     val isLoading: Boolean = true,
     val selection: Set<String> = emptySet(),
-    val gridView: Boolean = category == FileCategory.PHOTOS || category == FileCategory.VIDEOS
+    val gridView: Boolean = category == FileCategory.PHOTOS || category == FileCategory.VIDEOS,
+    val photoNames: Boolean = true
 ) {
+    val isMedia: Boolean get() = category == FileCategory.PHOTOS || category == FileCategory.VIDEOS
     val totalBytes: Long get() = items.sumOf { it.size }
 }
 
@@ -48,7 +51,8 @@ class CategoryViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val storageRepository: StorageRepository,
     private val libraryRepository: LibraryRepository,
-    private val operationManager: OperationManager
+    private val operationManager: OperationManager,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     private val category = FileCategory.valueOf(savedStateHandle.toRoute<CategoryRoute>().category)
@@ -57,6 +61,7 @@ class CategoryViewModel @Inject constructor(
 
     init {
         load()
+        viewModelScope.launch { settingsRepository.settings.collect { s -> _uiState.update { it.copy(photoNames = s.photoNames) } } }
         viewModelScope.launch { operationManager.results.collect { if (it is OperationResult.Success) load() } }
     }
 
@@ -76,6 +81,7 @@ class CategoryViewModel @Inject constructor(
         return copy(items = visible, selection = selection.keepVisible(visible))
     }
 
+    fun togglePhotoNames() { viewModelScope.launch { settingsRepository.setPhotoNames(!_uiState.value.photoNames) } }
     fun toggleGrid() = _uiState.update { it.copy(gridView = !it.gridView) }
     fun setSelection(paths: Set<String>) = _uiState.update { it.copy(selection = paths) }
     fun toggle(path: String) = _uiState.update { s -> s.copy(selection = if (path in s.selection) s.selection - path else s.selection + path) }
