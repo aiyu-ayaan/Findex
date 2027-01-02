@@ -56,6 +56,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination.Companion.hasRoute
+import android.app.Activity
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -267,6 +269,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
     LaunchedEffect(navController) {
         navController.currentBackStackEntryFlow.collect { entry -> entry.destination.route?.let(Track::screen) }
     }
+    val activity = LocalContext.current as? Activity
     val drawerState = rememberPushDrawerState()
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -306,7 +309,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
     val navigate: (Any) -> Unit = { route ->
         scope.launch { drawerState.close() }
         // Home is the root: go back to it instead of stacking another copy.
-        if (route == HomeRoute) navController.popBackStack(HomeRoute, inclusive = false)
+        if (route == HomeRoute) navController.goHome()
         else navController.navigate(route) { launchSingleTop = true; popUpTo<HomeRoute>() }
     }
     // Requests from outside the app, per activity. Skipped until onboarding has granted storage access.
@@ -351,7 +354,8 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
                 val uri = intent.data ?: return@collect
                 val path = withContext(Dispatchers.IO) { IncomingFiles.resolve(context, uri) }
                 val route = path?.let { if (ArchiveFormat.of(it) != null) ArchiveRoute(it) else InAppViewers.routeFor(it, force = true) }
-                if (route != null) navController.navigate(route)
+                // Started by another app for this file: no Home underneath, so Back returns to that app.
+                if (route != null) navController.navigate(route) { if (intent === activity?.intent) popUpTo<HomeRoute> { inclusive = true } }
                 else Toast.makeText(context, R.string.error_open_unsupported, Toast.LENGTH_SHORT).show()
             }
         }
@@ -403,7 +407,7 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
                                 onNavigate = { if (it is ExplorerRoute) navController.openExplorer(it.path) else navController.navigate(it) }
                             )
                         }
-                        appDestinations(navController)
+                        appDestinations(navController, onExit = { activity?.finish() })
                     }
                     MiniPlayer(visible = showMini, onOpen = openNowPlaying)
                 }
@@ -446,16 +450,21 @@ private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRa
 private fun NavHostController.openExplorer(path: String?) =
     navigate(ExplorerRoute(path)) { popUpTo<ExplorerRoute> { inclusive = true } }
 
+/** Home is missing from the back stack when another app opened a file with Findex. */
+private fun NavHostController.goHome() {
+    if (!popBackStack(HomeRoute, inclusive = false)) navigate(HomeRoute) { launchSingleTop = true }
+}
+
 /** Feature destinations; each milestone registers its screens here. */
-private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: NavHostController) {
-    val back: () -> Unit = { navController.popBackStack() }
+private fun androidx.navigation.NavGraphBuilder.appDestinations(navController: NavHostController, onExit: () -> Unit) {
+    val back: () -> Unit = { if (navController.previousBackStackEntry == null) onExit() else navController.popBackStack() }
     val openFolder: (String) -> Unit = { navController.openExplorer(it) }
     val openArchive: (String) -> Unit = { navController.navigate(ArchiveRoute(it)) }
     val openFile: (Any) -> Unit = { navController.navigate(it) }
     composable<ExplorerRoute> {
         ExplorerScreen(
             onBack = back,
-            onHome = { navController.popBackStack(HomeRoute, inclusive = false) },
+            onHome = navController::goHome,
             onOpenTabs = { navController.navigate(TabsRoute) { launchSingleTop = true } },
             onOpenArchive = openArchive,
             onFeatureRoute = openFile
