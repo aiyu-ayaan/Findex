@@ -213,12 +213,14 @@ internal class XlsReader(private val cfb: CompoundFile) {
 
         var truncated = false
         var total = 0L
+        var filled = 0
         val read = sheets.map { (name, start) ->
             val sheet = Sheet(name)
             val cells = sheet.cells
             fun put(row: Int, column: Int, value: String) {
                 if (value.isEmpty()) return
-                if (row >= MAX_ROWS || column >= MAX_COLUMNS || total > MAX_CHARS) { truncated = true; return }
+                if (row >= MAX_ROWS || column >= MAX_COLUMNS || total > MAX_CHARS || filled >= OfficeDocuments.MAX_CELLS) { truncated = true; return }
+                filled++
                 total += value.length
                 cells.getOrPut(row) { java.util.TreeMap() }[column] = value
             }

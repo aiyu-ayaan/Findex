@@ -25,6 +25,8 @@ object OfficeDocuments {
     private const val MAX_BLOCKS = 20_000
     private const val MAX_ROWS = 5_000
     private const val MAX_COLUMNS = 100
+    /** In all sheets of a workbook together: about 60 MB of memory. */
+    internal const val MAX_CELLS = 1_000_000
     private const val MAX_CHARS = 8_000_000L
     /** One part of a document, unpacked. A small zip can unpack to gigabytes. */
     private const val MAX_PART_BYTES = 128L * 1024 * 1024
@@ -423,10 +425,13 @@ object OfficeDocuments {
         })
         val blocks = mutableListOf<DocBlock>()
         var truncated = false
+        var cells = 0
         for ((name, path) in sheets) {
+            if (cells >= MAX_CELLS) { truncated = true; break }
             blocks += DocBlock.Section(sheet = name)
-            val sheet = SheetHandler(shared, dates, since1904)
+            val sheet = SheetHandler(shared, dates, since1904, MAX_CELLS - cells)
             if (!zip.read(path, sheet) || sheet.cut) truncated = true
+            cells += sheet.cells
             if (sheet.rows.isNotEmpty()) blocks += DocBlock.Table(sheet.rows)
             // Pictures, charts and text boxes float above the cells; they follow the table.
             rels(zip, path).values.filter { it.type.endsWith("/drawing") }.forEach { drawing ->
@@ -491,7 +496,8 @@ object OfficeDocuments {
         ?.takeIf { it.scale() in -20..400 }
         ?.round(java.math.MathContext(15))?.stripTrailingZeros()?.let { if (it.scale() in -20..20) it.toPlainString() else it.toString() } ?: raw
 
-    private class SheetHandler(private val shared: List<String>, private val dates: Set<Int>, private val since1904: Boolean) : Handler() {
+    private class SheetHandler(private val shared: List<String>, private val dates: Set<Int>, private val since1904: Boolean, private val maxCells: Int) : Handler() {
+        var cells = 0
         val rows = mutableListOf<List<String>>()
         var cut = false
         private var row = mutableListOf<String>()
@@ -540,7 +546,8 @@ object OfficeDocuments {
                 }
                 "row" -> {
                     if (row.isNotEmpty() || rows.isNotEmpty()) rows += row
-                    if (rows.size >= MAX_ROWS || chars > MAX_CHARS) throw EnoughException()
+                    cells += row.size
+                    if (cells >= maxCells || rows.size >= MAX_ROWS || chars > MAX_CHARS) throw EnoughException()
                 }
                 "sheetData" -> while (rows.lastOrNull()?.isEmpty() == true) rows.removeAt(rows.lastIndex)
             }

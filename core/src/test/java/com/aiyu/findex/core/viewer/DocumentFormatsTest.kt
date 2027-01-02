@@ -63,6 +63,17 @@ class DocumentFormatsTest {
         assertFalse(doc.truncated)
     }
 
+    @Test fun xlsxWithManyFullSheetsIsCut() {
+        val sheet = "<worksheet><sheetData>" + "<row>${"<c><v>7</v></c>".repeat(100)}</row>".repeat(5000) + "</sheetData></worksheet>"
+        val doc = OfficeDocuments.parse(office("xlsx",
+            "xl/workbook.xml" to """<workbook xmlns:r="r"><sheets>${(1..4).joinToString("") { """<sheet name="S$it" r:id="r$it"/>""" }}</sheets></workbook>""",
+            "xl/_rels/workbook.xml.rels" to "<Relationships>${(1..4).joinToString("") { """<Relationship Id="r$it" Target="worksheets/sheet$it.xml"/>""" }}</Relationships>",
+            *(1..4).map { "xl/worksheets/sheet$it.xml" to sheet }.toTypedArray()
+        ))
+        assertTrue(doc.truncated)
+        assertEquals(OfficeDocuments.MAX_CELLS, doc.blocks.filterIsInstance<DocBlock.Table>().sumOf { t -> t.rows.sumOf { it.size } })
+    }
+
     @Test fun xlsxGapsFollowRowNumbers() {
         val rows = listOf(2, 3, 100, 101).joinToString("") { """<row r="$it"><c r="A$it"><v>$it</v></c></row>""" }
         val table = OfficeDocuments.parse(office("xlsx",
