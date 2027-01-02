@@ -1000,4 +1000,43 @@
     <string name="connect_pc_step_share">कंप्यूटर पर कोई फ़ोल्डर साझा करें। Windows पर: फ़ोल्डर पर राइट-क्लिक करें, फिर Properties, Sharing, Share चुनें।</string>
     <string name="connect_pc_step_add">सर्वर जोड़ें पर टैप करें और आस-पास के सर्वर के अंतर्गत अपना कंप्यूटर चुनें।</string>
     <string name="connect_pc_step_login">शेयर का नाम और अपने कंप्यूटर का उपयोगकर्ता नाम व पासवर्ड दर्ज करें।</string>
+    <string name="home_edit">होम संपादित करें</string>
+    <string name="move_up">ऊपर ले जाएं</string>
+    <string name="move_down">नीचे ले जाएं</string>
+    <string name="photo_names_hide">फ़ाइल नाम छिपाएं</string>
+    <string name="photo_names_show">फ़ाइल नाम दिखाएं</string>
+    <string name="settings_tabs">टैब ब्राउज़िंग</string>
+    <string name="settings_tabs_desc">एक साथ कई फ़ोल्डर खुले रखें। यह बंद रहने के दौरान आपके खुले टैब सुरक्षित रहते हैं</string>
+    <string name="home_add_folder">फ़ोल्डर जोड़ें</string>
+    <string name="home_add_this_folder">यह फ़ोल्डर जोड़ें</string>
+    <string name="folder_up">एक फ़ोल्डर ऊपर</string>
+    <string name="conflict_title">“%1$s” पहले से मौजूद है</string>
+    <string name="conflict_body_file">इस फ़ोल्डर में इस नाम का एक आइटम पहले से मौजूद है।</string>
+    <string name="conflict_body_folder">इस नाम का एक फ़ोल्डर यहाँ पहले से है। मर्ज करने से दोनों की सामग्री एक ही फ़ोल्डर में आ जाती है।</string>
+    <string name="conflict_new">नया</string>
+    <string name="conflict_existing">पहले से यहाँ है</string>
+    <string name="conflict_replace">बदलें</string>
+    <string name="conflict_keep_both">दोनों रखें</string>
+    <string name="conflict_skip">छोड़ें</string>
+    <string name="conflict_merge">मर्ज करें, मौजूदा फ़ाइलें रखें</string>
+    <string name="conflict_merge_replace">मर्ज करें, मौजूदा फ़ाइलें बदलें</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">%1$d और के लिए भी यही करें</item>
+        <item quantity="other">बाकी %1$d के लिए भी यही करें</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d आइटम कॉपी या मूव करें?</item>
+        <item quantity="other">%1$d आइटम कॉपी या मूव करें?</item>
+    </plurals>
+    <string name="drop_body">“%1$s” में</string>
+    <string name="drop_move">मूव करें</string>
+    <string name="search_in_contents">फ़ाइलों के अंदर खोजें</string>
+    <string name="search_contents_prompt">टेक्स्ट, PDF और Office फ़ाइलों के अंदर शब्द खोजें</string>
+    <string name="search_contents_prompt_no_pdf">टेक्स्ट और Office फ़ाइलों के अंदर शब्द खोजें। PDF फ़ाइलों के लिए Android 15 या नवीनतम Google Play सिस्टम अपडेट आवश्यक हैं</string>
+    <string name="dup_mode_identical">एक जैसी फ़ाइलें</string>
+    <string name="dup_mode_similar">मिलती-जुलती फ़ोटो</string>
+    <string name="dup_looking">फ़ोटो की तुलना हो रही है… %1$d%%</string>
+    <string name="dup_similar_desc">बर्स्ट शॉट्स, रीसाइज़ की गई और संपादित प्रतियाँ</string>
+    <string name="dup_similar_none">कोई मिलती-जुलती फ़ोटो नहीं मिली</string>
+    <string name="dup_similar_hint">उन शॉट्स को चिह्नित करें जिनकी आपको आवश्यकता नहीं है। प्रत्येक समूह की कम से कम एक फ़ोटो हमेशा रहती है।</string>
 </resources>

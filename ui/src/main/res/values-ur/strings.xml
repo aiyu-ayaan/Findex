@@ -1001,4 +1001,43 @@
     <string name="connect_pc_step_share">کمپیوٹر پر ایک فولڈر شیئر کریں۔ Windows پر: فولڈر پر رائٹ کلک کریں، پھر Properties، Sharing، Share۔</string>
     <string name="connect_pc_step_add">سرور شامل کریں پر ٹیپ کریں اور قریبی سرورز کے تحت اپنا کمپیوٹر منتخب کریں۔</string>
     <string name="connect_pc_step_login">شیئر کا نام اور اپنے کمپیوٹر کا صارف کا نام اور پاس ورڈ درج کریں۔</string>
+    <string name="home_edit">ہوم میں ترمیم کریں</string>
+    <string name="move_up">اوپر منتقل کریں</string>
+    <string name="move_down">نیچے منتقل کریں</string>
+    <string name="photo_names_hide">فائل کے نام چھپائیں</string>
+    <string name="photo_names_show">فائل کے نام دکھائیں</string>
+    <string name="settings_tabs">ٹیب براؤزنگ</string>
+    <string name="settings_tabs_desc">ایک ساتھ کئی فولڈرز کھلے رکھیں۔ یہ بند ہونے کے دوران آپ کے کھلے ہوئے ٹیبز محفوظ رہتے ہیں</string>
+    <string name="home_add_folder">فولڈر شامل کریں</string>
+    <string name="home_add_this_folder">یہ فولڈر شامل کریں</string>
+    <string name="folder_up">ایک فولڈر اوپر جائیں</string>
+    <string name="conflict_title">“%1$s” پہلے سے موجود ہے</string>
+    <string name="conflict_body_file">اس فولڈر میں اس نام کا آئٹم پہلے سے موجود ہے۔</string>
+    <string name="conflict_body_folder">اس نام کا ایک فولڈر یہاں پہلے سے موجود ہے۔ ضم کرنے سے دونوں کا مواد ایک ہی فولڈر میں آ جاتا ہے۔</string>
+    <string name="conflict_new">نیا</string>
+    <string name="conflict_existing">پہلے سے یہاں موجود</string>
+    <string name="conflict_replace">تبدیل کریں</string>
+    <string name="conflict_keep_both">دونوں رکھیں</string>
+    <string name="conflict_skip">نظر انداز کریں</string>
+    <string name="conflict_merge">ضم کریں، موجودہ فائلیں رکھیں</string>
+    <string name="conflict_merge_replace">ضم کریں، موجودہ فائلیں تبدیل کریں</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">مزید %1$d کے لیے بھی یہی کریں</item>
+        <item quantity="other">باقی %1$d کے لیے بھی یہی کریں</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d آئٹم کاپی یا منتقل کریں؟</item>
+        <item quantity="other">%1$d آئٹمز کاپی یا منتقل کریں؟</item>
+    </plurals>
+    <string name="drop_body">“%1$s” میں</string>
+    <string name="drop_move">منتقل کریں</string>
+    <string name="search_in_contents">فائلوں کے اندر تلاش کریں</string>
+    <string name="search_contents_prompt">ٹیکسٹ، PDF اور Office فائلوں کے اندر الفاظ تلاش کریں</string>
+    <string name="search_contents_prompt_no_pdf">ٹیکسٹ اور Office فائلوں کے اندر الفاظ تلاش کریں۔ PDF فائلوں کے لیے Android 15 یا حالیہ Google Play سسٹم اپ ڈیٹس درکار ہیں</string>
+    <string name="dup_mode_identical">ہوبہو فائلیں</string>
+    <string name="dup_mode_similar">ملتی جلتی تصاویر</string>
+    <string name="dup_looking">تصاویر کا موازنہ ہو رہا ہے… %1$d%%</string>
+    <string name="dup_similar_desc">برسٹ شاٹس، سائز تبدیل شدہ اور ترمیم شدہ کاپیاں</string>
+    <string name="dup_similar_none">کوئی ملتی جلتی تصویر نہیں ملی</string>
+    <string name="dup_similar_hint">ان شاٹس کو نشان زد کریں جن کی آپ کو ضرورت نہیں۔ ہر گروپ کی کم از کم ایک تصویر ہمیشہ محفوظ رہتی ہے۔</string>
 </resources>

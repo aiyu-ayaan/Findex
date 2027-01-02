@@ -999,4 +999,43 @@
     <string name="connect_pc_step_share">संगणकावर एक फोल्डर शेअर करा. Windows वर: फोल्डरवर राईट-क्लिक करा, नंतर Properties, Sharing, Share निवडा.</string>
     <string name="connect_pc_step_add">सर्व्हर जोडा वर टॅप करा आणि जवळचे सर्व्हर अंतर्गत तुमचा संगणक निवडा.</string>
     <string name="connect_pc_step_login">शेअर नाव आणि तुमच्या संगणकाचे वापरकर्तानाव व पासवर्ड प्रविष्ट करा.</string>
+    <string name="home_edit">होम संपादित करा</string>
+    <string name="move_up">वर हलवा</string>
+    <string name="move_down">खाली हलवा</string>
+    <string name="photo_names_hide">फाइलची नावे लपवा</string>
+    <string name="photo_names_show">फाइलची नावे दाखवा</string>
+    <string name="settings_tabs">टॅब ब्राउझिंग</string>
+    <string name="settings_tabs_desc">एकाच वेळी अनेक फोल्डर्स उघडी ठेवा. हे बंद असतानाही तुमचे उघडलेले टॅब जतन राहतात</string>
+    <string name="home_add_folder">फोल्डर जोडा</string>
+    <string name="home_add_this_folder">हे फोल्डर जोडा</string>
+    <string name="folder_up">एक फोल्डर वर</string>
+    <string name="conflict_title">“%1$s” आधीच अस्तित्वात आहे</string>
+    <string name="conflict_body_file">या फोल्डरमध्ये या नावाचा आयटम आधीच आहे.</string>
+    <string name="conflict_body_folder">या नावाचे फोल्डर येथे आधीच आहे. विलीन केल्याने दोन्हीमधील सामग्री एकाच फोल्डरमध्ये ठेवली जाते.</string>
+    <string name="conflict_new">नवीन</string>
+    <string name="conflict_existing">आधीच येथे आहे</string>
+    <string name="conflict_replace">बदला</string>
+    <string name="conflict_keep_both">दोन्ही ठेवा</string>
+    <string name="conflict_skip">वगळा</string>
+    <string name="conflict_merge">विलीन करा, विद्यमान फाइल्स ठेवा</string>
+    <string name="conflict_merge_replace">विलीन करा, विद्यमान फाइल्स बदला</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">आणखी %1$d साठीही असेच करा</item>
+        <item quantity="other">उर्वरित %1$d साठीही असेच करा</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d आयटम कॉपी किंवा हलवायचा?</item>
+        <item quantity="other">%1$d आयटम्स कॉपी किंवा हलवायचे?</item>
+    </plurals>
+    <string name="drop_body">“%1$s” मध्ये</string>
+    <string name="drop_move">हलवा</string>
+    <string name="search_in_contents">फाइल्सच्या आत शोधा</string>
+    <string name="search_contents_prompt">मजकूर, PDF आणि Office फाइल्सच्या आत शब्द शोधा</string>
+    <string name="search_contents_prompt_no_pdf">मजकूर आणि Office फाइल्सच्या आत शब्द शोधा. PDF फाइल्ससाठी Android 15 किंवा नवीनतम Google Play सिस्टम अपडेट्स आवश्यक आहेत</string>
+    <string name="dup_mode_identical">समान फाइल्स</string>
+    <string name="dup_mode_similar">सारखे फोटो</string>
+    <string name="dup_looking">फोटोंची तुलना करत आहे… %1$d%%</string>
+    <string name="dup_similar_desc">बर्स्ट शॉट्स, आकार बदललेल्या आणि संपादित प्रती</string>
+    <string name="dup_similar_none">कोणतेही सारखे फोटो सापडले नाहीत</string>
+    <string name="dup_similar_hint">तुम्हाला नको असलेले शॉट्स चिन्हांकित करा. प्रत्येक गटातील किमान एक फोटो नेहमीच राहतो.</string>
 </resources>

@@ -1000,4 +1000,43 @@
     <string name="connect_pc_step_share">কম্পিউটারে একটি ফোল্ডার শেয়ার করুন। Windows-এ: ফোল্ডারে রাইট-ক্লিক করুন, তারপর Properties, Sharing, Share।</string>
     <string name="connect_pc_step_add">সার্ভার যোগ করুন-এ ট্যাপ করুন এবং কাছাকাছি সার্ভার-এর অধীনে আপনার কম্পিউটার বেছে নিন।</string>
     <string name="connect_pc_step_login">শেয়ারের নাম এবং আপনার কম্পিউটারের ব্যবহারকারীর নাম ও পাসওয়ার্ড লিখুন।</string>
+    <string name="home_edit">হোম সম্পাদনা করুন</string>
+    <string name="move_up">উপরে নিন</string>
+    <string name="move_down">নিচে নিন</string>
+    <string name="photo_names_hide">ফাইলের নাম লুকান</string>
+    <string name="photo_names_show">ফাইলের নাম দেখান</string>
+    <string name="settings_tabs">ট্যাব ব্রাউজিং</string>
+    <string name="settings_tabs_desc">একসাথে একাধিক ফোল্ডার খোলা রাখুন। এটি বন্ধ থাকলেও আপনার খোলা ট্যাবগুলো সংরক্ষিত থাকে</string>
+    <string name="home_add_folder">ফোল্ডার যোগ করুন</string>
+    <string name="home_add_this_folder">এই ফোল্ডারটি যোগ করুন</string>
+    <string name="folder_up">এক ফোল্ডার উপরে</string>
+    <string name="conflict_title">“%1$s” ইতিমধ্যেই রয়েছে</string>
+    <string name="conflict_body_file">এই ফোল্ডারে ইতিমধ্যেই এই নামের একটি আইটেম রয়েছে।</string>
+    <string name="conflict_body_folder">এই নামের একটি ফোল্ডার ইতিমধ্যেই এখানে রয়েছে। মার্জ করলে দুটির বিষয়বস্তু এক ফোল্ডারে রাখা হয়।</string>
+    <string name="conflict_new">নতুন</string>
+    <string name="conflict_existing">ইতিমধ্যেই এখানে আছে</string>
+    <string name="conflict_replace">প্রতিস্থাপন করুন</string>
+    <string name="conflict_keep_both">দুটিই রাখুন</string>
+    <string name="conflict_skip">এড়িয়ে যান</string>
+    <string name="conflict_merge">মার্জ করুন, বিদ্যমান ফাইলগুলো রাখুন</string>
+    <string name="conflict_merge_replace">মার্জ করুন, বিদ্যমান ফাইলগুলো প্রতিস্থাপন করুন</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">আরও %1$dটির জন্য একই কাজ করুন</item>
+        <item quantity="other">বাকি %1$dটির জন্য একই কাজ করুন</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$dটি আইটেম কপি বা সরাবেন?</item>
+        <item quantity="other">%1$dটি আইটেম কপি বা সরাবেন?</item>
+    </plurals>
+    <string name="drop_body">“%1$s”-এ</string>
+    <string name="drop_move">সরান</string>
+    <string name="search_in_contents">ফাইলের ভেতরে খুঁজুন</string>
+    <string name="search_contents_prompt">টেক্সট, PDF এবং Office ফাইলের ভেতরে শব্দ খুঁজুন</string>
+    <string name="search_contents_prompt_no_pdf">টেক্সট এবং Office ফাইলের ভেতরে শব্দ খুঁজুন। PDF ফাইলের জন্য Android 15 বা সাম্প্রতিক Google Play সিস্টেম আপডেট প্রয়োজন</string>
+    <string name="dup_mode_identical">অভিন্ন ফাইল</string>
+    <string name="dup_mode_similar">একই ধরনের ছবি</string>
+    <string name="dup_looking">ছবি তুলনা করা হচ্ছে… %1$d%%</string>
+    <string name="dup_similar_desc">বার্স্ট শট, আকার পরিবর্তন করা এবং সম্পাদিত কপি</string>
+    <string name="dup_similar_none">একই ধরনের কোনো ছবি পাওয়া যায়নি</string>
+    <string name="dup_similar_hint">যে শটগুলো আপনার প্রয়োজন নেই সেগুলো চিহ্নিত করুন। প্রতিটি গ্রুপের অন্তত একটি ছবি সবসময় থাকে।</string>
 </resources>
