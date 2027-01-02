@@ -82,10 +82,11 @@ class TabSession @Inject constructor(
      * A folder picked outside the Explorer (Home, search, a category). Like ES File Explorer's windows: a tab
      * already showing [path] gets focus, otherwise the active tab goes there. Its back history starts again,
      * so Back retraces this visit only and then returns to the screen the folder was opened from.
+     * Without [reuseOpen] (tab browsing is off) it always is the active tab.
      * New tabs only come from an explicit "New tab" / "Open in new tab".
      */
-    suspend fun open(path: String) {
-        val existing = _state.value.tabs.indexOfFirst { it.path == path }
+    suspend fun open(path: String, reuseOpen: Boolean = true) {
+        val existing = if (reuseOpen) _state.value.tabs.indexOfFirst { it.path == path } else -1
         when {
             existing >= 0 -> _state.update { s -> s.copy(active = existing).withActive { it.copy(history = emptyList()) } }
             _state.value.tab == null -> newTab(path)

@@ -159,7 +159,7 @@ class ExplorerViewModel @Inject constructor(
             // A path opens (or focuses) a tab; no path resumes the open tabs, starting fresh if there are none.
             tabSession.awaitRestored()
             when {
-                startPath != null -> tabSession.open(startPath)
+                startPath != null -> tabSession.open(startPath, reuseOpen = initialSettings.tabBrowsing)
                 tabSession.state.value.tabs.isEmpty() -> tabSession.newTab(storageRepository.getStorageDrives().first().first().path)
             }
             launch {

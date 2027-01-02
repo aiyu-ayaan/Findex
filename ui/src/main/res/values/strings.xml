@@ -107,6 +107,8 @@
     <string name="move_down">Move down</string>
     <string name="photo_names_hide">Hide file names</string>
     <string name="photo_names_show">Show file names</string>
+    <string name="settings_tabs">Tab browsing</string>
+    <string name="settings_tabs_desc">Keep several folders open at once. Your open tabs are kept while this is off</string>
     <string name="home_add_folder">Add folder</string>
     <string name="home_add_this_folder">Add this folder</string>
     <string name="folder_up">Up one folder</string>

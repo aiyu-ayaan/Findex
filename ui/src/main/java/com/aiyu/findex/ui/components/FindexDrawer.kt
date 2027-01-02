@@ -84,7 +84,8 @@ private val moreEntries = listOf(
 @Composable
 fun FindexDrawerSheet(
     onNavigate: (Any) -> Unit,
-    tabCount: Int,
+    /** Null while tab browsing is off: no Tabs entry. */
+    tabCount: Int?,
     isCurrent: (Any) -> Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -146,7 +147,7 @@ fun FindexDrawerSheet(
 
             HorizontalDivider(Modifier.padding(horizontal = Dimens.xxl, vertical = Dimens.sm))
 
-            NavigationDrawerItem(
+            if (tabCount != null) NavigationDrawerItem(
                 icon = { Icon(Icons.Rounded.Tab, contentDescription = null) },
                 label = { Text(stringResource(R.string.nav_tabs)) },
                 badge = { if (tabCount > 0) Text(tabCount.toString(), style = MaterialTheme.typography.labelLarge) },
@@ -196,7 +197,8 @@ private val railEntries = listOf(
 @Composable
 fun FindexNavRail(
     onNavigate: (Any) -> Unit,
-    tabCount: Int,
+    /** Null while tab browsing is off: no Tabs entry. */
+    tabCount: Int?,
     isCurrent: (Any) -> Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -215,12 +217,12 @@ fun FindexNavRail(
         },
         modifier = modifier
     ) {
-        railEntries.forEach { entry ->
+        railEntries.filter { tabCount != null || it.route != TabsRoute }.forEach { entry ->
             NavigationRailItem(
                 selected = isCurrent(entry.route),
                 onClick = { onNavigate(entry.route) },
                 icon = {
-                    if (entry.route == TabsRoute && tabCount > 0) {
+                    if (entry.route == TabsRoute && tabCount != null && tabCount > 0) {
                         BadgedBox(badge = { Badge { Text(tabCount.toString()) } }) { Icon(entry.icon, contentDescription = null) }
                     } else {
                         Icon(entry.icon, contentDescription = null)

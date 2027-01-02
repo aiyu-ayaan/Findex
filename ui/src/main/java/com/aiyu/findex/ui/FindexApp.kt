@@ -253,7 +253,7 @@ fun FindexApp(
                 }
                 val askRating by viewModel.askRating.collectAsStateWithLifecycle()
                 ProvideWindowSize {
-                    FindexNavigation(askRating = askRating, onRatingShown = viewModel::ratingShown, onRatingClosed = viewModel::ratingClosed, onRated = viewModel::rated, onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
+                    FindexNavigation(askRating = askRating, onRatingShown = viewModel::ratingShown, onRatingClosed = viewModel::ratingClosed, onRated = viewModel::rated, onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount.takeIf { current.tabBrowsing }, externalIntents = externalIntents, onImport = viewModel::importShared)
                 }
                 SnackbarHost(
                     hostState = snackbarHostState,
@@ -269,7 +269,7 @@ fun FindexApp(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRatingClosed: () -> Unit, onRated: () -> Unit, onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
+private fun FindexNavigation(askRating: Boolean, onRatingShown: () -> Unit, onRatingClosed: () -> Unit, onRated: () -> Unit, onboardingDone: Boolean, onOnboardingFinished: () -> Unit, tabCount: Int?, externalIntents: MutableStateFlow<Intent?>, onImport: (List<String>) -> Unit) {
     val navController = rememberNavController()
     // Which screens are used. Dwell drops it without consent.
     LaunchedEffect(navController) {

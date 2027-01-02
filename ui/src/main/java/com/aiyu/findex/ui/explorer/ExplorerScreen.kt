@@ -237,6 +237,7 @@ fun ExplorerScreen(
     val backScale by animateFloatAsState(1f - 0.08f * backProgress, MaterialTheme.motionScheme.fastSpatialSpec(), label = "backScale")
 
     val tab = state.tab
+    val tabsOn = state.settings.tabBrowsing
     // MD3 list-detail: with room for both panes, tapping a file shows it beside the list.
     val listDetail = (LocalContentWidth.current ?: windowWidth()) >= 720.dp
 
@@ -283,7 +284,7 @@ fun ExplorerScreen(
                             onBookmark = { viewModel.toggleBookmark() },
                             onToggleView = { viewModel.setGridView(!state.settings.gridView) },
                             onSort = { modal = ExplorerModal.Sort },
-                            onNewTab = { newTabSheet = true },
+                            onNewTab = if (tabsOn) ({ newTabSheet = true }) else null,
                             onNewFolder = { modal = ExplorerModal.NewFolder },
                             onNewFile = { modal = ExplorerModal.NewFile },
                             tabCount = state.tabs.size,
@@ -293,7 +294,7 @@ fun ExplorerScreen(
                         )
                     }
                 }
-                if (state.tabs.size > 1) {
+                if (tabsOn && state.tabs.size > 1) {
                     TabStrip(
                         tabs = state.tabs,
                         active = state.activeTab,
@@ -318,7 +319,7 @@ fun ExplorerScreen(
                     onClearClipboard = viewModel::clearClipboard,
                     onNewFolder = { fabMenuOpen = false; modal = ExplorerModal.NewFolder },
                     onNewFile = { fabMenuOpen = false; modal = ExplorerModal.NewFile },
-                    onNewTab = { fabMenuOpen = false; newTabSheet = true }
+                    onNewTab = if (tabsOn) ({ fabMenuOpen = false; newTabSheet = true }) else null
                 )
             }
         }
@@ -354,7 +355,7 @@ fun ExplorerScreen(
                 contentKey = { it.first to it.second },
                 label = "folder",
                 modifier = Modifier
-                    .tabSwipe(enabled = { viewModel.uiState.value.let { it.tabs.size > 1 && !it.inSelection } }, onSwipe = viewModel::swipeTab)
+                    .tabSwipe(enabled = { viewModel.uiState.value.let { it.settings.tabBrowsing && it.tabs.size > 1 && !it.inSelection } }, onSwipe = viewModel::swipeTab)
                     .graphicsLayer {
                     // Predictive back preview: the folder shrinks and slides toward the swipe direction.
                     scaleX = backScale
@@ -425,7 +426,7 @@ fun ExplorerScreen(
                     onClearClipboard = viewModel::clearClipboard,
                     onNewFolder = { fabMenuOpen = false; modal = ExplorerModal.NewFolder },
                     onNewFile = { fabMenuOpen = false; modal = ExplorerModal.NewFile },
-                    onNewTab = { fabMenuOpen = false; newTabSheet = true },
+                    onNewTab = if (tabsOn) ({ fabMenuOpen = false; newTabSheet = true }) else null,
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .padding(bottom = Dimens.xl)
@@ -466,7 +467,7 @@ fun ExplorerScreen(
                 onShare = { context.shareFiles(state.selectedItems.filter { !it.isDirectory }.map { it.path }) },
                 onRename = { state.selectedItems.singleOrNull()?.let { modal = ExplorerModal.Rename(it) } },
                 onDetails = { state.selectedItems.singleOrNull()?.let { modal = ExplorerModal.Details(it) } },
-                onOpenInNewTab = { state.selectedItems.singleOrNull()?.let { viewModel.openInNewTab(it.path) } },
+                onOpenInNewTab = if (tabsOn) ({ state.selectedItems.singleOrNull()?.let { viewModel.openInNewTab(it.path) } }) else null,
                 onExtract = { state.selectedItems.singleOrNull()?.let { viewModel.clearSelection(); modal = ExplorerModal.Extract(it) } },
                 onBrowse = { state.selectedItems.singleOrNull()?.let { viewModel.clearSelection(); onOpenArchive(it.path) } },
                 canShare = state.selectedItems.any { !it.isDirectory },
@@ -547,7 +548,7 @@ fun ExplorerScreen(
         null -> Unit
         is ExplorerModal.Actions -> ItemActionSheet(
             item = m.item,
-            allowed = if (state.isNetwork) NetworkItemActions else ExplorerItemActions,
+            allowed = (if (state.isNetwork) NetworkItemActions else ExplorerItemActions).let { if (tabsOn) it else it - ItemAction.OPEN_IN_NEW_TAB },
             onDismiss = { modal = null },
             onAction = { action ->
                 modal = null
@@ -668,7 +669,8 @@ private fun BrowseTopBar(
     onBookmark: () -> Unit,
     onToggleView: () -> Unit,
     onSort: () -> Unit,
-    onNewTab: () -> Unit,
+    /** Null while tab browsing is off. */
+    onNewTab: (() -> Unit)?,
     onNewFolder: () -> Unit,
     onNewFile: () -> Unit,
     tabCount: Int,
@@ -685,7 +687,7 @@ private fun BrowseTopBar(
             }
         },
         actions = {
-            TabCountButton(tabCount, onOpenTabs)
+            if (onNewTab != null) TabCountButton(tabCount, onOpenTabs)
             IconButton(onClick = onToggleView) {
                 Icon(
                     if (gridView) Icons.Rounded.ViewAgenda else Icons.Rounded.GridView,
@@ -717,7 +719,7 @@ private fun BrowseTopBar(
                         leadingIcon = { Icon(Icons.AutoMirrored.Rounded.NoteAdd, null) },
                         onClick = { menu = false; onNewFile() }
                     )
-                    DropdownMenuItem(
+                    if (onNewTab != null) DropdownMenuItem(
                         text = { Text(stringResource(R.string.action_new_tab)) },
                         leadingIcon = { Icon(Icons.Rounded.Tab, null) },
                         onClick = { menu = false; onNewTab() }
@@ -875,7 +877,8 @@ private fun ExplorerFab(
     onClearClipboard: () -> Unit,
     onNewFolder: () -> Unit,
     onNewFile: () -> Unit,
-    onNewTab: () -> Unit,
+    /** Null while tab browsing is off. */
+    onNewTab: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
     if (clipboardCount > 0) {
@@ -933,7 +936,7 @@ private fun ExplorerFab(
             icon = { Icon(Icons.AutoMirrored.Rounded.NoteAdd, null) },
             text = { Text(stringResource(R.string.action_new_file)) }
         )
-        FloatingActionButtonMenuItem(
+        if (onNewTab != null) FloatingActionButtonMenuItem(
             onClick = onNewTab,
             icon = { Icon(Icons.Rounded.Tab, null) },
             text = { Text(stringResource(R.string.action_new_tab)) }
@@ -952,7 +955,8 @@ internal fun SelectionToolbar(
     onShare: () -> Unit,
     onRename: () -> Unit,
     onDetails: () -> Unit,
-    onOpenInNewTab: () -> Unit,
+    /** Null while tab browsing is off. */
+    onOpenInNewTab: (() -> Unit)?,
     onExtract: () -> Unit,
     onBrowse: () -> Unit,
     allImages: Boolean,
@@ -1001,7 +1005,7 @@ internal fun SelectionToolbar(
                         leadingIcon = { Icon(Icons.AutoMirrored.Rounded.Label, null) },
                         onClick = { more = false; onFeature(ItemAction.TAGS) }
                     )
-                    if (singleSelected?.isDirectory == true) {
+                    if (singleSelected?.isDirectory == true && onOpenInNewTab != null) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_open_in_new_tab)) },
                             leadingIcon = { Icon(Icons.Rounded.Tab, null) },

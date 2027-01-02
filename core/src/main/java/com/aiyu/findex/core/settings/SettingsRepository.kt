@@ -50,6 +50,7 @@ class SettingsRepository @Inject constructor(
         val rated = booleanPreferencesKey("rated")
         val homeHidden = stringSetPreferencesKey("home_hidden")
         val homeOrder = stringPreferencesKey("home_order")
+        val tabBrowsing = booleanPreferencesKey("tab_browsing")
         val photoNames = booleanPreferencesKey("photo_names")
         val builtInViewers = booleanPreferencesKey("built_in_viewers")
         val cleanupReminder = booleanPreferencesKey("cleanup_reminder")
@@ -79,6 +80,7 @@ class SettingsRepository @Inject constructor(
             rated = p[Keys.rated] ?: false,
             homeHidden = p[Keys.homeHidden].orEmpty(),
             homeOrder = p[Keys.homeOrder]?.split(',').orEmpty(),
+            tabBrowsing = p[Keys.tabBrowsing] ?: true,
             photoNames = p[Keys.photoNames] ?: true,
             builtInViewers = p[Keys.builtInViewers] ?: true,
             cleanupReminder = p[Keys.cleanupReminder] ?: false,
@@ -124,6 +126,7 @@ class SettingsRepository @Inject constructor(
         it[Keys.homeHidden] = it[Keys.homeHidden].orEmpty().let { hidden -> if (shown) hidden - name else hidden + name }
     }
     suspend fun setHomeOrder(names: List<String>) = edit { it[Keys.homeOrder] = names.joinToString(",") }
+    suspend fun setTabBrowsing(enabled: Boolean) = edit { it[Keys.tabBrowsing] = enabled }
     suspend fun setPhotoNames(enabled: Boolean) = edit { it[Keys.photoNames] = enabled }
     suspend fun setBuiltInViewers(enabled: Boolean) = edit { it[Keys.builtInViewers] = enabled }
     suspend fun setCleanupReminder(enabled: Boolean) = edit { it[Keys.cleanupReminder] = enabled }
