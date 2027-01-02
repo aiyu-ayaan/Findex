@@ -48,6 +48,8 @@ data class AppSettings(
     val opens: Int = 0,
     val ratingAsks: Int = 0,
     val rated: Boolean = false,
+    /** Names of the categories and quick tools the user took off Home. */
+    val homeHidden: Set<String> = emptySet(),
     /** Open photos, videos, PDF, text and audio in Findex's own viewers; off uses the default app. */
     val builtInViewers: Boolean = true,
     /** Soft wrap in the text viewer. */

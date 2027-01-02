@@ -33,17 +33,14 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.CleaningServices
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import com.aiyu.findex.ui.components.MenuIcon
-import androidx.compose.material.icons.rounded.PieChart
 import androidx.compose.material.icons.rounded.SdCard
-import androidx.compose.material.icons.rounded.FileCopy
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Storage
@@ -164,6 +161,7 @@ fun HomeScreen(
     var editingServer by remember { androidx.compose.runtime.mutableStateOf<NetworkServer?>(null) }
     var addingServer by remember { androidx.compose.runtime.mutableStateOf(false) }
     var removingServer by remember { androidx.compose.runtime.mutableStateOf<NetworkServer?>(null) }
+    var editing by remember { mutableStateOf(false) }
     var addingFolder by remember { mutableStateOf(false) }
     val networkViewModel: NetworkViewModel = hiltViewModel()
     LaunchedEffect(Unit) {
@@ -310,9 +308,13 @@ fun HomeScreen(
                 DriveCard(drive, onClick = { onNavigate(ExplorerRoute(drive.path)) })
             }
 
-            item(key = "categoriesHeader") { SectionHeader(stringResource(R.string.section_categories)) }
-            item(key = "categories") {
+            // One frame late at most: hidden entries must not flash up while the setting is read.
+            val hidden = uiState.hidden ?: return@LazyColumn
+            val categories = FileCategory.entries.filter { it.name !in hidden }
+            if (categories.isNotEmpty()) item(key = "categoriesHeader") { SectionHeader(stringResource(R.string.section_categories)) }
+            if (categories.isNotEmpty()) item(key = "categories") {
                 CategoryGrid(
+                    categories = categories,
                     stats = uiState.categoryStats,
                     onClick = { category ->
                         if (category == FileCategory.DOWNLOADS) onNavigate(ExplorerRoute(viewModel.downloadsPath))
@@ -322,13 +324,26 @@ fun HomeScreen(
                 )
             }
 
-            item(key = "toolsHeader") { SectionHeader(stringResource(R.string.section_suggestions)) }
-            item(key = "tools") {
+            val tools = HomeTool.entries.filter { it.name !in hidden }
+            // The header stays without tools: it holds the way back to them.
+            item(key = "toolsHeader") {
+                SectionHeader(stringResource(R.string.section_suggestions)) {
+                    IconButton(onClick = { editing = true }) { Icon(Icons.Rounded.Edit, stringResource(R.string.home_edit)) }
+                }
+            }
+            if (tools.isNotEmpty()) item(key = "tools") {
                 ToolsBento(
-                    onClean = { onNavigate(CleanerRoute) },
-                    onWhatsApp = { onNavigate(WhatsAppRoute) },
-                    onAnalyze = { onNavigate(AnalyzerRoute) },
-                    onDuplicates = { onNavigate(DuplicatesRoute) },
+                    tools = tools,
+                    onOpen = { tool ->
+                        onNavigate(
+                            when (tool) {
+                                HomeTool.CLEANER -> CleanerRoute
+                                HomeTool.WHATSAPP -> WhatsAppRoute
+                                HomeTool.ANALYZER -> AnalyzerRoute
+                                HomeTool.DUPLICATES -> DuplicatesRoute
+                            }
+                        )
+                    },
                     modifier = Modifier.staggeredEnter(stagger, "tools", 2)
                 )
             }
@@ -372,6 +387,7 @@ fun HomeScreen(
         }
     }
 
+    if (editing) HomeEditSheet(hidden = uiState.hidden.orEmpty(), onShow = viewModel::setShown, onDismiss = { editing = false })
     if (addingFolder) {
         FolderPickerDialog(
             drives = uiState.drives,
@@ -638,12 +654,13 @@ private fun driveIcon(type: DriveType): ImageVector = when (type) {
 
 @Composable
 private fun CategoryGrid(
+    categories: List<FileCategory>,
     stats: Map<FileCategory, CategoryStat>,
     onClick: (FileCategory) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(Dimens.sm)) {
-        FileCategory.entries.chunked(4).forEach { row ->
+        categories.chunked(4).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm)) {
                 row.forEach { category ->
                     CategoryTile(category, stats[category], onClick = { onClick(category) }, modifier = Modifier.weight(1f))
@@ -720,61 +737,42 @@ private fun RecentFileTile(recent: RecentFile, modifier: Modifier = Modifier, on
     }
 }
 
+/** All four as a bento; with some hidden, plain rows of two. */
 @Composable
-private fun ToolsBento(
-    onClean: () -> Unit,
-    onWhatsApp: () -> Unit,
-    onAnalyze: () -> Unit,
-    onDuplicates: () -> Unit,
-    modifier: Modifier = Modifier
-) {
+private fun ToolsBento(tools: List<HomeTool>, onOpen: (HomeTool) -> Unit, modifier: Modifier = Modifier) {
     Column(verticalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = modifier) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.height(232.dp)) {
-            ToolTile(
-                title = stringResource(R.string.cleaner_title),
-                body = stringResource(R.string.cleaner_desc),
-                icon = Icons.Rounded.CleaningServices,
-                shape = MaterialShapes.Burst,
-                container = MaterialTheme.colorScheme.tertiaryContainer,
-                content = MaterialTheme.colorScheme.onTertiaryContainer,
-                onClick = onClean,
-                large = true,
-                modifier = Modifier.weight(1f).fillMaxHeight()
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.weight(1f)) {
-                ToolTile(
-                    title = stringResource(R.string.whatsapp_cleaner_title),
-                    body = null,
-                    icon = Icons.Rounded.Forum,
-                    shape = MaterialShapes.Clover4Leaf,
-                    container = MaterialTheme.colorScheme.secondaryContainer,
-                    content = MaterialTheme.colorScheme.onSecondaryContainer,
-                    onClick = onWhatsApp,
-                    modifier = Modifier.weight(1f).fillMaxWidth()
-                )
-                ToolTile(
-                    title = stringResource(R.string.storage_graph_title),
-                    body = null,
-                    icon = Icons.Rounded.PieChart,
-                    shape = MaterialShapes.Pentagon,
-                    container = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    content = MaterialTheme.colorScheme.onSurface,
-                    onClick = onAnalyze,
-                    modifier = Modifier.weight(1f).fillMaxWidth()
-                )
+        if (tools.size == HomeTool.entries.size) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.height(232.dp)) {
+                ToolTile(HomeTool.CLEANER, onOpen, large = true, modifier = Modifier.weight(1f).fillMaxHeight())
+                Column(verticalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.weight(1f)) {
+                    ToolTile(HomeTool.WHATSAPP, onOpen, modifier = Modifier.weight(1f).fillMaxWidth())
+                    ToolTile(HomeTool.ANALYZER, onOpen, modifier = Modifier.weight(1f).fillMaxWidth())
+                }
+            }
+            ToolTile(HomeTool.DUPLICATES, onOpen, modifier = Modifier.fillMaxWidth().height(112.dp))
+        } else tools.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.height(112.dp)) {
+                row.forEach { ToolTile(it, onOpen, modifier = Modifier.weight(1f).fillMaxHeight()) }
             }
         }
-        ToolTile(
-            title = stringResource(R.string.dup_title),
-            body = null,
-            icon = Icons.Rounded.FileCopy,
-            shape = MaterialShapes.Cookie6Sided,
-            container = MaterialTheme.colorScheme.primaryContainer,
-            content = MaterialTheme.colorScheme.onPrimaryContainer,
-            onClick = onDuplicates,
-            modifier = Modifier.fillMaxWidth().height(112.dp)
-        )
     }
+}
+
+@Composable
+private fun ToolTile(tool: HomeTool, onOpen: (HomeTool) -> Unit, modifier: Modifier = Modifier, large: Boolean = false) {
+    val colors = MaterialTheme.colorScheme
+    val (shape, container, content) = when (tool) {
+        HomeTool.CLEANER -> Triple(MaterialShapes.Burst, colors.tertiaryContainer, colors.onTertiaryContainer)
+        HomeTool.WHATSAPP -> Triple(MaterialShapes.Clover4Leaf, colors.secondaryContainer, colors.onSecondaryContainer)
+        HomeTool.ANALYZER -> Triple(MaterialShapes.Pentagon, colors.surfaceContainerHighest, colors.onSurface)
+        HomeTool.DUPLICATES -> Triple(MaterialShapes.Cookie6Sided, colors.primaryContainer, colors.onPrimaryContainer)
+    }
+    ToolTile(
+        title = stringResource(tool.titleRes),
+        body = if (large) stringResource(R.string.cleaner_desc) else null,
+        icon = tool.icon, shape = shape, container = container, content = content,
+        onClick = { onOpen(tool) }, modifier = modifier, large = large
+    )
 }
 
 @Composable

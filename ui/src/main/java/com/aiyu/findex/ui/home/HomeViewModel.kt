@@ -13,6 +13,7 @@ import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.repository.LibraryRepository
 import com.aiyu.findex.core.repository.StorageRepository
+import com.aiyu.findex.core.settings.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -32,7 +33,8 @@ class HomeViewModel @Inject constructor(
     private val storageRepository: StorageRepository,
     private val libraryRepository: LibraryRepository,
     private val operationManager: OperationManager,
-    private val smbRepository: SmbRepository
+    private val smbRepository: SmbRepository,
+    private val settingsRepository: SettingsRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -42,6 +44,7 @@ class HomeViewModel @Inject constructor(
 
     init {
         refresh()
+        viewModelScope.launch { settingsRepository.settings.collect { s -> _uiState.update { it.copy(hidden = s.homeHidden) } } }
         viewModelScope.launch { libraryRepository.bookmarks.collect { b -> _uiState.update { it.copy(bookmarks = b) } } }
         viewModelScope.launch { afterChanges { libraryRepository.recentFolders(8) }.collect { f -> _uiState.update { it.copy(recentFolders = f) } } }
         viewModelScope.launch { afterChanges { libraryRepository.recentFiles(6) }.collect { r -> _uiState.update { it.copy(recents = r) } } }
@@ -104,6 +107,10 @@ class HomeViewModel @Inject constructor(
 
     fun onRecentOpened(path: String) {
         viewModelScope.launch { libraryRepository.recordOpened(File(path)) }
+    }
+
+    fun setShown(name: String, shown: Boolean) {
+        viewModelScope.launch { settingsRepository.setHomeShown(name, shown) }
     }
 
     fun addBookmark(path: String, name: String) {

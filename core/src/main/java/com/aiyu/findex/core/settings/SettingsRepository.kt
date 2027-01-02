@@ -48,6 +48,7 @@ class SettingsRepository @Inject constructor(
         val opens = intPreferencesKey("opens")
         val ratingAsks = intPreferencesKey("rating_asks")
         val rated = booleanPreferencesKey("rated")
+        val homeHidden = stringSetPreferencesKey("home_hidden")
         val builtInViewers = booleanPreferencesKey("built_in_viewers")
         val cleanupReminder = booleanPreferencesKey("cleanup_reminder")
         val vaultAutoLockMinutes = intPreferencesKey("vault_auto_lock_minutes")
@@ -74,6 +75,7 @@ class SettingsRepository @Inject constructor(
             opens = p[Keys.opens] ?: 0,
             ratingAsks = p[Keys.ratingAsks] ?: 0,
             rated = p[Keys.rated] ?: false,
+            homeHidden = p[Keys.homeHidden].orEmpty(),
             builtInViewers = p[Keys.builtInViewers] ?: true,
             cleanupReminder = p[Keys.cleanupReminder] ?: false,
             vaultAutoLockMinutes = p[Keys.vaultAutoLockMinutes] ?: 1,
@@ -114,6 +116,9 @@ class SettingsRepository @Inject constructor(
     suspend fun setRated() = edit { it[Keys.rated] = true }
     suspend fun setAnalytics(enabled: Boolean) = edit { it[Keys.analytics] = enabled }
     suspend fun setTextWrap(enabled: Boolean) = edit { it[Keys.textWrap] = enabled }
+    suspend fun setHomeShown(name: String, shown: Boolean) = edit {
+        it[Keys.homeHidden] = it[Keys.homeHidden].orEmpty().let { hidden -> if (shown) hidden - name else hidden + name }
+    }
     suspend fun setBuiltInViewers(enabled: Boolean) = edit { it[Keys.builtInViewers] = enabled }
     suspend fun setCleanupReminder(enabled: Boolean) = edit { it[Keys.cleanupReminder] = enabled }
     suspend fun setVaultAutoLockMinutes(minutes: Int) = edit { it[Keys.vaultAutoLockMinutes] = minutes }

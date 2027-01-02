@@ -102,6 +102,7 @@
     <string name="category_apks">APKs</string>
 
     <!-- Quick Suggestions & Tools -->
+    <string name="home_edit">Edit Home</string>
     <string name="home_add_folder">Add folder</string>
     <string name="home_add_this_folder">Add this folder</string>
     <string name="folder_up">Up one folder</string>

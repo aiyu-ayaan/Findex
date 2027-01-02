@@ -20,6 +20,8 @@ data class HomeUiState(
     val recentFolders: List<Bookmark> = emptyList(),
     val recents: List<RecentFile> = emptyList(),
     val activeOperation: ActiveOperation? = null,
+    /** Names of hidden [FileCategory] and [HomeTool] entries; null until the setting is read. */
+    val hidden: Set<String>? = null,
     /** [TAB_DEVICE] or [TAB_NETWORK]. */
     val selectedTabIndex: Int = TAB_DEVICE,
 ) {
