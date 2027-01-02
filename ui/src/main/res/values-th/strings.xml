@@ -979,4 +979,42 @@
     <string name="dwell_thanks">ขอบคุณ</string>
     <string name="dwell_title">ส่งความคิดเห็น</string>
     <string name="dwell_too_long">ยาวเกินไป ตัวอักษรที่ต้องลบ: %1$d</string>
+
+    <string name="home_edit">แก้ไขหน้าแรก</string>
+    <string name="move_up">ย้ายขึ้น</string>
+    <string name="move_down">ย้ายลง</string>
+    <string name="photo_names_hide">ซ่อนชื่อไฟล์</string>
+    <string name="photo_names_show">แสดงชื่อไฟล์</string>
+    <string name="settings_tabs">การเรียกดูแบบแท็บ</string>
+    <string name="settings_tabs_desc">เปิดหลายโฟลเดอร์ค้างไว้พร้อมกัน แท็บที่เปิดอยู่จะยังคงอยู่เมื่อปิดตัวเลือกนี้</string>
+    <string name="home_add_folder">เพิ่มโฟลเดอร์</string>
+    <string name="home_add_this_folder">เพิ่มโฟลเดอร์นี้</string>
+    <string name="folder_up">ขึ้นไปหนึ่งโฟลเดอร์</string>
+    <string name="conflict_title">มี “%1$s” อยู่แล้ว</string>
+    <string name="conflict_body_file">โฟลเดอร์นี้มีรายการชื่อนี้อยู่แล้ว</string>
+    <string name="conflict_body_folder">มีโฟลเดอร์ชื่อนี้อยู่ที่นี่แล้ว การผสานจะนำเนื้อหาของทั้งสองมารวมไว้ในโฟลเดอร์เดียว</string>
+    <string name="conflict_new">ใหม่</string>
+    <string name="conflict_existing">มีอยู่แล้ว</string>
+    <string name="conflict_replace">แทนที่</string>
+    <string name="conflict_keep_both">เก็บไว้ทั้งคู่</string>
+    <string name="conflict_skip">ข้าม</string>
+    <string name="conflict_merge">ผสาน โดยเก็บไฟล์ที่มีอยู่เดิมไว้</string>
+    <string name="conflict_merge_replace">ผสาน โดยแทนที่ไฟล์ที่มีอยู่เดิม</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="other">ทำเหมือนกันกับอีก %1$d รายการที่เหลือ</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="other">คัดลอกหรือย้าย %1$d รายการหรือไม่?</item>
+    </plurals>
+    <string name="drop_body">ไปยัง “%1$s”</string>
+    <string name="drop_move">ย้าย</string>
+    <string name="search_in_contents">ค้นหาภายในไฟล์</string>
+    <string name="search_contents_prompt">ค้นหาคำภายในไฟล์ข้อความ, PDF และ Office</string>
+    <string name="search_contents_prompt_no_pdf">ค้นหาคำภายในไฟล์ข้อความและ Office ไฟล์ PDF ต้องใช้ Android 15 หรือการอัปเดตระบบ Google Play ล่าสุด</string>
+    <string name="dup_mode_identical">ไฟล์ที่เหมือนกัน</string>
+    <string name="dup_mode_similar">รูปภาพที่คล้ายกัน</string>
+    <string name="dup_looking">กำลังเปรียบเทียบรูปภาพ… %1$d%%</string>
+    <string name="dup_similar_desc">ภาพถ่ายต่อเนื่อง ภาพที่ปรับขนาด และสำเนาที่แก้ไขแล้ว</string>
+    <string name="dup_similar_none">ไม่พบรูปภาพที่คล้ายกัน</string>
+    <string name="dup_similar_hint">เลือกรูปภาพที่คุณไม่ต้องการ อย่างน้อยหนึ่งรูปในแต่ละกลุ่มจะถูกเก็บไว้เสมอ</string>
 </resources>

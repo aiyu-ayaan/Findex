@@ -979,4 +979,42 @@
     <string name="dwell_thanks">감사합니다</string>
     <string name="dwell_title">의견 보내기</string>
     <string name="dwell_too_long">너무 깁니다. 삭제할 글자 수: %1$d</string>
+
+    <string name="home_edit">홈 편집</string>
+    <string name="move_up">위로 이동</string>
+    <string name="move_down">아래로 이동</string>
+    <string name="photo_names_hide">파일 이름 숨기기</string>
+    <string name="photo_names_show">파일 이름 표시</string>
+    <string name="settings_tabs">탭 탐색</string>
+    <string name="settings_tabs_desc">여러 폴더를 동시에 열어 둡니다. 이 옵션을 꺼도 열려 있는 탭은 유지됩니다</string>
+    <string name="home_add_folder">폴더 추가</string>
+    <string name="home_add_this_folder">이 폴더 추가</string>
+    <string name="folder_up">상위 폴더로</string>
+    <string name="conflict_title">“%1$s” 항목이 이미 있습니다</string>
+    <string name="conflict_body_file">이 폴더에 같은 이름의 항목이 이미 있습니다.</string>
+    <string name="conflict_body_folder">같은 이름의 폴더가 이미 있습니다. 병합하면 두 폴더의 내용이 하나로 합쳐집니다.</string>
+    <string name="conflict_new">새 항목</string>
+    <string name="conflict_existing">기존 항목</string>
+    <string name="conflict_replace">바꾸기</string>
+    <string name="conflict_keep_both">둘 다 유지</string>
+    <string name="conflict_skip">건너뛰기</string>
+    <string name="conflict_merge">병합(기존 파일 유지)</string>
+    <string name="conflict_merge_replace">병합(기존 파일 바꾸기)</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="other">나머지 %1$d개에도 동일하게 적용</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="other">항목 %1$d개를 복사하거나 이동할까요?</item>
+    </plurals>
+    <string name="drop_body">대상: “%1$s”</string>
+    <string name="drop_move">이동</string>
+    <string name="search_in_contents">파일 내용 검색</string>
+    <string name="search_contents_prompt">텍스트, PDF 및 Office 파일 내의 단어 찾기</string>
+    <string name="search_contents_prompt_no_pdf">텍스트 및 Office 파일 내의 단어 찾기. PDF 파일은 Android 15 또는 최신 Google Play 시스템 업데이트가 필요합니다</string>
+    <string name="dup_mode_identical">동일한 파일</string>
+    <string name="dup_mode_similar">유사한 사진</string>
+    <string name="dup_looking">사진 비교 중… %1$d%%</string>
+    <string name="dup_similar_desc">연속 촬영, 크기 조정 및 편집된 사본</string>
+    <string name="dup_similar_none">유사한 사진을 찾을 수 없습니다</string>
+    <string name="dup_similar_hint">필요하지 않은 사진을 선택하세요. 각 그룹에서 최소 한 장의 사진은 항상 유지됩니다.</string>
 </resources>

@@ -978,4 +978,42 @@
     <string name="dwell_thanks">謝謝</string>
     <string name="dwell_title">傳送意見回饋</string>
     <string name="dwell_too_long">內容過長。需刪除的字數：%1$d</string>
+
+    <string name="home_edit">編輯首頁</string>
+    <string name="move_up">上移</string>
+    <string name="move_down">下移</string>
+    <string name="photo_names_hide">隱藏檔案名稱</string>
+    <string name="photo_names_show">顯示檔案名稱</string>
+    <string name="settings_tabs">分頁瀏覽</string>
+    <string name="settings_tabs_desc">同時保持多個資料夾處於開啟狀態。關閉此選項時，已開啟的分頁仍會保留</string>
+    <string name="home_add_folder">新增資料夾</string>
+    <string name="home_add_this_folder">新增此資料夾</string>
+    <string name="folder_up">回到上一層資料夾</string>
+    <string name="conflict_title">「%1$s」已存在</string>
+    <string name="conflict_body_file">此資料夾中已有相同名稱的項目。</string>
+    <string name="conflict_body_folder">此處已有相同名稱的資料夾。合併會將兩個資料夾的內容放入同一個資料夾中。</string>
+    <string name="conflict_new">新項目</string>
+    <string name="conflict_existing">已存在</string>
+    <string name="conflict_replace">取代</string>
+    <string name="conflict_keep_both">兩者皆保留</string>
+    <string name="conflict_skip">略過</string>
+    <string name="conflict_merge">合併，保留現有檔案</string>
+    <string name="conflict_merge_replace">合併，取代現有檔案</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="other">對其餘 %1$d 個項目執行相同操作</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="other">複製或移動 %1$d 個項目？</item>
+    </plurals>
+    <string name="drop_body">目標：「%1$s」</string>
+    <string name="drop_move">移動</string>
+    <string name="search_in_contents">搜尋檔案內容</string>
+    <string name="search_contents_prompt">在文字、PDF 和 Office 檔案中尋找字詞</string>
+    <string name="search_contents_prompt_no_pdf">在文字和 Office 檔案中尋找字詞。PDF 檔案需要 Android 15 或最新的 Google Play 系統更新</string>
+    <string name="dup_mode_identical">完全相同的檔案</string>
+    <string name="dup_mode_similar">相似相片</string>
+    <string name="dup_looking">正在比較相片… %1$d%%</string>
+    <string name="dup_similar_desc">連拍相片、調整過大小的複本及編輯過的複本</string>
+    <string name="dup_similar_none">找不到相似相片</string>
+    <string name="dup_similar_hint">標記您不需要的相片。每組中至少會始終保留一張相片。</string>
 </resources>

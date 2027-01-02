@@ -979,4 +979,42 @@
     <string name="dwell_thanks">ありがとうございます</string>
     <string name="dwell_title">フィードバックを送信</string>
     <string name="dwell_too_long">長すぎます。削除する文字数: %1$d</string>
+
+    <string name="home_edit">ホームを編集</string>
+    <string name="move_up">上へ移動</string>
+    <string name="move_down">下へ移動</string>
+    <string name="photo_names_hide">ファイル名を非表示</string>
+    <string name="photo_names_show">ファイル名を表示</string>
+    <string name="settings_tabs">タブブラウズ</string>
+    <string name="settings_tabs_desc">複数のフォルダーを同時に開いたままにします。オフにしても開いているタブは保持されます</string>
+    <string name="home_add_folder">フォルダーを追加</string>
+    <string name="home_add_this_folder">このフォルダーを追加</string>
+    <string name="folder_up">1つ上のフォルダーへ</string>
+    <string name="conflict_title">「%1$s」は既に存在します</string>
+    <string name="conflict_body_file">このフォルダーには同じ名前のアイテムが既にあります。</string>
+    <string name="conflict_body_folder">同じ名前のフォルダーが既にあります。統合すると、両方のフォルダーの内容が1つにまとめられます。</string>
+    <string name="conflict_new">新規</string>
+    <string name="conflict_existing">既存</string>
+    <string name="conflict_replace">置換</string>
+    <string name="conflict_keep_both">両方保持</string>
+    <string name="conflict_skip">スキップ</string>
+    <string name="conflict_merge">統合（既存のファイルを保持）</string>
+    <string name="conflict_merge_replace">統合（既存のファイルを置換）</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="other">残りの %1$d 件にも同じ処理を適用</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="other">%1$d 件のアイテムをコピーまたは移動しますか？</item>
+    </plurals>
+    <string name="drop_body">移動・コピー先: 「%1$s」</string>
+    <string name="drop_move">移動</string>
+    <string name="search_in_contents">ファイル内を検索</string>
+    <string name="search_contents_prompt">テキスト、PDF、Office ファイル内の語句を検索します</string>
+    <string name="search_contents_prompt_no_pdf">テキストおよび Office ファイル内の語句を検索します。PDF ファイルには Android 15 または最新の Google Play システムアップデートが必要です</string>
+    <string name="dup_mode_identical">同一ファイル</string>
+    <string name="dup_mode_similar">類似した写真</string>
+    <string name="dup_looking">写真を比較中… %1$d%%</string>
+    <string name="dup_similar_desc">連写、サイズ変更、編集済みのコピー</string>
+    <string name="dup_similar_none">類似した写真は見つかりませんでした</string>
+    <string name="dup_similar_hint">不要な写真を選択してください。各グループにつき少なくとも1枚の写真は常に残ります。</string>
 </resources>
