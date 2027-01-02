@@ -114,4 +114,17 @@ class IncomingFilesTest {
         assertTrue(IncomingFiles.isCopy(File(cacheDir, "incoming/a.zip")))
         assertFalse(IncomingFiles.isCopy(File("/storage/emulated/0/Download/a.zip")))
     }
+
+    @Test fun onlyAnUnchangedFileInSharedStorageIsOpenedInPlace() {
+        val shared = tmp.newFolder("storage")
+        val song = File(shared, "song.mp3").apply { writeText("12345") }
+        val private = File(tmp.newFolder("data"), "song.mp3").apply { writeText("12345") }
+        val root = shared.path + "/"
+
+        assertEquals(song.path, IncomingFiles.sharedFile(song.path, 5L, root))
+        assertNull(IncomingFiles.sharedFile(private.path, 5L, root))
+        assertNull(IncomingFiles.sharedFile(song.path, 4L, root))
+        assertNull(IncomingFiles.sharedFile(song.path + " (deleted)", 5L, root))
+        assertNull(IncomingFiles.sharedFile(shared.path + "/", -1L, root))
+    }
 }

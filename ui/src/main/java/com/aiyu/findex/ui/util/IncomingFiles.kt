@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.OpenableColumns
+import android.system.Os
 import java.io.File
 import java.io.InputStream
 import java.util.UUID
@@ -27,7 +28,7 @@ object IncomingFiles {
             ContentResolver.SCHEME_CONTENT -> Unit
             else -> return null
         }
-        realPath(uri)?.let { return it }
+        (realPath(uri) ?: openedPath(context, uri))?.let { return it }
         val (name, size) = queryMeta(context, uri)
         return copyToCache(
             cacheDir = context.cacheDir,
@@ -113,6 +114,15 @@ object IncomingFiles {
         val base = if (volume.equals("primary", ignoreCase = true)) Environment.getExternalStorageDirectory().path else "/storage/$volume"
         return "$base/$inner".takeIf { File(it).canRead() }
     }
+
+    /** Where the sender's open file lives. Works for MediaStore and other apps' providers, and keeps the file's folder (audio queue). */
+    private fun openedPath(context: Context, uri: Uri): String? = runCatching {
+        context.contentResolver.openFileDescriptor(uri, "r")?.use { sharedFile(Os.readlink("/proc/self/fd/${it.fd}"), it.statSize) }
+    }.getOrNull()
+
+    /** [path] when it is a readable file of [size] bytes in shared storage; never an app's private folder. */
+    internal fun sharedFile(path: String, size: Long, root: String = "/storage/"): String? =
+        path.takeIf { it.startsWith(root) && File(it).run { isFile && canRead() && length() == size } }
 
     private fun queryMeta(context: Context, uri: Uri): Pair<String?, Long?> {
         var name: String? = null
