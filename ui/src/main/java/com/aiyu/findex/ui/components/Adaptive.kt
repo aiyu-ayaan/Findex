@@ -1,6 +1,7 @@
 package com.aiyu.findex.ui.components
 
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
@@ -10,8 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
+import androidx.compose.ui.unit.toSize
 import com.aiyu.findex.ui.theme.Dimens
 
 /** Window width breakpoint for Material's "expanded" class: tablets in landscape, unfolded foldables, desktop windows. */
@@ -28,12 +31,29 @@ fun ProvideContentWidth(modifier: Modifier = Modifier, content: @Composable () -
     }
 }
 
+private val LocalWindowSize = compositionLocalOf<DpSize?> { null }
+
+/**
+ * Root of the app: measures the space the window really has. `LocalWindowInfo.containerSize` is read only when the
+ * configuration changes, and a phone that still reports the old bounds then keeps its landscape layout in portrait.
+ */
 @Composable
-fun windowWidth(): Dp = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
+fun ProvideWindowSize(content: @Composable () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        CompositionLocalProvider(LocalWindowSize provides DpSize(maxWidth, maxHeight)) { content() }
+    }
+}
+
+@Composable
+private fun windowSize(): DpSize =
+    LocalWindowSize.current ?: with(LocalDensity.current) { LocalWindowInfo.current.containerSize.toSize().toDpSize() }
+
+@Composable
+fun windowWidth(): Dp = windowSize().width
 
 /** Phones in landscape: too short for stacked bars over a picture. */
 @Composable
-fun isShortWindow(): Boolean = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 480.dp
+fun isShortWindow(): Boolean = windowSize().height < 480.dp
 
 /** Set while a full-screen viewer is open, so the navigation rail or side drawer makes room for it. */
 val LocalHideNavigation = staticCompositionLocalOf { mutableStateOf(false) }

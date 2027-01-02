@@ -72,6 +72,7 @@ import coil3.compose.setSingletonImageLoaderFactory
 import com.aiyu.findex.ui.components.FindexDrawerSheet
 import com.aiyu.findex.ui.components.findexImageLoader
 import com.aiyu.findex.ui.components.LocalHideNavigation
+import com.aiyu.findex.ui.components.ProvideWindowSize
 import com.aiyu.findex.ui.components.PushDrawer
 import com.aiyu.findex.ui.components.FindexNavRail
 import com.aiyu.findex.ui.components.windowWidth
@@ -248,7 +249,9 @@ fun FindexApp(
                     counted = true
                 }
                 val askRating by viewModel.askRating.collectAsStateWithLifecycle()
-                FindexNavigation(askRating = askRating, onRatingShown = viewModel::ratingShown, onRatingClosed = viewModel::ratingClosed, onRated = viewModel::rated, onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
+                ProvideWindowSize {
+                    FindexNavigation(askRating = askRating, onRatingShown = viewModel::ratingShown, onRatingClosed = viewModel::ratingClosed, onRated = viewModel::rated, onboardingDone = current.onboardingDone, onOnboardingFinished = viewModel::completeOnboarding, tabCount = tabCount, externalIntents = externalIntents, onImport = viewModel::importShared)
+                }
                 SnackbarHost(
                     hostState = snackbarHostState,
                     modifier = Modifier
