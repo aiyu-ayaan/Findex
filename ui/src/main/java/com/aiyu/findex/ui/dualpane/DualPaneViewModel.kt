@@ -20,6 +20,12 @@ import com.aiyu.findex.core.operation.OperationManager
 import com.aiyu.findex.core.operation.TransferGate
 import com.aiyu.findex.core.repository.StorageRepository
 import com.aiyu.findex.core.settings.SettingsRepository
+import com.aiyu.findex.core.util.folderChanges
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import com.aiyu.findex.ui.navigation.DualPaneRoute
 import com.aiyu.findex.ui.network.messageRes
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -64,6 +70,7 @@ data class DualPaneUiState(
 }
 
 /** Two folders side by side: copy or move between them, and compare their contents. */
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class DualPaneViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
@@ -97,6 +104,15 @@ class DualPaneViewModel @Inject constructor(
                 val reload = s.showHidden != settings.showHidden || s.sort != settings.sort
                 settings = s
                 if (reload) { load(0); load(1) }
+            }
+        }
+        repeat(2) { index ->
+            viewModelScope.launch {
+                combine(
+                    _uiState.map { it.panes[index].path }.distinctUntilChanged(),
+                    _uiState.subscriptionCount.map { it > 0 }.distinctUntilChanged()
+                ) { path, visible -> path.takeIf { visible }.orEmpty() }
+                    .flatMapLatest(::folderChanges).collect { load(index) }
             }
         }
         viewModelScope.launch { operationManager.active.collect { a -> _uiState.update { it.copy(activeOperation = a) } } }

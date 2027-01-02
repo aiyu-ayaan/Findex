@@ -26,6 +26,7 @@ import com.aiyu.findex.core.repository.TagRepository
 import com.aiyu.findex.ui.network.messageRes
 import com.aiyu.findex.core.repository.StorageRepository
 import com.aiyu.findex.core.settings.SettingsRepository
+import com.aiyu.findex.core.util.folderChanges
 import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.navigation.ExplorerRoute
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -38,11 +39,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.distinctUntilChangedBy
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -178,6 +182,7 @@ class ExplorerViewModel @Inject constructor(
                 if (reload) load()
             }
         }
+        watchFolder()
         viewModelScope.launch { clipboard.content.collect { c -> _uiState.update { it.copy(clipboard = c) } } }
         viewModelScope.launch { operationManager.active.collect { a -> _uiState.update { it.copy(activeOperation = a) } } }
         viewModelScope.launch {
@@ -197,6 +202,16 @@ class ExplorerViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.map { it.tab }.distinctUntilChangedBy { it?.path }.collectLatest { tab -> tab?.let { recordRecentFolder(it) } }
         }
+    }
+
+    /** Another app added, changed or removed something in the folder on screen. Also read again on returning to the screen. */
+    private fun watchFolder() = viewModelScope.launch {
+        combine(
+            _uiState.map { it.tab?.path }.distinctUntilChanged(),
+            _uiState.subscriptionCount.map { it > 0 }.distinctUntilChanged()
+        ) { path, visible -> path.takeIf { visible } }
+            .flatMapLatest { path -> if (path == null) emptyFlow() else folderChanges(path).onStart { if (_uiState.value.itemsPath == path) emit(Unit) } }
+            .collect { load(showLoading = false) }
     }
 
     /** Folders only passed through on the way to another one don't count as recent. */
