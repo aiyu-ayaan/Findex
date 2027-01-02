@@ -1001,4 +1001,43 @@
     <string name="connect_pc_step_share">Compartilhe uma pasta no computador. No Windows: clique com o botão direito na pasta, depois em Propriedades, Compartilhamento, Compartilhar.</string>
     <string name="connect_pc_step_add">Toque em Adicionar servidor e escolha seu computador em Servidores próximos.</string>
     <string name="connect_pc_step_login">Digite o nome do compartilhamento e o nome de usuário e a senha do seu computador.</string>
+    <string name="home_edit">Editar início</string>
+    <string name="move_up">Mover para cima</string>
+    <string name="move_down">Mover para baixo</string>
+    <string name="photo_names_hide">Ocultar nomes de arquivos</string>
+    <string name="photo_names_show">Mostrar nomes de arquivos</string>
+    <string name="settings_tabs">Navegação por abas</string>
+    <string name="settings_tabs_desc">Mantenha várias pastas abertas ao mesmo tempo. Suas abas abertas são mantidas enquanto esta opção estiver desativada</string>
+    <string name="home_add_folder">Adicionar pasta</string>
+    <string name="home_add_this_folder">Adicionar esta pasta</string>
+    <string name="folder_up">Subir uma pasta</string>
+    <string name="conflict_title">“%1$s” já existe</string>
+    <string name="conflict_body_file">Esta pasta já tem um item com este nome.</string>
+    <string name="conflict_body_folder">Já existe uma pasta com este nome aqui. Mesclar coloca o conteúdo de ambas em uma única pasta.</string>
+    <string name="conflict_new">Novo</string>
+    <string name="conflict_existing">Já está aqui</string>
+    <string name="conflict_replace">Substituir</string>
+    <string name="conflict_keep_both">Manter ambos</string>
+    <string name="conflict_skip">Pular</string>
+    <string name="conflict_merge">Mesclar, manter arquivos existentes</string>
+    <string name="conflict_merge_replace">Mesclar, substituir arquivos existentes</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">Fazer o mesmo para mais %1$d</item>
+        <item quantity="other">Fazer o mesmo para os outros %1$d</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">Copiar ou mover %1$d item?</item>
+        <item quantity="other">Copiar ou mover %1$d itens?</item>
+    </plurals>
+    <string name="drop_body">Para “%1$s”</string>
+    <string name="drop_move">Mover</string>
+    <string name="search_in_contents">Pesquisar dentro de arquivos</string>
+    <string name="search_contents_prompt">Encontre palavras dentro de arquivos de texto, PDF e Office</string>
+    <string name="search_contents_prompt_no_pdf">Encontre palavras dentro de arquivos de texto e Office. Arquivos PDF exigem o Android 15 ou atualizações atuais do sistema do Google Play</string>
+    <string name="dup_mode_identical">Arquivos idênticos</string>
+    <string name="dup_mode_similar">Fotos semelhantes</string>
+    <string name="dup_looking">Comparando fotos… %1$d%%</string>
+    <string name="dup_similar_desc">Sequências de fotos, cópias redimensionadas e editadas</string>
+    <string name="dup_similar_none">Nenhuma foto semelhante encontrada</string>
+    <string name="dup_similar_hint">Marque as fotos de que você não precisa. Pelo menos uma foto de cada grupo sempre permanece.</string>
 </resources>

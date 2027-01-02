@@ -1001,4 +1001,43 @@
     <string name="connect_pc_step_share">Condividi una cartella sul computer. Su Windows: fai clic con il tasto destro sulla cartella, poi Proprietà, Condivisione, Condividi.</string>
     <string name="connect_pc_step_add">Tocca Aggiungi server e scegli il tuo computer sotto Server vicini.</string>
     <string name="connect_pc_step_login">Inserisci il nome della condivisione e il nome utente e la password del tuo computer.</string>
+    <string name="home_edit">Modifica Home</string>
+    <string name="move_up">Sposta su</string>
+    <string name="move_down">Sposta giù</string>
+    <string name="photo_names_hide">Nascondi nomi file</string>
+    <string name="photo_names_show">Mostra nomi file</string>
+    <string name="settings_tabs">Navigazione a schede</string>
+    <string name="settings_tabs_desc">Tieni aperte più cartelle contemporaneamente. Le schede aperte vengono conservate anche quando questa opzione è disattivata</string>
+    <string name="home_add_folder">Aggiungi cartella</string>
+    <string name="home_add_this_folder">Aggiungi questa cartella</string>
+    <string name="folder_up">Cartella superiore</string>
+    <string name="conflict_title">“%1$s” esiste già</string>
+    <string name="conflict_body_file">Questa cartella contiene già un elemento con questo nome.</string>
+    <string name="conflict_body_folder">Qui è già presente una cartella con questo nome. L\'unione mette il contenuto di entrambe in un\'unica cartella.</string>
+    <string name="conflict_new">Nuovo</string>
+    <string name="conflict_existing">Già presente</string>
+    <string name="conflict_replace">Sostituisci</string>
+    <string name="conflict_keep_both">Mantieni entrambi</string>
+    <string name="conflict_skip">Salta</string>
+    <string name="conflict_merge">Unisci, mantieni i file esistenti</string>
+    <string name="conflict_merge_replace">Unisci, sostituisci i file esistenti</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">Fai lo stesso per %1$d altro</item>
+        <item quantity="other">Fai lo stesso per gli altri %1$d</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">Copiare o spostare %1$d elemento?</item>
+        <item quantity="other">Copiare o spostare %1$d elementi?</item>
+    </plurals>
+    <string name="drop_body">In “%1$s”</string>
+    <string name="drop_move">Sposta</string>
+    <string name="search_in_contents">Cerca nei file</string>
+    <string name="search_contents_prompt">Trova parole nei file di testo, PDF e Office</string>
+    <string name="search_contents_prompt_no_pdf">Trova parole nei file di testo e Office. I file PDF richiedono Android 15 o gli aggiornamenti di sistema Google Play più recenti</string>
+    <string name="dup_mode_identical">File identici</string>
+    <string name="dup_mode_similar">Foto simili</string>
+    <string name="dup_looking">Confronto foto… %1$d%%</string>
+    <string name="dup_similar_desc">Scatti a raffica, copie ridimensionate e modificate</string>
+    <string name="dup_similar_none">Nessuna foto simile trovata</string>
+    <string name="dup_similar_hint">Seleziona gli scatti che non ti servono. Almeno una foto di ogni gruppo rimane sempre.</string>
 </resources>

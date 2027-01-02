@@ -1000,4 +1000,43 @@
     <string name="connect_pc_step_share">Gib einen Ordner auf dem Computer frei. Unter Windows: Rechtsklick auf den Ordner, dann Eigenschaften, Freigabe, Freigeben.</string>
     <string name="connect_pc_step_add">Tippe auf „Server hinzufügen“ und wähle deinen Computer unter „Server in der Nähe“ aus.</string>
     <string name="connect_pc_step_login">Gib den Freigabenamen sowie den Benutzernamen und das Passwort deines Computers ein.</string>
+    <string name="home_edit">Startseite bearbeiten</string>
+    <string name="move_up">Nach oben</string>
+    <string name="move_down">Nach unten</string>
+    <string name="photo_names_hide">Dateinamen ausblenden</string>
+    <string name="photo_names_show">Dateinamen anzeigen</string>
+    <string name="settings_tabs">Tab-Browsing</string>
+    <string name="settings_tabs_desc">Mehrere Ordner gleichzeitig geöffnet halten. Deine geöffneten Tabs bleiben erhalten, wenn dies deaktiviert ist</string>
+    <string name="home_add_folder">Ordner hinzufügen</string>
+    <string name="home_add_this_folder">Diesen Ordner hinzufügen</string>
+    <string name="folder_up">Einen Ordner nach oben</string>
+    <string name="conflict_title">„%1$s“ existiert bereits</string>
+    <string name="conflict_body_file">Dieser Ordner enthält bereits ein Element mit diesem Namen.</string>
+    <string name="conflict_body_folder">Ein Ordner mit diesem Namen existiert hier bereits. Beim Zusammenführen werden die Inhalte beider Ordner in einem zusammengelegt.</string>
+    <string name="conflict_new">Neu</string>
+    <string name="conflict_existing">Bereits vorhanden</string>
+    <string name="conflict_replace">Ersetzen</string>
+    <string name="conflict_keep_both">Beide behalten</string>
+    <string name="conflict_skip">Überspringen</string>
+    <string name="conflict_merge">Zusammenführen, vorhandene Dateien behalten</string>
+    <string name="conflict_merge_replace">Zusammenführen, vorhandene Dateien ersetzen</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">Dasselbe für %1$d weiteres tun</item>
+        <item quantity="other">Dasselbe für die anderen %1$d tun</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d Element kopieren oder verschieben?</item>
+        <item quantity="other">%1$d Elemente kopieren oder verschieben?</item>
+    </plurals>
+    <string name="drop_body">Nach „%1$s“</string>
+    <string name="drop_move">Verschieben</string>
+    <string name="search_in_contents">In Dateien suchen</string>
+    <string name="search_contents_prompt">Wörter in Text-, PDF- und Office-Dateien finden</string>
+    <string name="search_contents_prompt_no_pdf">Wörter in Text- und Office-Dateien finden. PDF-Dateien erfordern Android 15 oder aktuelle Google Play-Systemupdates</string>
+    <string name="dup_mode_identical">Identische Dateien</string>
+    <string name="dup_mode_similar">Ähnliche Fotos</string>
+    <string name="dup_looking">Fotos werden verglichen… %1$d%%</string>
+    <string name="dup_similar_desc">Serienaufnahmen, skalierte und bearbeitete Kopien</string>
+    <string name="dup_similar_none">Keine ähnlichen Fotos gefunden</string>
+    <string name="dup_similar_hint">Markiere die Aufnahmen, die du nicht brauchst. Mindestens ein Foto jeder Gruppe bleibt immer erhalten.</string>
 </resources>

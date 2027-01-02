@@ -1001,4 +1001,43 @@
     <string name="connect_pc_step_share">Partagez un dossier sur l\'ordinateur. Sous Windows : faites un clic droit sur le dossier, puis Propriétés, Partage, Partager.</string>
     <string name="connect_pc_step_add">Appuyez sur Ajouter un serveur et sélectionnez votre ordinateur sous Serveurs à proximité.</string>
     <string name="connect_pc_step_login">Saisissez le nom du partage ainsi que le nom d\'utilisateur et le mot de passe de votre ordinateur.</string>
+    <string name="home_edit">Modifier l\'accueil</string>
+    <string name="move_up">Monter</string>
+    <string name="move_down">Descendre</string>
+    <string name="photo_names_hide">Masquer les noms de fichiers</string>
+    <string name="photo_names_show">Afficher les noms de fichiers</string>
+    <string name="settings_tabs">Navigation par onglets</string>
+    <string name="settings_tabs_desc">Gardez plusieurs dossiers ouverts en même temps. Vos onglets ouverts sont conservés lorsque cette option est désactivée</string>
+    <string name="home_add_folder">Ajouter un dossier</string>
+    <string name="home_add_this_folder">Ajouter ce dossier</string>
+    <string name="folder_up">Dossier parent</string>
+    <string name="conflict_title">« %1$s » existe déjà</string>
+    <string name="conflict_body_file">Ce dossier contient déjà un élément portant ce nom.</string>
+    <string name="conflict_body_folder">Un dossier portant ce nom se trouve déjà ici. La fusion regroupe le contenu des deux dans un seul dossier.</string>
+    <string name="conflict_new">Nouveau</string>
+    <string name="conflict_existing">Déjà présent</string>
+    <string name="conflict_replace">Remplacer</string>
+    <string name="conflict_keep_both">Conserver les deux</string>
+    <string name="conflict_skip">Ignorer</string>
+    <string name="conflict_merge">Fusionner, conserver les fichiers existants</string>
+    <string name="conflict_merge_replace">Fusionner, remplacer les fichiers existants</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">Faire de même pour %1$d autre</item>
+        <item quantity="other">Faire de même pour les %1$d autres</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">Copier ou déplacer %1$d élément ?</item>
+        <item quantity="other">Copier ou déplacer %1$d éléments ?</item>
+    </plurals>
+    <string name="drop_body">Vers « %1$s »</string>
+    <string name="drop_move">Déplacer</string>
+    <string name="search_in_contents">Rechercher dans les fichiers</string>
+    <string name="search_contents_prompt">Trouvez des mots dans les fichiers texte, PDF et Office</string>
+    <string name="search_contents_prompt_no_pdf">Trouvez des mots dans les fichiers texte et Office. Les fichiers PDF nécessitent Android 15 ou les dernières mises à jour système Google Play</string>
+    <string name="dup_mode_identical">Fichiers identiques</string>
+    <string name="dup_mode_similar">Photos similaires</string>
+    <string name="dup_looking">Comparaison des photos… %1$d%%</string>
+    <string name="dup_similar_desc">Rafales, copies redimensionnées et retouchées</string>
+    <string name="dup_similar_none">Aucune photo similaire trouvée</string>
+    <string name="dup_similar_hint">Cochez les clichés dont vous n\'avez pas besoin. Au moins une photo de chaque groupe est toujours conservée.</string>
 </resources>
