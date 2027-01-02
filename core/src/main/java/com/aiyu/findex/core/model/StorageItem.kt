@@ -34,11 +34,11 @@ data class SortSpec(val by: SortBy = SortBy.NAME, val ascending: Boolean = true)
 /** Folders first, then by [SortSpec]. */
 fun List<StorageItem>.sortedBy(spec: SortSpec): List<StorageItem> {
     val byField: Comparator<StorageItem> = when (spec.by) {
-        SortBy.NAME -> compareBy { it.name.lowercase() }
+        SortBy.NAME -> compareBy(NaturalOrder) { it.name }
         SortBy.DATE -> compareBy { it.lastModified }
         SortBy.ADDED -> compareBy { it.addedOrModified }
         SortBy.SIZE -> compareBy<StorageItem> { it.size }.thenBy { it.itemCount }
-        SortBy.TYPE -> compareBy<StorageItem> { it.extension }.thenBy { it.name.lowercase() }
+        SortBy.TYPE -> compareBy<StorageItem> { it.extension }.thenBy(NaturalOrder) { it.name }
     }
     val ordered = if (spec.ascending) byField else byField.reversed()
     return sortedWith(compareByDescending<StorageItem> { it.isDirectory }.then(ordered))

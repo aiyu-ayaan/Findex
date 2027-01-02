@@ -8,6 +8,7 @@ import com.aiyu.findex.core.network.NetworkProtocol
 import com.aiyu.findex.core.network.NetworkStatus
 import com.aiyu.findex.ui.network.unlockOrError
 import com.aiyu.findex.core.network.SmbRepository
+import com.aiyu.findex.core.model.NaturalOrder
 import com.aiyu.findex.core.model.OperationResult
 import com.aiyu.findex.core.model.StorageItem
 import com.aiyu.findex.core.operation.OperationManager
@@ -118,7 +119,7 @@ class HomeViewModel @Inject constructor(
     }
 
     suspend fun folders(path: String): List<StorageItem> =
-        storageRepository.getFilesInDirectory(path).filter { it.isDirectory }.sortedBy { it.name.lowercase() }
+        storageRepository.getFilesInDirectory(path).filter { it.isDirectory }.sortedWith(compareBy(NaturalOrder) { it.name })
 
     fun removeBookmark(path: String) {
         viewModelScope.launch { libraryRepository.removeBookmark(path) }

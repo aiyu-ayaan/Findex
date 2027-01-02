@@ -111,7 +111,7 @@ class AudioPlayerViewModel @Inject constructor(
 
     private suspend fun folderOf(path: String): List<String> = withContext(Dispatchers.IO) {
         val all = File(path).parentFile?.listFiles { f -> f.isFile && f.extension.lowercase() in InAppViewers.AUDIO }
-            ?.sortedBy { it.name.lowercase() }?.map { it.path }
+            ?.sortedWith(compareBy(com.aiyu.findex.core.model.NaturalOrder) { it.name })?.map { it.path }
             ?.takeIf { path in it } ?: return@withContext listOf(path)
         windowQueue(all, path)
     }
