@@ -1044,4 +1044,47 @@
     <string name="connect_pc_step_share">Udostępnij folder na komputerze. W systemie Windows: kliknij folder prawym przyciskiem myszy, a następnie Właściwości, Udostępnianie, Udostępnij.</string>
     <string name="connect_pc_step_add">Stuknij Dodaj serwer i wybierz swój komputer w sekcji Serwery w pobliżu.</string>
     <string name="connect_pc_step_login">Wpisz nazwę udziału oraz nazwę użytkownika i hasło komputera.</string>
+    <string name="home_edit">Edytuj stronę główną</string>
+    <string name="move_up">Przenieś w górę</string>
+    <string name="move_down">Przenieś w dół</string>
+    <string name="photo_names_hide">Ukryj nazwy plików</string>
+    <string name="photo_names_show">Pokaż nazwy plików</string>
+    <string name="settings_tabs">Przeglądanie w kartach</string>
+    <string name="settings_tabs_desc">Pozostaw kilka folderów otwartych naraz. Otwarte karty są zachowywane, gdy ta opcja jest wyłączona</string>
+    <string name="home_add_folder">Dodaj folder</string>
+    <string name="home_add_this_folder">Dodaj ten folder</string>
+    <string name="folder_up">Folder wyżej</string>
+    <string name="conflict_title">„%1$s” już istnieje</string>
+    <string name="conflict_body_file">Ten folder zawiera już element o tej nazwie.</string>
+    <string name="conflict_body_folder">Folder o tej nazwie już tu jest. Scalenie umieści zawartość obu w jednym folderze.</string>
+    <string name="conflict_new">Nowy</string>
+    <string name="conflict_existing">Już tu jest</string>
+    <string name="conflict_replace">Zastąp</string>
+    <string name="conflict_keep_both">Zachowaj oba</string>
+    <string name="conflict_skip">Pomiń</string>
+    <string name="conflict_merge">Scal, zachowaj istniejące pliki</string>
+    <string name="conflict_merge_replace">Scal, zastąp istniejące pliki</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">Zrób to samo dla jeszcze %1$d</item>
+        <item quantity="few">Zrób to samo dla pozostałych %1$d</item>
+        <item quantity="many">Zrób to samo dla pozostałych %1$d</item>
+        <item quantity="other">Zrób to samo dla pozostałych %1$d</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">Skopiować lub przenieść %1$d element?</item>
+        <item quantity="few">Skopiować lub przenieść %1$d elementy?</item>
+        <item quantity="many">Skopiować lub przenieść %1$d elementów?</item>
+        <item quantity="other">Skopiować lub przenieść %1$d elementów?</item>
+    </plurals>
+    <string name="drop_body">Do „%1$s”</string>
+    <string name="drop_move">Przenieś</string>
+    <string name="search_in_contents">Szukaj wewnątrz plików</string>
+    <string name="search_contents_prompt">Znajdź słowa w plikach tekstowych, PDF i Office</string>
+    <string name="search_contents_prompt_no_pdf">Znajdź słowa w plikach tekstowych i Office. Pliki PDF wymagają systemu Android 15 lub aktualnych aktualizacji systemu Google Play</string>
+    <string name="dup_mode_identical">Identyczne pliki</string>
+    <string name="dup_mode_similar">Podobne zdjęcia</string>
+    <string name="dup_looking">Porównywanie zdjęć… %1$d%%</string>
+    <string name="dup_similar_desc">Zdjęcia seryjne, przeskalowane i edytowane kopie</string>
+    <string name="dup_similar_none">Nie znaleziono podobnych zdjęć</string>
+    <string name="dup_similar_hint">Zaznacz ujęcia, których nie potrzebujesz. Zawsze zostaje co najmniej jedno zdjęcie z każdej grupy.</string>
 </resources>

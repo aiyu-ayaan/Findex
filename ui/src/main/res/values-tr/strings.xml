@@ -1001,4 +1001,43 @@
     <string name="dwell_thanks">Teşekkürler</string>
     <string name="dwell_title">Geri bildirim gönder</string>
     <string name="dwell_too_long">Çok uzun. Silinecek karakter: %1$d</string>
+    <string name="home_edit">Ana Sayfayı Düzenle</string>
+    <string name="move_up">Yukarı taşı</string>
+    <string name="move_down">Aşağı taşı</string>
+    <string name="photo_names_hide">Dosya adlarını gizle</string>
+    <string name="photo_names_show">Dosya adlarını göster</string>
+    <string name="settings_tabs">Sekmeli gezinme</string>
+    <string name="settings_tabs_desc">Aynı anda birden fazla klasörü açık tutun. Bu ayar kapalıyken açık sekmeleriniz korunur</string>
+    <string name="home_add_folder">Klasör ekle</string>
+    <string name="home_add_this_folder">Bu klasörü ekle</string>
+    <string name="folder_up">Bir üst klasör</string>
+    <string name="conflict_title">“%1$s” zaten var</string>
+    <string name="conflict_body_file">Bu klasörde bu ada sahip bir öğe zaten var.</string>
+    <string name="conflict_body_folder">Bu ada sahip bir klasör zaten burada. Birleştirme, ikisinin içeriğini tek bir klasörde toplar.</string>
+    <string name="conflict_new">Yeni</string>
+    <string name="conflict_existing">Zaten burada</string>
+    <string name="conflict_replace">Değiştir</string>
+    <string name="conflict_keep_both">İkisini de koru</string>
+    <string name="conflict_skip">Atla</string>
+    <string name="conflict_merge">Birleştir, mevcut dosyaları koru</string>
+    <string name="conflict_merge_replace">Birleştir, mevcut dosyaları değiştir</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">Diğer %1$d öğe için de aynısını yap</item>
+        <item quantity="other">Diğer %1$d öğe için de aynısını yap</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d öğe kopyalansın mı veya taşınsın mı?</item>
+        <item quantity="other">%1$d öğe kopyalansın mı veya taşınsın mı?</item>
+    </plurals>
+    <string name="drop_body">Hedef: “%1$s”</string>
+    <string name="drop_move">Taşı</string>
+    <string name="search_in_contents">Dosyaların içinde ara</string>
+    <string name="search_contents_prompt">Metin, PDF ve Office dosyalarının içinde sözcük arayın</string>
+    <string name="search_contents_prompt_no_pdf">Metin ve Office dosyalarının içinde sözcük arayın. PDF dosyaları için Android 15 veya güncel Google Play sistem güncellemeleri gerekir</string>
+    <string name="dup_mode_identical">Özdeş dosyalar</string>
+    <string name="dup_mode_similar">Benzer fotoğraflar</string>
+    <string name="dup_looking">Fotoğraflar karşılaştırılıyor… %1$d%%</string>
+    <string name="dup_similar_desc">Seri çekimler, yeniden boyutlandırılmış ve düzenlenmiş kopyalar</string>
+    <string name="dup_similar_none">Benzer fotoğraf bulunamadı</string>
+    <string name="dup_similar_hint">İhtiyacınız olmayan çekimleri işaretleyin. Her gruptan en az bir fotoğraf her zaman kalır.</string>
 </resources>

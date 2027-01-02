@@ -977,4 +977,41 @@
     <string name="dwell_thanks">Terima kasih</string>
     <string name="dwell_title">Kirim masukan</string>
     <string name="dwell_too_long">Terlalu panjang. Huruf yang harus dihapus: %1$d</string>
+    <string name="home_edit">Edit Beranda</string>
+    <string name="move_up">Pindahkan ke atas</string>
+    <string name="move_down">Pindahkan ke bawah</string>
+    <string name="photo_names_hide">Sembunyikan nama file</string>
+    <string name="photo_names_show">Tampilkan nama file</string>
+    <string name="settings_tabs">Penjelajahan tab</string>
+    <string name="settings_tabs_desc">Biarkan beberapa folder terbuka sekaligus. Tab yang terbuka tetap disimpan saat ini dimatikan</string>
+    <string name="home_add_folder">Tambah folder</string>
+    <string name="home_add_this_folder">Tambah folder ini</string>
+    <string name="folder_up">Naik satu folder</string>
+    <string name="conflict_title">“%1$s” sudah ada</string>
+    <string name="conflict_body_file">Folder ini sudah memiliki item dengan nama ini.</string>
+    <string name="conflict_body_folder">Folder dengan nama ini sudah ada di sini. Menggabungkan akan menaruh isi keduanya dalam satu folder.</string>
+    <string name="conflict_new">Baru</string>
+    <string name="conflict_existing">Sudah ada di sini</string>
+    <string name="conflict_replace">Ganti</string>
+    <string name="conflict_keep_both">Simpan keduanya</string>
+    <string name="conflict_skip">Lewati</string>
+    <string name="conflict_merge">Gabungkan, simpan file yang ada</string>
+    <string name="conflict_merge_replace">Gabungkan, ganti file yang ada</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="other">Lakukan hal yang sama untuk %1$d lainnya</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="other">Salin atau pindahkan %1$d item?</item>
+    </plurals>
+    <string name="drop_body">Ke “%1$s”</string>
+    <string name="drop_move">Pindahkan</string>
+    <string name="search_in_contents">Cari di dalam file</string>
+    <string name="search_contents_prompt">Temukan kata di dalam file teks, PDF, dan Office</string>
+    <string name="search_contents_prompt_no_pdf">Temukan kata di dalam file teks dan Office. File PDF memerlukan Android 15 atau pembaruan sistem Google Play terbaru</string>
+    <string name="dup_mode_identical">File identik</string>
+    <string name="dup_mode_similar">Foto serupa</string>
+    <string name="dup_looking">Membandingkan foto… %1$d%%</string>
+    <string name="dup_similar_desc">Foto beruntun, salinan yang diubah ukurannya dan diedit</string>
+    <string name="dup_similar_none">Tidak ada foto serupa ditemukan</string>
+    <string name="dup_similar_hint">Tandai foto yang tidak Anda perlukan. Setidaknya satu foto dari setiap grup selalu dipertahankan.</string>
 </resources>

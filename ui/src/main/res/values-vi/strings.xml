@@ -979,4 +979,41 @@
     <string name="dwell_thanks">Cảm ơn bạn</string>
     <string name="dwell_title">Gửi phản hồi</string>
     <string name="dwell_too_long">Quá dài. Số ký tự cần xoá: %1$d</string>
+    <string name="home_edit">Chỉnh sửa Trang chủ</string>
+    <string name="move_up">Di chuyển lên</string>
+    <string name="move_down">Di chuyển xuống</string>
+    <string name="photo_names_hide">Ẩn tên tệp</string>
+    <string name="photo_names_show">Hiện tên tệp</string>
+    <string name="settings_tabs">Duyệt theo thẻ</string>
+    <string name="settings_tabs_desc">Mở nhiều thư mục cùng lúc. Các thẻ đang mở vẫn được giữ lại khi tắt tùy chọn này</string>
+    <string name="home_add_folder">Thêm thư mục</string>
+    <string name="home_add_this_folder">Thêm thư mục này</string>
+    <string name="folder_up">Lên một thư mục</string>
+    <string name="conflict_title">“%1$s” đã tồn tại</string>
+    <string name="conflict_body_file">Thư mục này đã có một mục trùng tên.</string>
+    <string name="conflict_body_folder">Thư mục có tên này đã ở đây. Hợp nhất sẽ gộp nội dung của cả hai vào một thư mục.</string>
+    <string name="conflict_new">Mới</string>
+    <string name="conflict_existing">Đã có ở đây</string>
+    <string name="conflict_replace">Thay thế</string>
+    <string name="conflict_keep_both">Giữ cả hai</string>
+    <string name="conflict_skip">Bỏ qua</string>
+    <string name="conflict_merge">Hợp nhất, giữ các tệp hiện có</string>
+    <string name="conflict_merge_replace">Hợp nhất, thay thế các tệp hiện có</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="other">Áp dụng tương tự cho %1$d mục còn lại</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="other">Sao chép hay di chuyển %1$d mục?</item>
+    </plurals>
+    <string name="drop_body">Đến “%1$s”</string>
+    <string name="drop_move">Di chuyển</string>
+    <string name="search_in_contents">Tìm trong nội dung tệp</string>
+    <string name="search_contents_prompt">Tìm từ bên trong tệp văn bản, PDF và Office</string>
+    <string name="search_contents_prompt_no_pdf">Tìm từ bên trong tệp văn bản và Office. Tệp PDF cần Android 15 hoặc bản cập nhật hệ thống Google Play mới nhất</string>
+    <string name="dup_mode_identical">Tệp giống hệt nhau</string>
+    <string name="dup_mode_similar">Ảnh tương tự</string>
+    <string name="dup_looking">Đang so sánh ảnh… %1$d%%</string>
+    <string name="dup_similar_desc">Ảnh chụp liên tiếp, bản sao đã đổi kích thước và chỉnh sửa</string>
+    <string name="dup_similar_none">Không tìm thấy ảnh tương tự</string>
+    <string name="dup_similar_hint">Đánh dấu những ảnh bạn không cần. Luôn giữ lại ít nhất một ảnh trong mỗi nhóm.</string>
 </resources>

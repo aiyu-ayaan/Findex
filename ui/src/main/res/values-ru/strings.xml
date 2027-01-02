@@ -1045,4 +1045,47 @@
     <string name="dwell_thanks">Спасибо</string>
     <string name="dwell_title">Отправить отзыв</string>
     <string name="dwell_too_long">Слишком длинно. Нужно удалить символов: %1$d</string>
+    <string name="home_edit">Изменить Главную</string>
+    <string name="move_up">Переместить вверх</string>
+    <string name="move_down">Переместить вниз</string>
+    <string name="photo_names_hide">Скрыть имена файлов</string>
+    <string name="photo_names_show">Показать имена файлов</string>
+    <string name="settings_tabs">Вкладки</string>
+    <string name="settings_tabs_desc">Держите несколько папок открытыми одновременно. Открытые вкладки сохраняются, пока эта функция выключена</string>
+    <string name="home_add_folder">Добавить папку</string>
+    <string name="home_add_this_folder">Добавить эту папку</string>
+    <string name="folder_up">На уровень вверх</string>
+    <string name="conflict_title">«%1$s» уже существует</string>
+    <string name="conflict_body_file">В этой папке уже есть элемент с таким именем.</string>
+    <string name="conflict_body_folder">Папка с таким именем уже здесь. Объединение поместит содержимое обеих в одну папку.</string>
+    <string name="conflict_new">Новый</string>
+    <string name="conflict_existing">Уже здесь</string>
+    <string name="conflict_replace">Заменить</string>
+    <string name="conflict_keep_both">Оставить оба</string>
+    <string name="conflict_skip">Пропустить</string>
+    <string name="conflict_merge">Объединить, сохранить существующие файлы</string>
+    <string name="conflict_merge_replace">Объединить, заменить существующие файлы</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">Сделать то же для ещё %1$d</item>
+        <item quantity="few">Сделать то же для остальных %1$d</item>
+        <item quantity="many">Сделать то же для остальных %1$d</item>
+        <item quantity="other">Сделать то же для остальных %1$d</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">Копировать или переместить %1$d элемент?</item>
+        <item quantity="few">Копировать или переместить %1$d элемента?</item>
+        <item quantity="many">Копировать или переместить %1$d элементов?</item>
+        <item quantity="other">Копировать или переместить %1$d элементов?</item>
+    </plurals>
+    <string name="drop_body">В «%1$s»</string>
+    <string name="drop_move">Переместить</string>
+    <string name="search_in_contents">Искать внутри файлов</string>
+    <string name="search_contents_prompt">Найти слова внутри текстовых файлов, PDF и Office</string>
+    <string name="search_contents_prompt_no_pdf">Найти слова внутри текстовых файлов и Office. Для PDF требуется Android 15 или актуальные обновления системы Google Play</string>
+    <string name="dup_mode_identical">Одинаковые файлы</string>
+    <string name="dup_mode_similar">Похожие фото</string>
+    <string name="dup_looking">Сравнение фото… %1$d%%</string>
+    <string name="dup_similar_desc">Серийная съёмка, изменённый размер и отредактированные копии</string>
+    <string name="dup_similar_none">Похожие фото не найдены</string>
+    <string name="dup_similar_hint">Отметьте ненужные снимки. В каждой группе всегда остаётся хотя бы одно фото.</string>
 </resources>
