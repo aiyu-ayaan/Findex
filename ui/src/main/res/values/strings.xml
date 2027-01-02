@@ -355,7 +355,7 @@
     <string name="notification_channel_name">File Operations</string>
     <string name="notification_channel_description">Progress and results of copy, move, delete and archive tasks</string>
     <string name="conflict_title">“%1$s” already exists</string>
-    <string name="conflict_body_file">A file with this name is already in this folder.</string>
+    <string name="conflict_body_file">This folder already has an item with this name.</string>
     <string name="conflict_body_folder">A folder with this name is already here. Merging puts the contents of both in one folder.</string>
     <string name="conflict_new">New</string>
     <string name="conflict_existing">Already here</string>
@@ -479,6 +479,7 @@
     <string name="dup_mode_identical">Identical files</string>
     <string name="dup_mode_similar">Similar photos</string>
     <string name="dup_looking">Comparing photos… %1$d%%</string>
+    <string name="dup_similar_desc">Burst shots, resized and edited copies</string>
     <string name="dup_similar_none">No similar photos found</string>
     <string name="dup_similar_hint">Mark the shots you don\'t need. At least one photo of each group always stays.</string>
     <string name="dup_hashing">Comparing file contents…</string>

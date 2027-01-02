@@ -89,7 +89,7 @@ fun DuplicatesScreen(onBack: () -> Unit, onOpenFolder: (String) -> Unit, onOpenF
             Column {
                 MediumFlexibleTopAppBar(
                     title = { Text(stringResource(R.string.dup_title)) },
-                    subtitle = { Text(stringResource(R.string.dup_desc)) },
+                    subtitle = { Text(stringResource(if (state.similar) R.string.dup_similar_desc else R.string.dup_desc)) },
                     navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.cd_back)) } },
                     actions = {
                         IconButton(onClick = viewModel::rescan, enabled = !state.isScanning) {
