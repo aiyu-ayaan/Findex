@@ -89,8 +89,7 @@ data class ExplorerUiState(
     val isNetwork: Boolean get() = tab?.let { SmbPath.parse(it.root) != null } ?: false
     val tab: ExplorerTab? get() = tabs.getOrNull(activeTab)
     val inSelection: Boolean get() = selection.isNotEmpty()
-    val canGoUp: Boolean get() = tab?.let { it.path != it.root } ?: false
-    val canGoBack: Boolean get() = canGoUp || tab?.history?.any { it.path != tab?.path } == true
+    val canGoBack: Boolean get() = tab?.history?.any { it.path != tab?.path } == true
     val selectedItems: List<StorageItem> get() = items.filter { it.path in selection }
 }
 
@@ -257,9 +256,9 @@ class ExplorerViewModel @Inject constructor(
 
     // region Navigation
 
-    private fun setPath(path: String, forward: Boolean, record: Boolean = true) {
+    private fun setPath(path: String, forward: Boolean) {
         _uiState.update { it.copy(selection = emptySet(), forward = forward, focused = null) }
-        tabSession.setActivePath(path, record) // the session collector reloads
+        tabSession.setActivePath(path) // the session collector reloads
     }
 
     fun openFolder(path: String) = setPath(path, forward = true)
@@ -291,21 +290,10 @@ class ExplorerViewModel @Inject constructor(
         if (path != current) setPath(path, forward = path.length > current.length)
     }
 
-    /** @return false when already at the volume root (the screen should pop). */
-    fun goUp(): Boolean {
-        val s = _uiState.value
-        val tab = s.tab ?: return false
-        if (!s.canGoUp) return false
-        // String parent works for both "/storage/…" and "smb://id/…" paths.
-        // Not recorded: Back falls back to going up, and recording would bounce it into the child again.
-        setPath(tab.path.substringBeforeLast('/').takeIf { it.length >= tab.root.length } ?: tab.root, forward = false, record = false)
-        return true
-    }
-
-    /** Back in this tab: its own history first (ES File Explorer style), then up to the volume root. @return false to leave the screen. */
+    /** Back through the folders of this visit. @return false when none is left: the screen closes. */
     fun back(): Boolean {
         _uiState.update { it.copy(selection = emptySet(), forward = false, focused = null) }
-        return tabSession.back() || goUp()
+        return tabSession.back()
     }
 
     fun onFileOpened(path: String) {
@@ -340,7 +328,7 @@ class ExplorerViewModel @Inject constructor(
     /** Opens [path] in a new tab and switches to it; the tab strip shows where it went. */
     fun openInNewTab(path: String) {
         clearSelection()
-        viewModelScope.launch { tabSession.newTab(path) }
+        viewModelScope.launch { tabSession.newTab(path, fromActive = true) }
     }
 
     fun selectTab(index: Int) = tabSession.select(index)

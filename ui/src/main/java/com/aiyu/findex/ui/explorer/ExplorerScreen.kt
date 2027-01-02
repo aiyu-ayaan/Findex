@@ -213,7 +213,7 @@ fun ExplorerScreen(
     val downloading by viewModel.downloading.collectAsStateWithLifecycle()
     var newTabSheet by rememberSaveable { mutableStateOf(false) }
 
-    // Back: close FAB menu → clear selection → this tab's history → parent folder (predictive) → leave screen (NavHost predictive pop).
+    // Back: close FAB menu → clear selection → this tab's history (predictive) → leave screen (NavHost predictive pop).
     var backProgress by remember { mutableFloatStateOf(0f) }
     var backFromLeft by remember { mutableStateOf(true) }
     val goingUp = modal == null && !fabMenuOpen && !state.inSelection && state.canGoBack

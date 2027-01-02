@@ -80,25 +80,29 @@ class TabSession @Inject constructor(
 
     /**
      * A folder picked outside the Explorer (Home, search, a category). Like ES File Explorer's windows: a tab
-     * already showing [path] gets focus, otherwise the active tab goes there and keeps its back history.
+     * already showing [path] gets focus, otherwise the active tab goes there. Its back history starts again,
+     * so Back retraces this visit only and then returns to the screen the folder was opened from.
      * New tabs only come from an explicit "New tab" / "Open in new tab".
      */
     suspend fun open(path: String) {
         val existing = _state.value.tabs.indexOfFirst { it.path == path }
         when {
-            existing >= 0 -> select(existing)
+            existing >= 0 -> _state.update { s -> s.copy(active = existing).withActive { it.copy(history = emptyList()) } }
             _state.value.tab == null -> newTab(path)
             else -> {
                 val place = createTab(path)
-                _state.update { s -> s.withActive { it.visit(place.root, place.rootName, place.path) } }
+                _state.update { s -> s.withActive { place.copy(id = it.id) } }
             }
         }
     }
 
-    /** Always opens a new tab, even if another one shows [path]. */
-    suspend fun newTab(path: String) {
+    /** Always opens a new tab, even if another one shows [path]. [fromActive]: Back in it first shows the folder it was opened from. */
+    suspend fun newTab(path: String, fromActive: Boolean = false) {
         val tab = createTab(path)
-        _state.update { s -> TabsState(s.tabs + tab, s.tabs.size) }
+        _state.update { s ->
+            val from = s.tab?.takeIf { fromActive }?.let { listOf(TabPlace(it.root, it.rootName, it.path)) }.orEmpty()
+            TabsState(s.tabs + tab.copy(history = from), s.tabs.size)
+        }
     }
 
     /** Opens a copy of the active tab next to it (the Explorer's "New tab"). */
@@ -122,9 +126,9 @@ class TabSession @Inject constructor(
 
     fun closeAll() = _state.update { TabsState() }
 
-    /** Moves the active tab to [path] on its volume; [record] puts the folder it leaves on its back history. */
-    fun setActivePath(path: String, record: Boolean = true) = _state.update { s ->
-        s.withActive { if (record) it.visit(it.root, it.rootName, path) else it.copy(path = path) }
+    /** Moves the active tab to [path] on its volume; the folder it leaves goes on its back history. */
+    fun setActivePath(path: String) = _state.update { s ->
+        s.withActive { it.visit(it.root, it.rootName, path) }
     }
 
     /** Steps the active tab back through its own history. @return false when it has none. */
