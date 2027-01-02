@@ -55,10 +55,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -99,8 +102,18 @@ private fun Modifier.dragToSelect(
     selection: Set<String>,
     onSelectionChange: (Set<String>) -> Unit,
     keyAt: (Offset) -> Any?,
+    /** A long-press on a selected item picks the whole selection up, to drop it on a folder or in another app. */
+    draggable: Boolean,
     scrollBy: suspend (Float) -> Unit
 ): Modifier {
+    val view = LocalView.current
+    val resources = LocalResources.current
+    val shadowContainer = MaterialTheme.colorScheme.primaryContainer.toArgb()
+    val shadowContent = MaterialTheme.colorScheme.onPrimaryContainer.toArgb()
+    val pickUp by rememberUpdatedState { files: List<StorageItem> ->
+        val label = files.singleOrNull()?.name ?: resources.getString(R.string.selected_count, files.size)
+        draggable && view.dragFiles(files, label, shadowContainer, shadowContent)
+    }
     val haptics = LocalHapticFeedback.current
     val state = remember { DragSelectState() }
     val currentItems by rememberUpdatedState(items)
@@ -154,6 +167,8 @@ private fun Modifier.dragToSelect(
             val index = indexAt(down.position)
             if (index < 0) return@awaitEachGesture
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+            // From here the system moves the files; this gesture gets no more events.
+            if (currentItems[index].path in currentSelection && pickUp(currentItems.filter { it.path in currentSelection })) return@awaitEachGesture
             state.viewportHeight = size.height.toFloat()
             state.anchor = index
             state.base = currentSelection
@@ -210,7 +225,9 @@ fun FileList(
     /** Replaces the size/date line, e.g. with the parent folder in search results; null keeps the default. */
     subtitle: (@Composable (StorageItem) -> String?)? = null,
     /** Tags by item path; shown as dots after the name. */
-    tags: Map<String, List<Tag>> = emptyMap()
+    tags: Map<String, List<Tag>> = emptyMap(),
+    /** Selected files can be dragged, and folders take them. */
+    draggable: Boolean = false
 ) {
     val inSelection = selection.isNotEmpty()
     LazyColumn(
@@ -219,7 +236,7 @@ fun FileList(
         verticalArrangement = Arrangement.spacedBy(Dimens.xxs),
         modifier = modifier
             .fillMaxSize()
-            .dragToSelect(items, selection, onSelectionChange, state::keyAt) { state.scrollBy(it) }
+            .dragToSelect(items, selection, onSelectionChange, state::keyAt, draggable) { state.scrollBy(it) }
     ) {
         item(key = "__header") { header() }
         itemsIndexed(items, key = { _, item -> item.path }) { index, item ->
@@ -234,7 +251,7 @@ fun FileList(
                 onMore = { onMore(item) },
                 subtitle = subtitle?.invoke(item),
                 tags = tags[item.path].orEmpty(),
-                modifier = Modifier.animateItem()
+                modifier = Modifier.animateItem().then(if (draggable && item.isDirectory) Modifier.dropInto(item.path, groupedShape(index, items.size)) else Modifier)
             )
         }
     }
@@ -252,7 +269,9 @@ fun FileGrid(
     modifier: Modifier = Modifier,
     focused: String? = null,
     tags: Map<String, List<Tag>> = emptyMap(),
-    showNames: Boolean = true
+    showNames: Boolean = true,
+    /** Selected files can be dragged, and folders take them. */
+    draggable: Boolean = false
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(104.dp),
@@ -262,7 +281,7 @@ fun FileGrid(
         verticalArrangement = Arrangement.spacedBy(Dimens.sm),
         modifier = modifier
             .fillMaxSize()
-            .dragToSelect(items, selection, onSelectionChange, state::keyAt) { state.scrollBy(it) }
+            .dragToSelect(items, selection, onSelectionChange, state::keyAt, draggable) { state.scrollBy(it) }
     ) {
         item(key = "__header", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) { header() }
         itemsIndexed(items, key = { _, item -> item.path }) { _, item ->
@@ -274,7 +293,7 @@ fun FileGrid(
                 onLongClick = { }, // selection starts in dragToSelect, which also gives the haptic
                 tags = tags[item.path].orEmpty(),
                 showName = showNames,
-                modifier = Modifier.animateItem()
+                modifier = Modifier.animateItem().then(if (draggable && item.isDirectory) Modifier.dropInto(item.path, MaterialTheme.shapes.large) else Modifier)
             )
         }
     }

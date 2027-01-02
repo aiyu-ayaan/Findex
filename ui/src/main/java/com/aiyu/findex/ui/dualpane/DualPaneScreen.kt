@@ -69,6 +69,7 @@ import com.aiyu.findex.ui.R
 import com.aiyu.findex.ui.components.OperationBanner
 import com.aiyu.findex.ui.explorer.DeleteDialog
 import com.aiyu.findex.ui.explorer.FileList
+import com.aiyu.findex.ui.explorer.dropInto
 import com.aiyu.findex.ui.theme.Dimens
 import com.aiyu.findex.ui.util.formatSize
 import com.aiyu.findex.ui.util.openFile
@@ -206,7 +207,7 @@ private fun PaneView(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
         border = BorderStroke(if (active) 2.dp else 1.dp, borderColor),
-        modifier = modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize().dropInto(pane.path, MaterialTheme.shapes.large)
     ) {
         Column {
             Row(
@@ -243,6 +244,7 @@ private fun PaneView(
                         onMore = { onSelectionChange(pane.selection + it.path) },
                         onSelectionChange = onSelectionChange,
                         header = {},
+                        draggable = true,
                         subtitle = if (comparing) { item -> pane.status[item.path]?.let { compareLine(it, item) } } else null
                     )
                 }

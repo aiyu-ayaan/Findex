@@ -389,7 +389,8 @@ fun ExplorerScreen(
                         onSelectionChange = viewModel::setSelection,
                         header = header,
                         focused = state.focused,
-                        tags = state.tagsByPath
+                        tags = state.tagsByPath,
+                        draggable = true
                     )
                     else -> FileList(
                         items = items,
@@ -405,7 +406,8 @@ fun ExplorerScreen(
                         onSelectionChange = viewModel::setSelection,
                         header = header,
                         focused = state.focused,
-                        tags = state.tagsByPath
+                        tags = state.tagsByPath,
+                        draggable = true
                     )
                 }
             }
@@ -780,6 +782,7 @@ private fun TabStrip(tabs: List<ExplorerTab>, active: Int, onSelect: (Int) -> Un
                 border = if (selected) BorderStroke(1.5.dp, colors.primary) else null,
                 modifier = Modifier
                     .animateItem()
+                    .dropInto(tab.path, MaterialTheme.shapes.extraLarge)
                     .heightIn(min = 40.dp)
                     .semantics { this.selected = selected }
             ) {

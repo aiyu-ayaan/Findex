@@ -129,6 +129,7 @@ import com.aiyu.findex.ui.onboarding.OnboardingScreen
 import com.aiyu.findex.ui.theme.FindexTheme
 import com.aiyu.findex.ui.theme.isDark
 import com.aiyu.findex.ui.components.TransferDialog
+import com.aiyu.findex.ui.explorer.LocalFileDrop
 import com.aiyu.findex.ui.update.UpdateDialog
 import com.aiyu.findex.ui.about.AboutScreen
 import com.aiyu.findex.ui.about.AcknowledgementsScreen
@@ -232,7 +233,7 @@ fun FindexApp(
                 snackbarHostState.showSnackbar(message)
             }
         }
-        CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState, LocalDeletePermanently provides current.deletePermanently) {
+        CompositionLocalProvider(LocalSnackbarHostState provides snackbarHostState, LocalDeletePermanently provides current.deletePermanently, LocalFileDrop provides viewModel.transferGate::drop) {
             Box(Modifier.fillMaxSize()) {
                 val tabCount by viewModel.tabCount.collectAsStateWithLifecycle()
                 val updateState by viewModel.updateState.collectAsStateWithLifecycle()
