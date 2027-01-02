@@ -1,3 +1,32 @@
+## v1.1.0 (2027-01-02)
+
+**You asked, we built it.** Most of this release comes from your feedback in the app and on GitHub. Thank you for every rating, idea and report. Please keep them coming: Settings → Analytics & feedback → Send feedback.
+
+### From your feedback
+
+- **Your Home, your way**: the storage card is smaller and holds shortcuts to your own folders. Choose which categories and quick tools you see, and drag them into order.
+- **Back feels natural**: Back goes to the previous screen first, and to Home only when nothing is left. From the audio player, or from a file opened by another app, it takes you back to where you were.
+- **Rename in one tap**: the button is now in the selection bar.
+- **The whole folder plays**: open one audio file and the other tracks of the folder follow.
+- **Your own APK installer**: tapping an APK now respects the installer app you chose.
+- **No more stuck side bar**: it goes away when you turn the phone back to portrait.
+- **Hide photo names**: show only the pictures in the photo grid.
+- **Tabs are optional**: turn tab browsing off in Settings.
+
+### New
+
+- **Search inside files**: find words in text, Office and PDF files. PDF search needs Android 15, or Android 11 and newer with current Google Play system updates.
+- **Similar photos**: find burst shots, resized and edited copies. At least one photo of each group always stays.
+- **Drag and drop**: drag selected files to a folder, a tab, the other pane or another app.
+- **You decide on name conflicts**: merge, replace, keep both or skip when a file with the same name is already there.
+- **Live folders**: an open folder refreshes when another app changes it.
+
+### Better
+
+- Names with numbers sort correctly: 2 comes before 10.
+- Very large spreadsheets open without running out of memory.
+- All new texts are translated into the 26 other languages of the app.
+
 ## v1.0.4 (2026-12-31)
 
 - !fix release(App) : Fix text viewer OOM, network/sync safety, PDF/Office crashes, and mini player
