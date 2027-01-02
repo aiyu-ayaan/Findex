@@ -999,4 +999,43 @@
     <string name="connect_pc_step_share">ਕੰਪਿਊਟਰ \'ਤੇ ਇੱਕ ਫੋਲਡਰ ਸਾਂਝਾ ਕਰੋ। Windows \'ਤੇ: ਫੋਲਡਰ \'ਤੇ ਰਾਈਟ-ਕਲਿੱਕ ਕਰੋ, ਫਿਰ Properties, Sharing, Share।</string>
     <string name="connect_pc_step_add">ਸਰਵਰ ਸ਼ਾਮਲ ਕਰੋ \'ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ ਨੇੜਲੇ ਸਰਵਰ ਹੇਠਾਂ ਆਪਣਾ ਕੰਪਿਊਟਰ ਚੁਣੋ।</string>
     <string name="connect_pc_step_login">ਸ਼ੇਅਰ ਨਾਮ ਅਤੇ ਆਪਣੇ ਕੰਪਿਊਟਰ ਦਾ ਵਰਤੋਂਕਾਰ ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ।</string>
+    <string name="home_edit">ਹੋਮ ਸੰਪਾਦਿਤ ਕਰੋ</string>
+    <string name="move_up">ਉੱਪਰ ਭੇਜੋ</string>
+    <string name="move_down">ਹੇਠਾਂ ਭੇਜੋ</string>
+    <string name="photo_names_hide">ਫ਼ਾਈਲ ਨਾਮ ਲੁਕਾਓ</string>
+    <string name="photo_names_show">ਫ਼ਾਈਲ ਨਾਮ ਦਿਖਾਓ</string>
+    <string name="settings_tabs">ਟੈਬ ਬ੍ਰਾਊਜ਼ਿੰਗ</string>
+    <string name="settings_tabs_desc">ਇੱਕੋ ਸਮੇਂ ਕਈ ਫੋਲਡਰ ਖੁੱਲ੍ਹੇ ਰੱਖੋ। ਇਹ ਬੰਦ ਹੋਣ \'ਤੇ ਤੁਹਾਡੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਟੈਬਾਂ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦੀਆਂ ਹਨ</string>
+    <string name="home_add_folder">ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="home_add_this_folder">ਇਹ ਫੋਲਡਰ ਸ਼ਾਮਲ ਕਰੋ</string>
+    <string name="folder_up">ਇੱਕ ਫੋਲਡਰ ਉੱਪਰ</string>
+    <string name="conflict_title">“%1$s” ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ</string>
+    <string name="conflict_body_file">ਇਸ ਫੋਲਡਰ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਇਸ ਨਾਮ ਦੀ ਆਈਟਮ ਹੈ।</string>
+    <string name="conflict_body_folder">ਇਸ ਨਾਮ ਦਾ ਫੋਲਡਰ ਪਹਿਲਾਂ ਹੀ ਇੱਥੇ ਹੈ। ਮਿਲਾਉਣ ਨਾਲ ਦੋਵਾਂ ਦੀ ਸਮੱਗਰੀ ਇੱਕ ਫੋਲਡਰ ਵਿੱਚ ਆ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="conflict_new">ਨਵਾਂ</string>
+    <string name="conflict_existing">ਪਹਿਲਾਂ ਹੀ ਇੱਥੇ ਹੈ</string>
+    <string name="conflict_replace">ਬਦਲੋ</string>
+    <string name="conflict_keep_both">ਦੋਵੇਂ ਰੱਖੋ</string>
+    <string name="conflict_skip">ਛੱਡੋ</string>
+    <string name="conflict_merge">ਮਿਲਾਓ, ਮੌਜੂਦਾ ਫ਼ਾਈਲਾਂ ਰੱਖੋ</string>
+    <string name="conflict_merge_replace">ਮਿਲਾਓ, ਮੌਜੂਦਾ ਫ਼ਾਈਲਾਂ ਬਦਲੋ</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">ਬਾਕੀ %1$d ਲਈ ਵੀ ਇਹੀ ਕਰੋ</item>
+        <item quantity="other">ਬਾਕੀ %1$d ਲਈ ਵੀ ਇਹੀ ਕਰੋ</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">ਕੀ %1$d ਆਈਟਮ ਕਾਪੀ ਜਾਂ ਮੂਵ ਕਰਨੀ ਹੈ?</item>
+        <item quantity="other">ਕੀ %1$d ਆਈਟਮਾਂ ਕਾਪੀ ਜਾਂ ਮੂਵ ਕਰਨੀਆਂ ਹਨ?</item>
+    </plurals>
+    <string name="drop_body">“%1$s” ਵਿੱਚ</string>
+    <string name="drop_move">ਮੂਵ ਕਰੋ</string>
+    <string name="search_in_contents">ਫ਼ਾਈਲਾਂ ਦੇ ਅੰਦਰ ਖੋਜੋ</string>
+    <string name="search_contents_prompt">ਟੈਕਸਟ, PDF ਅਤੇ Office ਫ਼ਾਈਲਾਂ ਦੇ ਅੰਦਰ ਸ਼ਬਦ ਲੱਭੋ</string>
+    <string name="search_contents_prompt_no_pdf">ਟੈਕਸਟ ਅਤੇ Office ਫ਼ਾਈਲਾਂ ਦੇ ਅੰਦਰ ਸ਼ਬਦ ਲੱਭੋ। PDF ਫ਼ਾਈਲਾਂ ਲਈ Android 15 ਜਾਂ ਮੌਜੂਦਾ Google Play ਸਿਸਟਮ ਅੱਪਡੇਟ ਲੋੜੀਂਦੇ ਹਨ</string>
+    <string name="dup_mode_identical">ਇੱਕੋ ਜਿਹੀਆਂ ਫ਼ਾਈਲਾਂ</string>
+    <string name="dup_mode_similar">ਮਿਲਦੀਆਂ-ਜੁਲਦੀਆਂ ਫੋਟੋਆਂ</string>
+    <string name="dup_looking">ਫੋਟੋਆਂ ਦੀ ਤੁਲਨਾ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ… %1$d%%</string>
+    <string name="dup_similar_desc">ਬਰਸਟ ਸ਼ਾਟ, ਮੁੜ-ਆਕਾਰ ਅਤੇ ਸੰਪਾਦਿਤ ਕਾਪੀਆਂ</string>
+    <string name="dup_similar_none">ਕੋਈ ਮਿਲਦੀਆਂ-ਜੁਲਦੀਆਂ ਫੋਟੋਆਂ ਨਹੀਂ ਮਿਲੀਆਂ</string>
+    <string name="dup_similar_hint">ਉਹ ਸ਼ਾਟ ਚੁਣੋ ਜਿਨ੍ਹਾਂ ਦੀ ਤੁਹਾਨੂੰ ਲੋੜ ਨਹੀਂ ਹੈ। ਹਰ ਸਮੂਹ ਵਿੱਚੋਂ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਫੋਟੋ ਹਮੇਸ਼ਾ ਰਹਿੰਦੀ ਹੈ।</string>
 </resources>

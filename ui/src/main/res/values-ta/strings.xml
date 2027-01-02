@@ -1001,4 +1001,43 @@
     <string name="connect_pc_step_share">கணினியில் ஒரு கோப்புறையைப் பகிரவும். Windows-இல்: கோப்புறையை வலது கிளிக் செய்து, பின்னர் Properties, Sharing, Share.</string>
     <string name="connect_pc_step_add">சேவையகத்தைச் சேர் என்பதைத் தட்டி, அருகிலுள்ள சர்வர்கள் என்பதன் கீழ் உங்கள் கணினியைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="connect_pc_step_login">பகிர்வுப் பெயர் மற்றும் உங்கள் கணினியின் பயனர்பெயர் மற்றும் கடவுச்சொல்லை உள்ளிடவும்.</string>
+    <string name="home_edit">முகப்பைத் திருத்து</string>
+    <string name="move_up">மேலே நகர்த்து</string>
+    <string name="move_down">கீழே நகர்த்து</string>
+    <string name="photo_names_hide">கோப்புப் பெயர்களை மறை</string>
+    <string name="photo_names_show">கோப்புப் பெயர்களைக் காட்டு</string>
+    <string name="settings_tabs">தாவல் உலாவல்</string>
+    <string name="settings_tabs_desc">ஒரே நேரத்தில் பல கோப்புறைகளைத் திறந்து வைத்திருங்கள். இது முடக்கப்பட்டிருக்கும்போது உங்கள் திறந்த தாவல்கள் பாதுகாக்கப்படும்</string>
+    <string name="home_add_folder">கோப்புறையைச் சேர்</string>
+    <string name="home_add_this_folder">இந்தக் கோப்புறையைச் சேர்</string>
+    <string name="folder_up">ஒரு கோப்புறை மேலே</string>
+    <string name="conflict_title">“%1$s” ஏற்கனவே உள்ளது</string>
+    <string name="conflict_body_file">இந்தக் கோப்புறையில் ஏற்கனவே இந்தப் பெயரில் ஒரு உருப்படி உள்ளது.</string>
+    <string name="conflict_body_folder">இந்தப் பெயரில் ஒரு கோப்புறை ஏற்கனவே இங்கே உள்ளது. ஒன்றிணைப்பது இரண்டின் உள்ளடக்கங்களையும் ஒரே கோப்புறையில் வைக்கும்.</string>
+    <string name="conflict_new">புதியது</string>
+    <string name="conflict_existing">ஏற்கனவே இங்கே உள்ளது</string>
+    <string name="conflict_replace">மாற்று</string>
+    <string name="conflict_keep_both">இரண்டையும் வைத்திரு</string>
+    <string name="conflict_skip">தவிர்</string>
+    <string name="conflict_merge">ஒன்றிணை, இருக்கும் கோப்புகளை வைத்திரு</string>
+    <string name="conflict_merge_replace">ஒன்றிணை, இருக்கும் கோப்புகளை மாற்று</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">மீதமுள்ள %1$d இற்கும் இதையே செய்</item>
+        <item quantity="other">மீதமுள்ள %1$d இற்கும் இதையே செய்</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d உருப்படியை நகலெடுக்கவா அல்லது நகர்த்தவா?</item>
+        <item quantity="other">%1$d உருப்படிகளை நகலெடுக்கவா அல்லது நகர்த்தவா?</item>
+    </plurals>
+    <string name="drop_body">“%1$s” என்பதற்கு</string>
+    <string name="drop_move">நகர்த்து</string>
+    <string name="search_in_contents">கோப்புகளுக்குள் தேடு</string>
+    <string name="search_contents_prompt">உரை, PDF மற்றும் Office கோப்புகளுக்குள் சொற்களைக் கண்டறியவும்</string>
+    <string name="search_contents_prompt_no_pdf">உரை மற்றும் Office கோப்புகளுக்குள் சொற்களைக் கண்டறியவும். PDF கோப்புகளுக்கு Android 15 அல்லது தற்போதைய Google Play கணினிப் புதுப்பிப்புகள் தேவை</string>
+    <string name="dup_mode_identical">ஒரே மாதிரியான கோப்புகள்</string>
+    <string name="dup_mode_similar">ஒத்த புகைப்படங்கள்</string>
+    <string name="dup_looking">புகைப்படங்களை ஒப்பிடுகிறது… %1$d%%</string>
+    <string name="dup_similar_desc">பர்ஸ்ட் ஷாட்கள், அளவு மாற்றப்பட்ட மற்றும் திருத்தப்பட்ட நகல்கள்</string>
+    <string name="dup_similar_none">ஒத்த புகைப்படங்கள் எதுவும் கிடைக்கவில்லை</string>
+    <string name="dup_similar_hint">உங்களுக்குத் தேவையில்லாத ஷாட்களைக் குறிக்கவும். ஒவ்வொரு குழுவிலிருந்தும் குறைந்தது ஒரு புகைப்படம் எப்போதும் இருக்கும்.</string>
 </resources>

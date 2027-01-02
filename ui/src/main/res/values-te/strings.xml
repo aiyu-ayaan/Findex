@@ -1001,4 +1001,43 @@
     <string name="connect_pc_step_share">కంప్యూటర్‌లో ఒక ఫోల్డర్‌ను షేర్ చేయండి. Windowsలో: ఫోల్డర్‌పై రైట్-క్లిక్ చేసి, ఆపై Properties, Sharing, Share.</string>
     <string name="connect_pc_step_add">సర్వర్‌ను జోడించండిపై నొక్కి, సమీపంలోని సర్వర్‌లు కింద మీ కంప్యూటర్‌ను ఎంచుకోండి.</string>
     <string name="connect_pc_step_login">షేర్ పేరు మరియు మీ కంప్యూటర్ వినియోగదారు పేరు, పాస్‌వర్డ్‌ను నమోదు చేయండి.</string>
+    <string name="home_edit">హోమ్‌ను సవరించండి</string>
+    <string name="move_up">పైకి తరలించండి</string>
+    <string name="move_down">కిందికి తరలించండి</string>
+    <string name="photo_names_hide">ఫైల్ పేర్లను దాచండి</string>
+    <string name="photo_names_show">ఫైల్ పేర్లను చూపండి</string>
+    <string name="settings_tabs">ట్యాబ్ బ్రౌజింగ్</string>
+    <string name="settings_tabs_desc">ఒకేసారి అనేక ఫోల్డర్‌లను తెరిచి ఉంచండి. ఇది ఆఫ్‌లో ఉన్నప్పుడు మీ తెరిచిన ట్యాబ్‌లు అలాగే ఉంటాయి</string>
+    <string name="home_add_folder">ఫోల్డర్‌ను జోడించండి</string>
+    <string name="home_add_this_folder">ఈ ఫోల్డర్‌ను జోడించండి</string>
+    <string name="folder_up">ఒక ఫోల్డర్ పైకి</string>
+    <string name="conflict_title">“%1$s” ఇప్పటికే ఉంది</string>
+    <string name="conflict_body_file">ఈ ఫోల్డర్‌లో ఇప్పటికే ఈ పేరుతో ఒక అంశం ఉంది.</string>
+    <string name="conflict_body_folder">ఈ పేరుతో ఉన్న ఫోల్డర్ ఇప్పటికే ఇక్కడ ఉంది. విలీనం చేయడం వలన రెండింటిలోని కంటెంట్‌లు ఒకే ఫోల్డర్‌లో ఉంచబడతాయి.</string>
+    <string name="conflict_new">కొత్తది</string>
+    <string name="conflict_existing">ఇప్పటికే ఇక్కడ ఉంది</string>
+    <string name="conflict_replace">భర్తీ చేయండి</string>
+    <string name="conflict_keep_both">రెండింటినీ ఉంచండి</string>
+    <string name="conflict_skip">దాటవేయండి</string>
+    <string name="conflict_merge">విలీనం చేయండి, ఉన్న ఫైళ్లను ఉంచండి</string>
+    <string name="conflict_merge_replace">విలీనం చేయండి, ఉన్న ఫైళ్లను భర్తీ చేయండి</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">మిగిలిన %1$d దానికి కూడా ఇదే చేయండి</item>
+        <item quantity="other">మిగిలిన %1$d వాటికి కూడా ఇదే చేయండి</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d అంశాన్ని కాపీ చేయాలా లేదా తరలించాలా?</item>
+        <item quantity="other">%1$d అంశాలను కాపీ చేయాలా లేదా తరలించాలా?</item>
+    </plurals>
+    <string name="drop_body">“%1$s” కు</string>
+    <string name="drop_move">తరలించండి</string>
+    <string name="search_in_contents">ఫైళ్ల లోపల శోధించండి</string>
+    <string name="search_contents_prompt">టెక్స్ట్, PDF మరియు Office ఫైళ్ల లోపల పదాలను కనుగొనండి</string>
+    <string name="search_contents_prompt_no_pdf">టెక్స్ట్ మరియు Office ఫైళ్ల లోపల పదాలను కనుగొనండి. PDF ఫైళ్లకు Android 15 లేదా ప్రస్తుత Google Play సిస్టమ్ అప్‌డేట్‌లు అవసరం</string>
+    <string name="dup_mode_identical">ఒకే విధమైన ఫైళ్లు</string>
+    <string name="dup_mode_similar">సారూప్య ఫోటోలు</string>
+    <string name="dup_looking">ఫోటోలను పోలుస్తోంది… %1$d%%</string>
+    <string name="dup_similar_desc">బర్స్ట్ షాట్‌లు, పరిమాణం మార్చిన మరియు సవరించిన కాపీలు</string>
+    <string name="dup_similar_none">సారూప్య ఫోటోలు ఏవీ కనుగొనబడలేదు</string>
+    <string name="dup_similar_hint">మీకు అవసరం లేని షాట్‌లను గుర్తించండి. ప్రతి సమూహం నుండి కనీసం ఒక ఫోటో ఎల్లప్పుడూ ఉంటుంది.</string>
 </resources>

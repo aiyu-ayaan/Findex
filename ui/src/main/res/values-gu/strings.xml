@@ -1000,4 +1000,43 @@
     <string name="connect_pc_step_share">કમ્પ્યુટર પર એક ફોલ્ડર શેર કરો. Windows પર: ફોલ્ડર પર રાઇટ-ક્લિક કરો, પછી Properties, Sharing, Share.</string>
     <string name="connect_pc_step_add">સર્વર ઉમેરો પર ટૅપ કરો અને નજીકના સર્વર હેઠળ તમારું કમ્પ્યુટર પસંદ કરો.</string>
     <string name="connect_pc_step_login">શેરનું નામ અને તમારા કમ્પ્યુટરનું વપરાશકર્તા નામ અને પાસવર્ડ દાખલ કરો.</string>
+    <string name="home_edit">હોમ સંપાદિત કરો</string>
+    <string name="move_up">ઉપર ખસેડો</string>
+    <string name="move_down">નીચે ખસેડો</string>
+    <string name="photo_names_hide">ફાઇલ નામો છુપાવો</string>
+    <string name="photo_names_show">ફાઇલ નામો બતાવો</string>
+    <string name="settings_tabs">ટૅબ બ્રાઉઝિંગ</string>
+    <string name="settings_tabs_desc">એકસાથે અનેક ફોલ્ડર ખુલ્લા રાખો. આ બંધ હોય ત્યારે તમારા ખુલ્લા ટૅબ સુરક્ષિત રહે છે</string>
+    <string name="home_add_folder">ફોલ્ડર ઉમેરો</string>
+    <string name="home_add_this_folder">આ ફોલ્ડર ઉમેરો</string>
+    <string name="folder_up">એક ફોલ્ડર ઉપર</string>
+    <string name="conflict_title">“%1$s” પહેલેથી અસ્તિત્વમાં છે</string>
+    <string name="conflict_body_file">આ ફોલ્ડરમાં પહેલેથી આ નામની આઇટમ છે.</string>
+    <string name="conflict_body_folder">આ નામનું ફોલ્ડર પહેલેથી અહીં છે. મર્જ કરવાથી બંનેની સામગ્રી એક ફોલ્ડરમાં મૂકવામાં આવે છે.</string>
+    <string name="conflict_new">નવું</string>
+    <string name="conflict_existing">પહેલેથી અહીં છે</string>
+    <string name="conflict_replace">બદલો</string>
+    <string name="conflict_keep_both">બંને રાખો</string>
+    <string name="conflict_skip">છોડી દો</string>
+    <string name="conflict_merge">મર્જ કરો, હાલની ફાઇલો રાખો</string>
+    <string name="conflict_merge_replace">મર્જ કરો, હાલની ફાઇલો બદલો</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">બાકીના %1$d માટે પણ આ જ કરો</item>
+        <item quantity="other">બાકીના %1$d માટે પણ આ જ કરો</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d આઇટમ કૉપિ કે ખસેડવી છે?</item>
+        <item quantity="other">%1$d આઇટમ કૉપિ કે ખસેડવી છે?</item>
+    </plurals>
+    <string name="drop_body">“%1$s” માં</string>
+    <string name="drop_move">ખસેડો</string>
+    <string name="search_in_contents">ફાઇલોની અંદર શોધો</string>
+    <string name="search_contents_prompt">ટેક્સ્ટ, PDF અને Office ફાઇલોની અંદર શબ્દો શોધો</string>
+    <string name="search_contents_prompt_no_pdf">ટેક્સ્ટ અને Office ફાઇલોની અંદર શબ્દો શોધો. PDF ફાઇલો માટે Android 15 અથવા તાજેતરના Google Play સિસ્ટમ અપડેટ્સ જરૂરી છે</string>
+    <string name="dup_mode_identical">સમાન ફાઇલો</string>
+    <string name="dup_mode_similar">મળતા આવતા ફોટા</string>
+    <string name="dup_looking">ફોટાની સરખામણી થઈ રહી છે… %1$d%%</string>
+    <string name="dup_similar_desc">બર્સ્ટ શૉટ્સ, રિસાઇઝ અને એડિટ કરેલી કૉપી</string>
+    <string name="dup_similar_none">કોઈ મળતા આવતા ફોટા મળ્યા નથી</string>
+    <string name="dup_similar_hint">તમને ન જોઈતા શૉટ્સ પસંદ કરો. દરેક જૂથમાંથી ઓછામાં ઓછો એક ફોટો હંમેશા રહે છે.</string>
 </resources>

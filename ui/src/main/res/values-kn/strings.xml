@@ -1001,4 +1001,43 @@
     <string name="connect_pc_step_share">ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಫೋಲ್ಡರ್ ಅನ್ನು ಹಂಚಿಕೊಳ್ಳಿ. Windows ನಲ್ಲಿ: ಫೋಲ್ಡರ್ ಮೇಲೆ ರೈಟ್-ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ Properties, Sharing, Share ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="connect_pc_step_add">ಸರ್ವರ್ ಸೇರಿಸಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಮತ್ತು ಹತ್ತಿರದ ಸರ್ವರ್‌ಗಳು ಅಡಿಯಲ್ಲಿ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="connect_pc_step_login">ಹಂಚಿಕೆ ಹೆಸರು ಮತ್ತು ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನ ಬಳಕೆದಾರಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ.</string>
+    <string name="home_edit">ಹೋಮ್ ಸಂಪಾದಿಸಿ</string>
+    <string name="move_up">ಮೇಲೆ ಸರಿಸಿ</string>
+    <string name="move_down">ಕೆಳಗೆ ಸರಿಸಿ</string>
+    <string name="photo_names_hide">ಫೈಲ್ ಹೆಸರುಗಳನ್ನು ಮರೆಮಾಡಿ</string>
+    <string name="photo_names_show">ಫೈಲ್ ಹೆಸರುಗಳನ್ನು ತೋರಿಸಿ</string>
+    <string name="settings_tabs">ಟ್ಯಾಬ್ ಬ್ರೌಸಿಂಗ್</string>
+    <string name="settings_tabs_desc">ಒಂದೇ ಸಮಯದಲ್ಲಿ ಹಲವು ಫೋಲ್ಡರ್‌ಗಳನ್ನು ತೆರೆದಿಡಿ. ಇದು ಆಫ್ ಆಗಿರುವಾಗ ನಿಮ್ಮ ತೆರೆದ ಟ್ಯಾಬ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ</string>
+    <string name="home_add_folder">ಫೋಲ್ಡರ್ ಸೇರಿಸಿ</string>
+    <string name="home_add_this_folder">ಈ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ</string>
+    <string name="folder_up">ಒಂದು ಫೋಲ್ಡರ್ ಮೇಲೆ</string>
+    <string name="conflict_title">“%1$s” ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ</string>
+    <string name="conflict_body_file">ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಈ ಹೆಸರಿನ ಐಟಂ ಇದೆ.</string>
+    <string name="conflict_body_folder">ಈ ಹೆಸರಿನ ಫೋಲ್ಡರ್ ಈಗಾಗಲೇ ಇಲ್ಲಿದೆ. ವಿಲೀನಗೊಳಿಸುವುದರಿಂದ ಎರಡರ ವಿಷಯಗಳನ್ನು ಒಂದೇ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇರಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="conflict_new">ಹೊಸದು</string>
+    <string name="conflict_existing">ಈಗಾಗಲೇ ಇಲ್ಲಿದೆ</string>
+    <string name="conflict_replace">ಬದಲಾಯಿಸಿ</string>
+    <string name="conflict_keep_both">ಎರಡನ್ನೂ ಇರಿಸಿ</string>
+    <string name="conflict_skip">ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="conflict_merge">ವಿಲೀನಗೊಳಿಸಿ, ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಫೈಲ್‌ಗಳನ್ನು ಇರಿಸಿ</string>
+    <string name="conflict_merge_replace">ವಿಲೀನಗೊಳಿಸಿ, ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಫೈಲ್‌ಗಳನ್ನು ಬದಲಾಯಿಸಿ</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">ಉಳಿದ %1$d ಕ್ಕೂ ಇದೇ ರೀತಿ ಮಾಡಿ</item>
+        <item quantity="other">ಉಳಿದ %1$d ಕ್ಕೂ ಇದೇ ರೀತಿ ಮಾಡಿ</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d ಐಟಂ ಅನ್ನು ನಕಲಿಸಬೇಕೆ ಅಥವಾ ಸರಿಸಬೇಕೆ?</item>
+        <item quantity="other">%1$d ಐಟಂಗಳನ್ನು ನಕಲಿಸಬೇಕೆ ಅಥವಾ ಸರಿಸಬೇಕೆ?</item>
+    </plurals>
+    <string name="drop_body">“%1$s” ಗೆ</string>
+    <string name="drop_move">ಸರಿಸಿ</string>
+    <string name="search_in_contents">ಫೈಲ್‌ಗಳ ಒಳಗೆ ಹುಡುಕಿ</string>
+    <string name="search_contents_prompt">ಪಠ್ಯ, PDF ಮತ್ತು Office ಫೈಲ್‌ಗಳ ಒಳಗೆ ಪದಗಳನ್ನು ಹುಡುಕಿ</string>
+    <string name="search_contents_prompt_no_pdf">ಪಠ್ಯ ಮತ್ತು Office ಫೈಲ್‌ಗಳ ಒಳಗೆ ಪದಗಳನ್ನು ಹುಡುಕಿ. PDF ಫೈಲ್‌ಗಳಿಗೆ Android 15 ಅಥವಾ ಪ್ರಸ್ತುತ Google Play ಸಿಸ್ಟಮ್ ಅಪ್‌ಡೇಟ್‌ಗಳು ಅಗತ್ಯವಿದೆ</string>
+    <string name="dup_mode_identical">ಒಂದೇ ರೀತಿಯ ಫೈಲ್‌ಗಳು</string>
+    <string name="dup_mode_similar">ಸಮಾನ ಫೋಟೋಗಳು</string>
+    <string name="dup_looking">ಫೋಟೋಗಳನ್ನು ಹೋಲಿಸಲಾಗುತ್ತಿದೆ… %1$d%%</string>
+    <string name="dup_similar_desc">ಬರ್ಸ್ಟ್ ಶಾಟ್‌ಗಳು, ಮರುಗಾತ್ರಗೊಳಿಸಿದ ಮತ್ತು ಎಡಿಟ್ ಮಾಡಿದ ಪ್ರತಿಗಳು</string>
+    <string name="dup_similar_none">ಯಾವುದೇ ಸಮಾನ ಫೋಟೋಗಳು ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="dup_similar_hint">ನಿಮಗೆ ಬೇಡವಾದ ಶಾಟ್‌ಗಳನ್ನು ಗುರುತಿಸಿ. ಪ್ರತಿ ಗುಂಪಿನಿಂದ ಕನಿಷ್ಠ ಒಂದು ಫೋಟೋ ಯಾವಾಗಲೂ ಉಳಿಯುತ್ತದೆ.</string>
 </resources>

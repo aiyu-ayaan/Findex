@@ -1000,4 +1000,43 @@
     <string name="connect_pc_step_share">കമ്പ്യൂട്ടറിൽ ഒരു ഫോൾഡർ പങ്കിടുക. Windows-ൽ: ഫോൾഡറിൽ റൈറ്റ്-ക്ലിക്ക് ചെയ്യുക, തുടർന്ന് Properties, Sharing, Share.</string>
     <string name="connect_pc_step_add">സെർവർ ചേർക്കുക ടാപ്പ് ചെയ്ത് സമീപത്തുള്ള സെർവറുകൾ എന്നതിന് കീഴിൽ നിങ്ങളുടെ കമ്പ്യൂട്ടർ തിരഞ്ഞെടുക്കുക.</string>
     <string name="connect_pc_step_login">ഷെയർ പേരും നിങ്ങളുടെ കമ്പ്യൂട്ടറിന്റെ ഉപയോക്തൃനാമവും പാസ്‌വേഡും നൽകുക.</string>
+    <string name="home_edit">ഹോം എഡിറ്റ് ചെയ്യുക</string>
+    <string name="move_up">മുകളിലേക്ക് നീക്കുക</string>
+    <string name="move_down">താഴേക്ക് നീക്കുക</string>
+    <string name="photo_names_hide">ഫയൽ പേരുകൾ മറയ്ക്കുക</string>
+    <string name="photo_names_show">ഫയൽ പേരുകൾ കാണിക്കുക</string>
+    <string name="settings_tabs">ടാബ് ബ്രൗസിംഗ്</string>
+    <string name="settings_tabs_desc">ഒരേ സമയം നിരവധി ഫോൾഡറുകൾ തുറന്നുവയ്ക്കുക. ഇത് ഓഫായിരിക്കുമ്പോൾ നിങ്ങളുടെ തുറന്ന ടാബുകൾ സൂക്ഷിക്കും</string>
+    <string name="home_add_folder">ഫോൾഡർ ചേർക്കുക</string>
+    <string name="home_add_this_folder">ഈ ഫോൾഡർ ചേർക്കുക</string>
+    <string name="folder_up">ഒരു ഫോൾഡർ മുകളിലേക്ക്</string>
+    <string name="conflict_title">“%1$s” ഇതിനകം നിലവിലുണ്ട്</string>
+    <string name="conflict_body_file">ഈ ഫോൾഡറിൽ ഇതേ പേരിലുള്ള ഒരു ഇനം ഇതിനകം ഉണ്ട്.</string>
+    <string name="conflict_body_folder">ഈ പേരിലുള്ള ഒരു ഫോൾഡർ ഇവിടെ ഇതിനകം ഉണ്ട്. ലയിപ്പിക്കുന്നത് രണ്ടിന്റെയും ഉള്ളടക്കം ഒരു ഫോൾഡറിലാക്കുന്നു.</string>
+    <string name="conflict_new">പുതിയത്</string>
+    <string name="conflict_existing">ഇവിടെ ഇതിനകം ഉണ്ട്</string>
+    <string name="conflict_replace">മാറ്റിസ്ഥാപിക്കുക</string>
+    <string name="conflict_keep_both">രണ്ടും സൂക്ഷിക്കുക</string>
+    <string name="conflict_skip">ഒഴിവാക്കുക</string>
+    <string name="conflict_merge">ലയിപ്പിക്കുക, നിലവിലുള്ള ഫയലുകൾ സൂക്ഷിക്കുക</string>
+    <string name="conflict_merge_replace">ലയിപ്പിക്കുക, നിലവിലുള്ള ഫയലുകൾ മാറ്റിസ്ഥാപിക്കുക</string>
+    <plurals name="conflict_apply_rest">
+        <item quantity="one">ബാക്കിയുള്ള %1$d എണ്ണത്തിനും ഇതുതന്നെ ചെയ്യുക</item>
+        <item quantity="other">ബാക്കിയുള്ള %1$d എണ്ണത്തിനും ഇതുതന്നെ ചെയ്യുക</item>
+    </plurals>
+    <plurals name="drop_title">
+        <item quantity="one">%1$d ഇനം പകർത്തണോ അതോ നീക്കണോ?</item>
+        <item quantity="other">%1$d ഇനങ്ങൾ പകർത്തണോ അതോ നീക്കണോ?</item>
+    </plurals>
+    <string name="drop_body">“%1$s” ലേക്ക്</string>
+    <string name="drop_move">നീക്കുക</string>
+    <string name="search_in_contents">ഫയലുകൾക്കുള്ളിൽ തിരയുക</string>
+    <string name="search_contents_prompt">ടെക്സ്റ്റ്, PDF, Office ഫയലുകൾക്കുള്ളിൽ വാക്കുകൾ കണ്ടെത്തുക</string>
+    <string name="search_contents_prompt_no_pdf">ടെക്സ്റ്റ്, Office ഫയലുകൾക്കുള്ളിൽ വാക്കുകൾ കണ്ടെത്തുക. PDF ഫയലുകൾക്ക് Android 15 അല്ലെങ്കിൽ നിലവിലെ Google Play സിസ്റ്റം അപ്‌ഡേറ്റുകൾ ആവശ്യമാണ്</string>
+    <string name="dup_mode_identical">സമാനമായ ഫയലുകൾ</string>
+    <string name="dup_mode_similar">സാദൃശ്യമുള്ള ഫോട്ടോകൾ</string>
+    <string name="dup_looking">ഫോട്ടോകൾ താരതമ്യം ചെയ്യുന്നു… %1$d%%</string>
+    <string name="dup_similar_desc">ബർസ്റ്റ് ഷോട്ടുകൾ, വലുപ്പം മാറ്റിയതും എഡിറ്റ് ചെയ്തതുമായ പകർപ്പുകൾ</string>
+    <string name="dup_similar_none">സാദൃശ്യമുള്ള ഫോട്ടോകളൊന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="dup_similar_hint">നിങ്ങൾക്ക് ആവശ്യമില്ലാത്ത ഷോട്ടുകൾ അടയാളപ്പെടുത്തുക. ഓരോ ഗ്രൂപ്പിലെയും കുറഞ്ഞത് ഒരു ഫോട്ടോയെങ്കിലും എപ്പോഴും നിലനിൽക്കും.</string>
 </resources>
