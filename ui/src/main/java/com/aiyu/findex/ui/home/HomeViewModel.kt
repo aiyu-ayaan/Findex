@@ -8,6 +8,7 @@ import com.aiyu.findex.core.network.NetworkProtocol
 import com.aiyu.findex.core.network.NetworkStatus
 import com.aiyu.findex.ui.network.unlockOrError
 import com.aiyu.findex.core.network.SmbRepository
+import com.aiyu.findex.core.model.FileCategory
 import com.aiyu.findex.core.model.NaturalOrder
 import com.aiyu.findex.core.model.OperationResult
 import com.aiyu.findex.core.model.StorageItem
@@ -45,7 +46,7 @@ class HomeViewModel @Inject constructor(
 
     init {
         refresh()
-        viewModelScope.launch { settingsRepository.settings.collect { s -> _uiState.update { it.copy(hidden = s.homeHidden) } } }
+        viewModelScope.launch { settingsRepository.settings.collect { s -> _uiState.update { it.copy(hidden = s.homeHidden, categories = FileCategory.entries.inOrder(s.homeOrder), tools = HomeTool.entries.inOrder(s.homeOrder)) } } }
         viewModelScope.launch { libraryRepository.bookmarks.collect { b -> _uiState.update { it.copy(bookmarks = b) } } }
         viewModelScope.launch { afterChanges { libraryRepository.recentFolders(8) }.collect { f -> _uiState.update { it.copy(recentFolders = f) } } }
         viewModelScope.launch { afterChanges { libraryRepository.recentFiles(6) }.collect { r -> _uiState.update { it.copy(recents = r) } } }
@@ -112,6 +113,15 @@ class HomeViewModel @Inject constructor(
 
     fun setShown(name: String, shown: Boolean) {
         viewModelScope.launch { settingsRepository.setHomeShown(name, shown) }
+    }
+
+    /** [names] of one group, categories or tools; the other group keeps its order. */
+    fun setOrder(names: List<String>) {
+        viewModelScope.launch {
+            val state = _uiState.value
+            val others = (state.categories.map { it.name } + state.tools.map { it.name }).filter { it !in names }
+            settingsRepository.setHomeOrder(names + others)
+        }
     }
 
     fun addBookmark(path: String, name: String) {

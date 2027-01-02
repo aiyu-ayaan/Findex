@@ -103,6 +103,8 @@
 
     <!-- Quick Suggestions & Tools -->
     <string name="home_edit">Edit Home</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
     <string name="photo_names_hide">Hide file names</string>
     <string name="photo_names_show">Show file names</string>
     <string name="home_add_folder">Add folder</string>

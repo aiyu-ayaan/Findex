@@ -22,6 +22,9 @@ data class HomeUiState(
     val activeOperation: ActiveOperation? = null,
     /** Names of hidden [FileCategory] and [HomeTool] entries; null until the setting is read. */
     val hidden: Set<String>? = null,
+    /** All categories and quick tools, hidden ones too, in the user's order. */
+    val categories: List<FileCategory> = FileCategory.entries,
+    val tools: List<HomeTool> = HomeTool.entries,
     /** [TAB_DEVICE] or [TAB_NETWORK]. */
     val selectedTabIndex: Int = TAB_DEVICE,
 ) {

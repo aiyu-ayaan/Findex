@@ -310,7 +310,7 @@ fun HomeScreen(
 
             // One frame late at most: hidden entries must not flash up while the setting is read.
             val hidden = uiState.hidden ?: return@LazyColumn
-            val categories = FileCategory.entries.filter { it.name !in hidden }
+            val categories = uiState.categories.filter { it.name !in hidden }
             if (categories.isNotEmpty()) item(key = "categoriesHeader") { SectionHeader(stringResource(R.string.section_categories)) }
             if (categories.isNotEmpty()) item(key = "categories") {
                 CategoryGrid(
@@ -324,7 +324,7 @@ fun HomeScreen(
                 )
             }
 
-            val tools = HomeTool.entries.filter { it.name !in hidden }
+            val tools = uiState.tools.filter { it.name !in hidden }
             // The header stays without tools: it holds the way back to them.
             item(key = "toolsHeader") {
                 SectionHeader(stringResource(R.string.section_suggestions)) {
@@ -387,7 +387,7 @@ fun HomeScreen(
         }
     }
 
-    if (editing) HomeEditSheet(hidden = uiState.hidden.orEmpty(), onShow = viewModel::setShown, onDismiss = { editing = false })
+    if (editing) HomeEditSheet(uiState.categories, uiState.tools, hidden = uiState.hidden.orEmpty(), onShow = viewModel::setShown, onOrder = viewModel::setOrder, onDismiss = { editing = false })
     if (addingFolder) {
         FolderPickerDialog(
             drives = uiState.drives,
@@ -743,13 +743,13 @@ private fun ToolsBento(tools: List<HomeTool>, onOpen: (HomeTool) -> Unit, modifi
     Column(verticalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = modifier) {
         if (tools.size == HomeTool.entries.size) {
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.height(232.dp)) {
-                ToolTile(HomeTool.CLEANER, onOpen, large = true, modifier = Modifier.weight(1f).fillMaxHeight())
+                ToolTile(tools[0], onOpen, large = true, modifier = Modifier.weight(1f).fillMaxHeight())
                 Column(verticalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.weight(1f)) {
-                    ToolTile(HomeTool.WHATSAPP, onOpen, modifier = Modifier.weight(1f).fillMaxWidth())
-                    ToolTile(HomeTool.ANALYZER, onOpen, modifier = Modifier.weight(1f).fillMaxWidth())
+                    ToolTile(tools[1], onOpen, modifier = Modifier.weight(1f).fillMaxWidth())
+                    ToolTile(tools[2], onOpen, modifier = Modifier.weight(1f).fillMaxWidth())
                 }
             }
-            ToolTile(HomeTool.DUPLICATES, onOpen, modifier = Modifier.fillMaxWidth().height(112.dp))
+            ToolTile(tools[3], onOpen, modifier = Modifier.fillMaxWidth().height(112.dp))
         } else tools.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(Dimens.sm), modifier = Modifier.height(112.dp)) {
                 row.forEach { ToolTile(it, onOpen, modifier = Modifier.weight(1f).fillMaxHeight()) }
@@ -769,7 +769,7 @@ private fun ToolTile(tool: HomeTool, onOpen: (HomeTool) -> Unit, modifier: Modif
     }
     ToolTile(
         title = stringResource(tool.titleRes),
-        body = if (large) stringResource(R.string.cleaner_desc) else null,
+        body = if (large) stringResource(tool.descRes) else null,
         icon = tool.icon, shape = shape, container = container, content = content,
         onClick = { onOpen(tool) }, modifier = modifier, large = large
     )
